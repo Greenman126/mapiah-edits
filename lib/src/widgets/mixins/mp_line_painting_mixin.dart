@@ -12,6 +12,7 @@ import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/elements/th_element.dart';
 import 'package:mapiah/src/elements/th2_file.dart';
 import 'package:mapiah/src/elements/types/th_line_type.dart';
+import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/painters/th_line_painter_line_segment.dart';
 import 'package:mapiah/src/painters/th_line_painter.dart';
 import 'package:mapiah/src/widgets/auxiliary/th_line_painter_line_info.dart';
@@ -102,8 +103,11 @@ mixin MPLinePaintingMixin {
     final TH2File th2File = th2FileEditController.th2File;
     final MPVisualController visualController =
         th2FileEditController.visualController;
-    final bool showLinePoints = mpLocator.mpSettingsController
-        .getBoolWithDefault(MPSettingID.TH2Edit_ShowLinePoints);
+    final bool showLinePoints = MPInterfaceStyles.showLinePoints(
+      mpLocator.mpSettingsController.getBoolWithDefault(
+        MPSettingID.TH2Edit_ShowLinePoints,
+      ),
+    );
     final (
       LinkedHashMap<int, THLinePainterLineSegment> segmentsMap,
       _,
