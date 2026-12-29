@@ -71,6 +71,7 @@ In the project tree, choose a row with the arrow keys and press Enter to open it
 | ------------------------------------------------------- | ------------------------- |
 | Draw a zoom rectangle                                   | 5                         |
 | Hide the selected elements, or show all the hidden ones | Ctrl+H<!-- macos: ⇧⌘H --> |
+| Measure distances and directions                        | Shift+M                   |
 | Pan horizontally                                        | Shift+mouse wheel         |
 | Pan to the other extremity of the selected line         | E                         |
 | Pan vertically                                          | Ctrl+mouse wheel          |
@@ -78,6 +79,7 @@ In the project tree, choose a row with the arrow keys and press Enter to open it
 | Toggle direction ticks on non-selected lines            | D                         |
 | Toggle loupe                                            | Z                         |
 | Toggle neighboring scraps                               | Shift+N                   |
+| Toggle scrap totals                                     | Shift+T                   |
 | Toggle snap                                             | Shift+S                   |
 | Toggle wall warnings                                    | Shift+W                   |
 | Zoom 1:1                                                | 1 or Ctrl+0               |

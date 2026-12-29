@@ -1786,6 +1786,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpMarkTextLabel => 'Mark';
 
   @override
+  String get mpMeasureClear => 'Clear the measurement';
+
+  @override
+  String mpMeasureElevation(
+    String length,
+    String direction,
+    String across,
+    String height,
+  ) {
+    return '$length, slope $direction\nAcross $across, up or down $height';
+  }
+
+  @override
+  String get mpMeasureHint =>
+      'Drag to measure, or mark one place after another.';
+
+  @override
+  String get mpMeasureNoScale => 'This scrap has no scale.';
+
+  @override
+  String mpMeasurePlan(String length, String direction) {
+    return '$length, bearing $direction';
+  }
+
+  @override
+  String mpMeasurePoints(String length) {
+    return '$length points';
+  }
+
+  @override
+  String get mpMeasureTool => 'Measure';
+
+  @override
+  String mpMeasureTotal(String length) {
+    return 'All together: $length';
+  }
+
+  @override
+  String mpMeasureUpIsNorth(String projection) {
+    String _temp0 = intl.Intl.selectLogic(projection, {
+      'plan': 'If north is up in this drawing.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get mpModalBarrierSemanticsLabel => 'Modal barrier';
 
   @override
@@ -2114,6 +2161,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpScrapScaleInvalidValueError => 'Invalid scale ref';
 
   @override
+  String mpScrapTotalsElements(int points, int lines, int areas) {
+    return '$points points, $lines lines, $areas areas';
+  }
+
+  @override
+  String get mpScrapTotalsFloorArea => 'Floor area';
+
+  @override
+  String get mpScrapTotalsHide => 'Hide the totals';
+
+  @override
+  String get mpScrapTotalsNoScale =>
+      'This scrap has no scale, so these are points of the drawing.';
+
+  @override
+  String get mpScrapTotalsNoWalls => 'no walls yet';
+
+  @override
+  String get mpScrapTotalsSectionArea => 'Area inside the walls';
+
+  @override
+  String get mpScrapTotalsStations => 'Stations';
+
+  @override
+  String get mpScrapTotalsWallLength => 'Wall length';
+
+  @override
   String get mpScrapWarning => 'Scrap not set';
 
   @override
@@ -2320,6 +2394,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mpSettingsSettingTH2EditShowNeighboringScraps =>
       'Show neighboring scraps';
+
+  @override
+  String get mpSettingsSettingTH2EditShowScrapTotals => 'Show scrap totals';
 
   @override
   String get mpSettingsSettingTH2EditShowWallWarnings => 'Show wall warnings';
@@ -4417,6 +4494,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get th2FileEditPageToggleNeighboringScraps =>
       'Toggle neighboring scraps';
+
+  @override
+  String get th2FileEditPageToggleScrapTotals => 'Toggle scrap totals';
 
   @override
   String get th2FileEditPageToggleScrapVisibilityTooltip =>

@@ -20,6 +20,8 @@ import 'package:mapiah/src/interface_styles/mp_style_widgets.dart';
 import 'package:mapiah/src/interface_styles/mp_symbol_catalog.dart';
 import 'package:mapiah/src/interface_styles/mp_symbol_widgets.dart';
 import 'package:mapiah/src/interface_styles/mp_workbench_layout.dart';
+import 'package:mapiah/src/measuring/mp_measure_widget.dart';
+import 'package:mapiah/src/scrap_totals/mp_scrap_totals_widget.dart';
 import 'package:mapiah/src/widgets/mp_loupe_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -93,6 +95,7 @@ class MPStyledEditor extends StatelessWidget {
                         dimension: 1,
                       ),
                     ),
+                  Theme(data: pageTheme, child: _cards(scope)),
                 ],
               );
 
@@ -160,6 +163,34 @@ class MPStyledEditor extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  /// What the measuring tool and the totals say. The measurements go under
+  /// what the corners and the wall warnings have, and the totals beside the
+  /// button that finishes a line.
+  Widget _cards(MPStyleScope scope) {
+    final MPStyleMetrics metrics = scope.metrics;
+    final double row = metrics.button + metrics.gap;
+
+    return Stack(
+      children: <Widget>[
+        MPMeasureWidget(
+          th2FileEditController: controller,
+          top:
+              metrics.gap +
+              ((scope.style == MPInterfaceStyle.sketchbook) ? row * 2 : row),
+        ),
+        Observer(
+          builder: (_) => MPScrapTotalsWidget(
+            th2FileEditController: controller,
+            alignment: MPInterfaceStyles.isLeftHanded
+                ? Alignment.bottomRight
+                : Alignment.bottomLeft,
+            bottom: metrics.gap,
+          ),
+        ),
+      ],
     );
   }
 }

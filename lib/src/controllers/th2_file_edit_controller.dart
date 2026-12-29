@@ -75,11 +75,13 @@ import 'package:mapiah/src/elements/xvi/xvi_file.dart';
 import 'package:mapiah/src/elements/types/mp_end_control_point_type.dart';
 import 'package:mapiah/src/exceptions/th2_unsupported_line_ending_exception.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/measuring/mp_measure_controller.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/mp_file_read_write/th2_file_parser.dart';
 import 'package:mapiah/src/mp_file_read_write/th2_file_problem.dart';
 import 'package:mapiah/src/mp_file_read_write/th2_file_writer.dart';
 import 'package:mapiah/src/mp_file_read_write/th_project_path_resolver.dart';
+import 'package:mapiah/src/scrap_totals/mp_scrap_totals_controller.dart';
 import 'package:mapiah/src/selectable/mp_selectable.dart';
 import 'package:mapiah/src/selected/mp_selected_element.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state.dart';
@@ -184,7 +186,18 @@ abstract class TH2FileEditControllerBase
   late final TH2FileEditSearchController searchController;
   late final TH2FileEditSelectionController selectionController;
   late final TH2FileEditSnapController snapController;
+
+  late final MPScrapTotalsController scrapTotalsController =
+      MPScrapTotalsController(
+        th2FileEditController: this as TH2FileEditController,
+      );
+
   late final TH2FileEditStateController stateController;
+
+  late final MPMeasureController measureController = MPMeasureController(
+    th2FileEditController: this as TH2FileEditController,
+  );
+
   late final TH2FileEditUserInteractionController userInteractionController;
   late final TH2FileEditWallCheckController wallCheckController;
 
@@ -629,6 +642,15 @@ abstract class TH2FileEditControllerBase
   @computed
   bool get isInSelectNonEmptySelectionState =>
       stateController.state is MPTH2FileEditStateSelectNonEmptySelection;
+
+  /// Whether the measuring tool is in use. Observable.
+  bool get isMeasuring => stateController.state is MPTH2FileEditStateMeasure;
+
+  void toggleMeasuring() => stateController.setState(
+    isMeasuring
+        ? MPTH2FileEditStateType.selectEmptySelection
+        : MPTH2FileEditStateType.measure,
+  );
 
   @computed
   bool get isInElementRotateState =>

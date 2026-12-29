@@ -350,6 +350,10 @@ class MPMenuBarController {
         ),
         _windowItem(MPShortcut.toggleLoupe, _texts.th2FileEditPageToggleLoupe),
         _windowItem(
+          MPShortcut.toggleScrapTotals,
+          _texts.th2FileEditPageToggleScrapTotals,
+        ),
+        _windowItem(
           MPShortcut.toggleNeighboringScraps,
           _texts.th2FileEditPageToggleNeighboringScraps,
         ),
@@ -367,6 +371,7 @@ class MPMenuBarController {
     <List<PlatformMenuItem>>[
       <PlatformMenuItem>[
         _windowItem(MPShortcut.selectTool, _texts.th2FileEditPageSelectTool),
+        _windowItem(MPShortcut.measure, _texts.mpMeasureTool),
       ],
       <PlatformMenuItem>[
         _windowItem(MPShortcut.addPoint, _texts.th2FileEditPageAddPoint),

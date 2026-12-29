@@ -1821,6 +1821,53 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mpMarkTextLabel => 'Repère';
 
   @override
+  String get mpMeasureClear => 'Effacer la mesure';
+
+  @override
+  String mpMeasureElevation(
+    String length,
+    String direction,
+    String across,
+    String height,
+  ) {
+    return '$length, pente $direction\nHorizontal $across, vertical $height';
+  }
+
+  @override
+  String get mpMeasureHint =>
+      'Faites glisser pour mesurer, ou marquez un endroit après l\'autre.';
+
+  @override
+  String get mpMeasureNoScale => 'Ce scrap n\'a pas d\'échelle.';
+
+  @override
+  String mpMeasurePlan(String length, String direction) {
+    return '$length, azimut $direction';
+  }
+
+  @override
+  String mpMeasurePoints(String length) {
+    return '$length points';
+  }
+
+  @override
+  String get mpMeasureTool => 'Mesurer';
+
+  @override
+  String mpMeasureTotal(String length) {
+    return 'En tout : $length';
+  }
+
+  @override
+  String mpMeasureUpIsNorth(String projection) {
+    String _temp0 = intl.Intl.selectLogic(projection, {
+      'plan': 'Si le nord est en haut de ce dessin.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get mpModalBarrierSemanticsLabel => 'Arrière-plan de la fenêtre';
 
   @override
@@ -2154,6 +2201,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mpScrapScaleInvalidValueError => 'Référence d\'échelle non valide';
 
   @override
+  String mpScrapTotalsElements(int points, int lines, int areas) {
+    return '$points points, $lines lignes, $areas aires';
+  }
+
+  @override
+  String get mpScrapTotalsFloorArea => 'Surface au sol';
+
+  @override
+  String get mpScrapTotalsHide => 'Masquer les totaux';
+
+  @override
+  String get mpScrapTotalsNoScale =>
+      'Ce scrap n\'a pas d\'échelle : ce sont des points du dessin.';
+
+  @override
+  String get mpScrapTotalsNoWalls => 'pas encore de parois';
+
+  @override
+  String get mpScrapTotalsSectionArea => 'Surface entre les parois';
+
+  @override
+  String get mpScrapTotalsStations => 'Stations';
+
+  @override
+  String get mpScrapTotalsWallLength => 'Longueur des parois';
+
+  @override
   String get mpScrapWarning => 'Scrap non défini';
 
   @override
@@ -2366,6 +2440,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mpSettingsSettingTH2EditShowNeighboringScraps =>
       'Afficher les scraps voisins';
+
+  @override
+  String get mpSettingsSettingTH2EditShowScrapTotals =>
+      'Afficher les totaux du scrap';
 
   @override
   String get mpSettingsSettingTH2EditShowWallWarnings =>
@@ -4504,6 +4582,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get th2FileEditPageToggleNeighboringScraps =>
       'Afficher ou masquer les scraps voisins';
+
+  @override
+  String get th2FileEditPageToggleScrapTotals =>
+      'Afficher ou masquer les totaux du scrap';
 
   @override
   String get th2FileEditPageToggleScrapVisibilityTooltip =>

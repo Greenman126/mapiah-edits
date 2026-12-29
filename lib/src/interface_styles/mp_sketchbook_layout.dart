@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
@@ -133,7 +134,9 @@ class MPSketchbookLayout extends StatelessWidget {
             MPStyleButton(
               tool,
               shape: MPStyleButtonShape.tool,
-              width: (metrics.isCompact ? 62 : 80) * metrics.scale,
+              width:
+                  (metrics.isCompact ? mpStylePhoneToolWidth : 80) *
+                  metrics.scale,
             ),
         ],
       ),

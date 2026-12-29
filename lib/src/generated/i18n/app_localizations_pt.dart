@@ -1801,6 +1801,53 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mpMarkTextLabel => 'Identificador';
 
   @override
+  String get mpMeasureClear => 'Limpar a medida';
+
+  @override
+  String mpMeasureElevation(
+    String length,
+    String direction,
+    String across,
+    String height,
+  ) {
+    return '$length, inclinação $direction\nHorizontal $across, vertical $height';
+  }
+
+  @override
+  String get mpMeasureHint =>
+      'Arraste para medir, ou marque um lugar depois do outro.';
+
+  @override
+  String get mpMeasureNoScale => 'Este croqui não tem escala.';
+
+  @override
+  String mpMeasurePlan(String length, String direction) {
+    return '$length, azimute $direction';
+  }
+
+  @override
+  String mpMeasurePoints(String length) {
+    return '$length pontos';
+  }
+
+  @override
+  String get mpMeasureTool => 'Medir';
+
+  @override
+  String mpMeasureTotal(String length) {
+    return 'Ao todo: $length';
+  }
+
+  @override
+  String mpMeasureUpIsNorth(String projection) {
+    String _temp0 = intl.Intl.selectLogic(projection, {
+      'plan': 'Se o norte estiver para cima neste desenho.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get mpModalBarrierSemanticsLabel => 'Barreira modal';
 
   @override
@@ -2129,6 +2176,33 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mpScrapScaleInvalidValueError => 'Referência de escala inválida';
 
   @override
+  String mpScrapTotalsElements(int points, int lines, int areas) {
+    return '$points pontos, $lines linhas, $areas áreas';
+  }
+
+  @override
+  String get mpScrapTotalsFloorArea => 'Área do piso';
+
+  @override
+  String get mpScrapTotalsHide => 'Ocultar os totais';
+
+  @override
+  String get mpScrapTotalsNoScale =>
+      'Este croqui não tem escala, então são pontos do desenho.';
+
+  @override
+  String get mpScrapTotalsNoWalls => 'ainda sem paredes';
+
+  @override
+  String get mpScrapTotalsSectionArea => 'Área entre as paredes';
+
+  @override
+  String get mpScrapTotalsStations => 'Estações';
+
+  @override
+  String get mpScrapTotalsWallLength => 'Comprimento das paredes';
+
+  @override
   String get mpScrapWarning => 'Croqui não definido';
 
   @override
@@ -2339,6 +2413,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get mpSettingsSettingTH2EditShowNeighboringScraps =>
       'Mostrar croquis vizinhos';
+
+  @override
+  String get mpSettingsSettingTH2EditShowScrapTotals =>
+      'Mostrar totais do croqui';
 
   @override
   String get mpSettingsSettingTH2EditShowWallWarnings =>
@@ -4476,6 +4554,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get th2FileEditPageToggleNeighboringScraps =>
       'Alternar croquis vizinhos';
+
+  @override
+  String get th2FileEditPageToggleScrapTotals => 'Alternar totais do croqui';
 
   @override
   String get th2FileEditPageToggleScrapVisibilityTooltip =>

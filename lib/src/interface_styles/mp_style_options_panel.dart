@@ -9,6 +9,7 @@ import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
 import 'package:mapiah/src/interface_styles/mp_style_scope.dart';
 import 'package:mapiah/src/interface_styles/mp_style_widgets.dart';
 import 'package:mapiah/src/neighboring_scraps/mp_neighboring_scraps_controller.dart';
+import 'package:mapiah/src/scrap_totals/mp_scrap_totals_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How the window looks: the style, the size of the buttons and what the
@@ -156,6 +157,12 @@ class MPStyleOptionsPanel extends StatelessWidget {
                   MPStyleCommands(controller).neighboringScraps.label,
                   MPStyleCommands(controller).neighboringScraps.isOn,
                   (_) => MPNeighboringScrapsController.toggleSetting(),
+                ),
+              if (controller != null)
+                toggle(
+                  MPStyleCommands(controller).scrapTotals.label,
+                  MPStyleCommands(controller).scrapTotals.isOn,
+                  (_) => MPScrapTotalsController.toggleSetting(),
                 ),
               toggle(
                 mpLocator.appLocalizations.interfaceStyleOptionMagnifier,

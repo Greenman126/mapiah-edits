@@ -47,6 +47,7 @@ _Observação: no macOS, use Command (⌘) onde aparece "Ctrl" abaixo. Alguns at
   - [Mostrar lupa](#mostrar-lupa)
   - [Mostrar marcas de direção em linhas não selecionadas](#mostrar-marcas-de-direção-em-linhas-não-selecionadas)
   - [Mostrar pontos das linhas](#mostrar-pontos-das-linhas)
+  - [Mostrar totais do croqui](#mostrar-totais-do-croqui)
   - [Opacidade do padrão de área (%)](#opacidade-do-padrão-de-área-)
   - [Raio do ponto](#raio-do-ponto)
   - [Recortar o desenho na borda do croqui](#recortar-o-desenho-na-borda-do-croqui)
@@ -307,6 +308,12 @@ Você também pode pressionar D na área de desenho.
 Mostra cada ponto de linha como uma bolinha, 4 vezes mais larga que a linha. As bolinhas são pretas, ou mais claras em linhas escuras. Fica ligada por padrão.
 
 As bolinhas aparecem em todas as linhas, também nas dos croquis inativos.
+
+### Mostrar totais do croqui
+
+Mostra um cartão sobre o desenho com a área do piso, o comprimento das paredes e outros totais do croqui ativo. Fica desligada por padrão.
+
+Você também pode pressionar Shift+T na área de desenho. Veja _Totais do croqui_ na ajuda do editor de desenho.
 
 ### Opacidade do padrão de área (%)
 

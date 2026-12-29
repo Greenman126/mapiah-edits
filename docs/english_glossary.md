@@ -38,11 +38,13 @@ The translations start from the English texts, so each term here is one concept 
 | line | a line of a scrap; _line of the file_ or _line of text_ where it could be taken for one | |
 | line point | a point a line goes through | node, vertex |
 | line segment | the part of a line between two consecutive line points | |
+| measurement | a distance and a direction the _measuring tool_ gives on the canvas; a _shot_ is one made in the cave | |
 | opening | a place where the walls of a scrap are open, which Therion closes with a straight line; a _gap_ is one too small to be a passage | |
 | option | a setting of an element, such as `-clip`; a _setting_ is Mapiah's | |
 | repeated ID | an ID that more than one scrap, point, line or area of a file has | duplicate ID |
 | root file | the file a project is opened from: a configuration file or a `.th` file | root configuration |
 | scrap | a piece of the drawing; `scrap` when it means the Therion command | |
+| scrap totals | the floor area, the wall length and the other totals of a scrap | statistics |
 | shot | a measured leg between two stations | |
 | sketch | the image a scrap's `-sketch` option names | |
 | station | a survey station | |

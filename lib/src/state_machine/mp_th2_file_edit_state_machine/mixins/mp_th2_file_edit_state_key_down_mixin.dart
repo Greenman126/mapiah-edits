@@ -104,6 +104,8 @@ mixin MPTH2FileEditStateKeyDownMixin on MPTH2FileEditState {
             MPTH2FileEditStateType.addPoint,
           );
         };
+      case MPShortcut.measure:
+        return th2FileEditController.toggleMeasuring;
       case MPShortcut.toggleClipAtScrapBorder:
         return () {
           th2FileEditController.toggleClipAtScrapBorderSetting();
@@ -135,6 +137,8 @@ mixin MPTH2FileEditStateKeyDownMixin on MPTH2FileEditState {
         return () {
           th2FileEditController.toggleShowLoupeSetting();
         };
+      case MPShortcut.toggleScrapTotals:
+        return MPScrapTotalsController.toggleSetting;
       case MPShortcut.toggleNeighboringScraps:
         return MPNeighboringScrapsController.toggleSetting;
       case MPShortcut.toggleSnap:

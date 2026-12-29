@@ -48,6 +48,8 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
   - [Canto inferior direito](#canto-inferior-direito)
   - [Edição de linha](#edição-de-linha)
   - [Lupa](#lupa)
+  - [Medir](#medir)
+  - [Totais do croqui](#totais-do-croqui)
   - [Avisos sobre as paredes](#avisos-sobre-as-paredes)
   - [Croquis vizinhos](#croquis-vizinhos)
 - [Desenhando linhas](#desenhando-linhas)
@@ -664,6 +666,38 @@ A lupa mostra o desenho ampliado em volta do ponteiro, enquanto ele está sobre 
 Cliques e arrastos sobre a lupa agem no desenho embaixo dela.
 
 Duas configurações também a controlam: _Mostrar lupa_ e _Ampliação da lupa_.
+
+### Medir
+
+A ferramenta de medir dá distâncias e direções no desenho. Ela nunca muda o desenho.
+
+1. Pressione Shift+M, ou clique em _Medir_ no canto superior direito.
+2. Arraste de um lugar até outro.
+
+Você também pode clicar em um lugar depois do outro. Um arrasto que começa no último lugar também continua dali, e o cartão no alto dá então também o comprimento de todas as partes juntas.
+
+Para limpar a medida, clique no _×_ do cartão ou pressione Esc. Pressione Esc de novo para sair da ferramenta.
+
+* **Em uma planta baixa**, a direção é o azimute: 0° é o norte e 90° é o leste.
+* **Em um perfil ou em uma seção transversal**, ela é a inclinação: positiva quando sobe. O cartão dá também as distâncias na horizontal e na vertical.
+
+Os comprimentos vêm da escala do croqui. Sem uma escala, eles são em pontos do desenho.
+
+Uma escala dada por dois lugares também diz como o desenho está girado. Com qualquer outra escala, o Mapiah supõe que o norte está para cima, e o cartão avisa.
+
+### Totais do croqui
+
+Um cartão sobre o desenho mostra o tamanho do croqui ativo, e acompanha o que você desenha:
+
+* **Área do piso**: a área dentro das paredes, sem as colunas. Em um perfil ou em uma seção transversal, ela se chama _Área entre as paredes_.
+* **Comprimento das paredes**: o comprimento de todas as paredes, sem as invisíveis.
+* **Estações**, e quantos pontos, linhas e áreas o croqui tem.
+
+Para mostrá-lo ou ocultá-lo, pressione Shift+T, ou clique no botão dele no canto superior direito.
+
+O Therion fecha as aberturas entre as paredes com linhas retas, e o Mapiah mede a área do mesmo jeito. Por isso, a área só está certa quando todas as paredes estão desenhadas. Se as paredes se cruzam, a área não é exata.
+
+Os totais usam a escala do croqui. Sem uma escala, eles são em pontos do desenho.
 
 ### Avisos sobre as paredes
 

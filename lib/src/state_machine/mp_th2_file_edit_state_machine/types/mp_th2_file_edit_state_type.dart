@@ -12,6 +12,7 @@ enum MPTH2FileEditStateType {
   editSingleLine,
   imageMoveScale,
   imageRotate,
+  measure,
   movingBezierCurve,
   movingElements,
   movingEndControlPoints,

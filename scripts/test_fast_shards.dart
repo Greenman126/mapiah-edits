@@ -164,6 +164,7 @@ String _shardSource(List<String> files) {
     ..writeln("import 'package:flutter/services.dart' show rootBundle;")
     ..writeln("import 'package:flutter_test/flutter_test.dart';")
     ..writeln("import 'package:mapiah/src/auxiliary/mp_locator.dart';")
+    ..writeln("import 'package:mapiah/src/interface_styles/mp_guide.dart';")
     ..writeln(
       "import 'package:mapiah/src/controllers/th_project_controller_operations.dart';",
     )
@@ -227,6 +228,7 @@ String _shardSource(List<String> files) {
     )
     ..writeln('    ..closeProject();')
     ..writeln('  locator.mpGeneralController.reset();')
+    ..writeln('  MPGuides.reset();')
     ..writeln('  locator.thProjectUnincludedFilesController.resetForTesting();')
     ..writeln(
       '  // An asset, such as a help page, still loading as its test ended would',
