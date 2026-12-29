@@ -653,6 +653,109 @@
     "description": "The initial page presentation of the application. Used on: TH2FileTabsPage.build",
     "type": "text"
   },
+  "interfaceGuideDrawMouse": "Press Draw. Then drag over the page to draw a wall, as with a pencil.",
+  "@interfaceGuideDrawMouse": {
+    "description": "Text of the guides in the interface styles other than the classic one: Press Draw. Then drag over the page to draw a wall, as with a pencil. Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideDrawTitle": "Draw a line",
+  "@interfaceGuideDrawTitle": {
+    "description": "Text of the guides in the interface styles other than the classic one: Draw a line Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideDrawTouch": "Tap Draw. Then drag one finger over the page to draw a wall, as with a pencil.",
+  "@interfaceGuideDrawTouch": {
+    "description": "Text of the guides in the interface styles other than the classic one: Tap Draw. Then drag one finger over the page to draw a wall, as with a pencil. Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideEnd": "Finish",
+  "@interfaceGuideEnd": {
+    "description": "Text of the guides in the interface styles other than the classic one: Finish Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideEndText": "All symbols shows every line, point and area. This button, View, changes how Mapiah looks and has this tutorial if you want it again.",
+  "@interfaceGuideEndText": {
+    "description": "Text of the guides in the interface styles other than the classic one: All symbols shows every line, point and area. This button, View, changes how Mapiah looks and has this tutorial if you want it again. Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideEndTitle": "You are ready",
+  "@interfaceGuideEndTitle": {
+    "description": "Text of the guides in the interface styles other than the classic one: You are ready Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideMoveMouse": "Turn the wheel to zoom. Hold the space bar and drag to move the page.",
+  "@interfaceGuideMoveMouse": {
+    "description": "Text of the guides in the interface styles other than the classic one: Turn the wheel to zoom. Hold the space bar and drag to move the page. Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideMoveTitle": "Look around",
+  "@interfaceGuideMoveTitle": {
+    "description": "Text of the guides in the interface styles other than the classic one: Look around Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideMoveTouch": "Spread or pinch two fingers to zoom. Drag with two fingers to move the page.",
+  "@interfaceGuideMoveTouch": {
+    "description": "Text of the guides in the interface styles other than the classic one: Spread or pinch two fingers to zoom. Drag with two fingers to move the page. Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideNext": "Next",
+  "@interfaceGuideNext": {
+    "description": "Text of the guides in the interface styles other than the classic one: Next Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuidePointText": "Press Point. Then press the page where the symbol goes.",
+  "@interfaceGuidePointText": {
+    "description": "Text of the guides in the interface styles other than the classic one: Press Point. Then press the page where the symbol goes. Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuidePointTitle": "Place a symbol",
+  "@interfaceGuidePointTitle": {
+    "description": "Text of the guides in the interface styles other than the classic one: Place a symbol Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideSelectText": "Press Select, then press your line. What you can do with it appears, such as Options and Delete.",
+  "@interfaceGuideSelectText": {
+    "description": "Text of the guides in the interface styles other than the classic one: Press Select, then press your line. What you can do with it appears, such as Options and Delete. Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideSelectTitle": "Change what you drew",
+  "@interfaceGuideSelectTitle": {
+    "description": "Text of the guides in the interface styles other than the classic one: Change what you drew Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideStepDone": "Done",
+  "@interfaceGuideStepDone": {
+    "description": "Text of the guides in the interface styles other than the classic one: Done Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideStepOf": "{step} of {count}",
+  "@interfaceGuideStepOf": {
+    "description": "Text of the guides in the interface styles other than the classic one: {step} of {count} Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "interfaceGuideTutorial": "Tutorial",
+  "@interfaceGuideTutorial": {
+    "description": "Text of the guides in the interface styles other than the classic one: Tutorial Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideUndoText": "Press the arrow at the top to undo. The one beside it brings the change back.",
+  "@interfaceGuideUndoText": {
+    "description": "Text of the guides in the interface styles other than the classic one: Press the arrow at the top to undo. The one beside it brings the change back. Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
+  "interfaceGuideUndoTitle": "Undo a mistake",
+  "@interfaceGuideUndoTitle": {
+    "description": "Text of the guides in the interface styles other than the classic one: Undo a mistake Used on: lib/src/interface_styles/mp_guide.dart",
+    "type": "text"
+  },
   "interfaceStyleActionActions": "Actions",
   "@interfaceStyleActionActions": {
     "description": "Text of the interface styles other than the classic one: Actions. Used on: lib/src/interface_styles/mp_workbench_layout.dart",

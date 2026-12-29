@@ -3,6 +3,7 @@
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
+import 'package:mapiah/src/interface_styles/mp_guide.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
 import 'package:mapiah/src/interface_styles/mp_style_scope.dart';
@@ -67,6 +68,9 @@ class MPStyleOptionsPanel extends StatelessWidget {
                     onTap: () {
                       Navigator.of(context).pop();
                       MPInterfaceStyles.current = style;
+                      if (!style.isClassic) {
+                        MPGuides.startTutorialOnce();
+                      }
                     },
                     child: Container(
                       constraints: BoxConstraints(minHeight: metrics.button),
@@ -174,6 +178,27 @@ class MPStyleOptionsPanel extends StatelessWidget {
                 MPInterfaceStyles.isLeftHanded,
                 (bool value) => MPInterfaceStyles.isLeftHanded = value,
               ),
+              if (!scope.style.isClassic && (controller != null))
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: metrics.gap),
+                    child: MPStyleButton(
+                      key: const ValueKey<String>('MPTutorialButton'),
+                      MPStyleCommand(
+                        id: 'tutorial',
+                        label:
+                            mpLocator.appLocalizations.interfaceGuideTutorial,
+                        icon: Icons.school_outlined,
+                        onTap: () {
+                          Navigator.of(context).pop();
+                          MPGuides.startTutorial();
+                        },
+                      ),
+                      shape: MPStyleButtonShape.chip,
+                    ),
+                  ),
+                ),
               if (onShowProject != null)
                 Align(
                   alignment: Alignment.centerLeft,

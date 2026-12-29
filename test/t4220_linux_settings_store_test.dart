@@ -95,6 +95,7 @@ void main() {
       'Internal_TelemetryCurrentDayTherionRunCount',
       'Internal_TelemetryCurrentDayTherionTimeSecs',
       'Internal_TelemetryPendingRecords',
+      'Internal_TutorialSeen',
       'Internal_WindowPlacement',
     });
   });

@@ -438,6 +438,73 @@ class AppLocalizationsPt extends AppLocalizations {
       'Mapiah: uma interface gráfica amigável para mapeamento de cavernas com o Therion.';
 
   @override
+  String get interfaceGuideDrawMouse =>
+      'Clique em Desenhar. Depois arraste sobre a página para traçar uma parede, como com um lápis.';
+
+  @override
+  String get interfaceGuideDrawTitle => 'Traçar uma linha';
+
+  @override
+  String get interfaceGuideDrawTouch =>
+      'Toque em Desenhar. Depois arraste um dedo sobre a página para traçar uma parede, como com um lápis.';
+
+  @override
+  String get interfaceGuideEnd => 'Concluir';
+
+  @override
+  String get interfaceGuideEndText =>
+      'Todos os símbolos mostra cada linha, ponto e área. Este botão, Visualização, muda a aparência do Mapiah e tem este tutorial, se quiser revê-lo.';
+
+  @override
+  String get interfaceGuideEndTitle => 'Tudo pronto';
+
+  @override
+  String get interfaceGuideMoveMouse =>
+      'Gire a roda para ampliar. Segure a barra de espaço e arraste para mover a página.';
+
+  @override
+  String get interfaceGuideMoveTitle => 'Mover a página';
+
+  @override
+  String get interfaceGuideMoveTouch =>
+      'Afaste ou junte dois dedos para ampliar. Arraste com dois dedos para mover a página.';
+
+  @override
+  String get interfaceGuideNext => 'Próximo';
+
+  @override
+  String get interfaceGuidePointText =>
+      'Toque em Ponto. Depois toque na página onde fica o símbolo.';
+
+  @override
+  String get interfaceGuidePointTitle => 'Colocar um símbolo';
+
+  @override
+  String get interfaceGuideSelectText =>
+      'Toque em Seleção e depois na sua linha. Aparece o que você pode fazer com ela, como Opções e Apagar.';
+
+  @override
+  String get interfaceGuideSelectTitle => 'Alterar o desenho';
+
+  @override
+  String get interfaceGuideStepDone => 'Feito';
+
+  @override
+  String interfaceGuideStepOf(int step, int count) {
+    return '$step de $count';
+  }
+
+  @override
+  String get interfaceGuideTutorial => 'Tutorial';
+
+  @override
+  String get interfaceGuideUndoText =>
+      'Toque na seta no alto para desfazer. A do lado traz a mudança de volta.';
+
+  @override
+  String get interfaceGuideUndoTitle => 'Desfazer um erro';
+
+  @override
   String get interfaceStyleActionActions => 'Ações';
 
   @override

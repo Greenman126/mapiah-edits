@@ -756,6 +756,120 @@ abstract class AppLocalizations {
   /// **'Mapiah: a user-friendly graphical interface for cave mapping with Therion.'**
   String get initialPagePresentation;
 
+  /// Text of the guides in the interface styles other than the classic one: Press Draw. Then drag over the page to draw a wall, as with a pencil. Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Press Draw. Then drag over the page to draw a wall, as with a pencil.'**
+  String get interfaceGuideDrawMouse;
+
+  /// Text of the guides in the interface styles other than the classic one: Draw a line Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a line'**
+  String get interfaceGuideDrawTitle;
+
+  /// Text of the guides in the interface styles other than the classic one: Tap Draw. Then drag one finger over the page to draw a wall, as with a pencil. Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Draw. Then drag one finger over the page to draw a wall, as with a pencil.'**
+  String get interfaceGuideDrawTouch;
+
+  /// Text of the guides in the interface styles other than the classic one: Finish Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get interfaceGuideEnd;
+
+  /// Text of the guides in the interface styles other than the classic one: All symbols shows every line, point and area. This button, View, changes how Mapiah looks and has this tutorial if you want it again. Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'All symbols shows every line, point and area. This button, View, changes how Mapiah looks and has this tutorial if you want it again.'**
+  String get interfaceGuideEndText;
+
+  /// Text of the guides in the interface styles other than the classic one: You are ready Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'You are ready'**
+  String get interfaceGuideEndTitle;
+
+  /// Text of the guides in the interface styles other than the classic one: Turn the wheel to zoom. Hold the space bar and drag to move the page. Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the wheel to zoom. Hold the space bar and drag to move the page.'**
+  String get interfaceGuideMoveMouse;
+
+  /// Text of the guides in the interface styles other than the classic one: Look around Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Look around'**
+  String get interfaceGuideMoveTitle;
+
+  /// Text of the guides in the interface styles other than the classic one: Spread or pinch two fingers to zoom. Drag with two fingers to move the page. Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Spread or pinch two fingers to zoom. Drag with two fingers to move the page.'**
+  String get interfaceGuideMoveTouch;
+
+  /// Text of the guides in the interface styles other than the classic one: Next Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get interfaceGuideNext;
+
+  /// Text of the guides in the interface styles other than the classic one: Press Point. Then press the page where the symbol goes. Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Press Point. Then press the page where the symbol goes.'**
+  String get interfaceGuidePointText;
+
+  /// Text of the guides in the interface styles other than the classic one: Place a symbol Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Place a symbol'**
+  String get interfaceGuidePointTitle;
+
+  /// Text of the guides in the interface styles other than the classic one: Press Select, then press your line. What you can do with it appears, such as Options and Delete. Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Press Select, then press your line. What you can do with it appears, such as Options and Delete.'**
+  String get interfaceGuideSelectText;
+
+  /// Text of the guides in the interface styles other than the classic one: Change what you drew Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Change what you drew'**
+  String get interfaceGuideSelectTitle;
+
+  /// Text of the guides in the interface styles other than the classic one: Done Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get interfaceGuideStepDone;
+
+  /// Text of the guides in the interface styles other than the classic one: {step} of {count} Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'{step} of {count}'**
+  String interfaceGuideStepOf(int step, int count);
+
+  /// Text of the guides in the interface styles other than the classic one: Tutorial Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Tutorial'**
+  String get interfaceGuideTutorial;
+
+  /// Text of the guides in the interface styles other than the classic one: Press the arrow at the top to undo. The one beside it brings the change back. Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Press the arrow at the top to undo. The one beside it brings the change back.'**
+  String get interfaceGuideUndoText;
+
+  /// Text of the guides in the interface styles other than the classic one: Undo a mistake Used on: lib/src/interface_styles/mp_guide.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Undo a mistake'**
+  String get interfaceGuideUndoTitle;
+
   /// Text of the interface styles other than the classic one: Actions. Used on: lib/src/interface_styles/mp_workbench_layout.dart
   ///
   /// In en, this message translates to:

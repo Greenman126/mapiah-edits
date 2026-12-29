@@ -19,6 +19,8 @@ import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/mp_ide_bridge_controller.dart';
 import 'package:mapiah/src/controllers/mp_window_placement_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
+import 'package:mapiah/src/interface_styles/mp_guide.dart';
+import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/multi_window/mp_multi_window_aux.dart';
 import 'package:mapiah/src/multi_window/mp_multi_window_main.dart'
     if (dart.library.js_interop) 'package:mapiah/src/multi_window/mp_multi_window_main_web.dart';
@@ -323,6 +325,11 @@ Future<void> main(List<String> arguments) async {
       );
 
       MPMenuBarController().start();
+
+      /// The classic interface has no place for it.
+      if (!MPInterfaceStyles.isClassic) {
+        MPGuides.startTutorialOnce();
+      }
 
       if (runsMultiWindow) {
         mpRunMultiWindowApp(

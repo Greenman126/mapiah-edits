@@ -441,6 +441,73 @@ class AppLocalizationsFr extends AppLocalizations {
       'Mapiah : une interface graphique simple pour dessiner des topographies de cavités avec Therion.';
 
   @override
+  String get interfaceGuideDrawMouse =>
+      'Appuyez sur Dessiner. Puis glissez sur la page pour tracer une paroi, comme avec un crayon.';
+
+  @override
+  String get interfaceGuideDrawTitle => 'Tracer une ligne';
+
+  @override
+  String get interfaceGuideDrawTouch =>
+      'Touchez Dessiner. Puis glissez un doigt sur la page pour tracer une paroi, comme avec un crayon.';
+
+  @override
+  String get interfaceGuideEnd => 'Terminer';
+
+  @override
+  String get interfaceGuideEndText =>
+      'Tous les symboles montre chaque ligne, point et aire. Ce bouton, Affichage, change l\'aspect de Mapiah et permet de revoir ce tutoriel.';
+
+  @override
+  String get interfaceGuideEndTitle => 'Tout est prêt';
+
+  @override
+  String get interfaceGuideMoveMouse =>
+      'Tournez la molette pour zoomer. Maintenez la barre d\'espace et glissez pour déplacer la page.';
+
+  @override
+  String get interfaceGuideMoveTitle => 'Se déplacer';
+
+  @override
+  String get interfaceGuideMoveTouch =>
+      'Écartez ou pincez deux doigts pour zoomer. Glissez avec deux doigts pour déplacer la page.';
+
+  @override
+  String get interfaceGuideNext => 'Suivant';
+
+  @override
+  String get interfaceGuidePointText =>
+      'Appuyez sur Point. Puis appuyez sur la page où va le symbole.';
+
+  @override
+  String get interfaceGuidePointTitle => 'Placer un symbole';
+
+  @override
+  String get interfaceGuideSelectText =>
+      'Appuyez sur Choisir, puis sur votre ligne. Ce que vous pouvez en faire apparaît, comme Options et Supprimer.';
+
+  @override
+  String get interfaceGuideSelectTitle => 'Modifier votre dessin';
+
+  @override
+  String get interfaceGuideStepDone => 'Fait';
+
+  @override
+  String interfaceGuideStepOf(int step, int count) {
+    return '$step sur $count';
+  }
+
+  @override
+  String get interfaceGuideTutorial => 'Tutoriel';
+
+  @override
+  String get interfaceGuideUndoText =>
+      'Appuyez sur la flèche en haut pour annuler. Celle d\'à côté rétablit le changement.';
+
+  @override
+  String get interfaceGuideUndoTitle => 'Annuler une erreur';
+
+  @override
   String get interfaceStyleActionActions => 'Actions';
 
   @override
