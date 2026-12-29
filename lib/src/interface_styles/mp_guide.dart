@@ -254,7 +254,23 @@ class MPGuides {
 class MPGuideCard extends StatefulWidget {
   final TH2FileEditController controller;
 
+  static const double _sideWidth = 250;
+
   const MPGuideCard({required this.controller, super.key});
+
+  /// On a phone held sideways the drawing is in the middle, so the card is
+  /// beside it. Large text needs more width.
+  static bool _isAtSide(BuildContext context, MPStyleMetrics metrics) =>
+      metrics.isShort && (MediaQuery.textScalerOf(context).scale(1) <= 1.2);
+
+  /// What it takes at the right side of the page now, for the cards of the
+  /// tools to stay beside it. Read it inside an `Observer`.
+  static double sideRoom(BuildContext context, MPStyleMetrics metrics) =>
+      ((MPGuides.current != null) &&
+          MPGuides.isOpen &&
+          _isAtSide(context, metrics))
+      ? (_sideWidth * metrics.scale) + metrics.gap
+      : 0;
 
   @override
   State<MPGuideCard> createState() => _MPGuideCardState();
@@ -418,10 +434,7 @@ class _MPGuideCardState extends State<MPGuideCard> {
           widget.controller.isMeasuring ||
           widget.controller.suggestedWallsController.isShowing;
 
-      /// On a phone held sideways the drawing is in the middle. Large text
-      /// needs the width.
-      final bool isAtSide =
-          metrics.isShort && (MediaQuery.textScalerOf(context).scale(1) <= 1.2);
+      final bool isAtSide = MPGuideCard._isAtSide(context, metrics);
 
       if (!MPGuides.isOpen) {
         return Align(
@@ -448,7 +461,7 @@ class _MPGuideCardState extends State<MPGuideCard> {
         ),
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            maxWidth: (isAtSide ? 250 : 380) * metrics.scale,
+            maxWidth: (isAtSide ? MPGuideCard._sideWidth : 380) * metrics.scale,
 
             /// Its text scrolls before it takes the page.
             maxHeight: metrics.isShort

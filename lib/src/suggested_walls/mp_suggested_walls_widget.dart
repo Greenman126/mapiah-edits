@@ -18,9 +18,13 @@ class MPSuggestedWallsWidget extends StatelessWidget {
   /// Between the top of the drawing and the card.
   final double top;
 
+  /// Between the right side of the drawing and what the card can use.
+  final double right;
+
   const MPSuggestedWallsWidget({
     required this.th2FileEditController,
     this.top = mpSuggestedWallsCardMargin,
+    this.right = mpSuggestedWallsCardMargin,
     super.key,
   });
 
@@ -59,7 +63,7 @@ class MPSuggestedWallsWidget extends StatelessWidget {
             Positioned(
               top: top,
               left: mpSuggestedWallsCardMargin,
-              right: mpSuggestedWallsCardMargin,
+              right: right,
               child: Center(child: _card(context)),
             ),
           ],

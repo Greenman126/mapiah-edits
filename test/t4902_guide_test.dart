@@ -177,6 +177,46 @@ void main() {
     MPInterfaceStyle.workbench,
     MPInterfaceStyle.sketchbook,
   ]) {
+    for (final Size size in const <Size>[Size(390, 844), Size(844, 390)]) {
+      testWidgets('${style.name} shows it beside the cards of the tools at '
+          '${size.width}', (WidgetTester tester) async {
+        final TH2FileEditController controller = await open(
+          tester,
+          style: style,
+          size: size,
+        );
+
+        MPGuides.startTutorial();
+        await tester.pump();
+
+        for (final (String key, VoidCallback toggle)
+            in <(String, VoidCallback)>[
+              ('MPMeasureCard', controller.toggleMeasuring),
+              (
+                'MPSuggestedWallsCard',
+                controller.suggestedWallsController.toggle,
+              ),
+            ]) {
+          toggle();
+          await tester.pump();
+          await tester.pump();
+          expect(tester.takeException(), isNull);
+          expect(
+            tester
+                .getRect(find.byKey(ValueKey<String>(key)))
+                .overlaps(tester.getRect(card)),
+            isFalse,
+            reason: key,
+          );
+        }
+      });
+    }
+  }
+
+  for (final MPInterfaceStyle style in <MPInterfaceStyle>[
+    MPInterfaceStyle.workbench,
+    MPInterfaceStyle.sketchbook,
+  ]) {
     for (final MapEntry<String, (Size, double)> screen in _screens.entries) {
       for (final Locale locale in AppLocalizations.supportedLocales) {
         testWidgets('${style.name} has room for it: ${screen.key}, $locale', (

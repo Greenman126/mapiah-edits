@@ -101,7 +101,7 @@ class MPStyledEditor extends StatelessWidget {
                         dimension: 1,
                       ),
                     ),
-                  Theme(data: pageTheme, child: _cards(scope)),
+                  Theme(data: pageTheme, child: _cards(context, scope)),
                 ],
               );
 
@@ -181,23 +181,29 @@ class MPStyledEditor extends StatelessWidget {
       (controller.isAddElementMode &&
           (controller.activeAddElementButton == MPButtonType.addFreehandLine));
 
-  Widget _cards(MPStyleScope scope) {
+  Widget _cards(BuildContext context, MPStyleScope scope) {
     final MPStyleMetrics metrics = scope.metrics;
     final double row = metrics.button + metrics.gap;
 
     return Stack(
       children: <Widget>[
-        MPMeasureWidget(
-          th2FileEditController: controller,
-          top:
-              metrics.gap +
-              ((scope.style == MPInterfaceStyle.sketchbook) ? row * 2 : row),
+        Observer(
+          builder: (_) => MPMeasureWidget(
+            th2FileEditController: controller,
+            right: metrics.gap + MPGuideCard.sideRoom(context, metrics),
+            top:
+                metrics.gap +
+                ((scope.style == MPInterfaceStyle.sketchbook) ? row * 2 : row),
+          ),
         ),
-        MPSuggestedWallsWidget(
-          th2FileEditController: controller,
-          top:
-              metrics.gap +
-              ((scope.style == MPInterfaceStyle.sketchbook) ? row : 0),
+        Observer(
+          builder: (_) => MPSuggestedWallsWidget(
+            th2FileEditController: controller,
+            right: metrics.gap + MPGuideCard.sideRoom(context, metrics),
+            top:
+                metrics.gap +
+                ((scope.style == MPInterfaceStyle.sketchbook) ? row : 0),
+          ),
         ),
 
         /// One above the other, so none covers another on a phone.
