@@ -285,10 +285,10 @@ These pieces of it can be taken with little else:
 
 2026-12-29, with Flutter 3.50.4 on Linux:
 
-- At `2f6b221`, with everything up to the neighboring scraps, the whole suite of 6,402 tests found one new failure. A test that damages files at random (`t4269`) showed that a subtype could move when a line repeats its first point. `2f87424` fixes it, with a test in `t4272`.
-- `t3980` fails when run as root, so it was run again without root's file privileges and passed.
-- The Linux release build was opened in a window. Changing the style, clipping, drawing a line, undoing it, the wall warnings, the dialog for repeated IDs and the neighboring scraps worked.
-- Later parts were checked with `flutter analyze`, their own tests and those of the new interfaces.
+- At `250f3e0`, with every part in, the whole suite ran. Two tests failed: `t3980`, only because it ran as root, and `t4129`, about spaces in five French texts, corrected in the merge of `390b545` and run again. After that, only the place of the scrap totals changed (`a0781bd`), checked with `flutter analyze`, `t4900`, `t4963` and `t4965`.
+- An earlier run found that a subtype could move when a line repeats its first point. `2f87424` fixes it, with a test in `t4272`.
+- `t3980` was run again without root's file privileges and passed.
+- The Linux release build was opened in a window. These worked: changing the style, clipping, drawing and tidying a line, undo, the wall warnings, the dialog for repeated IDs, the neighboring scraps, measuring, the totals, the brush, the dark theme, comparing with the saved version, and the picture export up to its _Save_ button. _Suggest walls_ was seen only with a survey that has no passage distances, where it says so.
 - It was not run on Windows, macOS or Android.
 - Known and not fixed: with another random seed, `t4269` finds that a station name with a quote that is never closed loses a space when it is saved twice.
 
