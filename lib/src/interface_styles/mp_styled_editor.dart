@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/auxiliary/mp_interaction_aux.dart';
+import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_global_key_widget_type.dart';
 import 'package:mapiah/src/elements/types/mp_pla_type_subtype.dart';
@@ -26,6 +27,7 @@ import 'package:mapiah/src/suggested_walls/mp_suggested_walls_widget.dart';
 import 'package:mapiah/src/quick_drawing/mp_line_finish.dart';
 import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
 import 'package:mapiah/src/quick_drawing/mp_scatter_brush_widgets.dart';
+import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
 import 'package:mapiah/src/widgets/mp_loupe_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -173,6 +175,12 @@ class MPStyledEditor extends StatelessWidget {
   /// What the measuring tool and the totals say. The measurements go under
   /// what the corners and the wall warnings have, and the totals beside the
   /// button that finishes a line.
+  /// Whether the tool in use shows its choices at the bottom of the page.
+  bool get _hasToolChoices =>
+      controller.scatterBrush.isPointToolInUse ||
+      (controller.isAddElementMode &&
+          (controller.activeAddElementButton == MPButtonType.addFreehandLine));
+
   Widget _cards(MPStyleScope scope) {
     final MPStyleMetrics metrics = scope.metrics;
     final double row = metrics.button + metrics.gap;
@@ -206,7 +214,12 @@ class MPStyledEditor extends StatelessWidget {
                   alignment: MPInterfaceStyles.isLeftHanded
                       ? Alignment.bottomRight
                       : Alignment.bottomLeft,
-                  bottom: metrics.gap,
+
+                  /// Over the scale bar, which the choices of a drawing tool
+                  /// already keep the card away from.
+                  bottom: (MPInterfaceStyles.isLeftHanded || _hasToolChoices)
+                      ? metrics.gap
+                      : mpLoupeBottomMargin,
                   isInColumn: true,
                 ),
               ),

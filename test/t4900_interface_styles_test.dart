@@ -5,6 +5,8 @@ import 'dart:ui' show PointerDeviceKind;
 import 'package:flutter/gestures.dart' show kSecondaryButton;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mapiah/src/constants/mp_constants.dart';
+import 'package:mapiah/src/widgets/th2_file_widget.dart';
 import 'package:mapiah/src/auxiliary/mp_locator.dart';
 import 'package:mapiah/src/auxiliary/mp_text_to_user.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
@@ -712,6 +714,13 @@ void main() {
         );
         final Finder card = find.byKey(
           const ValueKey<String>('MPScrapTotalsCard'),
+        );
+
+        /// The scale bar of the drawing shows under the card.
+        expect(
+          tester.getRect(find.byType(TH2FileWidget)).bottom -
+              tester.getRect(card).bottom,
+          greaterThanOrEqualTo(mpLoupeBottomMargin),
         );
 
         void expectFree(String prefix, int count) {
