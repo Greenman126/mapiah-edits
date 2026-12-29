@@ -286,25 +286,37 @@ class _MPGuideCardState extends State<MPGuideCard> {
       _disposers
         ..add(
           reaction(
-            (_) => (MPGuides.current, MPGuides.index),
+            (_) => (MPGuides.current, MPGuides.index, _isActive),
             (_) => _startStep(),
             fireImmediately: true,
           ),
         )
         ..add(
-          reaction(
-            (_) => _highlight(),
-            (String? id) => MPGuides.highlighted = id,
-            fireImmediately: true,
-          ),
+          reaction((_) => _highlight(), (String? id) {
+            if (_isActive) {
+              MPGuides.highlighted = id;
+            }
+          }, fireImmediately: true),
         );
     });
+  }
+
+  /// The drawings in the other tabs are still there, and also have a card.
+  bool get _isActive {
+    final String? filename =
+        mpLocator.mpGeneralController.activeWindow.activeFilename;
+
+    return (filename != null) &&
+        (mpLocator.mpGeneralController.getTH2FileEditControllerIfExists(
+              filename,
+            ) ==
+            widget.controller);
   }
 
   String? _highlight() {
     final MPGuide? guide = MPGuides.current;
 
-    return ((guide == null) || !MPGuides.isOpen)
+    return ((guide == null) || !MPGuides.isOpen || !_isActive)
         ? null
         : guide
               .steps(isTouch: MPInterfaceStyles.isTouch)[MPGuides.index]
@@ -340,7 +352,7 @@ class _MPGuideCardState extends State<MPGuideCard> {
 
     final MPGuide? guide = MPGuides.current;
 
-    if (guide == null) {
+    if ((guide == null) || !_isActive) {
       return;
     }
 
