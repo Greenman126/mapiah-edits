@@ -47,6 +47,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
   - [Bottom right corner](#bottom-right-corner)
   - [Line edit](#line-edit)
   - [Loupe](#loupe)
+  - [Measuring](#measuring)
 - [Drawing lines](#drawing-lines)
   - [How dragging makes a curve](#how-dragging-makes-a-curve)
   - [Map connection](#map-connection)
@@ -642,6 +643,24 @@ The loupe shows the drawing enlarged around the pointer, while the pointer is ov
 Clicks and drags on the loupe act on the drawing under it.
 
 Two settings also control it: _Show loupe_ and _Loupe magnification_.
+
+### Measuring
+
+The measuring tool gives distances and directions on the drawing. It never changes the drawing.
+
+1. Press Shift+M, or click _Measure_ in the top right corner.
+2. Drag from one place to another.
+
+You can also click one place after another. A drag that starts at the last place goes on from there too, and the card at the top then also gives the length of all the parts together.
+
+To clear the measurement, click the _×_ of the card or press Esc. Press Esc again to leave the tool.
+
+* **In a plan**, the direction is the bearing: 0° is north and 90° is east.
+* **In an elevation or a cross section**, it is the slope: positive when it goes up. The card also gives the distances across and up or down.
+
+The lengths come from the scale of the scrap. Without a scale they are in points of the drawing.
+
+A scale given by two places also tells how the drawing is turned. With any other scale, Mapiah takes north to be up, and the card says so.
 
 ## Drawing lines
 

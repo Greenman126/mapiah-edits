@@ -104,6 +104,8 @@ mixin MPTH2FileEditStateKeyDownMixin on MPTH2FileEditState {
             MPTH2FileEditStateType.addPoint,
           );
         };
+      case MPShortcut.measure:
+        return th2FileEditController.toggleMeasuring;
       case MPShortcut.toggleDirectionTicks:
         return () {
           th2FileEditController

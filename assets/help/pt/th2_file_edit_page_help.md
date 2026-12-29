@@ -47,6 +47,7 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
   - [Canto inferior direito](#canto-inferior-direito)
   - [Edição de linha](#edição-de-linha)
   - [Lupa](#lupa)
+  - [Medir](#medir)
 - [Desenhando linhas](#desenhando-linhas)
   - [Como arrastar faz uma curva](#como-arrastar-faz-uma-curva)
   - [Conexão de mapa](#conexão-de-mapa)
@@ -642,6 +643,24 @@ A lupa mostra o desenho ampliado em volta do ponteiro, enquanto ele está sobre 
 Cliques e arrastos sobre a lupa agem no desenho embaixo dela.
 
 Duas configurações também a controlam: _Mostrar lupa_ e _Ampliação da lupa_.
+
+### Medir
+
+A ferramenta de medir dá distâncias e direções no desenho. Ela nunca muda o desenho.
+
+1. Pressione Shift+M, ou clique em _Medir_ no canto superior direito.
+2. Arraste de um lugar até outro.
+
+Você também pode clicar em um lugar depois do outro. Um arrasto que começa no último lugar também continua dali, e o cartão no alto dá então também o comprimento de todas as partes juntas.
+
+Para limpar a medida, clique no _×_ do cartão ou pressione Esc. Pressione Esc de novo para sair da ferramenta.
+
+* **Em uma planta baixa**, a direção é o azimute: 0° é o norte e 90° é o leste.
+* **Em um perfil ou em uma seção transversal**, ela é a inclinação: positiva quando sobe. O cartão dá também as distâncias na horizontal e na vertical.
+
+Os comprimentos vêm da escala do croqui. Sem uma escala, eles são em pontos do desenho.
+
+Uma escala dada por dois lugares também diz como o desenho está girado. Com qualquer outra escala, o Mapiah supõe que o norte está para cima, e o cartão avisa.
 
 ## Desenhando linhas
 

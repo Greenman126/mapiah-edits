@@ -1867,3 +1867,26 @@ const String mpUnsavedTitleMark = '\u2022 ';
 const Duration mpMenuBarRefreshDelay = Duration(milliseconds: 100);
 
 const double mpProjectUndoDialogWidth = 480;
+
+/// The measuring tool, in pixels of the screen.
+const Color mpMeasureColor = Color(0xFF6A1B9A);
+const Color mpMeasureHaloColor = Color(0xE6FFFFFF);
+const Color mpMeasureLabelTextColor = Color(0xFFFFFFFF);
+const double mpMeasureLineWidth = 2;
+const double mpMeasureHaloWidth = 5;
+const double mpMeasurePointRadius = 5;
+const double mpMeasureLabelFontSize = 13;
+const double mpMeasureLabelPadding = 8;
+const double mpMeasureShortestLabeledPart = 70;
+const double mpMeasureCardMargin = 16;
+const double mpMeasureCardPadding = 12;
+const double mpMeasureCardRadius = 12;
+const double mpMeasureCardElevation = 4;
+const double mpMeasureCardMaxWidth = 420;
+
+/// How near its last place a drag goes on with a measurement.
+const double mpMeasureContinueDistanceOnScreen = 24;
+
+/// Lengths from this one on have one decimal.
+const double mpMeasureTwoDecimalsBelow = 10;
+const int mpDegreesInACircle = 360;

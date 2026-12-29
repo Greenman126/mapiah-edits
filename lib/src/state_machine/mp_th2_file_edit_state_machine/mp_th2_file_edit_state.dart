@@ -44,6 +44,7 @@ import 'package:mapiah/src/elements/types/th_area_type.dart';
 import 'package:mapiah/src/elements/types/th_line_type.dart';
 import 'package:mapiah/src/elements/types/th_point_type.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/measuring/mp_measure_controller.dart';
 import 'package:mapiah/src/painters/types/mp_selection_handle_type.dart';
 import 'package:mapiah/src/selectable/mp_selectable.dart';
 import 'package:mapiah/src/selected/mp_selected_element.dart';
@@ -72,6 +73,7 @@ part 'mp_th2_file_edit_state_element_rotate.dart';
 part 'mp_th2_file_edit_state_image_move_scale.dart';
 part 'mp_th2_file_edit_state_image_operation.dart';
 part 'mp_th2_file_edit_state_image_rotate.dart';
+part 'mp_th2_file_edit_state_measure.dart';
 part 'mp_th2_file_edit_state_moving_bezier_curve.dart';
 part 'mp_th2_file_edit_state_moving_elements.dart';
 part 'mp_th2_file_edit_state_moving_end_control_points.dart';
@@ -165,6 +167,10 @@ abstract class MPTH2FileEditState {
         return MPTH2FileEditStateImageRotate(
           th2FileEditController: th2FileEditController,
           imageMPID: imageMPID!,
+        );
+      case MPTH2FileEditStateType.measure:
+        return MPTH2FileEditStateMeasure(
+          th2FileEditController: th2FileEditController,
         );
       case MPTH2FileEditStateType.movingBezierCurve:
         return MPTH2FileEditStateMovingBezierCurve(

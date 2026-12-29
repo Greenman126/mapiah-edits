@@ -1419,6 +1419,53 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mpMarkTextLabel => 'Repère';
 
   @override
+  String get mpMeasureClear => 'Effacer la mesure';
+
+  @override
+  String mpMeasureElevation(
+    String length,
+    String direction,
+    String across,
+    String height,
+  ) {
+    return '$length, pente $direction\nHorizontal $across, vertical $height';
+  }
+
+  @override
+  String get mpMeasureHint =>
+      'Faites glisser pour mesurer, ou marquez un endroit après l\'autre.';
+
+  @override
+  String get mpMeasureNoScale => 'Ce scrap n\'a pas d\'échelle.';
+
+  @override
+  String mpMeasurePlan(String length, String direction) {
+    return '$length, azimut $direction';
+  }
+
+  @override
+  String mpMeasurePoints(String length) {
+    return '$length points';
+  }
+
+  @override
+  String get mpMeasureTool => 'Mesurer';
+
+  @override
+  String mpMeasureTotal(String length) {
+    return 'En tout : $length';
+  }
+
+  @override
+  String mpMeasureUpIsNorth(String projection) {
+    String _temp0 = intl.Intl.selectLogic(projection, {
+      'plan': 'Si le nord est en haut de ce dessin.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get mpModalBarrierSemanticsLabel => 'Arrière-plan de la fenêtre';
 
   @override

@@ -1385,6 +1385,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpMarkTextLabel => 'Mark';
 
   @override
+  String get mpMeasureClear => 'Clear the measurement';
+
+  @override
+  String mpMeasureElevation(
+    String length,
+    String direction,
+    String across,
+    String height,
+  ) {
+    return '$length, slope $direction\nAcross $across, up or down $height';
+  }
+
+  @override
+  String get mpMeasureHint =>
+      'Drag to measure, or mark one place after another.';
+
+  @override
+  String get mpMeasureNoScale => 'This scrap has no scale.';
+
+  @override
+  String mpMeasurePlan(String length, String direction) {
+    return '$length, bearing $direction';
+  }
+
+  @override
+  String mpMeasurePoints(String length) {
+    return '$length points';
+  }
+
+  @override
+  String get mpMeasureTool => 'Measure';
+
+  @override
+  String mpMeasureTotal(String length) {
+    return 'All together: $length';
+  }
+
+  @override
+  String mpMeasureUpIsNorth(String projection) {
+    String _temp0 = intl.Intl.selectLogic(projection, {
+      'plan': 'If north is up in this drawing.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get mpModalBarrierSemanticsLabel => 'Modal barrier';
 
   @override

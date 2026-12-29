@@ -173,6 +173,17 @@ class TH2FileEditStateActionButtonsWidget extends StatelessWidget {
                       appLocalizations.th2FileEditPageToggleDirectionTicks,
                     ),
                   ),
+                  const SizedBox(width: mpButtonSpace),
+                  _viewToggleButton(
+                    colorScheme: colorScheme,
+                    heroTag: '${heroPrefix}_measure',
+                    icon: Icons.straighten,
+                    isOn: th2FileEditController.isMeasuring,
+                    onPressed: th2FileEditController.toggleMeasuring,
+                    tooltip: MPShortcut.measure.tooltip(
+                      appLocalizations.mpMeasureTool,
+                    ),
+                  ),
                   if (showSnapButton) ...<Widget>[
                     const SizedBox(width: mpButtonSpace),
                     FloatingActionButton(

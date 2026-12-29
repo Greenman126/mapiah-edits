@@ -38,6 +38,7 @@ The translations start from the English texts, so each term here is one concept 
 | line | a line of a scrap; _line of the file_ or _line of text_ where it could be taken for one | |
 | line point | a point a line goes through | node, vertex |
 | line segment | the part of a line between two consecutive line points | |
+| measurement | a distance and a direction the _measuring tool_ gives on the canvas; a _shot_ is one made in the cave | |
 | option | a setting of an element, such as `-clip`; a _setting_ is Mapiah's | |
 | root file | the file a project is opened from: a configuration file or a `.th` file | root configuration |
 | scrap | a piece of the drawing; `scrap` when it means the Therion command | |

@@ -71,6 +71,7 @@ In the project tree, choose a row with the arrow keys and press Enter to open it
 | ------------------------------------------------------- | ------------------------- |
 | Draw a zoom rectangle                                   | 5                         |
 | Hide the selected elements, or show all the hidden ones | Ctrl+H<!-- macos: ⇧⌘H --> |
+| Measure distances and directions                        | Shift+M                   |
 | Pan horizontally                                        | Shift+mouse wheel         |
 | Pan to the other extremity of the selected line         | E                         |
 | Pan vertically                                          | Ctrl+mouse wheel          |

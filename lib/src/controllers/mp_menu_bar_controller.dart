@@ -355,6 +355,7 @@ class MPMenuBarController {
     <List<PlatformMenuItem>>[
       <PlatformMenuItem>[
         _windowItem(MPShortcut.selectTool, _texts.th2FileEditPageSelectTool),
+        _windowItem(MPShortcut.measure, _texts.mpMeasureTool),
       ],
       <PlatformMenuItem>[
         _windowItem(MPShortcut.addPoint, _texts.th2FileEditPageAddPoint),

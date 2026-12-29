@@ -324,6 +324,9 @@ enum MPShortcut {
   lastSegmentToStraight(<MPShortcutKeys>[
     MPShortcutKeys(LogicalKeyboardKey.keyL, shift: true),
   ]),
+  measure(<MPShortcutKeys>[
+    MPShortcutKeys(LogicalKeyboardKey.keyM, shift: true),
+  ]),
   mergeAreas(<MPShortcutKeys>[
     MPShortcutKeys(LogicalKeyboardKey.keyA, main: true, shift: true),
   ]),

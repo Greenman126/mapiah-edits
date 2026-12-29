@@ -2478,6 +2478,65 @@ abstract class AppLocalizations {
   /// **'Mark'**
   String get mpMarkTextLabel;
 
+  /// Button that clears the measurement. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the measurement'**
+  String get mpMeasureClear;
+
+  /// A measurement in an elevation or a cross section. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'{length}, slope {direction}\nAcross {across}, up or down {height}'**
+  String mpMeasureElevation(
+    String length,
+    String direction,
+    String across,
+    String height,
+  );
+
+  /// What to do with the measuring tool. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to measure, or mark one place after another.'**
+  String get mpMeasureHint;
+
+  /// Why a length isn't in metres. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'This scrap has no scale.'**
+  String get mpMeasureNoScale;
+
+  /// A measurement in a plan. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'{length}, bearing {direction}'**
+  String mpMeasurePlan(String length, String direction);
+
+  /// A length in a scrap without a scale. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'{length} points'**
+  String mpMeasurePoints(String length);
+
+  /// The tool that measures distances and directions on the canvas. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'Measure'**
+  String get mpMeasureTool;
+
+  /// The sum of the lengths of a measurement with several parts. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'All together: {length}'**
+  String mpMeasureTotal(String length);
+
+  /// What the bearing assumes when the scale of the scrap doesn't say how the drawing is turned. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'{projection, select, plan {If north is up in this drawing.} other {}}'**
+  String mpMeasureUpIsNorth(String projection);
+
   /// Screen reader label of the area behind a modal window, which blocks clicks to the rest of the app. Used on: lib/src/widgets/mp_modal_overlay_widget.dart
   ///
   /// In en, this message translates to:

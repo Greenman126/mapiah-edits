@@ -1399,6 +1399,53 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mpMarkTextLabel => 'Identificador';
 
   @override
+  String get mpMeasureClear => 'Limpar a medida';
+
+  @override
+  String mpMeasureElevation(
+    String length,
+    String direction,
+    String across,
+    String height,
+  ) {
+    return '$length, inclinação $direction\nHorizontal $across, vertical $height';
+  }
+
+  @override
+  String get mpMeasureHint =>
+      'Arraste para medir, ou marque um lugar depois do outro.';
+
+  @override
+  String get mpMeasureNoScale => 'Este croqui não tem escala.';
+
+  @override
+  String mpMeasurePlan(String length, String direction) {
+    return '$length, azimute $direction';
+  }
+
+  @override
+  String mpMeasurePoints(String length) {
+    return '$length pontos';
+  }
+
+  @override
+  String get mpMeasureTool => 'Medir';
+
+  @override
+  String mpMeasureTotal(String length) {
+    return 'Ao todo: $length';
+  }
+
+  @override
+  String mpMeasureUpIsNorth(String projection) {
+    String _temp0 = intl.Intl.selectLogic(projection, {
+      'plan': 'Se o norte estiver para cima neste desenho.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get mpModalBarrierSemanticsLabel => 'Barreira modal';
 
   @override
