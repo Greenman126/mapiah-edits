@@ -350,6 +350,10 @@ class MPMenuBarController {
         ),
         _windowItem(MPShortcut.toggleLoupe, _texts.th2FileEditPageToggleLoupe),
         _windowItem(MPShortcut.toggleSnap, _texts.th2FileEditPageToggleSnap),
+        _windowItem(
+          MPShortcut.toggleWallWarnings,
+          _texts.th2FileEditPageToggleWallWarnings,
+        ),
       ],
     ]);
   }

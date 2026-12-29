@@ -3425,6 +3425,11 @@
     "description": "Label for the setting that shows the zoom loupe, a small window over the drawing area with a magnified view centered on the mouse cursor. Used on: lib/src/pages/mp_settings_page.dart",
     "type": "text"
   },
+  "mpSettingsSettingTH2EditShowWallWarnings": "Show wall warnings",
+  "@mpSettingsSettingTH2EditShowWallWarnings": {
+    "description": "Label for the setting that marks crossing and unclosed walls on the canvas. Used on: lib/src/pages/mp_settings_page.dart",
+    "type": "text"
+  },
   "mpSettingsSettingTH2EditSnapAngle": "Snap angle",
   "@mpSettingsSettingTH2EditSnapAngle": {
     "description": "Label for TH2 snap angle setting. Used on: lib/src/pages/mp_settings_page.dart",
@@ -6473,12 +6478,58 @@
     "description": "Tooltip for the context FAB that toggles the visibility option on the selected elements. Used on: lib/src/widgets/th2_file_edit_state_context_fabs/non_empty_selection_panel.dart, single_line_panel.dart",
     "type": "text"
   },
+  "th2FileEditPageToggleWallWarnings": "Toggle wall warnings",
+  "@th2FileEditPageToggleWallWarnings": {
+    "description": "Menu item that shows or hides the warnings about crossing and unclosed walls. Used on: MPMenuBarController",
+    "type": "text"
+  },
   "th2FileEditPageUndo": "Undo '{undoDescription}'",
   "@th2FileEditPageUndo": {
     "description": "The label for the undo shortcut. Used on: TH2FileEditControllerBase.updateUndoRedoStatus",
     "type": "text",
     "placeholders": {
       "undoDescription": {}
+    }
+  },
+  "th2FileEditPageWallWarningClosingLineCrossing": "Therion closes this opening with a straight line, which goes through a wall.",
+  "@th2FileEditPageWallWarningClosingLineCrossing": {
+    "description": "What a wall warning is about, in the status bar. Used on: TH2FileEditWallCheckController",
+    "type": "text"
+  },
+  "th2FileEditPageWallWarningCrossing": "The walls cross here.",
+  "@th2FileEditPageWallWarningCrossing": {
+    "description": "What a wall warning is about, in the status bar. Used on: TH2FileEditWallCheckController",
+    "type": "text"
+  },
+  "th2FileEditPageWallWarningGap": "The walls almost meet here, but leave a small gap.",
+  "@th2FileEditPageWallWarningGap": {
+    "description": "What a wall warning is about, in the status bar. Used on: TH2FileEditWallCheckController",
+    "type": "text"
+  },
+  "th2FileEditPageWallWarningPosition": "Wall warning {position} of {count}: {message}",
+  "@th2FileEditPageWallWarningPosition": {
+    "description": "Status bar message when a click goes to a wall warning. The message is one of th2FileEditPageWallWarningClosingLineCrossing, th2FileEditPageWallWarningCrossing and th2FileEditPageWallWarningGap. Used on: TH2FileEditWallCheckController",
+    "type": "text",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "th2FileEditPageWallWarnings": "{count, plural, one {1 wall warning. Click to go to it.} other {{count} wall warnings. Click to go to the next one.}}",
+  "@th2FileEditPageWallWarnings": {
+    "description": "Tooltip of the count of wall warnings in the status bar. Used on: MPWallWarningsButtonWidget",
+    "type": "text",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
     }
   },
   "th2FileEditPageZoomIn": "Zoom in",

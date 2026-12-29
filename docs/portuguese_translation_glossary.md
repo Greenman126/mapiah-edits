@@ -33,6 +33,7 @@ Mapiah's Portuguese is Brazilian Portuguese: _arquivo_, _salvar_, _tela_, not _f
 | line | linha | |
 | line point | ponto de linha | |
 | end point | ponto final | a line point, told apart from the control points |
+| opening (of the walls) | abertura | _vão_ for a gap, too small to be a passage |
 | extremity (of a line) | extremidade | its first or last point |
 | passage | passagem | as in _Altura da passagem_ |
 | plan | planta baixa | |
@@ -50,6 +51,7 @@ Mapiah's Portuguese is Brazilian Portuguese: _arquivo_, _salvar_, _tela_, not _f
 
 | English | Portuguese | Note |
 |---|---|---|
+| wall warning | aviso sobre as paredes | |
 | autocomplete | autocompletar | |
 | backup | backup | _salvar_ is for saving a file |
 | branch (git) | branch | the git term, kept in English as _commit_ is; only in the About dialog |

@@ -16,6 +16,7 @@ import 'package:mapiah/src/widgets/mp_scrap_scale_widget.dart';
 import 'package:mapiah/src/widgets/mp_selected_elements_widget.dart';
 import 'package:mapiah/src/widgets/mp_selection_handles_widget.dart';
 import 'package:mapiah/src/widgets/mp_selection_window_widget.dart';
+import 'package:mapiah/src/widgets/mp_wall_warnings_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The layers that draw a `.th2` file on the canvas: the images, scraps and
@@ -141,6 +142,10 @@ class TH2FileCanvasLayersWidget extends StatelessWidget {
               return SizedBox.shrink();
             }
           },
+        ),
+        MPWallWarningsWidget(
+          key: ValueKey("${keyPrefix}MPWallWarningsWidget|$thFileMPID"),
+          th2FileEditController: th2FileEditController,
         ),
         Observer(
           builder: (_) {

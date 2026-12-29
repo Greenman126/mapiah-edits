@@ -2294,6 +2294,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mpSettingsSettingTH2EditShowLoupe => 'Afficher la loupe';
 
   @override
+  String get mpSettingsSettingTH2EditShowWallWarnings =>
+      'Afficher les avertissements sur les parois';
+
+  @override
   String get mpSettingsSettingTH2EditSnapAngle => 'Angle d\'aimantation';
 
   @override
@@ -4395,8 +4399,45 @@ class AppLocalizationsFr extends AppLocalizations {
       'Changer l\'option de visibilité des éléments sélectionnés';
 
   @override
+  String get th2FileEditPageToggleWallWarnings =>
+      'Afficher ou masquer les avertissements sur les parois';
+
+  @override
   String th2FileEditPageUndo(Object undoDescription) {
     return 'Annuler « $undoDescription »';
+  }
+
+  @override
+  String get th2FileEditPageWallWarningClosingLineCrossing =>
+      'Therion ferme cette ouverture par une ligne droite, qui traverse une paroi.';
+
+  @override
+  String get th2FileEditPageWallWarningCrossing =>
+      'Les parois se croisent ici.';
+
+  @override
+  String get th2FileEditPageWallWarningGap =>
+      'Les parois se touchent presque ici, mais laissent un petit écart.';
+
+  @override
+  String th2FileEditPageWallWarningPosition(
+    int position,
+    int count,
+    String message,
+  ) {
+    return 'Avertissement $position sur $count sur les parois : $message';
+  }
+
+  @override
+  String th2FileEditPageWallWarnings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count avertissements sur les parois. Cliquez pour aller au suivant.',
+      one: '1 avertissement sur les parois. Cliquez pour y aller.',
+    );
+    return '$_temp0';
   }
 
   @override

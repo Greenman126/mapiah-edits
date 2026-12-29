@@ -418,6 +418,9 @@ enum MPShortcut {
     MPShortcutKeys(LogicalKeyboardKey.keyS, shift: true),
   ]),
   toggleVisibility(<MPShortcutKeys>[MPShortcutKeys(LogicalKeyboardKey.keyV)]),
+  toggleWallWarnings(<MPShortcutKeys>[
+    MPShortcutKeys(LogicalKeyboardKey.keyW, shift: true),
+  ]),
   zoomIn(<MPShortcutKeys>[
     MPShortcutKeys.typed('='),
     MPShortcutKeys.typed('+'),

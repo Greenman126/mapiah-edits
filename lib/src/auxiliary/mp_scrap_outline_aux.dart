@@ -11,7 +11,18 @@ import 'package:mapiah/src/elements/types/th_line_type.dart';
 import 'package:mapiah/src/elements/types/th_point_type.dart';
 
 /// A straight line or, with control points, a Bézier curve of an outline.
-typedef _OutlineCurve = ({Offset from, Offset? c1, Offset? c2, Offset to});
+/// [lineMPID] is the line it is a part of, or null for the straight lines that
+/// close the gaps between lines.
+typedef MPOutlineCurve = ({
+  int? lineMPID,
+  Offset from,
+  Offset? c1,
+  Offset? c2,
+  Offset to,
+});
+
+/// A closed part of a border of a scrap, as Therion joins its lines.
+typedef MPOutlineContour = ({bool isOuter, List<MPOutlineCurve> curves});
 
 /// The border of a scrap: where Therion cuts off what is drawn in it.
 class MPScrapOutline {
@@ -42,7 +53,7 @@ class MPScrapOutline {
 /// A line of the border, seen from its start to its end, and what it is joined
 /// to.
 class _OutlineLine {
-  final List<_OutlineCurve> curves;
+  final List<MPOutlineCurve> curves;
   final bool isOuter;
   final bool isClosed;
 
@@ -148,29 +159,42 @@ class MPScrapOutlineAux {
   /// The outline of [scrap], or null when it has no lines for one: nothing is
   /// cut off then.
   static MPScrapOutline? outlineOf(THScrap scrap, {required TH2File th2File}) {
-    final List<_OutlineLine> lines = _orderedLines(scrap, th2File: th2File);
+    final List<MPOutlineContour> contours = contoursOf(scrap, th2File: th2File);
 
-    if (lines.isEmpty) {
+    if (contours.isEmpty) {
       return null;
     }
-
-    _markJoinedEnds(lines);
 
     final Path path = Path();
     final List<Rect> curveBounds = <Rect>[];
 
-    for (int i = 0; i < lines.length; i++) {
-      if (!lines[i].isUsed) {
-        _addContour(
-          _contourFrom(lines, i),
-          isOuter: lines[i].isOuter,
-          path: path,
-          curveBounds: curveBounds,
-        );
-      }
+    for (final MPOutlineContour contour in contours) {
+      _addContour(contour, path: path, curveBounds: curveBounds);
     }
 
     return MPScrapOutline._(path, curveBounds);
+  }
+
+  /// The closed contours of the borders of [scrap], outer ones first.
+  static List<MPOutlineContour> contoursOf(
+    THScrap scrap, {
+    required TH2File th2File,
+  }) {
+    final List<_OutlineLine> lines = _orderedLines(scrap, th2File: th2File);
+    final List<MPOutlineContour> contours = <MPOutlineContour>[];
+
+    _markJoinedEnds(lines);
+
+    for (int i = 0; i < lines.length; i++) {
+      if (!lines[i].isUsed) {
+        contours.add((
+          isOuter: lines[i].isOuter,
+          curves: _withoutGaps(_contourFrom(lines, i)),
+        ));
+      }
+    }
+
+    return contours;
   }
 
   /// The lines of the border, in the order in which contours are started: outer
@@ -227,7 +251,7 @@ class MPScrapOutlineAux {
         (close == THOptionChoicesOnOffAutoType.on) ||
         ((close == THOptionChoicesOnOffAutoType.auto) &&
             (first == segments.last.endPoint.coordinates));
-    final List<_OutlineCurve> curves = <_OutlineCurve>[];
+    final List<MPOutlineCurve> curves = <MPOutlineCurve>[];
     Offset from = first;
 
     for (int i = 1; i < segments.length; i++) {
@@ -241,6 +265,7 @@ class MPScrapOutlineAux {
           : segment.endPoint.coordinates;
 
       curves.add((
+        lineMPID: line.mpID,
         from: from,
         c1: isCurve ? segment.controlPoint1.coordinates : null,
         c2: isCurve ? segment.controlPoint2.coordinates : null,
@@ -256,10 +281,16 @@ class MPScrapOutlineAux {
     );
   }
 
-  static List<_OutlineCurve> _reversed(List<_OutlineCurve> curves) =>
-      <_OutlineCurve>[
-        for (final _OutlineCurve curve in curves.reversed)
-          (from: curve.to, c1: curve.c2, c2: curve.c1, to: curve.from),
+  static List<MPOutlineCurve> _reversed(List<MPOutlineCurve> curves) =>
+      <MPOutlineCurve>[
+        for (final MPOutlineCurve curve in curves.reversed)
+          (
+            lineMPID: curve.lineMPID,
+            from: curve.to,
+            c1: curve.c2,
+            c2: curve.c1,
+            to: curve.from,
+          ),
       ];
 
   /// Marks the ends that are exactly at the end of another line. The others are
@@ -295,9 +326,12 @@ class MPScrapOutlineAux {
 
   /// The contour that starts with the line at [index]: it goes on with the
   /// nearest line until its own start is nearer.
-  static List<_OutlineCurve> _contourFrom(List<_OutlineLine> lines, int index) {
+  static List<MPOutlineCurve> _contourFrom(
+    List<_OutlineLine> lines,
+    int index,
+  ) {
     final _OutlineLine start = lines[index]..isUsed = true;
-    final List<_OutlineCurve> contour = List<_OutlineCurve>.of(start.curves);
+    final List<MPOutlineCurve> contour = List<MPOutlineCurve>.of(start.curves);
 
     while (!start.isClosed) {
       final Offset end = contour.last.to;
@@ -365,15 +399,14 @@ class MPScrapOutlineAux {
   }
 
   static void _addContour(
-    List<_OutlineCurve> contour, {
-    required bool isOuter,
+    MPOutlineContour contour, {
     required Path path,
     required List<Rect> curveBounds,
   }) {
-    final List<_OutlineCurve> closed = _withoutGaps(contour);
+    final List<MPOutlineCurve> closed = contour.curves;
     double doubleArea = 0;
 
-    for (final _OutlineCurve curve in closed) {
+    for (final MPOutlineCurve curve in closed) {
       doubleArea += MPGeometryAux.bezierDoubleAreaToOrigin(
         curve.from,
         curve.c1 ?? Offset.lerp(curve.from, curve.to, 1 / 3)!,
@@ -382,12 +415,12 @@ class MPScrapOutlineAux {
       );
     }
 
-    final List<_OutlineCurve> oriented = ((doubleArea > 0) == isOuter)
+    final List<MPOutlineCurve> oriented = ((doubleArea > 0) == contour.isOuter)
         ? _reversed(closed)
         : closed;
 
     path.moveTo(oriented.first.from.dx, oriented.first.from.dy);
-    for (final _OutlineCurve curve in oriented) {
+    for (final MPOutlineCurve curve in oriented) {
       final Offset? c1 = curve.c1;
       final Offset? c2 = curve.c2;
       Rect bounds = Rect.fromPoints(curve.from, curve.to);
@@ -405,13 +438,19 @@ class MPScrapOutlineAux {
 
   /// [contour] with straight lines where one line doesn't end where the next
   /// one starts, and from its end to its start.
-  static List<_OutlineCurve> _withoutGaps(List<_OutlineCurve> contour) {
-    final List<_OutlineCurve> closed = <_OutlineCurve>[];
+  static List<MPOutlineCurve> _withoutGaps(List<MPOutlineCurve> contour) {
+    final List<MPOutlineCurve> closed = <MPOutlineCurve>[];
     Offset end = contour.last.to;
 
-    for (final _OutlineCurve curve in contour) {
+    for (final MPOutlineCurve curve in contour) {
       if (curve.from != end) {
-        closed.add((from: end, c1: null, c2: null, to: curve.from));
+        closed.add((
+          lineMPID: null,
+          from: end,
+          c1: null,
+          c2: null,
+          to: curve.from,
+        ));
       }
       closed.add(curve);
       end = curve.to;
