@@ -46,6 +46,7 @@ import 'package:mapiah/src/elements/types/th_point_type.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:mapiah/src/measuring/mp_measure_controller.dart';
 import 'package:mapiah/src/painters/types/mp_selection_handle_type.dart';
+import 'package:mapiah/src/scrap_totals/mp_scrap_totals_controller.dart';
 import 'package:mapiah/src/selectable/mp_selectable.dart';
 import 'package:mapiah/src/selected/mp_selected_element.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';

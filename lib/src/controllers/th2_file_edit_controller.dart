@@ -79,6 +79,7 @@ import 'package:mapiah/src/mp_file_read_write/th2_file_parser.dart';
 import 'package:mapiah/src/mp_file_read_write/th2_file_problem.dart';
 import 'package:mapiah/src/mp_file_read_write/th2_file_writer.dart';
 import 'package:mapiah/src/mp_file_read_write/th_project_path_resolver.dart';
+import 'package:mapiah/src/scrap_totals/mp_scrap_totals_controller.dart';
 import 'package:mapiah/src/selectable/mp_selectable.dart';
 import 'package:mapiah/src/selected/mp_selected_element.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state.dart';
@@ -181,6 +182,12 @@ abstract class TH2FileEditControllerBase
   late final TH2FileEditSearchController searchController;
   late final TH2FileEditSelectionController selectionController;
   late final TH2FileEditSnapController snapController;
+
+  late final MPScrapTotalsController scrapTotalsController =
+      MPScrapTotalsController(
+        th2FileEditController: this as TH2FileEditController,
+      );
+
   late final TH2FileEditStateController stateController;
 
   late final MPMeasureController measureController = MPMeasureController(

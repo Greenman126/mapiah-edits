@@ -51,6 +51,7 @@ Mapiah's Portuguese is Brazilian Portuguese: _arquivo_, _salvar_, _tela_, not _f
 
 | English | Portuguese | Note |
 |---|---|---|
+| scrap totals | totais do croqui | |
 | wall warning | aviso sobre as paredes | |
 | autocomplete | autocompletar | |
 | backup | backup | _salvar_ is for saving a file |

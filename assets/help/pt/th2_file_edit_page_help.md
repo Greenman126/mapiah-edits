@@ -48,6 +48,7 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
   - [Edição de linha](#edição-de-linha)
   - [Lupa](#lupa)
   - [Medir](#medir)
+  - [Totais do croqui](#totais-do-croqui)
   - [Avisos sobre as paredes](#avisos-sobre-as-paredes)
 - [Desenhando linhas](#desenhando-linhas)
   - [Como arrastar faz uma curva](#como-arrastar-faz-uma-curva)
@@ -662,6 +663,20 @@ Para limpar a medida, clique no _×_ do cartão ou pressione Esc. Pressione Esc 
 Os comprimentos vêm da escala do croqui. Sem uma escala, eles são em pontos do desenho.
 
 Uma escala dada por dois lugares também diz como o desenho está girado. Com qualquer outra escala, o Mapiah supõe que o norte está para cima, e o cartão avisa.
+
+### Totais do croqui
+
+Um cartão sobre o desenho mostra o tamanho do croqui ativo, e acompanha o que você desenha:
+
+* **Área do piso**: a área dentro das paredes, sem as colunas. Em um perfil ou em uma seção transversal, ela se chama _Área entre as paredes_.
+* **Comprimento das paredes**: o comprimento de todas as paredes, sem as invisíveis.
+* **Estações**, e quantos pontos, linhas e áreas o croqui tem.
+
+Para mostrá-lo ou ocultá-lo, pressione Shift+T, ou clique no botão dele no canto superior direito.
+
+O Therion fecha as aberturas entre as paredes com linhas retas, e o Mapiah mede a área do mesmo jeito. Por isso, a área só está certa quando todas as paredes estão desenhadas. Se as paredes se cruzam, a área não é exata.
+
+Os totais usam a escala do croqui. Sem uma escala, eles são em pontos do desenho.
 
 ### Avisos sobre as paredes
 

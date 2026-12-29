@@ -10,6 +10,7 @@ import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/controllers/types/mp_global_key_widget_type.dart';
 import 'package:mapiah/src/controllers/types/mp_window_type.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/scrap_totals/mp_scrap_totals_controller.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
 import 'package:mapiah/src/widgets/mp_modal_overlay_widget.dart';
 import 'package:mapiah/src/widgets/mp_search_select_dialog_widget.dart';
@@ -182,6 +183,17 @@ class TH2FileEditStateActionButtonsWidget extends StatelessWidget {
                     onPressed: th2FileEditController.toggleMeasuring,
                     tooltip: MPShortcut.measure.tooltip(
                       appLocalizations.mpMeasureTool,
+                    ),
+                  ),
+                  const SizedBox(width: mpButtonSpace),
+                  _viewToggleButton(
+                    colorScheme: colorScheme,
+                    heroTag: '${heroPrefix}_toggle_scrap_totals',
+                    icon: Icons.functions,
+                    isOn: MPScrapTotalsController.isEnabled,
+                    onPressed: MPScrapTotalsController.toggleSetting,
+                    tooltip: MPShortcut.toggleScrapTotals.tooltip(
+                      appLocalizations.th2FileEditPageToggleScrapTotals,
                     ),
                   ),
                   if (showSnapButton) ...<Widget>[

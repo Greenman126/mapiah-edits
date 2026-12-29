@@ -48,6 +48,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
   - [Line edit](#line-edit)
   - [Loupe](#loupe)
   - [Measuring](#measuring)
+  - [Scrap totals](#scrap-totals)
   - [Wall warnings](#wall-warnings)
 - [Drawing lines](#drawing-lines)
   - [How dragging makes a curve](#how-dragging-makes-a-curve)
@@ -662,6 +663,20 @@ To clear the measurement, click the _×_ of the card or press Esc. Press Esc aga
 The lengths come from the scale of the scrap. Without a scale they are in points of the drawing.
 
 A scale given by two places also tells how the drawing is turned. With any other scale, Mapiah takes north to be up, and the card says so.
+
+### Scrap totals
+
+A card over the drawing shows the size of the active scrap, and follows what you draw:
+
+* **Floor area**: the area inside the walls, without the pillars. In an elevation or a cross section, it is called _Area inside the walls_.
+* **Wall length**: the length of all the walls, without the invisible ones.
+* **Stations**, and how many points, lines and areas the scrap has.
+
+To show or hide it, press Shift+T, or click its button in the top right corner.
+
+Therion closes the openings between walls with straight lines, and Mapiah measures the area the same way. So the area is only right once all the walls are drawn. If walls cross, the area isn't exact.
+
+The totals use the scale of the scrap. Without a scale they are in points of the drawing.
 
 ### Wall warnings
 

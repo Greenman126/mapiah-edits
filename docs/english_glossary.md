@@ -43,6 +43,7 @@ The translations start from the English texts, so each term here is one concept 
 | option | a setting of an element, such as `-clip`; a _setting_ is Mapiah's | |
 | root file | the file a project is opened from: a configuration file or a `.th` file | root configuration |
 | scrap | a piece of the drawing; `scrap` when it means the Therion command | |
+| scrap totals | the floor area, the wall length and the other totals of a scrap | statistics |
 | shot | a measured leg between two stations | |
 | sketch | the image a scrap's `-sketch` option names | |
 | station | a survey station | |

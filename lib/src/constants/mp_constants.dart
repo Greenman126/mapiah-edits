@@ -1929,3 +1929,17 @@ const double mpWallOpeningDashStep = 10;
 const double mpWallOpeningDashPart = 0.55;
 const int mpWallOpeningMaximumDashes = 500;
 const double mpWallWarningsIconSize = 18;
+
+/// The card with the totals of a scrap, in pixels of the screen. The scale bar
+/// is under it.
+const double mpScrapTotalsMargin = 12;
+const double mpScrapTotalsBottomMargin = 56;
+const double mpScrapTotalsPadding = 12;
+const double mpScrapTotalsRadius = 12;
+const double mpScrapTotalsElevation = 4;
+
+/// Totals from this one on have no decimals.
+const double mpScrapTotalsDecimalsBelow = 100;
+
+/// In how many straight parts each curve of a wall is measured.
+const int mpScrapTotalsCurveSteps = 32;

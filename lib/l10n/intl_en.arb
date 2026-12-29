@@ -2707,6 +2707,57 @@
     "description": "The error message for invalid scale reference. Used on: MPScrapScaleOptionWidgetState._updateIsValid",
     "type": "text"
   },
+  "mpScrapTotalsElements": "{points} points, {lines} lines, {areas} areas",
+  "@mpScrapTotalsElements": {
+    "description": "How many elements the scrap has. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "lines": {
+        "type": "int"
+      },
+      "areas": {
+        "type": "int"
+      }
+    }
+  },
+  "mpScrapTotalsFloorArea": "Floor area",
+  "@mpScrapTotalsFloorArea": {
+    "description": "The area inside the walls of a plan. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
+  "mpScrapTotalsHide": "Hide the totals",
+  "@mpScrapTotalsHide": {
+    "description": "Button that closes the card with the totals. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
+  "mpScrapTotalsNoScale": "This scrap has no scale, so these are points of the drawing.",
+  "@mpScrapTotalsNoScale": {
+    "description": "Why the totals aren't in metres. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
+  "mpScrapTotalsNoWalls": "no walls yet",
+  "@mpScrapTotalsNoWalls": {
+    "description": "Instead of the area, in a scrap without walls. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
+  "mpScrapTotalsSectionArea": "Area inside the walls",
+  "@mpScrapTotalsSectionArea": {
+    "description": "The area inside the walls of an elevation or a cross section. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
+  "mpScrapTotalsStations": "Stations",
+  "@mpScrapTotalsStations": {
+    "description": "How many stations the scrap has. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
+  "mpScrapTotalsWallLength": "Wall length",
+  "@mpScrapTotalsWallLength": {
+    "description": "How long all the walls of the scrap are. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
   "mpScrapWarning": "Scrap not set",
   "@mpScrapWarning": {
     "description": "The warning message for the scrap option. Used on: lib/src/widgets/options/mp_scrap_option_widget.dart",
@@ -2962,6 +3013,11 @@
   "mpSettingsSettingTH2EditShowLoupe": "Show loupe",
   "@mpSettingsSettingTH2EditShowLoupe": {
     "description": "Label for the setting that shows the zoom loupe, a small window over the drawing area with a magnified view centered on the mouse cursor. Used on: lib/src/pages/mp_settings_page.dart",
+    "type": "text"
+  },
+  "mpSettingsSettingTH2EditShowScrapTotals": "Show scrap totals",
+  "@mpSettingsSettingTH2EditShowScrapTotals": {
+    "description": "Label for the setting that shows the totals of the active scrap over the canvas. Used on: lib/src/pages/mp_settings_page.dart",
     "type": "text"
   },
   "mpSettingsSettingTH2EditShowWallWarnings": "Show wall warnings",
@@ -5990,6 +6046,11 @@
   "th2FileEditPageToggleLoupe": "Toggle loupe",
   "@th2FileEditPageToggleLoupe": {
     "description": "Tooltip for the toolbar FAB that shows or hides the zoom loupe. Used on: lib/src/widgets/th2_file_edit_state_action_buttons_widget.dart",
+    "type": "text"
+  },
+  "th2FileEditPageToggleScrapTotals": "Toggle scrap totals",
+  "@th2FileEditPageToggleScrapTotals": {
+    "description": "Button and menu item that show or hide the totals of the active scrap. Used on: TH2FileEditStateActionButtonsWidget, MPMenuBarController",
     "type": "text"
   },
   "th2FileEditPageToggleScrapVisibilityTooltip": "Toggle scrap visibility",

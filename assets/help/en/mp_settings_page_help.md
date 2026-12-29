@@ -51,6 +51,7 @@ _Note: on macOS, use Command (⌘) wherever "Ctrl" is shown below. A few shortcu
   - [Show last used PLA type buttons](#show-last-used-pla-type-buttons)
   - [Show line points](#show-line-points)
   - [Show loupe](#show-loupe)
+  - [Show scrap totals](#show-scrap-totals)
   - [Show wall warnings](#show-wall-warnings)
   - [Snap angle](#snap-angle)
   - [Two-finger drag speed](#two-finger-drag-speed)
@@ -319,6 +320,12 @@ You can also press Z in the drawing area.
 * The loupe doesn't appear in text mode, or when the canvas is too small for it.
 
 To move it, see _Loupe_ in the help of the drawing editor.
+
+### Show scrap totals
+
+Shows a card over the drawing with the floor area, the length of the walls and other totals of the active scrap. It is off by default.
+
+You can also press Shift+T in the drawing area. See _Scrap totals_ in the help of the drawing editor.
 
 ### Show wall warnings
 

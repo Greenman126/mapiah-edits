@@ -413,6 +413,9 @@ enum MPShortcut {
   ]),
   toggleLoupe(<MPShortcutKeys>[MPShortcutKeys(LogicalKeyboardKey.keyZ)]),
   toggleReverse(<MPShortcutKeys>[MPShortcutKeys(LogicalKeyboardKey.keyR)]),
+  toggleScrapTotals(<MPShortcutKeys>[
+    MPShortcutKeys(LogicalKeyboardKey.keyT, shift: true),
+  ]),
   toggleSmooth(<MPShortcutKeys>[MPShortcutKeys(LogicalKeyboardKey.keyS)]),
   toggleSnap(<MPShortcutKeys>[
     MPShortcutKeys(LogicalKeyboardKey.keyS, shift: true),

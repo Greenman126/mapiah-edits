@@ -3151,6 +3151,54 @@ abstract class AppLocalizations {
   /// **'Invalid scale ref'**
   String get mpScrapScaleInvalidValueError;
 
+  /// How many elements the scrap has. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'{points} points, {lines} lines, {areas} areas'**
+  String mpScrapTotalsElements(int points, int lines, int areas);
+
+  /// The area inside the walls of a plan. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Floor area'**
+  String get mpScrapTotalsFloorArea;
+
+  /// Button that closes the card with the totals. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the totals'**
+  String get mpScrapTotalsHide;
+
+  /// Why the totals aren't in metres. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'This scrap has no scale, so these are points of the drawing.'**
+  String get mpScrapTotalsNoScale;
+
+  /// Instead of the area, in a scrap without walls. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'no walls yet'**
+  String get mpScrapTotalsNoWalls;
+
+  /// The area inside the walls of an elevation or a cross section. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Area inside the walls'**
+  String get mpScrapTotalsSectionArea;
+
+  /// How many stations the scrap has. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Stations'**
+  String get mpScrapTotalsStations;
+
+  /// How long all the walls of the scrap are. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Wall length'**
+  String get mpScrapTotalsWallLength;
+
   /// The warning message for the scrap option. Used on: lib/src/widgets/options/mp_scrap_option_widget.dart
   ///
   /// In en, this message translates to:
@@ -3499,6 +3547,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show loupe'**
   String get mpSettingsSettingTH2EditShowLoupe;
+
+  /// Label for the setting that shows the totals of the active scrap over the canvas. Used on: lib/src/pages/mp_settings_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Show scrap totals'**
+  String get mpSettingsSettingTH2EditShowScrapTotals;
 
   /// Label for the setting that marks crossing and unclosed walls on the canvas. Used on: lib/src/pages/mp_settings_page.dart
   ///
@@ -6627,6 +6681,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Toggle loupe'**
   String get th2FileEditPageToggleLoupe;
+
+  /// Button and menu item that show or hide the totals of the active scrap. Used on: TH2FileEditStateActionButtonsWidget, MPMenuBarController
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle scrap totals'**
+  String get th2FileEditPageToggleScrapTotals;
 
   /// Tooltip for the scrap-row eye button. Used on: TH2ElementTreeRowWidget._buildScrapVisibilityButton
   ///

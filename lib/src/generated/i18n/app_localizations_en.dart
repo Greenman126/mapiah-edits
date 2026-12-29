@@ -1760,6 +1760,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpScrapScaleInvalidValueError => 'Invalid scale ref';
 
   @override
+  String mpScrapTotalsElements(int points, int lines, int areas) {
+    return '$points points, $lines lines, $areas areas';
+  }
+
+  @override
+  String get mpScrapTotalsFloorArea => 'Floor area';
+
+  @override
+  String get mpScrapTotalsHide => 'Hide the totals';
+
+  @override
+  String get mpScrapTotalsNoScale =>
+      'This scrap has no scale, so these are points of the drawing.';
+
+  @override
+  String get mpScrapTotalsNoWalls => 'no walls yet';
+
+  @override
+  String get mpScrapTotalsSectionArea => 'Area inside the walls';
+
+  @override
+  String get mpScrapTotalsStations => 'Stations';
+
+  @override
+  String get mpScrapTotalsWallLength => 'Wall length';
+
+  @override
   String get mpScrapWarning => 'Scrap not set';
 
   @override
@@ -1958,6 +1985,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mpSettingsSettingTH2EditShowLoupe => 'Show loupe';
+
+  @override
+  String get mpSettingsSettingTH2EditShowScrapTotals => 'Show scrap totals';
 
   @override
   String get mpSettingsSettingTH2EditShowWallWarnings => 'Show wall warnings';
@@ -4003,6 +4033,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get th2FileEditPageToggleLoupe => 'Toggle loupe';
+
+  @override
+  String get th2FileEditPageToggleScrapTotals => 'Toggle scrap totals';
 
   @override
   String get th2FileEditPageToggleScrapVisibilityTooltip =>
