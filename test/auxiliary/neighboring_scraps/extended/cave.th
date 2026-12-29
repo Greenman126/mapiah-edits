@@ -1,0 +1,17 @@
+encoding utf-8
+survey cave
+  centreline
+    data normal from to tape compass clino
+    a b 10 90 -10
+    b c 8 45 -20
+    c d 6 100 -15
+    b e 7 170 0
+    e d 9 30 -50
+    d f 11 80 5
+    extend start a
+    extend left e
+    extend 50 c d
+  endcentreline
+  input section.th2
+  join sw1 sw2
+endsurvey

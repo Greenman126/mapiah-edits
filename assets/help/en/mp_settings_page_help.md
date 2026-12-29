@@ -53,6 +53,7 @@ _Note: on macOS, use Command (⌘) wherever "Ctrl" is shown below. A few shortcu
   - [Show line points](#show-line-points)
   - [Show loupe](#show-loupe)
   - [Show wall warnings](#show-wall-warnings)
+  - [Show neighboring scraps](#show-neighboring-scraps)
   - [Snap angle](#snap-angle)
   - [Two-finger drag speed](#two-finger-drag-speed)
   - [Visualization method](#visualization-method)
@@ -334,6 +335,12 @@ Marks the places of the active scrap where the walls cross or almost meet, and w
 You can also press Shift+W in the drawing area.
 
 See _Wall warnings_ in the help of the drawing editor.
+
+### Show neighboring scraps
+
+Shows the scraps around the active one, faded and joined to it as they will be on the finished map. It is off by default.
+
+You can also press Shift+N in the drawing area. See _Neighboring scraps_ in the help of the drawing editor.
 
 ### Snap angle
 

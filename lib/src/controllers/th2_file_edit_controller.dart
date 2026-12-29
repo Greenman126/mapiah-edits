@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import 'package:mapiah/src/neighboring_scraps/mp_neighboring_scraps_controller.dart';
 import 'package:mapiah/src/painters/helpers/mp_base_layers_recording_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_command_changed_elements_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_desktop_aux.dart';
@@ -431,6 +432,12 @@ abstract class TH2FileEditControllerBase
   /// share.
   late final MPBaseLayersRecordingAux baseLayersRecordingAux =
       MPBaseLayersRecordingAux(
+        th2FileEditController: this as TH2FileEditController,
+      );
+
+  /// The scraps around the active one, where the map will have them.
+  late final MPNeighboringScrapsController neighboringScrapsController =
+      MPNeighboringScrapsController(
         th2FileEditController: this as TH2FileEditController,
       );
 

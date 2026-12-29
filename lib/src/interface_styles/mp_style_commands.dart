@@ -6,6 +6,7 @@ import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/controllers/types/mp_zoom_to_fit_type.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
+import 'package:mapiah/src/neighboring_scraps/mp_neighboring_scraps_controller.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobx/mobx.dart';
@@ -250,6 +251,18 @@ class MPStyleCommands {
     );
   }
 
+  /// Whether the scraps around the active one show, joined to it.
+  MPStyleCommand get neighboringScraps => MPStyleCommand(
+    id: 'neighboringScraps',
+    label: mpLocator
+        .appLocalizations
+        .mpSettingsSettingTH2EditShowNeighboringScraps,
+    icon: Icons.extension_outlined,
+    shortcut: MPShortcut.toggleNeighboringScraps,
+    isOn: MPNeighboringScrapsController.isEnabled,
+    onTap: MPNeighboringScrapsController.toggleSetting,
+  );
+
   MPStyleCommand get loupe => MPStyleCommand(
     id: 'loupe',
     label: mpLocator.appLocalizations.interfaceStyleActionMagnifier,
@@ -434,6 +447,7 @@ class MPStyleCommands {
     finishedLook,
     clip,
     wallWarnings,
+    neighboringScraps,
     loupe,
     _command(
       id: 'selectAll',

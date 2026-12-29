@@ -679,6 +679,42 @@ void main() {
     }
   }
 
+  for (final (MPSettingID setting, String id) in <(MPSettingID, String)>[
+    (MPSettingID.TH2Edit_ShowWallWarnings, 'wallWarnings'),
+    (MPSettingID.TH2Edit_ShowNeighboringScraps, 'neighboringScraps'),
+  ]) {
+    testWidgets('$id has a switch in the options', (WidgetTester tester) async {
+      bool isOn() => locator.mpSettingsController.getBoolWithDefault(setting);
+
+      addTearDown(() => locator.mpSettingsController.resetBool(setting));
+
+      final TH2FileEditController controller = await open(
+        tester,
+        style: MPInterfaceStyle.sketchbook,
+        size: const Size(390, 844),
+        isTouch: true,
+      );
+      final bool wasOn = isOn();
+      final MPStyleCommand command = MPStyleCommands(controller).all
+          .singleWhere((MPStyleCommand command) => command.id == id);
+
+      expect(command.isOn, wasOn);
+      await tester.tap(
+        find.byKey(const ValueKey<String>('MPStyleOptionsButton')),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(command.label));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(command.label));
+      await tester.pumpAndSettle();
+      expect(isOn(), !wasOn);
+      command.onTap!();
+      await tester.pumpAndSettle();
+      expect(isOn(), wasOn);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('the ring is set aside: it is not among the styles to choose', (
     WidgetTester tester,
   ) async {

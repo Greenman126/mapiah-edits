@@ -1,0 +1,36 @@
+encoding utf-8
+scrap up1 -projection plan -scale [20 1 m]
+  point 96.83 195.24 station -name 1
+  point 296.95 223.79 station -name 2
+  point 218.26 -30.0 station -name 4
+  line wall -id wa
+    355.8 108.16
+    318.09 258.43
+    96.45 237.12
+    56.27 191.28
+    96.64 4.13
+    191.6 -68.93
+  endline
+  line wall -id wb
+    183.27 3.31
+    172.02 48.81 156.76 101.32 143.51 145.82
+    186.33 155.36 225.16 171.89 265.98 180.43
+    289.14 170.72 308.29 168.01 329.45 157.3
+  endline
+  point 150 180 stalactite -orientation 30
+endscrap
+scrap up2 -projection plan -scale [0 0 100 0 0 0 5 0 m]
+  point 410.75 122.56 station -name 3
+  point 635.44 68.95 station -name 5
+  line wall -id wu1
+    340.48 199.13
+    378.82 190.3 413.17 188.46 449.51 178.63
+    525.59 155.16 597.67 138.68 671.75 114.21
+  endline
+  line wall -id wu2 -reverse off
+    684.07 37.87
+    438.96 76.92
+      mark mm
+    372.78 85.62
+  endline
+endscrap

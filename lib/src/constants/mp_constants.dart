@@ -946,6 +946,10 @@ const int mpCanvasTilesMaxCount = 512;
 /// which it shows from 1 to 4 at a device pixel ratio up to 2.5.
 const int mpLoupeTilesMaxCount = 24;
 
+/// How opaque the neighboring scraps are, so that they can't be taken for the
+/// scrap being drawn.
+const double mpNeighboringScrapsOpacity = 0.4;
+
 /// The size, in bytes (`Picture.approximateBytesUsed`), from which a reused
 /// recording of the canvas is drawn into tiles (see `THElementsPainter`'s
 /// `rasterizeRecording`). Lighter recordings, of nearly empty drawings, draw

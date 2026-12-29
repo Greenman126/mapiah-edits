@@ -3430,6 +3430,11 @@
     "description": "Label for the setting that shows the zoom loupe, a small window over the drawing area with a magnified view centered on the mouse cursor. Used on: lib/src/pages/mp_settings_page.dart",
     "type": "text"
   },
+  "mpSettingsSettingTH2EditShowNeighboringScraps": "Show neighboring scraps",
+  "@mpSettingsSettingTH2EditShowNeighboringScraps": {
+    "description": "Label for the setting that shows the scraps around the active one, joined as in the finished map. Used on: lib/src/pages/mp_settings_page.dart",
+    "type": "text"
+  },
   "mpSettingsSettingTH2EditShowWallWarnings": "Show wall warnings",
   "@mpSettingsSettingTH2EditShowWallWarnings": {
     "description": "Label for the setting that marks crossing and unclosed walls on the canvas. Used on: lib/src/pages/mp_settings_page.dart",
@@ -6529,6 +6534,11 @@
   "th2FileEditPageToggleLoupe": "Toggle loupe",
   "@th2FileEditPageToggleLoupe": {
     "description": "Tooltip for the toolbar FAB that shows or hides the zoom loupe. Used on: lib/src/widgets/th2_file_edit_state_action_buttons_widget.dart",
+    "type": "text"
+  },
+  "th2FileEditPageToggleNeighboringScraps": "Toggle neighboring scraps",
+  "@th2FileEditPageToggleNeighboringScraps": {
+    "description": "Tooltip of the toolbar button, and menu item, that shows or hides the scraps around the active one, joined as in the finished map. Used on: lib/src/widgets/th2_file_edit_state_action_buttons_widget.dart, lib/src/controllers/mp_menu_bar_controller.dart",
     "type": "text"
   },
   "th2FileEditPageToggleScrapVisibilityTooltip": "Toggle scrap visibility",

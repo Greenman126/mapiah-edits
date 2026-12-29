@@ -77,6 +77,7 @@ In the project tree, choose a row with the arrow keys and press Enter to open it
 | Toggle clipping at the scrap border                     | W                         |
 | Toggle direction ticks on non-selected lines            | D                         |
 | Toggle loupe                                            | Z                         |
+| Toggle neighboring scraps                               | Shift+N                   |
 | Toggle snap                                             | Shift+S                   |
 | Toggle wall warnings                                    | Shift+W                   |
 | Zoom 1:1                                                | 1 or Ctrl+0               |

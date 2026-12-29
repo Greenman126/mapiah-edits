@@ -13,6 +13,7 @@ import 'package:mapiah/src/elements/th_element.dart';
 import 'package:mapiah/src/elements/th2_file.dart';
 import 'package:mapiah/src/elements/types/th_line_type.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
+import 'package:mapiah/src/neighboring_scraps/mp_foreign_line_painting.dart';
 import 'package:mapiah/src/painters/th_line_painter_line_segment.dart';
 import 'package:mapiah/src/painters/th_line_painter.dart';
 import 'package:mapiah/src/widgets/auxiliary/th_line_painter_line_info.dart';
@@ -92,6 +93,7 @@ mixin MPLinePaintingMixin {
     return (lineSegmentsMap, lineEndpointsMap);
   }
 
+  /// [foreign] is only for the lines of the neighboring scraps.
   List<THLinePainter> getLinePainters({
     required THLine line,
     required bool isLineSelected,
@@ -99,15 +101,18 @@ mixin MPLinePaintingMixin {
     required bool isFromActiveScrap,
     THScrapPaint? parentScrapPaint,
     required TH2FileEditController th2FileEditController,
+    MPForeignLinePainting? foreign,
   }) {
-    final TH2File th2File = th2FileEditController.th2File;
+    final TH2File th2File = foreign?.th2File ?? th2FileEditController.th2File;
     final MPVisualController visualController =
         th2FileEditController.visualController;
-    final bool showLinePoints = MPInterfaceStyles.showLinePoints(
-      mpLocator.mpSettingsController.getBoolWithDefault(
-        MPSettingID.TH2Edit_ShowLinePoints,
-      ),
-    );
+    final bool showLinePoints =
+        (foreign == null) &&
+        MPInterfaceStyles.showLinePoints(
+          mpLocator.mpSettingsController.getBoolWithDefault(
+            MPSettingID.TH2Edit_ShowLinePoints,
+          ),
+        );
     final (
       LinkedHashMap<int, THLinePainterLineSegment> segmentsMap,
       _,
@@ -119,18 +124,20 @@ mixin MPLinePaintingMixin {
     final THLinePainterLineInfo lineInfo = THLinePainterLineInfo(
       line: line,
       showLineDirectionTicks: showLineDirectionTicks,
-      showMarksOnLineSegments: true,
+      showMarksOnLineSegments: foreign == null,
       showSizeOrientationOnLineSegments: false,
       th2FileEditController: th2FileEditController,
+      foreign: foreign,
     );
     final THLineType lineType = line.lineType;
-    final bool lineIsTHInvisible = isLineSelected
+    final bool hasNoHighlights = isLineSelected || (foreign != null);
+    final bool lineIsTHInvisible = hasNoHighlights
         ? false
         : !MPCommandOptionAux.isTHVisible(line);
-    final bool lineHasID = isLineSelected
+    final bool lineHasID = hasNoHighlights
         ? false
         : MPCommandOptionAux.hasID(line);
-    final bool lineIsSlopeWithoutLSize = isLineSelected
+    final bool lineIsSlopeWithoutLSize = hasNoHighlights
         ? false
         : line.isSlopeWithoutLSize;
 
@@ -163,7 +170,8 @@ mixin MPLinePaintingMixin {
             : visualController.getUnselectedAreaPaint(
                 areaType: lineArea.areaType,
                 subtype: MPCommandOptionAux.getSubtype(lineArea),
-                areaHasID: MPCommandOptionAux.hasID(lineArea),
+                areaHasID:
+                    !hasNoHighlights && MPCommandOptionAux.hasID(lineArea),
                 areaIsTHInvisible: !MPCommandOptionAux.isTHVisible(lineArea),
                 isFromActiveScrap: isFromActiveScrap,
                 parentScrapPaint: parentScrapPaint,
@@ -241,7 +249,7 @@ mixin MPLinePaintingMixin {
               : visualController.getUnselectedAreaPaint(
                   areaType: area.areaType,
                   subtype: MPCommandOptionAux.getSubtype(area),
-                  areaHasID: MPCommandOptionAux.hasID(area),
+                  areaHasID: !hasNoHighlights && MPCommandOptionAux.hasID(area),
                   areaIsTHInvisible: !MPCommandOptionAux.isTHVisible(area),
                   isFromActiveScrap: isFromActiveScrap,
                   parentScrapPaint: parentScrapPaint,
