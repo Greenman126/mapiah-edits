@@ -8,6 +8,8 @@ import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_overlay_window_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_window_type.dart';
+import 'package:mapiah/src/interface_styles/mp_canvas_gestures.dart';
+import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/widgets/interfaces/mp_actuator_interface.dart';
 
 class MPListenerWidget extends StatefulWidget {
@@ -49,6 +51,19 @@ class MPListenerWidgetState extends State<MPListenerWidget> {
   /// instead of the [Listener].
   bool _isPanZoomFromGlobalRoute = false;
 
+  /// What the pointer does in the styles other than the classic one.
+  late final MPCanvasGestures _gestures = MPCanvasGestures(
+    controller: th2FileEditController,
+    target: MPCanvasPointerTarget(
+      down: _onToolDown,
+      move: _onToolMove,
+      up: _onToolUp,
+      cancel: _onToolCancel,
+    ),
+  );
+
+  bool get _isClassic => MPInterfaceStyles.isClassic;
+
   @override
   void initState() {
     super.initState();
@@ -63,139 +78,22 @@ class MPListenerWidgetState extends State<MPListenerWidget> {
     GestureBinding.instance.pointerRouter.removeGlobalRoute(
       _onGlobalPointerEvent,
     );
+    _gestures.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Listener(
-      onPointerDown: (PointerDownEvent event) {
-        switch (event.buttons) {
-          case kPrimaryButton:
-            currentPressedMouseButton = kPrimaryButton;
-            primaryButtonDragStartScreenCoordinates = event.localPosition;
-            isPrimaryButtonDragging = false;
-            widget.actuator.onPrimaryButtonPointerDown(event);
-          case kSecondaryButton:
-            currentPressedMouseButton = kSecondaryButton;
-            secondaryButtonDragStartScreenCoordinates = event.localPosition;
-            isSecondaryButtonDragging = false;
-            widget.actuator.onSecondaryButtonPointerDown(event);
-          case kTertiaryButton:
-            currentPressedMouseButton = kTertiaryButton;
-            tertiaryButtonDragStartScreenCoordinates = event.localPosition;
-            isTertiaryButtonDragging = false;
-            widget.actuator.onTertiaryButtonPointerDown(event);
-        }
-      },
-      onPointerMove: (PointerMoveEvent event) {
-        th2FileEditController.performSetLoupeFocus(event.localPosition);
-        switch (event.buttons) {
-          case kPrimaryButton:
-            if (isPrimaryButtonDragging) {
-              widget.actuator.onPrimaryButtonDragUpdate(event);
-            } else {
-              final double distanceSquared =
-                  (event.localPosition -
-                          primaryButtonDragStartScreenCoordinates)
-                      .distanceSquared;
-
-              if (distanceSquared > mpClickDragThresholdSquared) {
-                isPrimaryButtonDragging = true;
-                widget.actuator.onPrimaryButtonDragUpdate(event);
-              }
-            }
-          case kSecondaryButton:
-            if (isSecondaryButtonDragging) {
-              widget.actuator.onSecondaryButtonDragUpdate(event);
-            } else {
-              final double distanceSquared =
-                  (event.localPosition -
-                          secondaryButtonDragStartScreenCoordinates)
-                      .distanceSquared;
-
-              if (distanceSquared > mpClickDragThresholdSquared) {
-                isSecondaryButtonDragging = true;
-                widget.actuator.onSecondaryButtonDragUpdate(event);
-              }
-            }
-          case kTertiaryButton:
-            if (isTertiaryButtonDragging) {
-              widget.actuator.onTertiaryButtonDragUpdate(event);
-            } else {
-              final double distanceSquared =
-                  (event.localPosition -
-                          tertiaryButtonDragStartScreenCoordinates)
-                      .distanceSquared;
-
-              if (distanceSquared > mpClickDragThresholdSquared) {
-                isTertiaryButtonDragging = true;
-                widget.actuator.onTertiaryButtonDragUpdate(event);
-              }
-            }
-        }
-      },
-      onPointerUp: (PointerUpEvent event) async {
-        final bool wasDragging =
-            isPrimaryButtonDragging ||
-            isSecondaryButtonDragging ||
-            isTertiaryButtonDragging;
-        final bool shouldKeepOverlayOpen = th2FileEditController
-            .stateController
-            .state
-            .shouldKeepOverlayOpenOnCanvasPointerUp(
-              event,
-              wasDragging: wasDragging,
-            );
-
-        if (overlayWindowController.isAutoDismissWindowOpen &&
-            !shouldKeepOverlayOpen) {
-          if (overlayWindowController.getIsOverlayWindowShown(
-                MPWindowType.changeImage,
-              ) &&
-              th2FileEditController
-                  .stateController
-                  .state
-                  .keepOverlayOpenOnCanvasClick) {
-            th2FileEditController.stateController.clearImageOperationState();
-          }
-
-          overlayWindowController.closeAutoDismissOverlayWindows();
-        }
-
-        switch (currentPressedMouseButton) {
-          case kPrimaryButton:
-            currentPressedMouseButton = 0;
-            if (isPrimaryButtonDragging) {
-              widget.actuator.onPrimaryButtonDragEnd(event);
-              isPrimaryButtonDragging = false;
-            } else {
-              await widget.actuator.onPrimaryButtonClick(event);
-              if (_isPrimaryButtonDoubleClick(event)) {
-                await widget.actuator.onPrimaryButtonDoubleClick(event);
-              }
-              _storePrimaryButtonClick(event);
-            }
-          case kSecondaryButton:
-            currentPressedMouseButton = 0;
-            if (isSecondaryButtonDragging) {
-              widget.actuator.onSecondaryButtonDragEnd(event);
-              isSecondaryButtonDragging = false;
-            } else {
-              widget.actuator.onSecondaryButtonClick(event);
-            }
-          case kTertiaryButton:
-            currentPressedMouseButton = 0;
-            if (isTertiaryButtonDragging) {
-              widget.actuator.onTertiaryButtonDragEnd(event);
-              isTertiaryButtonDragging = false;
-            } else {
-              widget.actuator.onTertiaryButtonClick(event);
-            }
-        }
-      },
+      onPointerDown: (PointerDownEvent event) =>
+          _isClassic ? _onToolDown(event) : _gestures.down(event),
+      onPointerMove: (PointerMoveEvent event) =>
+          _isClassic ? _onToolMove(event) : _gestures.move(event),
+      onPointerUp: (PointerUpEvent event) =>
+          _isClassic ? _onToolUp(event) : _gestures.up(event),
       onPointerSignal: (PointerSignalEvent event) {
-        if (event is PointerScrollEvent) {
+        if ((event is PointerScrollEvent) &&
+            (_isClassic || !_gestures.scroll(event))) {
           widget.actuator.onTertiaryButtonScroll(event);
         }
       },
@@ -221,20 +119,8 @@ class MPListenerWidgetState extends State<MPListenerWidget> {
           widget.actuator.onTrackpadPanZoomEnd(event);
         }
       },
-      onPointerCancel: (PointerCancelEvent event) {
-        switch (currentPressedMouseButton) {
-          case kPrimaryButton:
-            currentPressedMouseButton = 0;
-            isPrimaryButtonDragging = false;
-            widget.actuator.onPrimaryButtonPointerCancel(event);
-          case kSecondaryButton:
-            currentPressedMouseButton = 0;
-            isSecondaryButtonDragging = false;
-          case kTertiaryButton:
-            currentPressedMouseButton = 0;
-            isTertiaryButtonDragging = false;
-        }
-      },
+      onPointerCancel: (PointerCancelEvent event) =>
+          _isClassic ? _onToolCancel(event) : _gestures.cancel(event),
       child: Focus(
         autofocus: true,
         focusNode: _focusNode,
@@ -273,6 +159,146 @@ class MPListenerWidgetState extends State<MPListenerWidget> {
         child: widget.child,
       ),
     );
+  }
+
+  void _onToolDown(PointerDownEvent event) {
+    switch (event.buttons) {
+      case kPrimaryButton:
+        currentPressedMouseButton = kPrimaryButton;
+        primaryButtonDragStartScreenCoordinates = event.localPosition;
+        isPrimaryButtonDragging = false;
+        widget.actuator.onPrimaryButtonPointerDown(event);
+      case kSecondaryButton:
+        currentPressedMouseButton = kSecondaryButton;
+        secondaryButtonDragStartScreenCoordinates = event.localPosition;
+        isSecondaryButtonDragging = false;
+        widget.actuator.onSecondaryButtonPointerDown(event);
+      case kTertiaryButton:
+        currentPressedMouseButton = kTertiaryButton;
+        tertiaryButtonDragStartScreenCoordinates = event.localPosition;
+        isTertiaryButtonDragging = false;
+        widget.actuator.onTertiaryButtonPointerDown(event);
+    }
+  }
+
+  void _onToolMove(PointerMoveEvent event) {
+    th2FileEditController.performSetLoupeFocus(event.localPosition);
+    switch (event.buttons) {
+      case kPrimaryButton:
+        if (isPrimaryButtonDragging) {
+          widget.actuator.onPrimaryButtonDragUpdate(event);
+        } else {
+          final double distanceSquared =
+              (event.localPosition - primaryButtonDragStartScreenCoordinates)
+                  .distanceSquared;
+
+          if (distanceSquared > mpClickDragThresholdSquared) {
+            isPrimaryButtonDragging = true;
+            widget.actuator.onPrimaryButtonDragUpdate(event);
+          }
+        }
+      case kSecondaryButton:
+        if (isSecondaryButtonDragging) {
+          widget.actuator.onSecondaryButtonDragUpdate(event);
+        } else {
+          final double distanceSquared =
+              (event.localPosition - secondaryButtonDragStartScreenCoordinates)
+                  .distanceSquared;
+
+          if (distanceSquared > mpClickDragThresholdSquared) {
+            isSecondaryButtonDragging = true;
+            widget.actuator.onSecondaryButtonDragUpdate(event);
+          }
+        }
+      case kTertiaryButton:
+        if (isTertiaryButtonDragging) {
+          widget.actuator.onTertiaryButtonDragUpdate(event);
+        } else {
+          final double distanceSquared =
+              (event.localPosition - tertiaryButtonDragStartScreenCoordinates)
+                  .distanceSquared;
+
+          if (distanceSquared > mpClickDragThresholdSquared) {
+            isTertiaryButtonDragging = true;
+            widget.actuator.onTertiaryButtonDragUpdate(event);
+          }
+        }
+    }
+  }
+
+  Future<void> _onToolUp(PointerUpEvent event) async {
+    final bool wasDragging =
+        isPrimaryButtonDragging ||
+        isSecondaryButtonDragging ||
+        isTertiaryButtonDragging;
+    final bool shouldKeepOverlayOpen = th2FileEditController
+        .stateController
+        .state
+        .shouldKeepOverlayOpenOnCanvasPointerUp(
+          event,
+          wasDragging: wasDragging,
+        );
+
+    if (overlayWindowController.isAutoDismissWindowOpen &&
+        !shouldKeepOverlayOpen) {
+      if (overlayWindowController.getIsOverlayWindowShown(
+            MPWindowType.changeImage,
+          ) &&
+          th2FileEditController
+              .stateController
+              .state
+              .keepOverlayOpenOnCanvasClick) {
+        th2FileEditController.stateController.clearImageOperationState();
+      }
+
+      overlayWindowController.closeAutoDismissOverlayWindows();
+    }
+
+    switch (currentPressedMouseButton) {
+      case kPrimaryButton:
+        currentPressedMouseButton = 0;
+        if (isPrimaryButtonDragging) {
+          widget.actuator.onPrimaryButtonDragEnd(event);
+          isPrimaryButtonDragging = false;
+        } else {
+          await widget.actuator.onPrimaryButtonClick(event);
+          if (_isPrimaryButtonDoubleClick(event)) {
+            await widget.actuator.onPrimaryButtonDoubleClick(event);
+          }
+          _storePrimaryButtonClick(event);
+        }
+      case kSecondaryButton:
+        currentPressedMouseButton = 0;
+        if (isSecondaryButtonDragging) {
+          widget.actuator.onSecondaryButtonDragEnd(event);
+          isSecondaryButtonDragging = false;
+        } else {
+          widget.actuator.onSecondaryButtonClick(event);
+        }
+      case kTertiaryButton:
+        currentPressedMouseButton = 0;
+        if (isTertiaryButtonDragging) {
+          widget.actuator.onTertiaryButtonDragEnd(event);
+          isTertiaryButtonDragging = false;
+        } else {
+          widget.actuator.onTertiaryButtonClick(event);
+        }
+    }
+  }
+
+  void _onToolCancel(PointerCancelEvent event) {
+    switch (currentPressedMouseButton) {
+      case kPrimaryButton:
+        currentPressedMouseButton = 0;
+        isPrimaryButtonDragging = false;
+        widget.actuator.onPrimaryButtonPointerCancel(event);
+      case kSecondaryButton:
+        currentPressedMouseButton = 0;
+        isSecondaryButtonDragging = false;
+      case kTertiaryButton:
+        currentPressedMouseButton = 0;
+        isTertiaryButtonDragging = false;
+    }
   }
 
   bool _isHandledPanZoom(PointerEvent event, {required bool fromGlobalRoute}) {

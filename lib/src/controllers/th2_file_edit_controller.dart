@@ -73,6 +73,7 @@ import 'package:mapiah/src/elements/xvi/xvi_file.dart';
 import 'package:mapiah/src/elements/types/mp_end_control_point_type.dart';
 import 'package:mapiah/src/exceptions/th2_unsupported_line_ending_exception.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/mp_file_read_write/th2_file_parser.dart';
 import 'package:mapiah/src/mp_file_read_write/th2_file_problem.dart';
 import 'package:mapiah/src/mp_file_read_write/th2_file_writer.dart';
@@ -936,7 +937,11 @@ abstract class TH2FileEditControllerBase
 
     settingsController.getTrigger(MPSettingID.TH2Edit_ShowLoupe);
 
-    return settingsController.showLoupe &&
+    final bool isTurnedOn = MPInterfaceStyles.isClassic
+        ? settingsController.showLoupe
+        : MPInterfaceStyles.isLoupeOn;
+
+    return isTurnedOn &&
         (_editMode == TH2EditMode.canvas) &&
         !_isBroken &&
         MPLoupeAux.isScreenBigEnough(_screenSize);
@@ -944,6 +949,12 @@ abstract class TH2FileEditControllerBase
 
   /// Turns the zoom loupe setting on or off.
   void toggleShowLoupeSetting() {
+    if (!MPInterfaceStyles.isClassic) {
+      MPInterfaceStyles.isLoupeOn = !MPInterfaceStyles.isLoupeOn;
+
+      return;
+    }
+
     final MPSettingsController settingsController =
         mpLocator.mpSettingsController;
 

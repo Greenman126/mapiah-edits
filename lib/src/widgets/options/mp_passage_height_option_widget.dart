@@ -10,6 +10,7 @@ import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart
 import 'package:mapiah/src/controllers/types/mp_window_type.dart';
 import 'package:mapiah/src/elements/command_options/th_command_option.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/interface_styles/mp_styled_option_window.dart';
 import 'package:mapiah/src/widgets/inputs/mp_decimal_separator_formatter.dart';
 import 'package:mapiah/src/widgets/inputs/mp_text_field_input_widget.dart';
 import 'package:mapiah/src/widgets/mp_dialog_buttons_widget.dart';
@@ -211,7 +212,7 @@ class _MPPassageHeightOptionWidgetState
 
     switch (option) {
       case 'height':
-        return Row(
+        return MPOptionFieldsRow(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -233,7 +234,7 @@ class _MPPassageHeightOptionWidgetState
           ],
         );
       case 'depth':
-        return Row(
+        return MPOptionFieldsRow(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -255,7 +256,7 @@ class _MPPassageHeightOptionWidgetState
           ],
         );
       case 'distanceBetweenFloorAndCeiling':
-        return Row(
+        return MPOptionFieldsRow(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -278,7 +279,7 @@ class _MPPassageHeightOptionWidgetState
           ],
         );
       case 'distanceToCeilingAndDistanceToFloor':
-        return Row(
+        return MPOptionFieldsRow(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,

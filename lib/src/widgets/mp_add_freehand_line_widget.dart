@@ -7,6 +7,8 @@ import 'package:mapiah/src/controllers/auxiliary/th_point_paint.dart';
 import 'package:mapiah/src/controllers/mp_visual_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_freehand_line_creation_controller.dart';
+import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
+import 'package:mapiah/src/interface_styles/mp_live_stroke_painter.dart';
 import 'package:mapiah/src/painters/th_elements_painter.dart';
 import 'package:mapiah/src/painters/th_end_point_painter.dart';
 import 'package:material_ui/material_ui.dart';
@@ -56,10 +58,15 @@ class MPAddFreehandLineWidget extends StatelessWidget {
             final THLinePaint linePaint = visualController.getNewLinePaint();
 
             painters.add(
-              _MPFreehandStrokePainter(
-                canvasPoints: sampledCanvasPoints,
-                strokePaint: linePaint.primaryPaint!,
-              ),
+              MPInterfaceStyles.isClassic
+                  ? _MPFreehandStrokePainter(
+                      canvasPoints: sampledCanvasPoints,
+                      strokePaint: linePaint.primaryPaint!,
+                    )
+                  : MPLiveStrokePainter(
+                      canvasPoints: sampledCanvasPoints,
+                      th2FileEditController: th2FileEditController,
+                    ),
             );
           }
         }

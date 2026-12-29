@@ -8,6 +8,7 @@ import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart';
 import 'package:mapiah/src/elements/th_element.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/widgets/mixins/mp_options_list_builder_mixin.dart';
 import 'package:mapiah/src/widgets/mp_overlay_window_block_widget.dart';
 import 'package:mapiah/src/widgets/mp_overlay_window_widget.dart';
@@ -62,7 +63,12 @@ class _MPDefaultOptionsOverlayWindowWidgetState
           MPOverlayWindowBlockWidget(
             overlayWindowBlockType: MPOverlayWindowBlockType.main,
             children: [
-              Row(
+              Flex(
+                /// A window that is as wide as a phone has no room for both
+                /// beside each other.
+                direction: MPInterfaceStyles.isClassic
+                    ? Axis.horizontal
+                    : Axis.vertical,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   TextButton(
