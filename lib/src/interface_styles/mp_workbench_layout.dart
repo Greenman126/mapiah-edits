@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
@@ -63,7 +64,11 @@ class MPWorkbenchLayout extends StatelessWidget {
                   for (final MPStyleCommand tool in MPStyleCommands(
                     controller,
                   ).tools)
-                    MPStyleButton(tool, shape: MPStyleButtonShape.tool),
+                    MPStyleButton(
+                      tool,
+                      shape: MPStyleButtonShape.tool,
+                      width: mpStylePhoneToolWidth * scope.metrics.scale,
+                    ),
                 ],
               ),
             ),

@@ -7,6 +7,7 @@ import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/controllers/types/mp_zoom_to_fit_type.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/neighboring_scraps/mp_neighboring_scraps_controller.dart';
+import 'package:mapiah/src/scrap_totals/mp_scrap_totals_controller.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobx/mobx.dart';
@@ -120,7 +121,17 @@ class MPStyleCommands {
     point,
     area,
     editPoints,
+    measure,
   ];
+
+  MPStyleCommand get measure => MPStyleCommand(
+    id: 'measure',
+    label: mpLocator.appLocalizations.mpMeasureTool,
+    icon: Icons.straighten,
+    shortcut: MPShortcut.measure,
+    isOn: controller.isMeasuring,
+    onTap: controller.toggleMeasuring,
+  );
 
   MPStyleCommand get undo => MPStyleCommand(
     id: 'undo',
@@ -261,6 +272,16 @@ class MPStyleCommands {
     shortcut: MPShortcut.toggleNeighboringScraps,
     isOn: MPNeighboringScrapsController.isEnabled,
     onTap: MPNeighboringScrapsController.toggleSetting,
+  );
+
+  /// Whether the area, the wall length and so on of the active scrap show.
+  MPStyleCommand get scrapTotals => MPStyleCommand(
+    id: 'scrapTotals',
+    label: mpLocator.appLocalizations.mpSettingsSettingTH2EditShowScrapTotals,
+    icon: Icons.functions,
+    shortcut: MPShortcut.toggleScrapTotals,
+    isOn: MPScrapTotalsController.isEnabled,
+    onTap: MPScrapTotalsController.toggleSetting,
   );
 
   MPStyleCommand get loupe => MPStyleCommand(
@@ -448,6 +469,7 @@ class MPStyleCommands {
     clip,
     wallWarnings,
     neighboringScraps,
+    scrapTotals,
     loupe,
     _command(
       id: 'selectAll',

@@ -1984,3 +1984,6 @@ const double mpScrapTotalsDecimalsBelow = 100;
 
 /// In how many straight parts each curve of a wall is measured.
 const int mpScrapTotalsCurveSteps = 32;
+
+/// All the tools of the styles fit side by side on an upright phone.
+const double mpStylePhoneToolWidth = 54;

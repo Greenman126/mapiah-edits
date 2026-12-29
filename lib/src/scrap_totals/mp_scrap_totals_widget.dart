@@ -19,9 +19,13 @@ class MPScrapTotalsWidget extends StatelessWidget {
   /// Where the card goes over the drawing.
   final Alignment alignment;
 
+  /// Between the card and the bottom of the drawing.
+  final double bottom;
+
   const MPScrapTotalsWidget({
     required this.th2FileEditController,
     this.alignment = Alignment.bottomCenter,
+    this.bottom = mpScrapTotalsBottomMargin,
     super.key,
   });
 
@@ -37,11 +41,11 @@ class MPScrapTotalsWidget extends StatelessWidget {
             : Align(
                 alignment: alignment,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
+                  padding: EdgeInsets.fromLTRB(
                     mpScrapTotalsMargin,
                     mpScrapTotalsMargin,
                     mpScrapTotalsMargin,
-                    mpScrapTotalsBottomMargin,
+                    bottom,
                   ),
                   child: _card(context, totals),
                 ),

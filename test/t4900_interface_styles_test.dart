@@ -679,9 +679,51 @@ void main() {
     }
   }
 
+  for (final MPInterfaceStyle style in <MPInterfaceStyle>[
+    MPInterfaceStyle.sketchbook,
+    MPInterfaceStyle.workbench,
+  ]) {
+    testWidgets('${style.name}: a finger measures on a phone', (
+      WidgetTester tester,
+    ) async {
+      final TH2FileEditController controller = await open(
+        tester,
+        style: style,
+        size: const Size(390, 844),
+        isTouch: true,
+      );
+      final Finder button = find.text('Measure');
+
+      /// On the screen without scrolling the tools.
+      expect(tester.getRect(button).right, lessThan(390));
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(controller.isMeasuring, isTrue);
+
+      final TestGesture finger = await tester.startGesture(
+        const Offset(120, 380),
+      );
+
+      await finger.moveTo(const Offset(180, 380));
+      await finger.moveTo(const Offset(260, 380));
+      await finger.up();
+      await tester.pumpAndSettle();
+      expect(controller.measureController.measurements, hasLength(1));
+      expect(
+        find.byKey(const ValueKey<String>('MPMeasureClear')).hitTestable(),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Select'));
+      await tester.pumpAndSettle();
+      expect(controller.isMeasuring, isFalse);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final (MPSettingID setting, String id) in <(MPSettingID, String)>[
     (MPSettingID.TH2Edit_ShowWallWarnings, 'wallWarnings'),
     (MPSettingID.TH2Edit_ShowNeighboringScraps, 'neighboringScraps'),
+    (MPSettingID.TH2Edit_ShowScrapTotals, 'scrapTotals'),
   ]) {
     testWidgets('$id has a switch in the options', (WidgetTester tester) async {
       bool isOn() => locator.mpSettingsController.getBoolWithDefault(setting);
