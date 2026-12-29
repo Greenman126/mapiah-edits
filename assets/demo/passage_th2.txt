@@ -1,0 +1,11 @@
+encoding utf-8
+scrap passage1 -projection plan -scale [20 1 m]
+  point 0.0 0.0 station -name 1
+  point 180.0 100.0 station -name 2
+  point 380.0 80.0 station -name 3
+  point 520.0 240.0 station -name 4
+  point 360.0 380.0 station -name 5
+  point 160.0 280.0 station -name 6
+  point 720.0 280.0 station -name 7
+  point 880.0 160.0 station -name 8
+endscrap

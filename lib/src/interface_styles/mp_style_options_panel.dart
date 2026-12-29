@@ -112,6 +112,25 @@ class MPStyleOptionsPanel extends StatelessWidget {
                   ),
                 ),
               Divider(color: scope.theme.line),
+              if (controller != null)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: metrics.gap),
+                    child: MPStyleButton(
+                      MPStyleCommand(
+                        id: 'suggestWalls',
+                        label: MPStyleCommands(controller).suggestWalls.label,
+                        icon: MPStyleCommands(controller).suggestWalls.icon,
+                        onTap: () {
+                          Navigator.of(context).pop();
+                          controller.suggestedWallsController.toggle();
+                        },
+                      ),
+                      shape: MPStyleButtonShape.chip,
+                    ),
+                  ),
+                ),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: metrics.gap * 2),
                 child: Text(

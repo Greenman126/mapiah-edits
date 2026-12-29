@@ -284,6 +284,16 @@ class MPStyleCommands {
     onTap: MPScrapTotalsController.toggleSetting,
   );
 
+  /// Walls drawn from what the survey measured, to add or not.
+  MPStyleCommand get suggestWalls => MPStyleCommand(
+    id: 'suggestWalls',
+    label: mpLocator.appLocalizations.mpSuggestWalls,
+    icon: Icons.auto_fix_high,
+    shortcut: MPShortcut.suggestWalls,
+    isOn: controller.suggestedWallsController.isShowing,
+    onTap: controller.suggestedWallsController.toggle,
+  );
+
   MPStyleCommand get loupe => MPStyleCommand(
     id: 'loupe',
     label: mpLocator.appLocalizations.interfaceStyleActionMagnifier,
@@ -470,6 +480,7 @@ class MPStyleCommands {
     wallWarnings,
     neighboringScraps,
     scrapTotals,
+    suggestWalls,
     loupe,
     _command(
       id: 'selectAll',
