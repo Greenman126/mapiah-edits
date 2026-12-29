@@ -60,7 +60,7 @@ flutter:
   uses-material-design: true
   generate: true
   assets:
-    - assets/demo/demo.th2
+    - assets/demo/demo_th2.txt
     - assets/help/en/keyboard_shortcuts_edit.md
     - assets/help/en/keyboard_shortcuts_main.md
     - assets/help/en/mapiah_home_help.md

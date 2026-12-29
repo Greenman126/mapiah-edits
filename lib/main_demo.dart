@@ -79,7 +79,7 @@ Future<void> main() async {
     (MPInterfaceStyle style) => style.name == styleName,
     orElse: () => MPInterfaceStyle.workbench,
   );
-  final String demo = await rootBundle.loadString('assets/demo/demo.th2');
+  final String demo = await rootBundle.loadString('assets/demo/demo_th2.txt');
 
   overrides.fs.directory(p.dirname(_demoPath)).createSync(recursive: true);
   overrides.fs.file(_demoPath).writeAsStringSync(demo);
