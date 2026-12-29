@@ -24,6 +24,9 @@ Files stay normal Therion files. A user who changes no setting still gets the or
 | [Workbench and Sketchbook](#workbench-and-sketchbook) | Two new interfaces, for computers and for tablets and phones | No: chosen in the top bar | Yes, as a block |
 | [Symbols while drawing](#symbols-while-drawing) | A line shows its real symbol while it is being drawn | Only in the new interfaces | Yes: a patch of 3 files |
 | [First-run tutorial](#first-run-tutorial) | Six short steps, done on the real drawing, teach the new interfaces | Yes, once, in the new interfaces | No: it needs the new interfaces |
+| [Tidy freehand lines](#tidy-freehand-lines) | A shaky line becomes a smooth curve or straight pieces when it is finished | No: chosen in a bar over the drawing | Yes |
+| [Saved symbols](#saved-symbols) | A symbol is saved with its options, to draw more like it | Yes, as new buttons | Yes: a patch |
+| [Scatter brush](#scatter-brush) | One stroke draws many blocks or pebbles | No: a button of the point tool | Yes: a patch |
 | [Browser demo](#browser-demo) | Mapiah can be tried in a web page | Not part of the app | Goes with the new interfaces |
 
 Ten more features are being built, and each gets its row and section when it is added.
@@ -160,6 +163,36 @@ These pieces of it can be taken with little else:
 - **Tests:** `t4902`.
 - **Risk:** low. It interrupts nobody in the original window.
 
+### Tidy freehand lines
+
+- **What:** while the freehand tool is in use, a bar at the bottom of the drawing offers _As drawn_, _Smooth_ and _Straight_. _Smooth_ takes the tremor out and keeps the corners. _Straight_ leaves only straight pieces. The ends of the line stay where they were drawn.
+- **Where:** branch `claude/project-thread-zri7hw`, commits `daef2b0` (the bar) and `983e981`. The code is in `lib/src/quick_drawing/`.
+- **Needs:** nothing else.
+- **Take it alone:** `git cherry-pick daef2b0 983e981`.
+- **With the new interfaces:** also take the parts of `dca4319` named `lineFinish` or `MPLineFinishBar`.
+- **Tests:** `t4960`.
+- **Risk:** low. _As drawn_, the way Mapiah worked, is what users get until they choose another. How much it smooths depends on the zoom, not on the scale of the scrap.
+
+### Saved symbols
+
+- **What:** _Save symbol_ keeps the type and the options of the selected point, line or area. _Saved symbols_ lists them, up to 24, and draws more like them. In the new interfaces they are also in the strip of favorites and in the symbol browser.
+- **Where:** branch `claude/project-thread-zri7hw`, commits `02a085e` and `8ceaa22`.
+- **Needs:** nothing else.
+- **Take it alone:** `git apply` the patch [saved-symbols-only.patch](parts/saved-symbols-only.patch). If the tidy lines were taken first, `git cherry-pick 02a085e 8ceaa22` does it.
+- **With the new interfaces:** also take the parts of `dca4319` named `saved`.
+- **Tests:** `t4961`.
+- **Risk:** low. What belongs to one element, such as its ID, its scrap or the name of a station, isn't saved, and neither are the free `-attr` options.
+
+### Scatter brush
+
+- **What:** _Brush_, in the bar of the point tool, scatters the symbol along a stroke. The bar sets the width, how close the symbols are, and whether their sizes and directions vary. A stroke is one undo step.
+- **Where:** branch `claude/project-thread-zri7hw`, commits `daef2b0` (the bar), `99d2e53`, `f311831` and `c243a1e`.
+- **Needs:** nothing else.
+- **Take it alone:** `git apply` the patch [scatter-brush-only.patch](parts/scatter-brush-only.patch). It leaves out the one test that uses saved symbols. If the other two were taken first, `git cherry-pick 99d2e53 f311831 c243a1e` does it.
+- **With the new interfaces:** also take the parts of `dca4319` named `brush`. In `mp_canvas_gestures.dart`, they let a second finger zoom instead of scattering.
+- **Tests:** `t4962`.
+- **Risk:** each block is a point of its own in the file, so a big stroke makes the file longer (at most 600 per stroke). Symbols keep their size on the screen, so the same stroke puts more of them in a place when zoomed in.
+
 ### Browser demo
 
 - **What:** a web page that opens Mapiah with a sample drawing. Changes are lost when it closes.
@@ -180,6 +213,7 @@ These pieces of it can be taken with little else:
 - The wall warnings and the repeated IDs were merged after that, with the conflicts described in their sections.
 - Clipping (W) and the wall warnings (Shift+W) work at the same time and share one outline.
 - The new interfaces got a button for the wall warnings, in `09e0b7a`. The banner about repeated IDs needed no change in them.
+- Tidy lines, saved symbols and the brush were added to the new interfaces in `dca4319`, with `t4963`. Taken one after the other, in the order of their sections, they don't conflict.
 - In Radial, which is not offered, the top bar can cover the banner about repeated IDs.
 - The original branches stay as they are, so each part can still be taken from them.
 

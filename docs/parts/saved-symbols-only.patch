@@ -1,0 +1,1157 @@
+diff --git a/assets/help/en/th2_file_edit_page_help.md b/assets/help/en/th2_file_edit_page_help.md
+index 8521911..ba5b718 100644
+--- a/assets/help/en/th2_file_edit_page_help.md
++++ b/assets/help/en/th2_file_edit_page_help.md
+@@ -62,6 +62,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
+   - [Sketches of a scrap](#sketches-of-a-scrap)
+   - [Options in a window of their own](#options-in-a-window-of-their-own)
+ - [Default options](#default-options)
++- [Saved symbols](#saved-symbols)
+ - [Save](#save)
+   - [Original file format](#original-file-format)
+ - [Images](#images)
+@@ -840,6 +841,24 @@ They are used until you change them. To remove one, unset it. To remove all thos
+ 
+ A new element only gets the options that its type accepts. For example, a default `clip` for lines is only used for the types of line that have this option.
+ 
++## Saved symbols
++
++A saved symbol keeps the type of a point, line or area together with its options, such as its size, so you can draw more like it.
++
++To save one:
++
++1. Select the element.
++2. Click _Save symbol_ in the top left corner.
++
++To draw with one:
++
++1. Click _Saved symbols_ in the top left corner, with nothing selected.
++2. Click the symbol.
++
++New elements get its options until you choose another symbol or another tool. The options that belong to one element, such as its ID, the name of a station or the scrap of a cross-section, are not saved. Nor are the ones of the `-attr` type.
++
++Mapiah remembers the last 24. To remove one, click the bin beside it.
++
+ ## Save
+ 
+ Press Ctrl+S to save the file, or Shift+Ctrl+S to save it under another name.
+diff --git a/assets/help/pt/th2_file_edit_page_help.md b/assets/help/pt/th2_file_edit_page_help.md
+index a165af9..767d3ea 100644
+--- a/assets/help/pt/th2_file_edit_page_help.md
++++ b/assets/help/pt/th2_file_edit_page_help.md
+@@ -62,6 +62,7 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
+   - [Esboços de um croqui](#esboços-de-um-croqui)
+   - [Opções em uma janela própria](#opções-em-uma-janela-própria)
+ - [Opções padrão](#opções-padrão)
++- [Símbolos salvos](#símbolos-salvos)
+ - [Salvar](#salvar)
+   - [Formato original do arquivo](#formato-original-do-arquivo)
+ - [Imagens](#imagens)
+@@ -840,6 +841,24 @@ Elas são usadas até que você as altere. Para remover uma, deixe-a como não d
+ 
+ Um novo elemento só recebe as opções que o tipo dele aceita. Por exemplo, um `clip` padrão para linhas só é usado nos tipos de linha que têm essa opção.
+ 
++## Símbolos salvos
++
++Um símbolo salvo guarda o tipo de um ponto, linha ou área junto com as opções dele, como o tamanho, para você desenhar outros iguais.
++
++Para salvar um:
++
++1. Selecione o elemento.
++2. Clique em _Salvar símbolo_ no canto superior esquerdo.
++
++Para desenhar com um:
++
++1. Clique em _Símbolos salvos_ no canto superior esquerdo, sem nada selecionado.
++2. Clique no símbolo.
++
++Os novos elementos recebem as opções dele até você escolher outro símbolo ou outra ferramenta. As opções que são de um só elemento, como o ID, o nome de uma base ou o croqui de um corte, não são salvas. As do tipo `-attr` também não.
++
++O Mapiah lembra os últimos 24. Para remover um, clique na lixeira ao lado dele.
++
+ ## Salvar
+ 
+ Pressione Ctrl+S para salvar o arquivo, ou Shift+Ctrl+S para salvá-lo com outro nome.
+diff --git a/changelog/CHANGELOG-2.0.0.md b/changelog/CHANGELOG-2.0.0.md
+index e312d9f..d850b02 100644
+--- a/changelog/CHANGELOG-2.0.0.md
++++ b/changelog/CHANGELOG-2.0.0.md
+@@ -74,6 +74,7 @@
+   * The special borders have new colors, which stand out both from the black of Therion's symbols and from the colors of Mapiah's placeholders: pink for `visibility off`, blue for an ID and amber for a slope line without `l-size`.
+   * The zoom tool of the key 5 is now called _Draw zoom rectangle_, instead of _Zoom selection window_, so it is no longer taken for _Zoom to selection_ (2). Its status bar message now says to drag. In English and Portuguese.
+   * Entering the text mode of a drawing now also shows the 5 lines before and after the selected element, which was at the top edge of the text. Added `t4257`.
++  * Symbols can be saved with their options, to draw more like them. Select a point, a line or an area and click _Save symbol_. _Saved symbols_ then lists it, and a click there gets the tool that draws it with the same options. Added `t4961`.
+ * Fixes:
+   * Moving the mouse over a drawing no longer keeps a processor core at 100%. In a drawing of about 2,000 lines of text, it takes about 20% of a core with the loupe, and 4% without it, and the loupe follows the mouse three times as smoothly. Mapiah now keeps the drawing, and what the loupe shows, as images once the drawing stays the same for a moment, in files of nearly any size, and moves of the mouse that change nothing visible draw nothing. The files in tabs that aren't active release their images. Changing the mouse pointer, such as from the arrow to the hand over an element, draws nothing either. Added `t4255`, `t4256` and a benchmark.
+   * The handles that scale and rotate the selected elements follow the drawing in a pan or a zoom made with the mouse still. Added a test to `t4255`.
+diff --git a/lib/l10n/intl_en.arb b/lib/l10n/intl_en.arb
+index 60dac56..693c150 100644
+--- a/lib/l10n/intl_en.arb
++++ b/lib/l10n/intl_en.arb
+@@ -4469,6 +4469,37 @@
+       }
+     }
+   },
++  "quickDrawingSavedSymbolDone": "Symbol saved: {symbol}",
++  "@quickDrawingSavedSymbolDone": {
++    "description": "Shown for a moment after a symbol was saved. Used on: saveSelectedMPSymbol",
++    "type": "text",
++    "placeholders": {
++      "symbol": {
++        "type": "String",
++        "example": "Blocks"
++      }
++    }
++  },
++  "quickDrawingSavedSymbolRemove": "Remove from saved symbols",
++  "@quickDrawingSavedSymbolRemove": {
++    "description": "The tooltip of the button that forgets a saved symbol. Used on: MPSavedSymbolsDialog",
++    "type": "text"
++  },
++  "quickDrawingSavedSymbolSave": "Save symbol",
++  "@quickDrawingSavedSymbolSave": {
++    "description": "The button that saves the symbol of the selected element with its options, to draw more like it. Used on: MPSavedSymbolsDialog",
++    "type": "text"
++  },
++  "quickDrawingSavedSymbols": "Saved symbols",
++  "@quickDrawingSavedSymbols": {
++    "description": "The title of the list of symbols saved with their options set, and the tooltip of the button that opens it. Used on: MPSavedSymbolsDialog",
++    "type": "text"
++  },
++  "quickDrawingSavedSymbolsEmpty": "Draw a symbol, set its options, select it and choose Save symbol. Then you can draw more like it from here.",
++  "@quickDrawingSavedSymbolsEmpty": {
++    "description": "Shown while there are no saved symbols. Used on: MPSavedSymbolsDialog",
++    "type": "text"
++  },
+   "renameFileBusy": "The file wasn't renamed, because Therion is running or a file is being read or saved. Try again afterwards.",
+   "@renameFileBusy": {
+     "description": "Error of the rename file dialog. Used on: MPRenameFileDialogWidget",
+diff --git a/lib/l10n/intl_fr.arb b/lib/l10n/intl_fr.arb
+index f3e76ab..9a6395b 100644
+--- a/lib/l10n/intl_fr.arb
++++ b/lib/l10n/intl_fr.arb
+@@ -740,6 +740,11 @@
+   "projectTreeUnincludedRefresh": "Actualiser",
+   "projectTreeUnincludedTooltip": "Non inclus dans le projet : Therion ne lit pas ce fichier.",
+   "projectTreeUnincludedTruncated": "Certains dossiers n'ont pas été parcourus",
++  "quickDrawingSavedSymbolDone": "Symbole enregistré : {symbol}",
++  "quickDrawingSavedSymbolRemove": "Retirer des symboles enregistrés",
++  "quickDrawingSavedSymbolSave": "Enregistrer le symbole",
++  "quickDrawingSavedSymbols": "Symboles enregistrés",
++  "quickDrawingSavedSymbolsEmpty": "Dessinez un symbole, réglez ses options, sélectionnez-le et choisissez Enregistrer le symbole. Vous pourrez ensuite en dessiner d'autres d'ici.",
+   "renameScrapDialogTitle": "Renommer un scrap",
+   "renameScrapEndscrapWarning": "Therion n'accepte pas cet ID sur la ligne endscrap : il en sera retiré. Rien d'autre n'en dépend.",
+   "renameScrapFailed": "Le scrap n'a pas pu être renommé.",
+diff --git a/lib/l10n/intl_pt.arb b/lib/l10n/intl_pt.arb
+index 866a651..941a367 100644
+--- a/lib/l10n/intl_pt.arb
++++ b/lib/l10n/intl_pt.arb
+@@ -866,6 +866,37 @@
+   "projectUndoNotNowMessage": "Nenhum arquivo foi alterado, porque um arquivo estava ocupado. Tente de novo.",
+   "projectUndoOnlyHereMessage": "\"{command}\" foi desfeito só neste arquivo. Estes arquivos mudaram depois ou perderam o histórico de desfazer: {files}.",
+   "projectUndoRenameFileDialogTitle": "Desfazer \"{command}\"?",
++  "quickDrawingSavedSymbolDone": "Símbolo salvo: {symbol}",
++  "@quickDrawingSavedSymbolDone": {
++    "description": "Shown for a moment after a symbol was saved. Used on: saveSelectedMPSymbol",
++    "type": "text",
++    "placeholders": {
++      "symbol": {
++        "type": "String",
++        "example": "Blocks"
++      }
++    }
++  },
++  "quickDrawingSavedSymbolRemove": "Remover dos símbolos salvos",
++  "@quickDrawingSavedSymbolRemove": {
++    "description": "The tooltip of the button that forgets a saved symbol. Used on: MPSavedSymbolsDialog",
++    "type": "text"
++  },
++  "quickDrawingSavedSymbolSave": "Salvar símbolo",
++  "@quickDrawingSavedSymbolSave": {
++    "description": "The button that saves the symbol of the selected element with its options, to draw more like it. Used on: MPSavedSymbolsDialog",
++    "type": "text"
++  },
++  "quickDrawingSavedSymbols": "Símbolos salvos",
++  "@quickDrawingSavedSymbols": {
++    "description": "The title of the list of symbols saved with their options set, and the tooltip of the button that opens it. Used on: MPSavedSymbolsDialog",
++    "type": "text"
++  },
++  "quickDrawingSavedSymbolsEmpty": "Desenhe um símbolo, defina as opções dele, selecione-o e escolha Salvar símbolo. Depois você pode desenhar outros iguais daqui.",
++  "@quickDrawingSavedSymbolsEmpty": {
++    "description": "Shown while there are no saved symbols. Used on: MPSavedSymbolsDialog",
++    "type": "text"
++  },
+   "renameFileBusy": "O arquivo não foi renomeado, porque o Therion está em execução ou um arquivo está sendo lido ou salvo. Tente novamente depois.",
+   "renameFileDialogTitle": "Renomear {fileName}",
+   "renameFileEmptyName": "Digite um nome.",
+diff --git a/lib/src/auxiliary/mp_linux_settings_store.dart b/lib/src/auxiliary/mp_linux_settings_store.dart
+index 5e31721..485706c 100644
+--- a/lib/src/auxiliary/mp_linux_settings_store.dart
++++ b/lib/src/auxiliary/mp_linux_settings_store.dart
+@@ -118,6 +118,7 @@ final class MPLinuxSettingsStore extends SharedPreferencesAsyncPlatform {
+     MPSettingID.Internal_DefaultAreaOptions.name,
+     MPSettingID.Internal_DefaultLineOptions.name,
+     MPSettingID.Internal_DefaultPointOptions.name,
++    MPSettingID.Internal_SavedSymbols.name,
+   };
+ 
+   final MPLinuxSettingsFile settings;
+diff --git a/lib/src/controllers/mp_default_options_controller.dart b/lib/src/controllers/mp_default_options_controller.dart
+index 948a17b..c38ca0a 100644
+--- a/lib/src/controllers/mp_default_options_controller.dart
++++ b/lib/src/controllers/mp_default_options_controller.dart
+@@ -11,6 +11,7 @@ import 'package:mapiah/src/elements/th_element.dart';
+ import 'package:mapiah/src/elements/types/th_area_type.dart';
+ import 'package:mapiah/src/elements/types/th_line_type.dart';
+ import 'package:mapiah/src/elements/types/th_point_type.dart';
++import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
+ import 'package:mobx/mobx.dart';
+ 
+ part 'mp_default_options_controller.g.dart';
+@@ -30,6 +31,16 @@ abstract class MPDefaultOptionsControllerBase with Store {
+   @observable
+   int _defaultOptionsVersion = 0;
+ 
++  final Observable<MPSavedSymbol?> _savedSymbolInUse =
++      Observable<MPSavedSymbol?>(null);
++
++  /// The saved symbol being drawn, if any: its options go to the new elements
++  /// of its type, instead of the default ones.
++  MPSavedSymbol? get savedSymbolInUse => _savedSymbolInUse.value;
++
++  set savedSymbolInUse(MPSavedSymbol? saved) =>
++      runInAction(() => _savedSymbolInUse.value = saved);
++
+   @computed
+   bool get hasAnyDefaults {
+     // ignore: unnecessary_statements — read to register MobX dependency
+@@ -118,8 +129,15 @@ abstract class MPDefaultOptionsControllerBase with Store {
+     required THElementType elementType,
+     required String typeString,
+   }) {
++    final MPSavedSymbol? saved = savedSymbolInUse;
+     final Map<THCommandOptionType, THCommandOption> stored =
+-        _defaultOptionsMap[elementType]!;
++        <THCommandOptionType, THCommandOption>{
++          ..._defaultOptionsMap[elementType]!,
++          if ((saved != null) &&
++              (saved.elementType == elementType) &&
++              (saved.symbol.type == typeString))
++            ...saved.options,
++        };
+ 
+     if (stored.isEmpty) {
+       return const [];
+diff --git a/lib/src/controllers/th2_file_edit_element_edit_controller.dart b/lib/src/controllers/th2_file_edit_element_edit_controller.dart
+index 783d58d..9362a82 100644
+--- a/lib/src/controllers/th2_file_edit_element_edit_controller.dart
++++ b/lib/src/controllers/th2_file_edit_element_edit_controller.dart
+@@ -339,6 +339,9 @@ abstract class TH2FileEditElementEditControllerBase with Store {
+   }
+ 
+   void setPLATypeSubtypeForNewElement(MPPLATypeSubtype? plaTypeSubtype) {
++    if (plaTypeSubtype != null) {
++      _th2FileEditController.defaultOptionsController.savedSymbolInUse = null;
++    }
+     _plaTypeSubtypeForNewElement = plaTypeSubtype;
+   }
+ 
+diff --git a/lib/src/controllers/th2_file_edit_state_controller.dart b/lib/src/controllers/th2_file_edit_state_controller.dart
+index ca61964..36ae53f 100644
+--- a/lib/src/controllers/th2_file_edit_state_controller.dart
++++ b/lib/src/controllers/th2_file_edit_state_controller.dart
+@@ -97,6 +97,10 @@ abstract class TH2FileEditStateControllerBase
+       }
+     }
+ 
++    if (!MPTH2FileEditState.isAddElementType(type)) {
++      _th2FileEditController.defaultOptionsController.savedSymbolInUse = null;
++    }
++
+     final MPTH2FileEditState previousState = _state;
+ 
+     _imageOperationImageMPID = isImageOperationType ? imageMPID : null;
+diff --git a/lib/src/controllers/types/mp_setting_type.dart b/lib/src/controllers/types/mp_setting_type.dart
+index eb68d38..ab22ef8 100644
+--- a/lib/src/controllers/types/mp_setting_type.dart
++++ b/lib/src/controllers/types/mp_setting_type.dart
+@@ -19,6 +19,7 @@ enum MPSettingID {
+   Internal_LastUpdateCheckFailureReportMS,
+   Internal_LoupePosition,
+   Internal_RecentProjects,
++  Internal_SavedSymbols,
+   Internal_TelemetryCurrentDate,
+   Internal_TelemetryCurrentDayTH2Files,
+   Internal_TelemetryCurrentDayTH2OpenCount,
+@@ -77,6 +78,7 @@ enum MPSettingID {
+     MPSettingID.Internal_LastUpdateCheckFailureReportMS: MPSettingType.int,
+     MPSettingID.Internal_LoupePosition: MPSettingType.string,
+     MPSettingID.Internal_RecentProjects: MPSettingType.stringList,
++    MPSettingID.Internal_SavedSymbols: MPSettingType.stringList,
+     MPSettingID.Internal_TelemetryCurrentDate: MPSettingType.string,
+     MPSettingID.Internal_TelemetryCurrentDayTH2Files: MPSettingType.stringList,
+     MPSettingID.Internal_TelemetryCurrentDayTH2OpenCount: MPSettingType.int,
+diff --git a/lib/src/generated/i18n/app_localizations.dart b/lib/src/generated/i18n/app_localizations.dart
+index c197131..cf4762b 100644
+--- a/lib/src/generated/i18n/app_localizations.dart
++++ b/lib/src/generated/i18n/app_localizations.dart
+@@ -4967,6 +4967,36 @@ abstract class AppLocalizations {
+   /// **'Undo \"{command}\"?'**
+   String projectUndoRenameFileDialogTitle(String command);
+ 
++  /// Shown for a moment after a symbol was saved. Used on: saveSelectedMPSymbol
++  ///
++  /// In en, this message translates to:
++  /// **'Symbol saved: {symbol}'**
++  String quickDrawingSavedSymbolDone(String symbol);
++
++  /// The tooltip of the button that forgets a saved symbol. Used on: MPSavedSymbolsDialog
++  ///
++  /// In en, this message translates to:
++  /// **'Remove from saved symbols'**
++  String get quickDrawingSavedSymbolRemove;
++
++  /// The button that saves the symbol of the selected element with its options, to draw more like it. Used on: MPSavedSymbolsDialog
++  ///
++  /// In en, this message translates to:
++  /// **'Save symbol'**
++  String get quickDrawingSavedSymbolSave;
++
++  /// The title of the list of symbols saved with their options set, and the tooltip of the button that opens it. Used on: MPSavedSymbolsDialog
++  ///
++  /// In en, this message translates to:
++  /// **'Saved symbols'**
++  String get quickDrawingSavedSymbols;
++
++  /// Shown while there are no saved symbols. Used on: MPSavedSymbolsDialog
++  ///
++  /// In en, this message translates to:
++  /// **'Draw a symbol, set its options, select it and choose Save symbol. Then you can draw more like it from here.'**
++  String get quickDrawingSavedSymbolsEmpty;
++
+   /// Error of the rename file dialog. Used on: MPRenameFileDialogWidget
+   ///
+   /// In en, this message translates to:
+diff --git a/lib/src/generated/i18n/app_localizations_en.dart b/lib/src/generated/i18n/app_localizations_en.dart
+index 9fbd10e..ffd3915 100644
+--- a/lib/src/generated/i18n/app_localizations_en.dart
++++ b/lib/src/generated/i18n/app_localizations_en.dart
+@@ -2977,6 +2977,24 @@ class AppLocalizationsEn extends AppLocalizations {
+     return 'Undo \"$command\"?';
+   }
+ 
++  @override
++  String quickDrawingSavedSymbolDone(String symbol) {
++    return 'Symbol saved: $symbol';
++  }
++
++  @override
++  String get quickDrawingSavedSymbolRemove => 'Remove from saved symbols';
++
++  @override
++  String get quickDrawingSavedSymbolSave => 'Save symbol';
++
++  @override
++  String get quickDrawingSavedSymbols => 'Saved symbols';
++
++  @override
++  String get quickDrawingSavedSymbolsEmpty =>
++      'Draw a symbol, set its options, select it and choose Save symbol. Then you can draw more like it from here.';
++
+   @override
+   String get renameFileBusy =>
+       'The file wasn\'t renamed, because Therion is running or a file is being read or saved. Try again afterwards.';
+diff --git a/lib/src/generated/i18n/app_localizations_fr.dart b/lib/src/generated/i18n/app_localizations_fr.dart
+index 7620a49..3cb859b 100644
+--- a/lib/src/generated/i18n/app_localizations_fr.dart
++++ b/lib/src/generated/i18n/app_localizations_fr.dart
+@@ -3038,6 +3038,25 @@ class AppLocalizationsFr extends AppLocalizations {
+     return 'Undo \"$command\"?';
+   }
+ 
++  @override
++  String quickDrawingSavedSymbolDone(String symbol) {
++    return 'Symbole enregistré : $symbol';
++  }
++
++  @override
++  String get quickDrawingSavedSymbolRemove =>
++      'Retirer des symboles enregistrés';
++
++  @override
++  String get quickDrawingSavedSymbolSave => 'Enregistrer le symbole';
++
++  @override
++  String get quickDrawingSavedSymbols => 'Symboles enregistrés';
++
++  @override
++  String get quickDrawingSavedSymbolsEmpty =>
++      'Dessinez un symbole, réglez ses options, sélectionnez-le et choisissez Enregistrer le symbole. Vous pourrez ensuite en dessiner d\'autres d\'ici.';
++
+   @override
+   String get renameFileBusy =>
+       'The file wasn\'t renamed, because Therion is running or a file is being read or saved. Try again afterwards.';
+diff --git a/lib/src/generated/i18n/app_localizations_pt.dart b/lib/src/generated/i18n/app_localizations_pt.dart
+index 02e74c6..e68ae68 100644
+--- a/lib/src/generated/i18n/app_localizations_pt.dart
++++ b/lib/src/generated/i18n/app_localizations_pt.dart
+@@ -3014,6 +3014,24 @@ class AppLocalizationsPt extends AppLocalizations {
+     return 'Desfazer \"$command\"?';
+   }
+ 
++  @override
++  String quickDrawingSavedSymbolDone(String symbol) {
++    return 'Símbolo salvo: $symbol';
++  }
++
++  @override
++  String get quickDrawingSavedSymbolRemove => 'Remover dos símbolos salvos';
++
++  @override
++  String get quickDrawingSavedSymbolSave => 'Salvar símbolo';
++
++  @override
++  String get quickDrawingSavedSymbols => 'Símbolos salvos';
++
++  @override
++  String get quickDrawingSavedSymbolsEmpty =>
++      'Desenhe um símbolo, defina as opções dele, selecione-o e escolha Salvar símbolo. Depois você pode desenhar outros iguais daqui.';
++
+   @override
+   String get renameFileBusy =>
+       'O arquivo não foi renomeado, porque o Therion está em execução ou um arquivo está sendo lido ou salvo. Tente novamente depois.';
+diff --git a/lib/src/quick_drawing/mp_saved_symbols.dart b/lib/src/quick_drawing/mp_saved_symbols.dart
+new file mode 100644
+index 0000000..ffd03c7
+--- /dev/null
++++ b/lib/src/quick_drawing/mp_saved_symbols.dart
+@@ -0,0 +1,216 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2023- Mapiah Ltda
++import 'dart:convert';
++
++import 'package:collection/collection.dart';
++import 'package:mapiah/main.dart';
++import 'package:mapiah/src/auxiliary/mp_command_option_aux.dart';
++import 'package:mapiah/src/auxiliary/mp_text_to_user.dart';
++import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
++import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
++import 'package:mapiah/src/elements/command_options/th_command_option.dart';
++import 'package:mapiah/src/elements/th_element.dart';
++import 'package:mapiah/src/elements/types/mp_pla_type_subtype.dart';
++import 'package:mapiah/src/elements/types/th_area_type.dart';
++import 'package:mapiah/src/elements/types/th_line_type.dart';
++import 'package:mapiah/src/elements/types/th_point_type.dart';
++import 'package:meta/meta.dart';
++
++/// A symbol with its options, ready to be drawn again.
++@immutable
++class MPSavedSymbol {
++  static const int _noParentMPID = -1;
++
++  /// These say which element it is or where it is, not how it is drawn.
++  static const Set<THCommandOptionType> _ownOptions = <THCommandOptionType>{
++    THCommandOptionType.close,
++    THCommandOptionType.from,
++    THCommandOptionType.id,
++    THCommandOptionType.scrap,
++    THCommandOptionType.station,
++    THCommandOptionType.subtype,
++  };
++
++  final MPPLATypeSubtype symbol;
++
++  /// Without the subtype, which is in [symbol].
++  final Map<THCommandOptionType, THCommandOption> options;
++
++  /// How it is stored. Two are the same when their keys are.
++  final String key;
++
++  factory MPSavedSymbol({
++    required MPPLATypeSubtype symbol,
++    required Iterable<THCommandOption> options,
++  }) => MPSavedSymbol._(symbol, <THCommandOptionType, THCommandOption>{
++    for (final THCommandOption option in options.sortedBy(
++      (THCommandOption option) => option.type.name,
++    ))
++      if (!_ownOptions.contains(option.type))
++        option.type: option.copyWith(
++          parentMPID: _noParentMPID,
++          originalLineInTH2File: '',
++        ),
++  });
++
++  MPSavedSymbol._(this.symbol, this.options)
++    : key = jsonEncode(<String, dynamic>{
++        'pla': symbol.pla.name,
++        'type': symbol.type,
++        'subtype': symbol.subtype,
++        'options': <Map<String, dynamic>>[
++          for (final THCommandOption option in options.values) option.toMap(),
++        ],
++      });
++
++  /// The symbol of [element], or null if it isn't a point, a line or an area
++  /// of a type that Mapiah knows.
++  static MPSavedSymbol? ofElement(THElement? element) {
++    final (MPPLAType, String)? kind = switch (element) {
++      THPoint(:final THPointType pointType)
++          when pointType != THPointType.unknown =>
++        (MPPLAType.point, pointType.name),
++      THLine(:final THLineType lineType) when lineType != THLineType.unknown =>
++        (MPPLAType.line, lineType.name),
++      THArea(:final THAreaType areaType) when areaType != THAreaType.unknown =>
++        (MPPLAType.area, areaType.name),
++      _ => null,
++    };
++
++    if (kind == null) {
++      return null;
++    }
++
++    return MPSavedSymbol(
++      symbol: MPPLATypeSubtype(
++        pla: kind.$1,
++        type: kind.$2,
++        subtype: MPCommandOptionAux.getSubtype(element!) ?? '',
++      ),
++      options: (element as THHasOptionsMixin).optionsMap.values,
++    );
++  }
++
++  /// Null when [key] was written by another version and can't be read.
++  static MPSavedSymbol? tryParse(String key) {
++    try {
++      final Map<String, dynamic> map = jsonDecode(key) as Map<String, dynamic>;
++      final MPPLAType pla = MPPLAType.values.byName(map['pla'] as String);
++      final String type = map['type'] as String;
++      final List<Enum> types = switch (pla) {
++        MPPLAType.point => THPointType.values,
++        MPPLAType.line => THLineType.values,
++        MPPLAType.area => THAreaType.values,
++      };
++
++      if (!types.any((Enum value) => value.name == type)) {
++        return null;
++      }
++
++      return MPSavedSymbol(
++        symbol: MPPLATypeSubtype(
++          pla: pla,
++          type: type,
++          subtype: map['subtype'] as String,
++        ),
++        options: <THCommandOption>[
++          for (final dynamic option in map['options'] as List<dynamic>)
++            THCommandOption.fromMap(option as Map<String, dynamic>),
++        ],
++      );
++    } catch (error) {
++      mpLocator.mpLog.w('A saved symbol was not read: $key', error: error);
++
++      return null;
++    }
++  }
++
++  THElementType get elementType => switch (symbol.pla) {
++    MPPLAType.point => THElementType.point,
++    MPPLAType.line => THElementType.line,
++    MPPLAType.area => THElementType.area,
++  };
++
++  String get name => MPTextToUser.getPLATypeSubtype(symbol);
++
++  /// Only the values of the options, to tell similar symbols apart in little
++  /// room.
++  String get shortOptions => options.values
++      .map((THCommandOption option) => option.specToFile().trim())
++      .join(', ');
++
++  String get longOptions => options.values
++      .map(
++        (THCommandOption option) =>
++            '${MPTextToUser.getCommandOptionType(option.type)}: '
++            '${option.specToFile().trim()}',
++      )
++      .join(', ');
++
++  @override
++  bool operator ==(Object other) =>
++      (other is MPSavedSymbol) && (other.key == key);
++
++  @override
++  int get hashCode => key.hashCode;
++}
++
++/// The symbols the user saved with their options, the newest first.
++class MPSavedSymbols {
++  static const int maxCount = 24;
++
++  /// Read it inside an `Observer`.
++  static List<MPSavedSymbol> get all {
++    mpLocator.mpSettingsController.getTrigger(
++      MPSettingID.Internal_SavedSymbols,
++    );
++
++    return <MPSavedSymbol>[
++      for (final String key
++          in mpLocator.mpSettingsController.getStringListWithDefault(
++            MPSettingID.Internal_SavedSymbols,
++          ))
++        ?MPSavedSymbol.tryParse(key),
++    ];
++  }
++
++  /// Makes [saved] the first one. The oldest ones go when there are too many.
++  static void add(MPSavedSymbol saved) => _save(
++    <MPSavedSymbol>[
++      saved,
++      ...all.where((MPSavedSymbol other) => other != saved),
++    ].take(maxCount),
++  );
++
++  static void remove(MPSavedSymbol saved) =>
++      _save(all.where((MPSavedSymbol other) => other != saved));
++
++  static void _save(Iterable<MPSavedSymbol> symbols) =>
++      mpLocator.mpSettingsController.setStringList(
++        MPSettingID.Internal_SavedSymbols,
++        symbols.map((MPSavedSymbol saved) => saved.key).toList(),
++      );
++
++  /// What would be saved of the selection: null unless a single element that
++  /// can be saved is selected.
++  static MPSavedSymbol? ofSelection(TH2FileEditController controller) {
++    final Iterable<int> selected =
++        controller.selectionController.mpSelectedElementsLogical.keys;
++
++    return (selected.length == 1)
++        ? MPSavedSymbol.ofElement(
++            controller.th2File.tryElementByMPID(selected.first),
++          )
++        : null;
++  }
++
++  /// Gets the tool that draws [saved]. Its options go to each new element
++  /// until another symbol or another kind of tool is chosen.
++  static void use(TH2FileEditController controller, MPSavedSymbol saved) {
++    controller.elementEditController.activatePLATypeSubtypeForNewElement(
++      saved.symbol,
++    );
++    controller.defaultOptionsController.savedSymbolInUse = saved;
++    controller.activeFocusNode.requestFocus();
++  }
++}
+diff --git a/lib/src/quick_drawing/mp_saved_symbols_dialog.dart b/lib/src/quick_drawing/mp_saved_symbols_dialog.dart
+new file mode 100644
+index 0000000..2db6d18
+--- /dev/null
++++ b/lib/src/quick_drawing/mp_saved_symbols_dialog.dart
+@@ -0,0 +1,181 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2023- Mapiah Ltda
++import 'package:flutter_mobx/flutter_mobx.dart';
++import 'package:mapiah/main.dart';
++import 'package:mapiah/src/auxiliary/mp_painter_aux.dart';
++import 'package:mapiah/src/constants/mp_constants.dart';
++import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
++import 'package:mapiah/src/elements/types/mp_pla_type_subtype.dart';
++import 'package:mapiah/src/elements/types/th_area_type.dart';
++import 'package:mapiah/src/elements/types/th_line_type.dart';
++import 'package:mapiah/src/elements/types/th_point_type.dart';
++import 'package:mapiah/src/generated/i18n/app_localizations.dart';
++import 'package:mapiah/src/painters/th2_element_type_icon_painter.dart';
++import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
++import 'package:material_ui/material_ui.dart';
++
++/// Saves the selected element's symbol and options, and says so.
++void saveSelectedMPSymbol(
++  BuildContext context,
++  TH2FileEditController controller,
++) {
++  final MPSavedSymbol? saved = MPSavedSymbols.ofSelection(controller);
++
++  if (saved == null) {
++    return;
++  }
++  MPSavedSymbols.add(saved);
++  ScaffoldMessenger.maybeOf(context)
++    ?..hideCurrentSnackBar()
++    ..showSnackBar(
++      SnackBar(
++        content: Text(
++          mpLocator.appLocalizations.quickDrawingSavedSymbolDone(saved.name),
++        ),
++        duration: const Duration(seconds: 2),
++      ),
++    );
++}
++
++/// Lets the user draw with a saved symbol, or forget it.
++Future<void> showMPSavedSymbols(
++  BuildContext context,
++  TH2FileEditController controller,
++) => showDialog<void>(
++  context: context,
++  builder: (_) => MPSavedSymbolsDialog(controller: controller),
++);
++
++class MPSavedSymbolsDialog extends StatelessWidget {
++  static const double _width = 360;
++
++  final TH2FileEditController controller;
++
++  const MPSavedSymbolsDialog({required this.controller, super.key});
++
++  @override
++  Widget build(BuildContext context) {
++    final AppLocalizations texts = mpLocator.appLocalizations;
++
++    return AlertDialog(
++      title: Text(texts.quickDrawingSavedSymbols),
++      contentPadding: const EdgeInsets.symmetric(vertical: 12),
++      content: SizedBox(
++        width: _width,
++        child: Observer(
++          builder: (_) {
++            final List<MPSavedSymbol> symbols = MPSavedSymbols.all;
++            final MPSavedSymbol? selected = MPSavedSymbols.ofSelection(
++              controller,
++            );
++
++            return ListView(
++              shrinkWrap: true,
++              children: <Widget>[
++                if ((selected != null) && !symbols.contains(selected))
++                  ListTile(
++                    leading: const Icon(Icons.bookmark_add_outlined),
++                    title: Text(texts.quickDrawingSavedSymbolSave),
++                    subtitle: Text(selected.name),
++                    onTap: () => MPSavedSymbols.add(selected),
++                  ),
++                if (symbols.isEmpty)
++                  Padding(
++                    padding: const EdgeInsets.symmetric(
++                      horizontal: 24,
++                      vertical: 12,
++                    ),
++                    child: Text(texts.quickDrawingSavedSymbolsEmpty),
++                  ),
++                for (final MPSavedSymbol saved in symbols)
++                  ListTile(
++                    key: ValueKey<String>('MPSavedSymbol|${saved.key}'),
++                    leading: MPSavedSymbolPicture(
++                      saved: saved,
++                      controller: controller,
++                    ),
++                    title: Text(saved.name),
++                    subtitle: saved.options.isEmpty
++                        ? null
++                        : Text(
++                            saved.longOptions,
++                            maxLines: 2,
++                            overflow: TextOverflow.ellipsis,
++                          ),
++                    onTap: () {
++                      Navigator.of(context).pop();
++                      MPSavedSymbols.use(controller, saved);
++                    },
++                    trailing: IconButton(
++                      icon: const Icon(Icons.delete_outline),
++                      tooltip: texts.quickDrawingSavedSymbolRemove,
++                      onPressed: () => MPSavedSymbols.remove(saved),
++                    ),
++                  ),
++              ],
++            );
++          },
++        ),
++      ),
++      actions: <Widget>[
++        TextButton(
++          onPressed: () => Navigator.of(context).pop(),
++          child: Text(texts.buttonClose),
++        ),
++      ],
++    );
++  }
++}
++
++/// The symbol as the drawing shows it, without its options.
++class MPSavedSymbolPicture extends StatelessWidget {
++  static const double _size = 32;
++
++  final MPSavedSymbol saved;
++  final TH2FileEditController controller;
++
++  const MPSavedSymbolPicture({
++    required this.saved,
++    required this.controller,
++    super.key,
++  });
++
++  @override
++  Widget build(BuildContext context) {
++    final MPPLATypeSubtype symbol = saved.symbol;
++    final ThemeData theme = Theme.of(context);
++    final Enum type = switch (symbol.pla) {
++      MPPLAType.point => THPointType.values.byName(symbol.type),
++      MPPLAType.line => THLineType.values.byName(symbol.type),
++      MPPLAType.area => THAreaType.values.byName(symbol.type),
++    };
++
++    return SizedBox.square(
++      dimension: _size,
++      child: FittedBox(
++        child: CustomPaint(
++          size: const Size.square(mpTH2ElementTypeIconSize),
++          painter: TH2ElementTypeIconPainter(
++            previewKey: TH2ElementTypePreviewKey(
++              kind: saved.elementType,
++              type: type,
++              subtype: (symbol.hasSubtype && (symbol.pla != MPPLAType.area))
++                  ? symbol.subtype
++                  : mpNoSubtypeID,
++              visualizationMethod:
++                  mpLocator.mpSettingsController.tH2EditVisualizationMethod,
++              devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
++              outlineColor: theme.colorScheme.outline,
++              interiorColor: MPPainterAux.canvasInteriorColor(
++                theme.brightness,
++                mpLocator.mpSettingsController.tH2EditVisualizationMethod,
++              ),
++            ),
++            visualController: controller.visualController,
++            cache: mpLocator.th2ElementTypePreviewCache,
++          ),
++        ),
++      ),
++    );
++  }
++}
+diff --git a/lib/src/widgets/th2_file_edit_state_context_fabs/add_element_panel.dart b/lib/src/widgets/th2_file_edit_state_context_fabs/add_element_panel.dart
+index 72c1336..0b87a06 100644
+--- a/lib/src/widgets/th2_file_edit_state_context_fabs/add_element_panel.dart
++++ b/lib/src/widgets/th2_file_edit_state_context_fabs/add_element_panel.dart
+@@ -4,6 +4,7 @@ import 'package:mapiah/src/auxiliary/mp_shortcut.dart';
+ import 'package:mapiah/main.dart';
+ import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
+ import 'package:mapiah/src/generated/i18n/app_localizations.dart';
++import 'package:mapiah/src/quick_drawing/mp_saved_symbols_dialog.dart';
+ import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
+ import 'package:mapiah/src/widgets/th2_file_edit_state_context_fabs/shared_widgets.dart';
+ import 'package:material_ui/material_ui.dart';
+@@ -40,6 +41,15 @@ class TH2FileEditAddElementContextFABsPanel extends StatelessWidget {
+                 appLocalizations.th2FileEditPageSelectAllElements,
+               ),
+             ),
++            TH2FileEditStateContextFABButton(
++              context: context,
++              heroTag: '${heroPrefix}_ctx_saved_symbols',
++              onPressed: () =>
++                  showMPSavedSymbols(context, th2FileEditController),
++              category: TH2FileEditStateContextFABCategory.other,
++              icon: Icons.bookmarks_outlined,
++              tooltip: appLocalizations.quickDrawingSavedSymbols,
++            ),
+           ],
+         ),
+         TH2FileEditStateContextFABCategoryRow(
+diff --git a/lib/src/widgets/th2_file_edit_state_context_fabs/empty_selection_panel.dart b/lib/src/widgets/th2_file_edit_state_context_fabs/empty_selection_panel.dart
+index eea23f4..7501957 100644
+--- a/lib/src/widgets/th2_file_edit_state_context_fabs/empty_selection_panel.dart
++++ b/lib/src/widgets/th2_file_edit_state_context_fabs/empty_selection_panel.dart
+@@ -5,6 +5,7 @@ import 'package:mapiah/src/auxiliary/mp_shortcut.dart';
+ import 'package:mapiah/main.dart';
+ import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
+ import 'package:mapiah/src/generated/i18n/app_localizations.dart';
++import 'package:mapiah/src/quick_drawing/mp_saved_symbols_dialog.dart';
+ import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
+ import 'package:mapiah/src/widgets/th2_file_edit_state_context_fabs/shared_widgets.dart';
+ import 'package:material_ui/material_ui.dart';
+@@ -67,6 +68,15 @@ class TH2FileEditEmptySelectionContextFABsPanel extends StatelessWidget {
+                     appLocalizations.th2FileEditPageShowAllHiddenElements,
+                   ),
+                 ),
++                TH2FileEditStateContextFABButton(
++                  context: context,
++                  heroTag: '${heroPrefix}_ctx_saved_symbols',
++                  onPressed: () =>
++                      showMPSavedSymbols(context, th2FileEditController),
++                  category: TH2FileEditStateContextFABCategory.other,
++                  icon: Icons.bookmarks_outlined,
++                  tooltip: appLocalizations.quickDrawingSavedSymbols,
++                ),
+               ],
+             ),
+             TH2FileEditStateContextFABCategoryRow(
+diff --git a/lib/src/widgets/th2_file_edit_state_context_fabs/non_empty_selection_panel.dart b/lib/src/widgets/th2_file_edit_state_context_fabs/non_empty_selection_panel.dart
+index 48d7000..61cd4e7 100644
+--- a/lib/src/widgets/th2_file_edit_state_context_fabs/non_empty_selection_panel.dart
++++ b/lib/src/widgets/th2_file_edit_state_context_fabs/non_empty_selection_panel.dart
+@@ -11,6 +11,8 @@ import 'package:mapiah/src/controllers/th_project_controller.dart';
+ import 'package:mapiah/src/elements/th_project/th2_file_node.dart';
+ import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+ import 'package:mapiah/src/selected/mp_selected_element.dart';
++import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
++import 'package:mapiah/src/quick_drawing/mp_saved_symbols_dialog.dart';
+ import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
+ import 'package:mapiah/src/widgets/th2_file_edit_state_context_fabs/shared_widgets.dart';
+ import 'package:material_ui/material_ui.dart';
+@@ -75,6 +77,20 @@ class TH2FileEditNonEmptySelectionContextFABsPanel extends StatelessWidget {
+                     appLocalizations.th2FileEditPageHideSelectedElements,
+                   ),
+                 ),
++                TH2FileEditStateContextFABButton(
++                  context: context,
++                  heroTag: '${heroPrefix}_ctx_save_symbol',
++                  onPressed:
++                      MPSavedSymbols.ofSelection(th2FileEditController) == null
++                      ? null
++                      : () => saveSelectedMPSymbol(
++                          context,
++                          th2FileEditController,
++                        ),
++                  category: TH2FileEditStateContextFABCategory.other,
++                  icon: Icons.bookmark_add_outlined,
++                  tooltip: appLocalizations.quickDrawingSavedSymbolSave,
++                ),
+               ],
+             ),
+             TH2FileEditSimplificationFABRow(
+diff --git a/test/t4961_saved_symbols_test.dart b/test/t4961_saved_symbols_test.dart
+new file mode 100644
+index 0000000..72bf040
+--- /dev/null
++++ b/test/t4961_saved_symbols_test.dart
+@@ -0,0 +1,230 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2023- Mapiah Ltda
++import 'package:flutter_test/flutter_test.dart';
++import 'package:mapiah/src/auxiliary/mp_locator.dart';
++import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
++import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
++import 'package:mapiah/src/elements/command_options/th_command_option.dart';
++import 'package:mapiah/src/elements/th_element.dart';
++import 'package:mapiah/src/elements/types/mp_pla_type_subtype.dart';
++import 'package:mapiah/src/generated/i18n/app_localizations_en.dart';
++import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
++import 'package:mapiah/src/quick_drawing/mp_saved_symbols_dialog.dart';
++import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state.dart';
++import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
++import 'package:material_ui/material_ui.dart';
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++
++  final MPLocator mpLocator = MPLocator();
++  const MPPLATypeSubtype blocks = MPPLATypeSubtype(
++    pla: MPPLAType.point,
++    type: 'blocks',
++    subtype: '',
++  );
++
++  setUp(() {
++    mpLocator.appLocalizations = AppLocalizationsEn();
++    mpLocator.mpGeneralController.reset();
++  });
++
++  tearDown(
++    () => mpLocator.mpSettingsController.resetStringList(
++      MPSettingID.Internal_SavedSymbols,
++    ),
++  );
++
++  TH2FileEditController build() {
++    final TH2FileEditController controller = mpLocator.mpGeneralController
++        .getTH2FileEditControllerForNewFile(
++          scrapTHID: 'scrap-1',
++          scrapOptions: const [],
++          encoding: 'utf-8',
++        );
++
++    controller.setCanvasScale(1);
++
++    return controller;
++  }
++
++  MPSavedSymbol large(MPPLATypeSubtype symbol) => MPSavedSymbol(
++    symbol: symbol,
++    options: <THCommandOption>[
++      THPLScaleCommandOption.sizeAsNamedWithParentMPID(
++        parentMPID: 7,
++        textScaleSize: 'l',
++      ),
++      THOrientationCommandOption.fromStringWithParentMPID(
++        parentMPID: 7,
++        azimuth: '45',
++      ),
++      THIDCommandOption.forCWJM(
++        parentMPID: 7,
++        originalLineInTH2File: '',
++        thID: 'mine',
++      ),
++    ],
++  );
++
++  /// The new point.
++  THPoint addPoint(TH2FileEditController controller) {
++    final Set<int> before = <int>{
++      for (final THPoint point in controller.th2File.getPoints()) point.mpID,
++    };
++    final MPPLATypeSubtype symbol = controller.elementEditController
++        .getPointTypeAndSubtypeForNewPoint();
++
++    controller.elementEditController.addPoint(
++      newPointScreenPosition: const Offset(10, 10),
++      pointTypeString: symbol.type,
++      pointSubtypeString: symbol.subtype,
++    );
++
++    return controller.th2File.getPoints().singleWhere(
++      (THPoint point) => !before.contains(point.mpID),
++    );
++  }
++
++  test('new elements get the options until another symbol is chosen', () {
++    final TH2FileEditController controller = build();
++
++    MPSavedSymbols.use(controller, large(blocks));
++
++    for (int i = 0; i < 2; i++) {
++      final THPoint point = addPoint(controller);
++
++      expect(point.pointType.name, 'blocks');
++      expect(
++        point.getOption(THCommandOptionType.plScale)?.specToFile().trim(),
++        'l',
++      );
++      expect(
++        point.getOption(THCommandOptionType.orientation)?.specToFile(),
++        '45',
++      );
++      expect(point.hasOption(THCommandOptionType.id), isFalse);
++    }
++
++    controller.elementEditController.activatePLATypeSubtypeForNewElement(
++      blocks,
++    );
++    expect(
++      addPoint(controller).hasOption(THCommandOptionType.plScale),
++      isFalse,
++    );
++
++    MPSavedSymbols.use(controller, large(blocks));
++    controller.stateController.setState(
++      MPTH2FileEditStateType.selectEmptySelection,
++    );
++    controller.stateController.onButtonPressed(MPButtonType.addPoint);
++    expect(
++      addPoint(controller).hasOption(THCommandOptionType.plScale),
++      isFalse,
++    );
++  });
++
++  test(
++    'saving a drawn element gives the same symbol, also after a restart',
++    () {
++      final TH2FileEditController controller = build();
++
++      MPSavedSymbols.use(controller, large(blocks));
++
++      final MPSavedSymbol saved = MPSavedSymbol.ofElement(
++        addPoint(controller),
++      )!;
++
++      expect(saved, large(blocks));
++      MPSavedSymbols.add(saved);
++      expect(MPSavedSymbols.all, <MPSavedSymbol>[saved]);
++
++      MPSavedSymbols.add(MPSavedSymbol(symbol: blocks, options: const []));
++      MPSavedSymbols.add(saved);
++      expect(MPSavedSymbols.all, hasLength(2));
++      expect(MPSavedSymbols.all.first, saved);
++
++      MPSavedSymbols.remove(saved);
++      expect(MPSavedSymbols.all.single.options, isEmpty);
++    },
++  );
++
++  test('what can not be read is left out', () {
++    mpLocator.mpSettingsController.setStringList(
++      MPSettingID.Internal_SavedSymbols,
++      <String>[
++        'nothing',
++        '{"pla":"point","type":"ufo","subtype":"","options":[]}',
++        large(blocks).key,
++      ],
++    );
++    expect(MPSavedSymbols.all, <MPSavedSymbol>[large(blocks)]);
++  });
++
++  test('a freehand line gets the options of its saved symbol', () {
++    final TH2FileEditController controller = build();
++
++    MPSavedSymbols.use(
++      controller,
++      MPSavedSymbol(
++        symbol: const MPPLATypeSubtype(
++          pla: MPPLAType.line,
++          type: 'wall',
++          subtype: 'blocks',
++        ),
++        options: <THCommandOption>[
++          THReverseCommandOption(
++            parentMPID: 7,
++            choice: THOptionChoicesOnOffType.on,
++          ),
++        ],
++      ),
++    );
++    controller.stateController.onButtonPressed(MPButtonType.addFreehandLine);
++    controller.freehandLineCreationController
++      ..startStroke(Offset.zero)
++      ..appendStrokeSample(const Offset(50, 0))
++      ..finishStroke(const Offset(100, 50));
++
++    final MPSavedSymbol drawn = MPSavedSymbol.ofElement(
++      controller.th2File.getLines().single,
++    )!;
++
++    expect(drawn.symbol.subtype, 'blocks');
++    expect(drawn.options.keys, contains(THCommandOptionType.reverse));
++  });
++
++  testWidgets('the list draws with a symbol and forgets it', (tester) async {
++    final TH2FileEditController controller = build();
++
++    MPSavedSymbols.add(large(blocks));
++    await tester.pumpWidget(
++      MaterialApp(
++        home: Scaffold(
++          body: Builder(
++            builder: (BuildContext context) => TextButton(
++              onPressed: () => showMPSavedSymbols(context, controller),
++              child: const Text('open'),
++            ),
++          ),
++        ),
++      ),
++    );
++    await tester.tap(find.text('open'));
++    await tester.pumpAndSettle();
++    expect(find.textContaining('45'), findsOneWidget);
++
++    await tester.tap(find.byType(MPSavedSymbolPicture));
++    await tester.pumpAndSettle();
++    expect(controller.activeAddElementButton, MPButtonType.addPoint);
++    expect(controller.defaultOptionsController.savedSymbolInUse, large(blocks));
++
++    await tester.tap(find.text('open'));
++    await tester.pumpAndSettle();
++    await tester.tap(find.byIcon(Icons.delete_outline));
++    await tester.pumpAndSettle();
++    expect(MPSavedSymbols.all, isEmpty);
++    expect(find.byType(MPSavedSymbolPicture), findsNothing);
++  });
++}
