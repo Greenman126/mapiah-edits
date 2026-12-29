@@ -32,9 +32,8 @@ Files stay normal Therion files. A user who changes no setting still gets the or
 | [Suggested walls](#suggested-walls) | The passage distances of the survey become a first draft of the walls | Only when asked: Shift+G | Needs the neighboring scraps |
 | [Dark theme](#dark-theme) | Windows and drawing in dark colors | No: a setting, or a switch | No: it was written on this version |
 | [Picture export](#picture-export) | The drawing, or one scrap, is saved as a picture with its scale | Only when asked | No: it was written on this version |
+| [Comparing versions](#comparing-versions) | The drawing beside an earlier version, with what changed marked | Only when asked | No: it needs the picture export and the dark theme |
 | [Browser demo](#browser-demo) | Mapiah can be tried in a web page | Not part of the app | Goes with the new interfaces |
-
-Ten more features are being built, and each gets its row and section when it is added.
 
 ## Which parts to offer first
 
@@ -49,6 +48,8 @@ From the easiest to accept to the hardest:
 7. **Better line simplification.** It changes results that existing tests expected, so it needs a look at real drawings.
 8. **Faster editing.** No visible change except speed, but it touches how undo works.
 9. **Workbench and Sketchbook.** The largest part, and a matter of taste. It is best discussed with Mapiah's author before offering it.
+
+The other new features come after these. **Measuring** and **Tidy freehand lines** are the easiest of them: both stand on their own and change nothing until they are used. The dark theme, the picture export and the comparison were written on this version, so they would need adapting first.
 
 ## The parts, one by one
 
@@ -246,14 +247,23 @@ These pieces of it can be taken with little else:
 - **Tests:** `t4921`.
 - **Risk:** low. Scraps are drawn as in the file, not joined as Therion does.
 
+### Comparing versions
+
+- **What:** _Compare with an earlier version_ shows the drawing and its last saved version, or another `.th2` file, side by side or one over the other. What was added, removed and changed is marked, and arrows go from one change to the next.
+- **Where:** branch `claude/project-thread-wnviym`, commit `a9d564d`. The code is in `lib/src/drawing_comparison/`, with a menu entry in `mp_workspace_window_widget.dart`.
+- **Needs:** `MPDrawingCopy` from the picture export, and `MPDarkTheme` from the dark theme.
+- **Take it alone:** not tried. Take the three commits of that branch together.
+- **Tests:** `t4922`.
+- **Risk:** low, since it only reads. An element that changed a lot can show as one removed and one added. Changes to a scrap's own options, to images and to comments aren't shown.
+
 ### Browser demo
 
 - **What:** a web page that opens Mapiah with a sample drawing. Changes are lost when it closes.
-- **Where:** `web/`, `assets/demo/`, `lib/main_demo.dart` and `lib/src/multi_window/mp_multi_window_main_web.dart`, with the changes to `lib/main.dart`, `pubspec.yaml` and `pubspec.lock`.
+- **Where:** `web/`, `assets/demo/`, `lib/main_demo.dart`, `lib/main_demo_features.dart` (the card that leads through the new features) and `lib/src/multi_window/mp_multi_window_main_web.dart`, with the changes to `lib/main.dart`, `pubspec.yaml` and `pubspec.lock`.
 - **Leave it out:** after merging `interface-styles`, delete those files and restore the three changed ones from the original. The new interfaces work without it.
 
   ```bash
-  git rm -r web assets/demo lib/main_demo.dart lib/src/multi_window/mp_multi_window_main_web.dart
+  git rm -r --ignore-unmatch web assets/demo lib/main_demo.dart lib/main_demo_features.dart lib/src/multi_window/mp_multi_window_main_web.dart
   git checkout e85ca82 -- lib/main.dart pubspec.yaml pubspec.lock
   ```
 
@@ -267,6 +277,8 @@ These pieces of it can be taken with little else:
 - Clipping (W) and the wall warnings (Shift+W) work at the same time and share one outline.
 - The new interfaces got a button for the wall warnings, in `09e0b7a`. The banner about repeated IDs needed no change in them.
 - Tidy lines, saved symbols and the brush were added to the new interfaces in `dca4319`, with `t4963`. Taken one after the other, in the order of their sections, they don't conflict.
+- The scrap totals and the choices of the drawing tools share the bottom of the page. On a phone the card covered the choices, so in the new interfaces they now sit one above the other (`ee829e5`, with a test in `t4900`).
+- The tutorial's card moves to the bottom while the measuring or the suggested walls have a card at the top (`mp_guide.dart`).
 - In Radial, which is not offered, the top bar can cover the banner about repeated IDs.
 - The original branches stay as they are, so each part can still be taken from them.
 
@@ -274,10 +286,10 @@ These pieces of it can be taken with little else:
 
 2026-12-29, with Flutter 3.50.4 on Linux:
 
-- At `2f6b221`, with everything up to the neighboring scraps, the whole suite of 6,402 tests found one new failure. A test that damages files at random (`t4269`) showed that a subtype could move when a line repeats its first point. `2f87424` fixes it, with a test in `t4272`.
-- `t3980` fails when run as root, so it was run again without root's file privileges and passed.
-- The Linux release build was opened in a window. Changing the style, clipping, drawing a line, undoing it, the wall warnings, the dialog for repeated IDs and the neighboring scraps worked.
-- Later parts were checked with `flutter analyze`, their own tests and those of the new interfaces.
+- At `250f3e0`, with every part in, the whole suite ran. Two tests failed: `t3980`, only because it ran as root, and `t4129`, about spaces in five French texts, corrected in the merge of `390b545` and run again. After that, only the place of the scrap totals changed (`a0781bd`), checked with `flutter analyze`, `t4900`, `t4963` and `t4965`.
+- An earlier run found that a subtype could move when a line repeats its first point. `2f87424` fixes it, with a test in `t4272`.
+- `t3980` was run again without root's file privileges and passed.
+- The Linux release build was opened in a window. These worked: changing the style, clipping, drawing and tidying a line, undo, the wall warnings, the dialog for repeated IDs, the neighboring scraps, measuring, the totals, the brush, the dark theme, comparing with the saved version, and the picture export up to its _Save_ button. _Suggest walls_ was seen only with a survey that has no passage distances, where it says so.
 - It was not run on Windows, macOS or Android.
 - Known and not fixed: with another random seed, `t4269` finds that a station name with a quote that is never closed loses a space when it is saved twice.
 

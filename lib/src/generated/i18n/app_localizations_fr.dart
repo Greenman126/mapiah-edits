@@ -1627,17 +1627,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String mpCompareAdded(int count) {
-    return 'Ajoutés : $count';
+    return 'Ajoutés : $count';
   }
 
   @override
   String mpCompareChanged(int count) {
-    return 'Modifiés : $count';
+    return 'Modifiés : $count';
   }
 
   @override
   String get mpCompareFailed =>
-      'Impossible de comparer ces versions : l’une d’elles n’a rien à afficher ou ne peut pas être lue.';
+      'Impossible de comparer ces versions : l’une d’elles n’a rien à afficher ou ne peut pas être lue.';
 
   @override
   String mpCompareFocused(
@@ -1646,7 +1646,7 @@ class AppLocalizationsFr extends AppLocalizations {
     String elementName,
     String change,
   ) {
-    return '$index sur $count : $elementName, $change';
+    return '$index sur $count : $elementName, $change';
   }
 
   @override
@@ -1706,7 +1706,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String mpCompareRemoved(int count) {
-    return 'Supprimés : $count';
+    return 'Supprimés : $count';
   }
 
   @override
