@@ -171,10 +171,10 @@ These pieces of it can be taken with little else:
 
 ### Tidy freehand lines
 
-- **What:** while the freehand tool is in use, a bar at the bottom of the drawing offers _As drawn_, _Smooth_ and _Straight_. _Smooth_ takes the tremor out and keeps the corners. _Straight_ leaves only straight pieces. The ends of the line stay where they were drawn.
+- **What:** while the freehand tool is in use, a bar at the bottom of the drawing offers _As drawn_, _Smooth_ and _Straight_. _Smooth_ takes the tremor out and keeps the corners. _Straight_ leaves only straight pieces. The ends of the line stay where they were drawn. Another choice also changes the line just drawn, in the same undo step, until something else changes.
 - **Where:** branch `claude/project-thread-zri7hw`, commits `daef2b0` (the bar) and `983e981`. The code is in `lib/src/quick_drawing/`.
 - **Needs:** nothing else.
-- **Take it alone:** `git cherry-pick daef2b0 983e981`.
+- **Take it alone:** `git cherry-pick daef2b0 983e981`, then `e494361`, which changes the line just drawn. Its one conflict is `mp_style_commands.dart`, which the original doesn't have: leave it out with `git rm`.
 - **With the new interfaces:** also take the parts of `dca4319` named `lineFinish` or `MPLineFinishBar`.
 - **Tests:** `t4960`.
 - **Risk:** low. _As drawn_, the way Mapiah worked, is what users get until they choose another. How much it smooths depends on the zoom, not on the scale of the scrap.
@@ -232,7 +232,7 @@ These pieces of it can be taken with little else:
 ### Dark theme
 
 - **What:** a setting for light, dark, or as the device. The drawing turns dark too, unless another setting keeps it white.
-- **Where:** branch `claude/project-thread-wnviym`, commit `a102be2`. The code is in `lib/src/dark_theme/`.
+- **Where:** branch `claude/project-thread-wnviym`, commit `a102be2`, and `c4cdce9` of `claude/feature-demo` for the windows over the drawing. The code is in `lib/src/dark_theme/`.
 - **Needs:** it was written on this version, so its changes to the new interfaces have to be left out when they aren't there.
 - **Take it alone:** not tried. The core is the color filter `MPDarkTheme.drawing` and the `themeMode` of `mp_material_app_widget.dart`.
 - **Tests:** `t4920`. One expectation changed in each of `t3952` and `t4251`: the drawing is now always painted on white, and the filter turns it dark.
@@ -278,7 +278,8 @@ These pieces of it can be taken with little else:
 - The new interfaces got a button for the wall warnings, in `09e0b7a`. The banner about repeated IDs needed no change in them.
 - Tidy lines, saved symbols and the brush were added to the new interfaces in `dca4319`, with `t4963`. Taken one after the other, in the order of their sections, they don't conflict.
 - The scrap totals and the choices of the drawing tools share the bottom of the page. On a phone the card covered the choices, so in the new interfaces they now sit one above the other (`ee829e5`, with a test in `t4900`).
-- The tutorial's card moves to the bottom while the measuring or the suggested walls have a card at the top (`mp_guide.dart`).
+- The tutorial's card moves to the bottom while the measuring or the suggested walls have a card at the top, and to the side on a phone held sideways (`mp_guide.dart`).
+- Measuring and the suggested walls use the same place for their cards, so starting one closes the other (`f59c445`).
 - In Radial, which is not offered, the top bar can cover the banner about repeated IDs.
 - The original branches stay as they are, so each part can still be taken from them.
 
@@ -286,10 +287,9 @@ These pieces of it can be taken with little else:
 
 2026-12-29, with Flutter 3.50.4 on Linux:
 
-- At `250f3e0`, with every part in, the whole suite ran. Two tests failed: `t3980`, only because it ran as root, and `t4129`, about spaces in five French texts, corrected in the merge of `390b545` and run again. After that, only the place of the scrap totals changed (`a0781bd`), checked with `flutter analyze`, `t4900`, `t4963` and `t4965`.
+- At `2eb354c`, with every part in, the whole suite of 6,566 tests ran. Only `t3980` failed, because it ran as root: without root's file privileges it passes.
 - An earlier run found that a subtype could move when a line repeats its first point. `2f87424` fixes it, with a test in `t4272`.
-- `t3980` was run again without root's file privileges and passed.
-- The Linux release build was opened in a window. These worked: changing the style, clipping, drawing and tidying a line, undo, the wall warnings, the dialog for repeated IDs, the neighboring scraps, measuring, the totals, the brush, the dark theme, comparing with the saved version, and the picture export up to its _Save_ button. _Suggest walls_ was seen only with a survey that has no passage distances, where it says so.
+- The Linux release build of `250f3e0` was opened in a window. The later fixes were not tried there. These worked: changing the style, clipping, drawing and tidying a line, undo, the wall warnings, the dialog for repeated IDs, the neighboring scraps, measuring, the totals, the brush, the dark theme, comparing with the saved version, and the picture export up to its _Save_ button. _Suggest walls_ was seen only with a survey that has no passage distances, where it says so.
 - It was not run on Windows, macOS or Android.
 - Known and not fixed: with another random seed, `t4269` finds that a station name with a quote that is never closed loses a space when it is saved twice.
 
