@@ -1931,6 +1931,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mpSettingsSettingTH2EditShowLoupe => 'Mostrar lupa';
 
   @override
+  String get mpSettingsSettingTH2EditShowNeighboringScraps =>
+      'Mostrar croquis vizinhos';
+
+  @override
   String get mpSettingsSettingTH2EditSnapAngle => 'Ângulo preferencial';
 
   @override
@@ -4010,6 +4014,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get th2FileEditPageToggleLoupe => 'Alternar lupa';
+
+  @override
+  String get th2FileEditPageToggleNeighboringScraps =>
+      'Alternar croquis vizinhos';
 
   @override
   String get th2FileEditPageToggleScrapVisibilityTooltip =>

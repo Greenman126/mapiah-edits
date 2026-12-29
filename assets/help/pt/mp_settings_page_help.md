@@ -42,6 +42,7 @@ _Observação: no macOS, use Command (⌘) onde aparece "Ctrl" abaixo. Alguns at
   - [Método de criação de nova linha](#método-de-criação-de-nova-linha)
   - [Método de visualização](#método-de-visualização)
   - [Mostrar botões dos últimos tipos PLA usados](#mostrar-botões-dos-últimos-tipos-pla-usados)
+  - [Mostrar croquis vizinhos](#mostrar-croquis-vizinhos)
   - [Mostrar lupa](#mostrar-lupa)
   - [Mostrar marcas de direção em linhas não selecionadas](#mostrar-marcas-de-direção-em-linhas-não-selecionadas)
   - [Mostrar pontos das linhas](#mostrar-pontos-das-linhas)
@@ -265,6 +266,12 @@ Os conjuntos SBE e ASF do Therion não estão na lista, já que ficariam iguais 
 ### Mostrar botões dos últimos tipos PLA usados
 
 Mostra na área de desenho botões com os últimos tipos de ponto, linha e área que você usou. Clique em um para criar um elemento daquele tipo. Fica ligada por padrão.
+
+### Mostrar croquis vizinhos
+
+Mostra os croquis em volta do ativo, esmaecidos e juntados a ele como ficarão no mapa pronto. Fica desligada por padrão.
+
+Você também pode pressionar Shift+N na área de desenho. Veja _Croquis vizinhos_ na ajuda do editor de desenho.
 
 ### Mostrar lupa
 

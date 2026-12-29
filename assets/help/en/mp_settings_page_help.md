@@ -51,6 +51,7 @@ _Note: on macOS, use Command (⌘) wherever "Ctrl" is shown below. A few shortcu
   - [Show last used PLA type buttons](#show-last-used-pla-type-buttons)
   - [Show line points](#show-line-points)
   - [Show loupe](#show-loupe)
+  - [Show neighboring scraps](#show-neighboring-scraps)
   - [Snap angle](#snap-angle)
   - [Two-finger drag speed](#two-finger-drag-speed)
   - [Visualization method](#visualization-method)
@@ -318,6 +319,12 @@ You can also press Z in the drawing area.
 * The loupe doesn't appear in text mode, or when the canvas is too small for it.
 
 To move it, see _Loupe_ in the help of the drawing editor.
+
+### Show neighboring scraps
+
+Shows the scraps around the active one, faded and joined to it as they will be on the finished map. It is off by default.
+
+You can also press Shift+N in the drawing area. See _Neighboring scraps_ in the help of the drawing editor.
 
 ### Snap angle
 

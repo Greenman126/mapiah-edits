@@ -8,6 +8,7 @@ import 'package:mapiah/src/elements/auxiliary/mp_line_segment_size_orientation_i
 import 'package:mapiah/src/elements/command_options/th_command_option.dart';
 import 'package:mapiah/src/elements/th_element.dart';
 import 'package:mapiah/src/elements/th2_file.dart';
+import 'package:mapiah/src/neighboring_scraps/mp_foreign_line_painting.dart';
 
 class THLinePainterLineInfo {
   late final int mpID;
@@ -29,9 +30,11 @@ class THLinePainterLineInfo {
     required this.showMarksOnLineSegments,
     required this.showSizeOrientationOnLineSegments,
     required TH2FileEditController th2FileEditController,
+    MPForeignLinePainting? foreign,
   }) {
     mpID = line.mpID;
-    isReversed = MPCommandOptionAux.isReversed(line);
+    isReversed =
+        MPCommandOptionAux.isReversed(line) != (foreign?.isMirrored ?? false);
     slopeBorderOn = MPCommandOptionAux.isSlopeBorderOn(line);
     arrowHead = MPCommandOptionAux.getArrowHead(line);
     lineDirectionTicksPaint = th2FileEditController.visualController
@@ -41,7 +44,7 @@ class THLinePainterLineInfo {
     lineSegmentsWithLSizeOrientation = line.lineSegmentsWithLSizeOrientation;
     lineSegmentsWithMark = line.lineSegmentsWithMark;
 
-    final TH2File th2File = th2FileEditController.th2File;
+    final TH2File th2File = foreign?.th2File ?? th2FileEditController.th2File;
     final int? areaMPID = th2File.getAreaMPIDByLineMPID(mpID);
 
     parentArea = (areaMPID == null) ? null : th2File.areaByMPID(areaMPID);

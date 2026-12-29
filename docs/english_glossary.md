@@ -62,6 +62,7 @@ The translations start from the English texts, so each term here is one concept 
 | image | a picture shown under the drawing, including `.xvi` files | background |
 | loupe | the magnified view of the canvas around the pointer | magnifier |
 | menu bar | on macOS, the menus at the top of the screen | |
+| neighboring scrap | a scrap beside the active one on the finished map, shown joined to it | adjacent scrap |
 | pan | to move the view of the canvas | scroll, for the canvas |
 | pointer | the mouse pointer | mouse cursor |
 | project tree | the tree of files, surveys, scraps and elements at the side of the window | sidebar, element tree |

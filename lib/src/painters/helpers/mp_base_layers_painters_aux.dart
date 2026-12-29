@@ -361,8 +361,8 @@ class MPBaseLayersPaintersAux with MPLinePaintingMixin {
     );
   }
 
-  /// The visible scraps of [parent] other than the active one, with their
-  /// backgrounds and elements.
+  /// The visible scraps of [parent] other than the active one and those shown
+  /// next to it as in the map, with their backgrounds and elements.
   void addInactiveScrapsPainters({
     required THIsParentMixin parent,
     required List<CustomPainter> painters,
@@ -407,7 +407,9 @@ class MPBaseLayersPaintersAux with MPLinePaintingMixin {
             ),
           );
         case THScrap scrap:
-          if (scrap.mpID == th2FileEditController.activeScrapID) {
+          if ((scrap.mpID == th2FileEditController.activeScrapID) ||
+              th2FileEditController.neighboringScrapsController.placedScrapMPIDs
+                  .contains(scrap.mpID)) {
             continue;
           }
 

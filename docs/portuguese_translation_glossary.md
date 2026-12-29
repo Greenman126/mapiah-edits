@@ -69,6 +69,7 @@ Mapiah's Portuguese is Brazilian Portuguese: _arquivo_, _salvar_, _tela_, not _f
 | installer (of Mapiah, on Windows) | instalador | |
 | issue (on GitHub) | issue | GitHub's term, kept in English; _problema_ for the bug or difficulty itself |
 | loupe | lupa | |
+| neighboring scrap | croqui vizinho | |
 | overview ruler | régua de visão geral | the strip at the right edge of the text editor that stands for the whole file |
 | menu bar (of macOS) | barra de menus | |
 | merge (areas) | mesclar | |

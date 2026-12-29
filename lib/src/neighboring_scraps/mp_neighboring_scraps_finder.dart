@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
@@ -18,6 +19,8 @@ class MPNeighboringScrap {
   /// and scaled around a point are.
   static const double _step = 0.01;
 
+  static const double _radiansPerDegree = math.pi / 180;
+
   final MPScrapSketch sketch;
 
   /// From its own drawing to the one of the scrap being drawn.
@@ -31,13 +34,21 @@ class MPNeighboringScrap {
     required this.isMirrored,
   });
 
-  /// How it is turned, in radians, and scaled around [point].
-  ({double turn, double scale}) changeAt(Offset point) {
-    final Offset vector =
-        place(point + const Offset(_step, 0)) -
-        place(point - const Offset(_step, 0));
+  /// How much larger it is drawn around [point] than in its own drawing.
+  double scaleAt(Offset point) =>
+      (place(point + const Offset(_step, 0)) -
+              place(point - const Offset(_step, 0)))
+          .distance /
+      (_step * 2);
 
-    return (turn: vector.direction, scale: vector.distance / (_step * 2));
+  /// Where something at [point] that points to [azimuth] in its own drawing,
+  /// in degrees clockwise from up, points to here.
+  double azimuthAt(Offset point, double azimuth) {
+    final double angle = azimuth * _radiansPerDegree;
+    final Offset step = Offset(math.sin(angle), math.cos(angle)) * _step;
+    final Offset vector = place(point + step) - place(point - step);
+
+    return math.atan2(vector.dx, vector.dy) / _radiansPerDegree;
   }
 }
 
@@ -61,17 +72,17 @@ class MPNeighboringScrapsFinder {
 
   /// Where each scrap goes by its stations. It can be kept while the scraps
   /// and the survey stay the same.
-  final Map<MPScrapSketch, MPScrapPosition> positions;
+  final Expando<MPScrapPosition> positions;
 
   MPNeighboringScrapsFinder({
     required this.sketches,
     required this.joins,
     required this.network,
-    Map<MPScrapSketch, MPScrapPosition>? positions,
-  }) : positions = positions ?? Map<MPScrapSketch, MPScrapPosition>.identity();
+    Expando<MPScrapPosition>? positions,
+  }) : positions = positions ?? Expando<MPScrapPosition>();
 
   MPScrapPosition positionOf(MPScrapSketch sketch) =>
-      positions.putIfAbsent(sketch, () => MPScrapPosition.of(sketch, network));
+      positions[sketch] ??= MPScrapPosition.of(sketch, network);
 
   /// The joins of the scraps in [keys], with the ones of the same projection
   /// as [active].

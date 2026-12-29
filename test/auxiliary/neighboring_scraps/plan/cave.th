@@ -1,0 +1,46 @@
+encoding utf-8
+survey cave -title "Test cave"
+  survey upper -declination [2.5 deg]
+    input upper.th2
+    centreline
+      units compass clino grads
+      calibrate tape 0.1 0.99
+      data normal from to tape compass clino
+      1 2 10.2 100 -5
+      2 3 8.3 150.5 0
+      3 4 12.1 260 5
+      4 1 9.0 325 3
+      3 5 11 120 -10
+      5 . 3 20 0
+      extend start 1
+    endcentreline
+  endsurvey
+  survey lower
+    input lower.th2
+    centreline
+      declination -3 deg
+      units length feet
+      data normal from to compass backcompass clino backclino tape
+      a b 80 262 -5 4 30
+      b c 120 299 -2 1 25
+      b d 10 191 up down 12
+      c e 350 170 -20 20 41
+      e a 215 34 13 -13 39
+      group
+        units length m
+        data diving station depth newline tape compass
+        c 0
+          12 95
+        w1 -3
+          9.5 140
+        w2 -5
+      endgroup
+      data cartesian from to dx dy dz
+      w2 w3 3 -8 1
+    endcentreline
+  endsurvey
+  equate 5@upper a@lower
+  join wu1@upper:end wl1@lower:mk
+  join up2@upper low@lower
+  join up1@upper up2@upper
+endsurvey

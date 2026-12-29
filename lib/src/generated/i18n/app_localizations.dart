@@ -3441,6 +3441,12 @@ abstract class AppLocalizations {
   /// **'Show loupe'**
   String get mpSettingsSettingTH2EditShowLoupe;
 
+  /// Label for the setting that shows the scraps around the active one, joined as in the finished map. Used on: lib/src/pages/mp_settings_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Show neighboring scraps'**
+  String get mpSettingsSettingTH2EditShowNeighboringScraps;
+
   /// Label for TH2 snap angle setting. Used on: lib/src/pages/mp_settings_page.dart
   ///
   /// In en, this message translates to:
@@ -6562,6 +6568,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Toggle loupe'**
   String get th2FileEditPageToggleLoupe;
+
+  /// Tooltip of the toolbar button, and menu item, that shows or hides the scraps around the active one, joined as in the finished map. Used on: lib/src/widgets/th2_file_edit_state_action_buttons_widget.dart, lib/src/controllers/mp_menu_bar_controller.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle neighboring scraps'**
+  String get th2FileEditPageToggleNeighboringScraps;
 
   /// Tooltip for the scrap-row eye button. Used on: TH2ElementTreeRowWidget._buildScrapVisibilityButton
   ///

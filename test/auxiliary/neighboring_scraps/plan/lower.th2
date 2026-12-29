@@ -1,0 +1,35 @@
+encoding utf-8
+scrap low -projection plan -scale [30 1 m]
+  point -48.42 18.9 station -name a
+  point -329.57 10.28 station -name b
+  point -472.92 -141.39 station -name c
+  point -487.17 179.76 station -name e
+  line wall -id wl1
+    -94.84 73.4
+      mark mk
+    -416.0 310.71
+    -595.52 178.43
+    -574.67 -121.44
+  endline
+  line wall -id wl2 -reverse on
+    -523.87 -202.51
+      subtype invisible
+    -310.96 -59.09
+      subtype bedrock
+    -70.35 -43.83
+  endline
+endscrap
+scrap low2 -projection plan -scale 0.0333
+  point 809.46 154.4 station -name w1
+  point 1191.96 -194.43 station -name w3
+  line wall 
+    529.75 135.92
+    853.87 204.78
+    1253.66 -173.99
+  endline
+  line wall 
+    1176.55 -229.25
+    774.7 54.68
+    527.68 41.07
+  endline
+endscrap

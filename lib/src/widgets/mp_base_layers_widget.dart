@@ -17,7 +17,8 @@ import 'package:material_ui/material_ui.dart';
 /// images (XVI sketches, raster and SVG images) and the inactive scraps, when
 /// there are any, and one over it for the IDE bridge halos (with
 /// `--ide_bridge`) and the active scrap's non-selected elements, in this
-/// order (see [MPBaseLayersPaintersAux]). Their drawing is recorded once and
+/// order (see [MPBaseLayersPaintersAux]). Between them there is one more for
+/// the neighboring scraps, when they are shown. Their drawing is recorded once and
 /// reused on pans; the drawing becomes images on the first pan, or once it
 /// stays the same for [mpCanvasTilesIdleDelay], which the following frames
 /// only draw or move. A change of the selection keeps the images of the first
@@ -56,6 +57,10 @@ class _MPBaseLayersWidgetState extends State<MPBaseLayersWidget> {
   /// there are none.
   THElementsPainter? _imagesAndInactiveScrapsPainter;
 
+  /// As [_painter], for the neighboring scraps, between them. Null when there
+  /// are none.
+  THElementsPainter? _neighboringScrapsPainter;
+
   @override
   void dispose() {
     _tilesTimer?.cancel();
@@ -77,6 +82,8 @@ class _MPBaseLayersWidgetState extends State<MPBaseLayersWidget> {
     _painter = null;
     _imagesAndInactiveScrapsPainter?.releaseRecording();
     _imagesAndInactiveScrapsPainter = null;
+    _neighboringScrapsPainter?.releaseRecording();
+    _neighboringScrapsPainter = null;
   }
 
   THElementsPainter _newPainter(MPCanvasRecording recording) {
@@ -98,17 +105,22 @@ class _MPBaseLayersWidgetState extends State<MPBaseLayersWidget> {
     );
   }
 
-  /// Keeps the painter, with its images, while [recording] is the same.
-  void _updateImagesAndInactiveScrapsPainter(MPCanvasRecording recording) {
-    final THElementsPainter? old = _imagesAndInactiveScrapsPainter;
-
-    if (recording.painters.isEmpty) {
+  /// The painter of [recording], or null when it draws nothing: [old], with
+  /// its images, while the recording is the same.
+  THElementsPainter? _updatedPainter(
+    THElementsPainter? old,
+    MPCanvasRecording? recording,
+  ) {
+    if ((recording == null) || recording.painters.isEmpty) {
       old?.releaseRecording();
-      _imagesAndInactiveScrapsPainter = null;
-    } else if (!identical(old?.recording, recording) ||
-        !identical(old?.magnifiedArea, widget.magnifiedArea)) {
-      _imagesAndInactiveScrapsPainter = _newPainter(recording);
+
+      return null;
     }
+
+    return (identical(old?.recording, recording) &&
+            identical(old?.magnifiedArea, widget.magnifiedArea))
+        ? old
+        : _newPainter(recording);
   }
 
   Widget _layer(String name, THElementsPainter painter) => RepaintBoundary(
@@ -137,17 +149,29 @@ class _MPBaseLayersWidgetState extends State<MPBaseLayersWidget> {
         final THElementsPainter painter = _newPainter(recordingAux.recording);
 
         _painter = painter;
-        _updateImagesAndInactiveScrapsPainter(
+        _imagesAndInactiveScrapsPainter = _updatedPainter(
+          _imagesAndInactiveScrapsPainter,
           recordingAux.imagesAndInactiveScrapsRecording,
+        );
+        _neighboringScrapsPainter = _updatedPainter(
+          _neighboringScrapsPainter,
+          th2FileEditController.neighboringScrapsController.recording,
         );
 
         final THElementsPainter? imagesAndInactiveScrapsPainter =
             _imagesAndInactiveScrapsPainter;
+        final THElementsPainter? neighboringScrapsPainter =
+            _neighboringScrapsPainter;
 
         return Stack(
           children: <Widget>[
             if (imagesAndInactiveScrapsPainter != null)
               _layer('imagesAndInactiveScraps', imagesAndInactiveScrapsPainter),
+            if (neighboringScrapsPainter != null)
+              Opacity(
+                opacity: mpNeighboringScrapsOpacity,
+                child: _layer('neighboringScraps', neighboringScrapsPainter),
+              ),
             _layer('activeScrap', painter),
           ],
         );

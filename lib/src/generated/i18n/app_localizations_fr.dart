@@ -1958,6 +1958,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mpSettingsSettingTH2EditShowLoupe => 'Afficher la loupe';
 
   @override
+  String get mpSettingsSettingTH2EditShowNeighboringScraps =>
+      'Afficher les scraps voisins';
+
+  @override
   String get mpSettingsSettingTH2EditSnapAngle => 'Angle d\'aimantation';
 
   @override
@@ -4038,6 +4042,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get th2FileEditPageToggleLoupe => 'Afficher ou masquer la loupe';
+
+  @override
+  String get th2FileEditPageToggleNeighboringScraps =>
+      'Afficher ou masquer les scraps voisins';
 
   @override
   String get th2FileEditPageToggleScrapVisibilityTooltip =>

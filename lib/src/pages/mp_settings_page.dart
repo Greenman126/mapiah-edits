@@ -1026,6 +1026,8 @@ class _MPSettingsPageState extends State<MPSettingsPage> {
         return appLocalizations.mpSettingsSettingTH2EditShowLinePoints;
       case MPSettingID.TH2Edit_ShowLoupe:
         return appLocalizations.mpSettingsSettingTH2EditShowLoupe;
+      case MPSettingID.TH2Edit_ShowNeighboringScraps:
+        return appLocalizations.mpSettingsSettingTH2EditShowNeighboringScraps;
       case MPSettingID.TH2Edit_SnapAngle:
         return appLocalizations.mpSettingsSettingTH2EditSnapAngle;
       case MPSettingID.TH2Edit_TwoFingerDragSpeed:
