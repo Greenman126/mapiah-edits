@@ -11,6 +11,7 @@ import 'package:mapiah/src/auxiliary/mp_edit_command_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_project_command_start.dart';
 import 'package:mapiah/src/auxiliary/mp_shortcut.dart';
 import 'package:mapiah/src/auxiliary/mp_text_context_menu_aux.dart';
+import 'package:mapiah/src/drawing_comparison/mp_comparison_picker.dart';
 import 'package:mapiah/src/picture_export/mp_picture_export_dialog.dart';
 import 'package:mapiah/src/widgets/th_project_tree_node_widget.dart';
 import 'package:mapiah/main.dart';
@@ -67,6 +68,7 @@ enum _MPWorkspaceWindowAction {
   saveAs,
   saveAll,
   exportPicture,
+  compare,
   runTherion,
   closeProject,
   interfaceStyle,
@@ -951,6 +953,11 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
         label: mpLocator.appLocalizations.mpExportPictureMenu,
         enabled: _isDrawing(controller),
       ),
+      _overflowMenuItem(
+        action: _MPWorkspaceWindowAction.compare,
+        label: mpLocator.appLocalizations.mpCompareMenu,
+        enabled: _isDrawing(controller),
+      ),
     ];
   }
 
@@ -1080,6 +1087,8 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
         unawaited(_saveAll());
       case _MPWorkspaceWindowAction.exportPicture:
         unawaited(showMPPictureExport(context, controller!));
+      case _MPWorkspaceWindowAction.compare:
+        unawaited(showMPComparison(context, controller!));
       case _MPWorkspaceWindowAction.runTherion:
         _rerunTherionForOpenProject();
       case _MPWorkspaceWindowAction.closeProject:

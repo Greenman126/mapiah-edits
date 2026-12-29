@@ -8,6 +8,7 @@ import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/controllers/types/mp_zoom_to_fit_type.dart';
 import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
+import 'package:mapiah/src/drawing_comparison/mp_comparison_picker.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/picture_export/mp_picture_export_dialog.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
@@ -223,6 +224,15 @@ class MPStyleCommands {
     icon: Icons.ios_share,
     onTap: () => _inWindow(
       (BuildContext context) => showMPPictureExport(context, controller),
+    ),
+  );
+
+  MPStyleCommand get compare => MPStyleCommand(
+    id: 'compare',
+    label: mpLocator.appLocalizations.mpCompareMenu,
+    icon: Icons.compare_outlined,
+    onTap: () => _inWindow(
+      (BuildContext context) => showMPComparison(context, controller),
     ),
   );
 
@@ -478,6 +488,7 @@ class MPStyleCommands {
     wallWarnings,
     darkTheme,
     exportPicture,
+    compare,
     loupe,
     _command(
       id: 'selectAll',

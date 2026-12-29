@@ -67,6 +67,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
 - [Save](#save)
   - [Original file format](#original-file-format)
   - [Export as picture](#export-as-picture)
+  - [Compare with an earlier version](#compare-with-an-earlier-version)
 - [Images](#images)
   - [The list of images](#the-list-of-images)
   - [Image visibility](#image-visibility)
@@ -914,6 +915,22 @@ The window shows the finished picture. It is a PNG image on white, also with the
 _Name and scale under the drawing_ adds the name of the file and a scale bar. The bar needs a scrap with a scale. _Images behind the drawing_ adds the images that are visible.
 
 The scraps are drawn as they are in the file. Therion bends and joins them when it makes the map, so the map can look a little different.
+
+### Compare with an earlier version
+
+_Compare with an earlier version…_, in the _More actions_ menu, shows what changed between two versions of a drawing. In the Workbench and Sketchbook styles it is also in the _View_ window. It changes nothing in the files.
+
+1. Choose the other version: the last saved one, or another `.th2` file.
+2. Choose how to see them: _Side by side_ or _One over the other_.
+3. Click the arrows to go from one change to the next.
+
+Both drawings move and zoom together. Drag to move them, and pinch or use the mouse wheel to zoom.
+
+What was added is marked in green, what was removed in red and what changed in blue. Click _added_, _removed_ or _changed_ to hide or show those marks.
+
+_One over the other_ shows the drawing as it is now. The red lines show where the lines that changed or were removed used to be. A red cross shows the same for points.
+
+Mapiah pairs the elements of the two versions by their ID, then by the line points they share, then by how near they are. An element that changed a lot can show as one removed and one added. Changes to the scraps themselves, such as their scale, to the images and to comments aren't shown.
 
 ## Images
 
