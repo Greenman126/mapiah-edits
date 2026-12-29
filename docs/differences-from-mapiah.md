@@ -32,9 +32,8 @@ Files stay normal Therion files. A user who changes no setting still gets the or
 | [Suggested walls](#suggested-walls) | The passage distances of the survey become a first draft of the walls | Only when asked: Shift+G | Needs the neighboring scraps |
 | [Dark theme](#dark-theme) | Windows and drawing in dark colors | No: a setting, or a switch | No: it was written on this version |
 | [Picture export](#picture-export) | The drawing, or one scrap, is saved as a picture with its scale | Only when asked | No: it was written on this version |
+| [Comparing versions](#comparing-versions) | The drawing beside an earlier version, with what changed marked | Only when asked | No: it needs the picture export and the dark theme |
 | [Browser demo](#browser-demo) | Mapiah can be tried in a web page | Not part of the app | Goes with the new interfaces |
-
-Ten more features are being built, and each gets its row and section when it is added.
 
 ## Which parts to offer first
 
@@ -49,6 +48,8 @@ From the easiest to accept to the hardest:
 7. **Better line simplification.** It changes results that existing tests expected, so it needs a look at real drawings.
 8. **Faster editing.** No visible change except speed, but it touches how undo works.
 9. **Workbench and Sketchbook.** The largest part, and a matter of taste. It is best discussed with Mapiah's author before offering it.
+
+The other new features come after these. **Measuring** and **Tidy freehand lines** are the easiest of them: both stand on their own and change nothing until they are used. The dark theme, the picture export and the comparison were written on this version, so they would need adapting first.
 
 ## The parts, one by one
 
@@ -246,6 +247,15 @@ These pieces of it can be taken with little else:
 - **Tests:** `t4921`.
 - **Risk:** low. Scraps are drawn as in the file, not joined as Therion does.
 
+### Comparing versions
+
+- **What:** _Compare with an earlier version_ shows the drawing and its last saved version, or another `.th2` file, side by side or one over the other. What was added, removed and changed is marked, and arrows go from one change to the next.
+- **Where:** branch `claude/project-thread-wnviym`, commit `a9d564d`. The code is in `lib/src/drawing_comparison/`, with a menu entry in `mp_workspace_window_widget.dart`.
+- **Needs:** `MPDrawingCopy` from the picture export, and `MPDarkTheme` from the dark theme.
+- **Take it alone:** not tried. Take the three commits of that branch together.
+- **Tests:** `t4922`.
+- **Risk:** low, since it only reads. An element that changed a lot can show as one removed and one added. Changes to a scrap's own options, to images and to comments aren't shown.
+
 ### Browser demo
 
 - **What:** a web page that opens Mapiah with a sample drawing. Changes are lost when it closes.
@@ -267,6 +277,7 @@ These pieces of it can be taken with little else:
 - Clipping (W) and the wall warnings (Shift+W) work at the same time and share one outline.
 - The new interfaces got a button for the wall warnings, in `09e0b7a`. The banner about repeated IDs needed no change in them.
 - Tidy lines, saved symbols and the brush were added to the new interfaces in `dca4319`, with `t4963`. Taken one after the other, in the order of their sections, they don't conflict.
+- The scrap totals and the choices of the drawing tools share the bottom of the page. On a phone the card covered the choices, so in the new interfaces they now sit one above the other (`ee829e5`, with a test in `t4900`).
 - In Radial, which is not offered, the top bar can cover the banner about repeated IDs.
 - The original branches stay as they are, so each part can still be taken from them.
 
