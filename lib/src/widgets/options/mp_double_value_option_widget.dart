@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter/services.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart';
@@ -136,7 +137,9 @@ class _MPDoubleValueOptionWidgetState extends State<MPDoubleValueOptionWidget>
     THCommandOption? newOption;
 
     if (_selectedChoice == mpNonMultipleChoiceSetID) {
-      final double? doubleValue = double.tryParse(_doubleController.text);
+      final double? doubleValue = MPNumericAux.tryParseNumber(
+        _doubleController.text,
+      );
 
       if (doubleValue != null) {
         switch (widget.optionInfo.type) {
@@ -182,7 +185,7 @@ class _MPDoubleValueOptionWidgetState extends State<MPDoubleValueOptionWidget>
 
   void _updateOkButtonEnabled() {
     final String doubleText = _doubleController.text.trim();
-    final bool isValid = (double.tryParse(doubleText) != null);
+    final bool isValid = (MPNumericAux.tryParseNumber(doubleText) != null);
 
     if ((widget.optionInfo.option is THLSizeCommandOption) && isValid) {
       th2FileEditController.elementEditController.setLinePointLSizeValue(
@@ -199,7 +202,8 @@ class _MPDoubleValueOptionWidgetState extends State<MPDoubleValueOptionWidget>
       _doubleWarningMessage = isValid
           ? null
           : appLocalizations.mpDoubleValueInvalidValueErrorMessage;
-      _isOkButtonEnabled = isValid && isChanged;
+      _isOkButtonEnabled =
+          ((_selectedChoice == mpUnsetOptionID) || isValid) && isChanged;
     });
   }
 

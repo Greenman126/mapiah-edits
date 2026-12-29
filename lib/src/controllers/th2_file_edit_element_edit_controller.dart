@@ -1050,8 +1050,6 @@ abstract class TH2FileEditElementEditControllerBase with Store {
         .parentMPID;
     final List<MPCommand> removeLineSegmentCommands = [];
 
-    bool lineRemoved = false;
-
     for (final int lineSegmentMPID in selectedLineSegmentMPIDs) {
       addOutdatedLineSegmentCloneMPID(lineSegmentMPID);
 
@@ -1064,8 +1062,10 @@ abstract class TH2FileEditElementEditControllerBase with Store {
       removeLineSegmentCommand.execute(_th2FileEditController);
       removeLineSegmentCommands.add(removeLineSegmentCommand);
 
+      /// Too few points were left, so the line is gone with the points that
+      /// were still to be removed.
       if (!_th2File.hasElementByMPID(parentLineMPID)) {
-        lineRemoved = true;
+        break;
       }
     }
 
@@ -1091,7 +1091,7 @@ abstract class TH2FileEditElementEditControllerBase with Store {
     updateControllersAfterElementEditPartial();
     updateControllersAfterElementEditFinal();
     _th2FileEditController.updateUndoRedoStatus();
-    if (lineRemoved) {
+    if (!_th2File.hasElementByMPID(parentLineMPID)) {
       _th2FileEditController.stateController.setState(
         MPTH2FileEditStateType.selectEmptySelection,
       );

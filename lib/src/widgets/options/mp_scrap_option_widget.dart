@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter/services.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_element_edit_aux.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart';
@@ -88,7 +89,12 @@ class _MPScrapOptionWidgetState extends State<MPScrapOptionWidget>
   }
 
   void _updateIsValid() {
-    _isValid = _selectedChoice.isNotEmpty;
+    _isValid =
+        (_selectedChoice == mpUnsetOptionID) ||
+        (_selectedChoice.isNotEmpty &&
+            MPElementEditAux.isReference(
+              _freeTextScrapIDController.text.trim(),
+            ));
     _freeTextScrapIDWarningMessage = _isValid
         ? null
         : appLocalizations.mpScrapWarning;
@@ -118,9 +124,7 @@ class _MPScrapOptionWidgetState extends State<MPScrapOptionWidget>
           errorText: _freeTextScrapIDWarningMessage,
           keyboardType: TextInputType.text,
           inputFormatters: [
-            FilteringTextInputFormatter.allow(
-              RegExp(r'^[A-Za-z0-9_/][A-Za-z0-9_/-]*$'),
-            ),
+            FilteringTextInputFormatter.allow(RegExp(r"[A-Za-z0-9_/.@+*,'-]")),
           ],
           onChanged: (value) => _updateIsValid(),
         );

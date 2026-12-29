@@ -77,8 +77,8 @@ class _MPSketchEntry {
 
   bool get isValid =>
       filenameController.text.trim().isNotEmpty &&
-      (double.tryParse(xController.text) != null) &&
-      (double.tryParse(yController.text) != null);
+      (MPNumericAux.tryParseNumber(xController.text) != null) &&
+      (MPNumericAux.tryParseNumber(yController.text) != null);
 
   void dispose() {
     filenameController.dispose();
@@ -369,7 +369,7 @@ class _MPSketchOptionWidgetState extends State<MPSketchOptionWidget>
         FilteringTextInputFormatter.allow(RegExp(r'^[0-9.\-+]*$')),
       ],
       focusNode: focusNode,
-      errorText: (double.tryParse(controller.text) == null)
+      errorText: (MPNumericAux.tryParseNumber(controller.text) == null)
           ? appLocalizations.mpSketchCoordinateInvalid
           : null,
       onChanged: (value) => _updateIsValid(),

@@ -107,9 +107,11 @@ class TH2Grammar extends GrammarDefinition {
   Parser quotable(Parser content) => (quotedTemplate(content) | content).trim();
 
   /// [content] in brackets or in quotes, which Therion's `thsplit_args` reads
-  /// alike: `[10 m]` and `"10 m"` are the same argument.
+  /// alike: `[10 m]` and `"10 m"` are the same argument. Mapiah itself writes
+  /// `[ 10 m ]`.
   Parser bracketedOrQuoted(Parser content) =>
-      (bracketStringTemplate(content) | quotedTemplate(content)).trim();
+      (bracketStringTemplate(content.trim()) | quotedTemplate(content.trim()))
+          .trim();
 
   /// The characters of an option's name, as [optionStart] looks for it.
   static final Parser _optionNameChars = pattern('A-Za-z-').plus();
@@ -256,7 +258,12 @@ class TH2Grammar extends GrammarDefinition {
 
   /// person
   Parser person() =>
-      quotedString().trim() |
+      quotedString()
+          .map(
+            (dynamic name) =>
+                (name as String).replaceAll(mpDoubleQuotePair, mpDoubleQuote),
+          )
+          .trim() |
       bracketStringGeneral().trim() |
       unquotedString()
           .timesSeparated(anyOf('$mpWhitespaceChars$mpDoubleQuote').plus(), 2)

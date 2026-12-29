@@ -1934,8 +1934,19 @@ class MPCommandFactory {
         MPCommandDescriptionType.removeElements,
   }) {
     final List<MPCommand> commandsList = [];
+    final Set<int> areaMPIDsRemovedFirst = _areaMPIDsRemovedWithAllBorders(
+      mpIDs: mpIDs,
+      th2File: th2File,
+    );
 
-    for (final int mpID in mpIDs) {
+    for (final int mpID in <int>[
+      ...areaMPIDsRemovedFirst,
+      ..._mpIDsNotRemovedByOthers(
+        mpIDs: mpIDs,
+        areaMPIDsRemovedFirst: areaMPIDsRemovedFirst,
+        th2File: th2File,
+      ),
+    ]) {
       final MPCommand removeCommand;
 
       switch (th2File.getElementTypeByMPID(mpID)) {
@@ -1958,6 +1969,7 @@ class MPCommandFactory {
             existingLineMPID: mpID,
             isInteractiveLineCreation: false,
             th2File: th2File,
+            areaMPIDsRemovedApart: areaMPIDsRemovedFirst,
             descriptionType: descriptionType,
           );
         case THElementType.lineSegment:
@@ -2003,6 +2015,103 @@ class MPCommandFactory {
     );
   }
 
+  /// The areas that are gone once the elements in [mpIDs] are removed: those
+  /// in [mpIDs] and those that lose two or more borders and keep none.
+  ///
+  /// They are removed before their borders. The command that removes a line is
+  /// built from the file as it is before anything is removed, so none of them
+  /// would know that it removes the last border.
+  static Set<int> _areaMPIDsRemovedWithAllBorders({
+    required List<int> mpIDs,
+    required TH2File th2File,
+  }) {
+    final Set<int> areaMPIDs = <int>{};
+    final Map<int, Set<int>> removedBordersByArea = <int, Set<int>>{};
+
+    for (final int mpID in mpIDs) {
+      switch (th2File.getElementTypeByMPID(mpID)) {
+        case THElementType.area:
+          areaMPIDs.add(mpID);
+        case THElementType.areaBorderTHID:
+          (removedBordersByArea[th2File.elementByMPID(mpID).parentMPID] ??=
+                  <int>{})
+              .add(mpID);
+        case THElementType.line:
+          final int? areaMPID = th2File.getAreaMPIDByLineMPID(mpID);
+          final int? borderMPID = (areaMPID == null)
+              ? null
+              : th2File
+                    .areaByMPID(areaMPID)
+                    .areaBorderByLineMPID(mpID, th2File)
+                    ?.mpID;
+
+          if ((areaMPID != null) && (borderMPID != null)) {
+            (removedBordersByArea[areaMPID] ??= <int>{}).add(borderMPID);
+          }
+        default:
+      }
+    }
+
+    for (final MapEntry<int, Set<int>> entry in removedBordersByArea.entries) {
+      final int borderCount = th2File
+          .areaByMPID(entry.key)
+          .getAreaBorderTHIDMPIDs(th2File)
+          .length;
+
+      if ((entry.value.length > 1) && (entry.value.length == borderCount)) {
+        areaMPIDs.add(entry.key);
+      }
+    }
+
+    return areaMPIDs;
+  }
+
+  /// [mpIDs] without the elements that go away with another one of them: the
+  /// children of a removed parent, the borders of a removed line and the empty
+  /// lines after a removed element.
+  static List<int> _mpIDsNotRemovedByOthers({
+    required List<int> mpIDs,
+    required Set<int> areaMPIDsRemovedFirst,
+    required TH2File th2File,
+  }) {
+    final Set<int> removed = <int>{...mpIDs, ...areaMPIDsRemovedFirst};
+    final Set<int> removedByOthers = <int>{...areaMPIDsRemovedFirst};
+
+    for (final int mpID in mpIDs) {
+      final THElement element = th2File.elementByMPID(mpID);
+
+      if (removed.contains(element.parentMPID)) {
+        removedByOthers.add(mpID);
+      }
+      if (element is THLine) {
+        final int? areaMPID = th2File.getAreaMPIDByLineMPID(mpID);
+        final int? borderMPID = (areaMPID == null)
+            ? null
+            : th2File
+                  .areaByMPID(areaMPID)
+                  .areaBorderByLineMPID(mpID, th2File)
+                  ?.mpID;
+
+        if (borderMPID != null) {
+          removedByOthers.add(borderMPID);
+        }
+      }
+      if (element is! THEmptyLine) {
+        final THIsParentMixin parent = element.parent(th2File: th2File);
+
+        removedByOthers.addAll(
+          MPElementEditAux.getEmptyLinesAfter(
+            th2File: th2File,
+            parent: parent,
+            positionInParent: parent.getChildPosition(element),
+          ),
+        );
+      }
+    }
+
+    return mpIDs.where((int mpID) => !removedByOthers.contains(mpID)).toList();
+  }
+
   static MPCommand? removeEmptyLinesAfterCommand({
     required int elementMPID,
     required TH2File th2File,
@@ -2031,6 +2140,7 @@ class MPCommandFactory {
     required int existingLineMPID,
     required bool isInteractiveLineCreation,
     required TH2File th2File,
+    Set<int> areaMPIDsRemovedApart = const <int>{},
     MPCommandDescriptionType descriptionType =
         MPRemoveLineCommand.defaultDescriptionType,
   }) {
@@ -2042,7 +2152,7 @@ class MPCommandFactory {
     final MPCommand? posCommand;
     final int? areaMPID = th2File.getAreaMPIDByLineMPID(existingLineMPID);
 
-    if (areaMPID == null) {
+    if ((areaMPID == null) || areaMPIDsRemovedApart.contains(areaMPID)) {
       posCommand = null;
     } else {
       final THArea area = th2File.areaByMPID(areaMPID);
@@ -2533,14 +2643,23 @@ class MPCommandFactory {
         );
       }
 
-      final int parentMPID = element.mpID;
       final MPSetOptionToElementCommand setOptionToElementCommand =
           MPSetOptionToElementCommand(
-            toOption: toOption.copyWith(parentMPID: parentMPID),
+            toOption: toOption.copyWith(parentMPID: element.mpID),
             descriptionType: descriptionType,
           );
 
-      commandsList.add(setOptionToElementCommand);
+      commandsList.addAll(
+        (toOption is THIDCommandOption)
+            ? _withRenamedAreaBorders(
+                setIDCommand: setOptionToElementCommand,
+                newTHID: toOption.thID,
+                lineMPID: element.mpID,
+                th2File: th2File,
+                descriptionType: descriptionType,
+              )
+            : <MPCommand>[setOptionToElementCommand],
+      );
     }
 
     return multipleCommandsFromList(
@@ -2548,5 +2667,51 @@ class MPCommandFactory {
       descriptionType: descriptionType,
       completionType: MPMultipleElementsCommandCompletionType.optionsEdited,
     );
+  }
+
+  /// [setIDCommand] and, when the element is a line that areas have as a
+  /// border, the commands that make them name it by its new id.
+  static List<MPCommand> _withRenamedAreaBorders({
+    required MPCommand setIDCommand,
+    required String newTHID,
+    required int lineMPID,
+    required TH2File th2File,
+    required MPCommandDescriptionType descriptionType,
+  }) {
+    final List<MPCommand> removals = <MPCommand>[];
+    final List<MPCommand> additions = <MPCommand>[];
+
+    for (final int areaMPID in th2File.getAreaMPIDsByLineMPID(lineMPID)) {
+      final THArea area = th2File.areaByMPID(areaMPID);
+      final THAreaBorderTHID? border = area.areaBorderByLineMPID(
+        lineMPID,
+        th2File,
+      );
+
+      if (border == null) {
+        continue;
+      }
+
+      removals.add(
+        MPRemoveAreaBorderTHIDCommand(
+          areaBorderTHIDMPID: border.mpID,
+          preCommand: null,
+          descriptionType: descriptionType,
+        ),
+      );
+      additions.add(
+        MPAddAreaBorderTHIDCommand(
+          newAreaBorderTHID: border.copyWith(
+            thID: newTHID,
+            originalLineInTH2File: '',
+          ),
+          areaBorderTHIDPositionInParent: area.getChildPosition(border),
+          posCommand: null,
+          descriptionType: descriptionType,
+        ),
+      );
+    }
+
+    return <MPCommand>[...removals, setIDCommand, ...additions];
   }
 }

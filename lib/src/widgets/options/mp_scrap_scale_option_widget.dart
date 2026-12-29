@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter/services.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_text_to_user.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart';
@@ -139,7 +140,9 @@ class MPScrapScaleOptionWidgetState extends State<MPScrapScaleOptionWidget> {
     _isValid = (_selectedChoice == mpUnsetOptionID) || (_selectedChoice != '');
 
     for (int i = 0; i < refsCount; i++) {
-      final double? value = double.tryParse(_lengthControllers[i].text);
+      final double? value = MPNumericAux.tryParseNumber(
+        _lengthControllers[i].text,
+      );
 
       if (value == null) {
         _lengthWarningMessages[i] =
@@ -375,7 +378,9 @@ class MPScrapScaleOptionWidgetState extends State<MPScrapScaleOptionWidget> {
     final List<THDoublePart> numericSpecifications = [];
 
     for (int i = 0; i < refCounts; i++) {
-      final double? value = double.tryParse(_lengthControllers[i].text);
+      final double? value = MPNumericAux.tryParseNumber(
+        _lengthControllers[i].text,
+      );
 
       if (value == null) {
         return null;

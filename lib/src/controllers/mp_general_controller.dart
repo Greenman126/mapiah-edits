@@ -1221,8 +1221,14 @@ abstract class MPGeneralControllerBase with Store {
       for (final String encoding in encodings) {
         addAvailableEncoding(encoding);
       }
-    } catch (_) {
-      // Ignore (therion not installed or not in PATH)
+    } on ProcessException {
+      // Therion isn't installed or isn't in PATH: the default list stays.
+    } catch (error, stackTrace) {
+      MPLocator().mpLog.w(
+        '[MPGeneralController] reading the encodings of Therion failed',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 

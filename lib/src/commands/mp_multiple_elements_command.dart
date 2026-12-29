@@ -24,10 +24,9 @@ class MPMultipleElementsCommand extends MPCommand {
 
   @override
   void _prepareUndoRedoInfo(TH2FileEditController th2FileEditController) {
-    for (final MPCommand command in commandsList) {
-      command._prepareUndoRedoInfo(th2FileEditController);
-    }
-
+    /// Each subcommand prepares its own when it is executed. It can't be done
+    /// here for all of them: one may need an element that another one before it
+    /// adds.
     _undoRedoInfo = {};
   }
 

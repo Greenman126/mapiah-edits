@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter/services.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_text_to_user.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
@@ -110,7 +111,9 @@ class _MPPointHeightOptionWidgetState extends State<MPPointHeightOptionWidget>
       case 'chimney':
       case 'pit':
       case 'step':
-        final double? length = double.tryParse(_lengthController.text);
+        final double? length = MPNumericAux.tryParseNumber(
+          _lengthController.text,
+        );
 
         _isValid = (length != null) && (_selectedUnit.isNotEmpty);
         _lengthWarningMessage = _isValid

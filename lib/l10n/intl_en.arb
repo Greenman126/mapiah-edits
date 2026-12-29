@@ -1984,6 +1984,10 @@
     "description": "The error message for missing ID value. Used on: _MPAddScrapDialogWidgetState._computeScrapIDError",
     "type": "text"
   },
+  "mpIDNeededByAreaErrorMessage": "An area has this line as a border, so it needs an ID.",
+  "@mpIDNeededByAreaErrorMessage": {
+    "description": "The error message when the ID of a border of an area would be removed. Used on: lib/src/widgets/options/mp_id_option_widget.dart"
+  },
   "mpIDNonUniqueValueErrorMessage": "ID must be unique",
   "@mpIDNonUniqueValueErrorMessage": {
     "description": "The error message for non-unique ID value. Used on: _MPAddScrapDialogWidgetState._computeScrapIDError, lib/src/widgets/options/mp_id_option_widget.dart",
@@ -1998,6 +2002,10 @@
   "@mpIntSpinBoxIncrease": {
     "description": "Tooltip of the button that raises the value of a number spin box by one. Used on: lib/src/widgets/inputs/mp_int_spin_box_widget.dart",
     "type": "text"
+  },
+  "mpInvalidKeywordWarning": "Use only letters without accents, digits, _ and -, and don't start with -.",
+  "@mpInvalidKeywordWarning": {
+    "description": "Warning under a field for a mark or a subtype that has a character Therion does not accept. Used on: lib/src/widgets/options/mp_text_type_option_widget.dart, lib/src/widgets/options/mp_subtype_option_widget.dart"
   },
   "mpKeyAlt": "Alt",
   "@mpKeyAlt": {

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
+import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
 import 'package:mapiah/src/widgets/mp_dialog_buttons_widget.dart';
 
 import 'dart:async';
@@ -233,7 +234,7 @@ class _MPFixStationDialogWidgetState extends State<MPFixStationDialogWidget> {
   String? _coordinateError(AppLocalizations appLocalizations, String text) {
     final String trimmed = text.trim();
 
-    return (trimmed.isEmpty || (double.tryParse(trimmed) != null))
+    return (trimmed.isEmpty || (MPNumericAux.tryParseNumber(trimmed) != null))
         ? null
         : appLocalizations.fixStationNotANumber;
   }
@@ -250,11 +251,11 @@ class _MPFixStationDialogWidgetState extends State<MPFixStationDialogWidget> {
         : appLocalizations.coordinateSystemsUnknown;
   }
 
-  bool get _hasCoordinates => <TextEditingController>[
-    _xController,
-    _yController,
-    _zController,
-  ].every((TextEditingController c) => double.tryParse(c.text.trim()) != null);
+  bool get _hasCoordinates =>
+      <TextEditingController>[_xController, _yController, _zController].every(
+        (TextEditingController c) =>
+            MPNumericAux.tryParseNumber(c.text.trim()) != null,
+      );
 
   /// The lines _Fix_ writes, when every field is valid.
   THFixPlan? _plan(AppLocalizations appLocalizations) {

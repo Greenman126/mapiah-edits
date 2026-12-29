@@ -193,10 +193,10 @@ class THLine extends THElement
 
     final TH2File th2File = th2FileEditController.th2File;
 
-    double minX = double.infinity;
-    double minY = double.infinity;
-    double maxX = double.negativeInfinity;
-    double maxY = double.negativeInfinity;
+    double minX = 0;
+    double minY = 0;
+    double maxX = 0;
+    double maxY = 0;
 
     bool isFirst = true;
     Offset startPoint = Offset.zero;
@@ -210,6 +210,10 @@ class THLine extends THElement
 
       if (isFirst) {
         startPoint = child.endPoint.coordinates;
+        minX = startPoint.dx;
+        minY = startPoint.dy;
+        maxX = startPoint.dx;
+        maxY = startPoint.dy;
         isFirst = false;
 
         continue;
@@ -231,6 +235,10 @@ class THLine extends THElement
       if (childBoundingBox.bottom > maxY) {
         maxY = childBoundingBox.bottom;
       }
+    }
+
+    if (isFirst) {
+      return Rect.zero;
     }
 
     return MPNumericAux.orderedRectFromLTRB(

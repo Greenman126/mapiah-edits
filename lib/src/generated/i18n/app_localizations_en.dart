@@ -1310,6 +1310,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpIDMissingErrorMessage => 'ID is required';
 
   @override
+  String get mpIDNeededByAreaErrorMessage =>
+      'An area has this line as a border, so it needs an ID.';
+
+  @override
   String get mpIDNonUniqueValueErrorMessage => 'ID must be unique';
 
   @override
@@ -1317,6 +1321,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mpIntSpinBoxIncrease => 'Increase';
+
+  @override
+  String get mpInvalidKeywordWarning =>
+      'Use only letters without accents, digits, _ and -, and don\'t start with -.';
 
   @override
   String get mpKeyAlt => 'Alt';

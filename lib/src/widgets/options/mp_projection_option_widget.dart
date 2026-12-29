@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter/services.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_text_to_user.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart';
@@ -108,7 +109,7 @@ class MPProjectionOptionWidgetState extends State<MPProjectionOptionWidget> {
       _isValid = false;
       _angleWarningMessage = null;
     } else if (_selectedChoice == 'elevation') {
-      final double? angle = double.tryParse(_angleController.text);
+      final double? angle = MPNumericAux.tryParseNumber(_angleController.text);
 
       _isValid =
           _angleController.text.isEmpty ||

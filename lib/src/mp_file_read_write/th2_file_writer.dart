@@ -295,12 +295,39 @@ class TH2FileWriter {
     return newLine;
   }
 
+  /// A command that this version of Mapiah doesn't know is written as it was
+  /// read, also when the other lines are written anew.
+  String _serializeUnrecognizedCommand(THUnrecognizedCommand command) {
+    final String original = _elementOriginalLineRepresentation(command);
+
+    if (original.isNotEmpty) {
+      return original;
+    }
+
+    final String line = command.originalLineInTH2File.isEmpty
+        ? _wordsOf(command.value).join(' ')
+        : command.originalLineInTH2File.trimRight();
+
+    return _emit(command.mpID, '$line$_lineEnding');
+  }
+
+  static List<String> _wordsOf(List<dynamic> value) => <String>[
+    for (final dynamic word in value)
+      if (word is List) ..._wordsOf(word) else word.toString(),
+  ];
+
+  static final RegExp _finalBackslashes = RegExp(r'\\+\s*$');
+
   String _serializeComment(THElement thElement) {
     final THComment thComment = thElement as THComment;
-    final String newLine = '# ${thComment.content}';
+    final String newLine = '# ${_commentText(thComment.content)}';
 
     return _prepareLineWithOriginalRepresentation(newLine, thElement);
   }
+
+  /// A backslash at the end would make the next line a part of the comment.
+  static String _commentText(String comment) =>
+      comment.replaceFirst(_finalBackslashes, '');
 
   String _serializeEmptyLine(THElement thElement) {
     return (_includeEmptyLines || _insideMultiLineComment)
@@ -491,9 +518,9 @@ class TH2FileWriter {
       case THElementType.scrap:
         asString += _serializeScrap(thElement);
       case THElementType.unrecognizedCommand:
-        final String newLine = "Unrecognized element: '$thElement'";
-
-        asString += _prepareLineWithOriginalRepresentation(newLine, thElement);
+        asString += _serializeUnrecognizedCommand(
+          thElement as THUnrecognizedCommand,
+        );
     }
 
     return asString;
@@ -686,8 +713,10 @@ class TH2FileWriter {
       _reducePrefix();
     }
 
-    if (thElement.sameLineComment != null) {
-      newLine += " # ${thElement.sameLineComment}";
+    final String? sameLineComment = thElement.sameLineComment;
+
+    if (sameLineComment != null) {
+      newLine += ' # ${_commentText(sameLineComment)}';
     }
 
     newLine += _lineEnding;

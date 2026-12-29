@@ -10,6 +10,7 @@ import 'package:mapiah/src/auxiliary/mp_next_after_web.dart';
 import 'package:mapiah/src/auxiliary/mp_segment.dart';
 import 'package:mapiah/src/auxiliary/mp_straight_segment.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
+import 'package:mapiah/src/mp_file_read_write/grammar_utils.dart';
 import 'package:mapiah/src/elements/parts/th_double_part.dart';
 import 'package:mapiah/src/elements/parts/th_position_part.dart';
 import 'package:mapiah/src/elements/parts/types/th_length_unit_type.dart';
@@ -99,7 +100,8 @@ class MPNumericAux {
 
   static String doubleToString(double value, int decimalPositions) {
     /// Adapted from https://stackoverflow.com/a/67497099/11754455
-    if (decimalPositions > 0) {
+    if ((decimalPositions > 0) &&
+        (value.abs() < mpSmallestDoubleWithoutDecimals)) {
       if (value < 0) {
         value = nextDown(value);
       } else {
@@ -379,6 +381,22 @@ class MPNumericAux {
     final double scale = percentage / 100;
 
     return (scale > 0) ? scale : null;
+  }
+
+  static final RegExp _numberRegExp = RegExp(
+    '^${GrammarUtils.numberRegExpSource}\$',
+  );
+
+  /// The number that the user typed in [text], or null when it isn't one that
+  /// can be written in a file: `double.tryParse` also takes `NaN` and
+  /// `Infinity`, and reads `1e999` as infinite.
+  static double? tryParseNumber(String text) {
+    final String trimmed = text.trim();
+    final double? value = _numberRegExp.hasMatch(trimmed)
+        ? double.tryParse(trimmed)
+        : null;
+
+    return ((value != null) && value.isFinite) ? value : null;
   }
 
   static double roundNumber(double value) {

@@ -22,6 +22,30 @@ import 'package:mapiah/src/mp_file_read_write/grammar_utils.dart';
 import 'package:mapiah/src/mp_file_read_write/th_grammar.dart';
 import 'package:petitparser/petitparser.dart';
 
+/// A line of the file, or several joined with trailing backslashes, as written.
+typedef _SourceText = ({int firstLineNumber, int lastLineNumber, String text});
+
+/// A command inside a block: joined into one line, and as written.
+typedef _BlockCommand = ({String line, String text});
+
+/// The lines from a block's first command to the one that closes it.
+typedef _Block = ({
+  int firstLineNumber,
+  int firstDataLineNumber,
+
+  /// 0 when no line closes the block.
+  int endLineNumber,
+  int nextLineIndex,
+  String text,
+  List<String> rawLines,
+  List<_BlockCommand> commands,
+});
+
+typedef _BlockStart = ({
+  RegExp endCommand,
+  THDataElement Function(_Block block) build,
+});
+
 /// Parser for Therion survey data (`.th`) files.
 class THFileParser {
   final THGrammar _grammar = THGrammar();
@@ -40,6 +64,35 @@ class THFileParser {
 
   /// The value of an on/off option that turns it off.
   static const String _offValue = 'off';
+
+  static const String _surveyStartType = 'surveyStart';
+  static const String _surveyEndType = 'surveyEnd';
+  static const String _settingType = 'setting';
+  static const String _generalType = 'general';
+  static const String _encodingCommand = 'encoding';
+
+  static const String _spaceAndIDRegExp =
+      '${GrammarUtils.whitespaceRegExpClass}+'
+      '(${GrammarUtils.nonWhitespaceRegExpClass}+)';
+
+  static final RegExp _centrelineStart = GrammarUtils.commandRegExp(
+    'cent(?:re|er)line',
+  );
+  static final RegExp _centrelineEnd = GrammarUtils.commandRegExp(
+    'endcent(?:re|er)line',
+  );
+  static final RegExp _mapStart = GrammarUtils.commandRegExp(
+    'map',
+    _spaceAndIDRegExp,
+  );
+  static final RegExp _mapEnd = GrammarUtils.commandRegExp('endmap');
+  static final RegExp _scrapStart = GrammarUtils.commandRegExp(
+    'scrap',
+    _spaceAndIDRegExp,
+  );
+  static final RegExp _scrapEnd = GrammarUtils.commandRegExp('endscrap');
+  static final RegExp _surfaceStart = GrammarUtils.commandRegExp('surface');
+  static final RegExp _surfaceEnd = GrammarUtils.commandRegExp('endsurface');
 
   /// The file system [parseFile] reads from: the one given to the
   /// constructor, or `MPLocator().mpFileSystem`.
@@ -77,7 +130,7 @@ class THFileParser {
 
   /// The line starting at [lineIndex] of [lines], joined with the next ones
   /// while it ends in a backslash, as Therion's `read_line` does.
-  String _readContinuedLine(List<String> lines, int lineIndex) {
+  static String _readContinuedLine(List<String> lines, int lineIndex) {
     String line = lines[lineIndex];
 
     while (GrammarUtils.isContinuedLine(line) &&
@@ -91,7 +144,7 @@ class THFileParser {
 
   /// The index of the last physical line of the line [_readContinuedLine]
   /// reads from [lineIndex].
-  int _continuedLineEnd(List<String> lines, int lineIndex) {
+  static int _continuedLineEnd(List<String> lines, int lineIndex) {
     while (GrammarUtils.isContinuedLine(lines[lineIndex]) &&
         ((lineIndex + 1) < lines.length)) {
       lineIndex++;
@@ -140,384 +193,347 @@ class THFileParser {
     int lineIndex = 0;
 
     while (lineIndex < lines.length) {
-      final int startLineNumber = lineIndex + 1;
-      String currentLine = lines[lineIndex];
+      final int lineEnd = _continuedLineEnd(lines, lineIndex);
+      final String line = _readContinuedLine(lines, lineIndex);
 
-      // Handle line continuations (trailing \)
-      while (GrammarUtils.isContinuedLine(currentLine) &&
-          ((lineIndex + 1) < lines.length)) {
-        lineIndex++;
-        currentLine = GrammarUtils.joinContinuedLine(
-          currentLine,
-          lines[lineIndex],
-        );
-      }
+      /// The physical lines as read, so a command continued with a trailing
+      /// backslash is written back on its lines when the file is saved.
+      final _SourceText source = (
+        firstLineNumber: lineIndex + 1,
+        lastLineNumber: lineEnd + 1,
+        text: lines.sublist(lineIndex, lineEnd + 1).join(lineEnding),
+      );
+      final THDataElement? comment = _commentOrEmptyLine(line, source);
 
-      // The physical lines as read, so a command continued with a trailing
-      // backslash is written back on its lines when the file is saved.
-      final String originalFullLine = lines
-          .sublist(startLineNumber - 1, lineIndex + 1)
-          .join(lineEnding);
-      final String trimmed = GrammarUtils.trimTherion(currentLine);
-
-      if (trimmed.isEmpty) {
-        final THDataComment emptyComment = THDataComment(
-          commentText: '',
-          isEmptyLine: true,
-          lineNumber: startLineNumber,
-          originalLine: lines[startLineNumber - 1],
-        );
-        emptyComment.endLineNumber = startLineNumber;
-        _addElement(dataFile, surveyStack, emptyComment);
-        lineIndex++;
-        continue;
-      }
-
-      if (trimmed.startsWith('#')) {
-        final THDataComment comment = THDataComment(
-          commentText: trimmed,
-          isEmptyLine: false,
-          lineNumber: startLineNumber,
-          originalLine: originalFullLine,
-        );
-        comment.endLineNumber = lineIndex + 1;
+      if (comment != null) {
         _addElement(dataFile, surveyStack, comment);
-        lineIndex++;
+        lineIndex = lineEnd + 1;
         continue;
       }
 
-      // Check if starting centreline block
-      if (GrammarUtils.commandRegExp('cent(?:re|er)line').hasMatch(trimmed)) {
-        final List<String> blockLines = <String>[];
-        final List<THCentrelineShot> shots = <THCentrelineShot>[];
-        final int blockStart = startLineNumber - 1;
-        final String headerOptions = GrammarUtils.lineWords(trimmed)
-            .skip(1)
-            .join(' ');
-        final int firstDataLineNumber = lineIndex + 2;
-        lineIndex++;
+      final _BlockStart? blockStart = _blockStart(line);
 
-        while (lineIndex < lines.length) {
-          final int lineStart = lineIndex;
-          final String line = _readContinuedLine(lines, lineIndex);
-          lineIndex = _continuedLineEnd(lines, lineIndex);
-          if (GrammarUtils.commandRegExp('endcent(?:re|er)line')
-              .hasMatch(line)) {
-            break;
-          }
-          final String physicalLines = lines
-              .sublist(lineStart, lineIndex + 1)
-              .join(lineEnding);
-          blockLines.addAll(lines.sublist(lineStart, lineIndex + 1));
-
-          final Result<dynamic> shotResult = _statementParser.parse(
-            GrammarUtils.trimTherion(line),
-          );
-          if (shotResult is Success) {
-            final Map<String, dynamic> data =
-                shotResult.value as Map<String, dynamic>;
-            if (data['type'] == 'shot') {
-              shots.add(
-                THCentrelineShot(
-                  fromStation: data['from'] as String? ?? '',
-                  toStation: data['to'] as String? ?? '',
-                  length: data['length'] as double? ?? 0.0,
-                  originalLine: physicalLines,
-                ),
-              );
-            }
-          }
-
-          lineIndex++;
-        }
-
-        final String originalBlock = lines
-            .sublist(
-              blockStart,
-              lineIndex < lines.length ? lineIndex + 1 : lines.length,
-            )
-            .join(lineEnding);
-
-        final THCentreline centreline = THCentreline(
-          headerOptions: headerOptions,
-          firstDataLineNumber: firstDataLineNumber,
-          shots: shots,
-          rawDataLines: blockLines,
-          lineNumber: startLineNumber,
-          originalLine: originalBlock,
+      if (blockStart != null) {
+        final _Block block = _readBlock(
+          lines: lines,
+          headerIndex: lineIndex,
+          firstLineIndex: lineEnd + 1,
+          endCommand: blockStart.endCommand,
+          lineEnding: lineEnding,
         );
-        centreline.endLineNumber = _blockEndLineNumber(lineIndex, lines.length);
-        _addElement(dataFile, surveyStack, centreline);
 
-        lineIndex++;
+        _addElement(dataFile, surveyStack, blockStart.build(block));
+        lineIndex = block.nextLineIndex;
         continue;
       }
 
-      // Check if starting map block
-      final RegExpMatch? mapMatch = GrammarUtils.commandRegExp(
-        'map',
-        '${GrammarUtils.whitespaceRegExpClass}+'
-            '(${GrammarUtils.nonWhitespaceRegExpClass}+)',
-      ).firstMatch(trimmed);
-
-      if (mapMatch != null) {
-        final String mapId = mapMatch.group(1)!;
-        final List<String> blockLines = <String>[];
-        final List<String> items = <String>[];
-        final int blockStart = startLineNumber - 1;
-        lineIndex++;
-
-        while (lineIndex < lines.length) {
-          final int lineStart = lineIndex;
-          final String line = _readContinuedLine(lines, lineIndex);
-          lineIndex = _continuedLineEnd(lines, lineIndex);
-          if (GrammarUtils.commandRegExp('endmap').hasMatch(line)) {
-            break;
-          }
-          // As in Therion's `thmap::parse_item`, an item line is read as
-          // words, up to a comment: the item is the first word, optionally
-          // followed by an offset and `above`/`below`/`none`.
-          final List<String> itemWords = GrammarUtils.splitArguments(
-            _mapItemArgumentsParser.parse(line).value as String,
-          );
-          if (itemWords.isNotEmpty) {
-            items.add(GrammarUtils.argumentValue(itemWords.first));
-          }
-          blockLines.addAll(lines.sublist(lineStart, lineIndex + 1));
-          lineIndex++;
-        }
-
-        final String originalBlock = lines
-            .sublist(
-              blockStart,
-              lineIndex < lines.length ? lineIndex + 1 : lines.length,
-            )
-            .join(lineEnding);
-
-        final THMap map = THMap(
-          mapId: mapId,
-          items: items,
-          lineNumber: startLineNumber,
-          originalLine: originalBlock,
-        );
-        map.endLineNumber = _blockEndLineNumber(lineIndex, lines.length);
-        _addElement(dataFile, surveyStack, map);
-
-        lineIndex++;
-        continue;
-      }
-
-      // Check if starting inline scrap block
-      final RegExpMatch? scrapMatch = GrammarUtils.commandRegExp(
-        'scrap',
-        '${GrammarUtils.whitespaceRegExpClass}+'
-            '(${GrammarUtils.nonWhitespaceRegExpClass}+)',
-      ).firstMatch(trimmed);
-
-      if (scrapMatch != null) {
-        final String scrapId = scrapMatch.group(1)!;
-        final List<String> blockLines = <String>[];
-        final int blockStart = startLineNumber - 1;
-        lineIndex++;
-
-        while (lineIndex < lines.length) {
-          final int lineStart = lineIndex;
-          final String line = _readContinuedLine(lines, lineIndex);
-          lineIndex = _continuedLineEnd(lines, lineIndex);
-          if (GrammarUtils.commandRegExp('endscrap').hasMatch(line)) {
-            break;
-          }
-          blockLines.addAll(lines.sublist(lineStart, lineIndex + 1));
-          lineIndex++;
-        }
-
-        final String originalBlock = lines
-            .sublist(
-              blockStart,
-              lineIndex < lines.length ? lineIndex + 1 : lines.length,
-            )
-            .join(lineEnding);
-
-        final THInlineScrap scrap = THInlineScrap(
-          scrapId: scrapId,
-          rawLines: blockLines,
-          lineNumber: startLineNumber,
-          originalLine: originalBlock,
-        );
-        scrap.endLineNumber = _blockEndLineNumber(lineIndex, lines.length);
-        _addElement(dataFile, surveyStack, scrap);
-
-        lineIndex++;
-        continue;
-      }
-
-      // Check if starting surface block
-      if (GrammarUtils.commandRegExp('surface').hasMatch(trimmed)) {
-        final List<String> blockLines = <String>[];
-        final int blockStart = startLineNumber - 1;
-        lineIndex++;
-
-        while (lineIndex < lines.length) {
-          final int lineStart = lineIndex;
-          final String line = _readContinuedLine(lines, lineIndex);
-          lineIndex = _continuedLineEnd(lines, lineIndex);
-          if (GrammarUtils.commandRegExp('endsurface').hasMatch(line)) {
-            break;
-          }
-          blockLines.addAll(lines.sublist(lineStart, lineIndex + 1));
-          lineIndex++;
-        }
-
-        final String originalBlock = lines
-            .sublist(
-              blockStart,
-              lineIndex < lines.length ? lineIndex + 1 : lines.length,
-            )
-            .join(lineEnding);
-
-        final THSurface surface = THSurface(
-          rawLines: blockLines,
-          lineNumber: startLineNumber,
-          originalLine: originalBlock,
-        );
-        surface.endLineNumber = _blockEndLineNumber(lineIndex, lines.length);
-        _addElement(dataFile, surveyStack, surface);
-
-        lineIndex++;
-        continue;
-      }
-
-      // Single-line statement parsing
-      final Result<dynamic> parseResult = _statementParser.parse(currentLine);
-
-      if (parseResult is Success) {
-        final Map<String, dynamic> data =
-            parseResult.value as Map<String, dynamic>;
-        final String type = data['type'] as String? ?? 'general';
-
-        if (type == 'surveyStart') {
-          final String surveyId = data['surveyId'] as String? ?? '';
-          final THSurvey survey = THSurvey(
-            surveyId: surveyId,
-            createsNamespace: _createsNamespace(
-              data['rawOptions'] as String? ?? '',
-            ),
-            lineNumber: startLineNumber,
-            originalLine: originalFullLine,
-          );
-          survey.endLineNumber = 0;
-          _addElement(dataFile, surveyStack, survey);
-          surveyStack.add(survey);
-        } else if (type == 'surveyEnd') {
-          if (surveyStack.isNotEmpty) {
-            surveyStack.removeLast()
-              ..endLine = originalFullLine
-              ..endLineNumber = lineIndex + 1;
-          }
-        } else if (type == 'input') {
-          final String path = data['filePath'] as String? ?? '';
-          final THDataInput input = THDataInput(
-            rawPath: path,
-            trailingComment: data['comment'] as String? ?? '',
-            indentation: GrammarUtils.leadingWhitespace(originalFullLine),
-            lineNumber: startLineNumber,
-            originalLine: originalFullLine,
-          );
-          input.endLineNumber = lineIndex + 1;
-          _addElement(dataFile, surveyStack, input);
-        } else if (type == 'equate') {
-          final List<String> stations =
-              (data['stations'] as List<dynamic>?)?.cast<String>() ??
-              <String>[];
-          final THEquate equate = THEquate(
-            stations: stations,
-            lineNumber: startLineNumber,
-            originalLine: originalFullLine,
-          );
-          equate.endLineNumber = lineIndex + 1;
-          _addElement(dataFile, surveyStack, equate);
-        } else if (type == 'join') {
-          final ({List<THJoinItem> items, List<String> rawOptions}) words =
-              THJoin.splitWords(
-                GrammarUtils.splitArguments(
-                  data['rawArguments'] as String? ?? '',
-                ),
-              );
-          final THJoin join = THJoin(
-            items: words.items,
-            rawOptions: words.rawOptions,
-            trailingComment: data['comment'] as String? ?? '',
-            indentation: GrammarUtils.leadingWhitespace(originalFullLine),
-            lineNumber: startLineNumber,
-            originalLine: originalFullLine,
-          );
-          join.endLineNumber = lineIndex + 1;
-          _addElement(dataFile, surveyStack, join);
-        } else if (type == 'import') {
-          final String path = data['filePath'] as String? ?? '';
-          final String rawOpts = data['rawOptions'] as String? ?? '';
-          final THImport imp = THImport(
-            filePath: path,
-            rawOptions: rawOpts.isEmpty
-                ? null
-                : GrammarUtils.splitArguments(rawOpts),
-            trailingComment: data['comment'] as String? ?? '',
-            indentation: GrammarUtils.leadingWhitespace(originalFullLine),
-            lineNumber: startLineNumber,
-            originalLine: originalFullLine,
-          );
-          imp.endLineNumber = lineIndex + 1;
-          _addElement(dataFile, surveyStack, imp);
-        } else if (type == 'setting') {
-          final String keyword = data['keyword'] as String? ?? '';
-          final String rawArgs = data['rawArguments'] as String? ?? '';
-          if (keyword.toLowerCase() == 'encoding') {
-            final List<String> words = GrammarUtils.splitArguments(rawArgs);
-
-            dataFile.encoding = words.isEmpty
-                ? ''
-                : GrammarUtils.argumentValue(words.first);
-          }
-          final THDataGeneral setting = THDataGeneral(
-            keyword: keyword,
-            rawArguments: rawArgs,
-            lineNumber: startLineNumber,
-            originalLine: originalFullLine,
-          );
-          setting.endLineNumber = lineIndex + 1;
-          _addElement(dataFile, surveyStack, setting);
-        } else if (type == 'general') {
-          final String keyword = data['keyword'] as String? ?? '';
-          final String rawArgs = data['rawArguments'] as String? ?? '';
-          final THDataGeneral general = THDataGeneral(
-            keyword: keyword,
-            rawArguments: rawArgs,
-            lineNumber: startLineNumber,
-            originalLine: originalFullLine,
-          );
-          general.endLineNumber = lineIndex + 1;
-          _addElement(dataFile, surveyStack, general);
-        }
-      } else {
-        dataFile.parseErrors.add(
-          THFileParseError(
-            kind: THFileParseErrorKind.syntaxError,
-            lineNumber: startLineNumber,
-            detail: parseResult.message,
-          ),
-        );
-      }
-
-      lineIndex++;
+      _parseStatement(
+        line: line,
+        source: source,
+        dataFile: dataFile,
+        surveyStack: surveyStack,
+      );
+      lineIndex = lineEnd + 1;
     }
 
     return dataFile;
   }
 
-  /// The closing line of a block whose scan stopped at [lineIndex]: past
-  /// the last line means the closing line wasn't found.
-  static int _blockEndLineNumber(int lineIndex, int lineCount) =>
-      (lineIndex < lineCount) ? (lineIndex + 1) : 0;
+  /// The comment or the empty line that [line] is, or null when it is neither.
+  static THDataComment? _commentOrEmptyLine(String line, _SourceText source) {
+    final String trimmed = GrammarUtils.trimTherion(line);
+
+    if (trimmed.isNotEmpty && !trimmed.startsWith('#')) {
+      return null;
+    }
+
+    return THDataComment(
+      commentText: trimmed,
+      isEmptyLine: trimmed.isEmpty,
+      lineNumber: source.firstLineNumber,
+      originalLine: source.text,
+    )..endLineNumber = source.lastLineNumber;
+  }
+
+  /// How to read the block that [line] starts, or null when it starts none.
+  _BlockStart? _blockStart(String line) {
+    final String trimmed = GrammarUtils.trimTherion(line);
+
+    if (_centrelineStart.hasMatch(trimmed)) {
+      final String headerOptions = GrammarUtils.lineWords(trimmed)
+          .skip(1)
+          .join(' ');
+
+      return (
+        endCommand: _centrelineEnd,
+        build: (_Block block) => _centreline(headerOptions, block),
+      );
+    }
+
+    final String? mapID = _mapStart.firstMatch(trimmed)?.group(1);
+
+    if (mapID != null) {
+      return (
+        endCommand: _mapEnd,
+        build: (_Block block) => _placed(
+          THMap(mapId: mapID, items: _mapItems(block.commands)),
+          block,
+        ),
+      );
+    }
+
+    final String? scrapID = _scrapStart.firstMatch(trimmed)?.group(1);
+
+    if (scrapID != null) {
+      return (
+        endCommand: _scrapEnd,
+        build: (_Block block) => _placed(
+          THInlineScrap(scrapId: scrapID, rawLines: block.rawLines),
+          block,
+        ),
+      );
+    }
+
+    if (_surfaceStart.hasMatch(trimmed)) {
+      return (
+        endCommand: _surfaceEnd,
+        build: (_Block block) =>
+            _placed(THSurface(rawLines: block.rawLines), block),
+      );
+    }
+
+    return null;
+  }
+
+  /// Reads the lines of a block up to the one that [endCommand] matches, or to
+  /// the end of the file when no line closes the block.
+  static _Block _readBlock({
+    required List<String> lines,
+    required int headerIndex,
+    required int firstLineIndex,
+    required RegExp endCommand,
+    required String lineEnding,
+  }) {
+    final List<String> rawLines = <String>[];
+    final List<_BlockCommand> commands = <_BlockCommand>[];
+    int lineIndex = firstLineIndex;
+    int endLineNumber = 0;
+
+    while ((lineIndex < lines.length) && (endLineNumber == 0)) {
+      final String line = _readContinuedLine(lines, lineIndex);
+      final int lineEnd = _continuedLineEnd(lines, lineIndex);
+
+      if (endCommand.hasMatch(line)) {
+        endLineNumber = lineEnd + 1;
+      } else {
+        final List<String> physicalLines = lines.sublist(
+          lineIndex,
+          lineEnd + 1,
+        );
+
+        rawLines.addAll(physicalLines);
+        commands.add((line: line, text: physicalLines.join(lineEnding)));
+      }
+      lineIndex = lineEnd + 1;
+    }
+
+    return (
+      firstLineNumber: headerIndex + 1,
+      firstDataLineNumber: firstLineIndex + 1,
+      endLineNumber: endLineNumber,
+      nextLineIndex: lineIndex,
+      text: lines.sublist(headerIndex, lineIndex).join(lineEnding),
+      rawLines: rawLines,
+      commands: commands,
+    );
+  }
+
+  /// [element] with the lines and the text of [block].
+  static THDataElement _placed(THDataElement element, _Block block) => element
+    ..lineNumber = block.firstLineNumber
+    ..endLineNumber = block.endLineNumber
+    ..originalLine = block.text;
+
+  THDataElement _centreline(String headerOptions, _Block block) {
+    final List<THCentrelineShot> shots = <THCentrelineShot>[];
+
+    for (final _BlockCommand command in block.commands) {
+      final Result<dynamic> result = _statementParser.parse(
+        GrammarUtils.trimTherion(command.line),
+      );
+
+      if (result is! Success) {
+        continue;
+      }
+
+      final Map<String, dynamic> data = result.value as Map<String, dynamic>;
+
+      if (data['type'] == 'shot') {
+        shots.add(
+          THCentrelineShot(
+            fromStation: data['from'] as String? ?? '',
+            toStation: data['to'] as String? ?? '',
+            length: data['length'] as double? ?? 0.0,
+            originalLine: command.text,
+          ),
+        );
+      }
+    }
+
+    return _placed(
+      THCentreline(
+        headerOptions: headerOptions,
+        firstDataLineNumber: block.firstDataLineNumber,
+        shots: shots,
+        rawDataLines: block.rawLines,
+      ),
+      block,
+    );
+  }
+
+  /// The items of a map. As in Therion's `thmap::parse_item`, an item line is
+  /// read as words, up to a comment: the item is the first word, optionally
+  /// followed by an offset and `above`/`below`/`none`.
+  static List<String> _mapItems(List<_BlockCommand> commands) {
+    final List<String> items = <String>[];
+
+    for (final _BlockCommand command in commands) {
+      final List<String> words = GrammarUtils.splitArguments(
+        _mapItemArgumentsParser.parse(command.line).value as String,
+      );
+
+      if (words.isNotEmpty) {
+        items.add(GrammarUtils.argumentValue(words.first));
+      }
+    }
+
+    return items;
+  }
+
+  /// Adds the element of a line that is a statement by itself.
+  ///
+  /// A line that can't be read is reported, and kept as a [THDataGeneral]
+  /// without a keyword: without it, writing the file again would lose the
+  /// line.
+  void _parseStatement({
+    required String line,
+    required _SourceText source,
+    required THDataFile dataFile,
+    required List<THSurvey> surveyStack,
+  }) {
+    final Result<dynamic> result = _statementParser.parse(line);
+
+    if (result is! Success) {
+      dataFile.parseErrors.add(
+        THFileParseError(
+          kind: THFileParseErrorKind.syntaxError,
+          lineNumber: source.firstLineNumber,
+          detail: result.message,
+        ),
+      );
+      _addElement(
+        dataFile,
+        surveyStack,
+        _withSource(THDataGeneral(keyword: ''), source),
+      );
+
+      return;
+    }
+
+    final Map<String, dynamic> data = result.value as Map<String, dynamic>;
+    final String type = data['type'] as String? ?? _generalType;
+
+    if (type == _surveyStartType) {
+      final THSurvey survey = THSurvey(
+        surveyId: _text(data, 'surveyId'),
+        createsNamespace: _createsNamespace(_text(data, 'rawOptions')),
+        lineNumber: source.firstLineNumber,
+        originalLine: source.text,
+      );
+
+      _addElement(dataFile, surveyStack, survey);
+      surveyStack.add(survey);
+    } else if ((type == _surveyEndType) && surveyStack.isNotEmpty) {
+      surveyStack.removeLast()
+        ..endLine = source.text
+        ..endLineNumber = source.lastLineNumber;
+    } else {
+      final THDataElement element = _statement(type, data, source);
+
+      if ((element is THDataGeneral) &&
+          (type == _settingType) &&
+          (element.keyword.toLowerCase() == _encodingCommand)) {
+        final List<String> words = GrammarUtils.splitArguments(
+          element.rawArguments,
+        );
+
+        dataFile.encoding = words.isEmpty
+            ? ''
+            : GrammarUtils.argumentValue(words.first);
+      }
+      _addElement(dataFile, surveyStack, _withSource(element, source));
+    }
+  }
+
+  /// The element of a statement of [type] that isn't part of a survey's own
+  /// lines.
+  static THDataElement _statement(
+    String type,
+    Map<String, dynamic> data,
+    _SourceText source,
+  ) {
+    switch (type) {
+      case 'input':
+        return THDataInput(
+          rawPath: _text(data, 'filePath'),
+          trailingComment: _text(data, 'comment'),
+          indentation: GrammarUtils.leadingWhitespace(source.text),
+        );
+      case 'equate':
+        return THEquate(
+          stations:
+              (data['stations'] as List<dynamic>?)?.cast<String>() ??
+              <String>[],
+        );
+      case 'join':
+        final ({List<THJoinItem> items, List<String> rawOptions}) words =
+            THJoin.splitWords(
+              GrammarUtils.splitArguments(_text(data, 'rawArguments')),
+            );
+
+        return THJoin(
+          items: words.items,
+          rawOptions: words.rawOptions,
+          trailingComment: _text(data, 'comment'),
+          indentation: GrammarUtils.leadingWhitespace(source.text),
+        );
+      case 'import':
+        final String rawOptions = _text(data, 'rawOptions');
+
+        return THImport(
+          filePath: _text(data, 'filePath'),
+          rawOptions: rawOptions.isEmpty
+              ? null
+              : GrammarUtils.splitArguments(rawOptions),
+          trailingComment: _text(data, 'comment'),
+          indentation: GrammarUtils.leadingWhitespace(source.text),
+        );
+      default:
+        return THDataGeneral(
+          keyword: _text(data, 'keyword'),
+          rawArguments: _text(data, 'rawArguments'),
+        );
+    }
+  }
+
+  static THDataElement _withSource(THDataElement element, _SourceText source) =>
+      element
+        ..lineNumber = source.firstLineNumber
+        ..endLineNumber = source.lastLineNumber
+        ..originalLine = source.text;
+
+  static String _text(Map<String, dynamic> data, String key) =>
+      data[key] as String? ?? '';
 
   void _addElement(
     THDataFile dataFile,

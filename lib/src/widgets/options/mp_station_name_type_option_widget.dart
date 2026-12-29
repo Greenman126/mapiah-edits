@@ -162,7 +162,7 @@ class _MPStationNameTypeOptionWidgetState
         final bool isUniquePartValid =
             uniquePart.isNotEmpty && MPElementEditAux.isExtKeyword(uniquePart);
         final bool isSurveyPartValid =
-            surveyPart.isEmpty || MPElementEditAux.isKeyword(surveyPart);
+            surveyPart.isEmpty || MPElementEditAux.isSurveyPath(surveyPart);
 
         _uniquePartWarningMessage = _getUniquePartWarningMessage(
           uniquePart: uniquePart,

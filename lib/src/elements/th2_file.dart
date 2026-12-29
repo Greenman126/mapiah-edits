@@ -107,8 +107,17 @@ class TH2File
     }
   }
 
+  /// The JSON of [toMap], with the ids of the elements as text, since JSON has
+  /// no other keys.
   String toJson() {
-    return jsonEncode(toMap());
+    final Map<String, dynamic> map = toMap();
+
+    map['elementByMPID'] = (map['elementByMPID'] as Map<int, dynamic>).map(
+      (int mpID, dynamic element) =>
+          MapEntry<String, dynamic>(mpID.toString(), element),
+    );
+
+    return jsonEncode(map);
   }
 
   Map<String, dynamic> toMap() {
@@ -140,7 +149,15 @@ class TH2File
   }
 
   factory TH2File.fromJson(String jsonString) {
-    return TH2File.fromMap(jsonDecode(jsonString));
+    final Map<String, dynamic> map =
+        jsonDecode(jsonString) as Map<String, dynamic>;
+
+    map['elementByMPID'] = (map['elementByMPID'] as Map<String, dynamic>).map(
+      (String mpID, dynamic element) =>
+          MapEntry<int, dynamic>(int.parse(mpID), element),
+    );
+
+    return TH2File.fromMap(map);
   }
 
   TH2File copyWith({
@@ -1169,7 +1186,14 @@ class TH2File
     if (oldParent is TH2File || newParent is TH2File) _scrapMPIDs = null;
   }
 
-  String getNewTHID({THElement? element, String prefix = ''}) {
+  /// An ID that no element has, made of [prefix] and a number. It isn't one of
+  /// [reservedTHIDs] either: those already chosen for elements that will be
+  /// added with the one that is getting this ID.
+  String getNewTHID({
+    THElement? element,
+    String prefix = '',
+    Set<String> reservedTHIDs = const <String>{},
+  }) {
     if ((prefix == '') && (element != null)) {
       prefix = element.elementType.name;
     }
@@ -1177,7 +1201,8 @@ class TH2File
     int counter = 1;
     String newTHID = '$prefix$counter';
 
-    while (_mpIDByTHID.containsKey(newTHID)) {
+    while (_mpIDByTHID.containsKey(newTHID) ||
+        reservedTHIDs.contains(newTHID)) {
       counter++;
       newTHID = '$prefix$counter';
     }

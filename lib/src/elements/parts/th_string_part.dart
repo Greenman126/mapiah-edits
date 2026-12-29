@@ -15,6 +15,11 @@ class THStringPart extends THPart {
 
   static final _quoteRegex = RegExp(mpDoubleQuote);
 
+  /// What Therion wouldn't read as one word without quotes: whitespace and
+  /// quotes anywhere, a bracket or a comment at the start, and a backslash,
+  /// which continues the line when it is the last character.
+  static final RegExp _needsQuotesRegExp = RegExp(r'^[\[#]|[\s"\\]');
+
   @override
   Map<String, dynamic> toMap() {
     return {'partType': type.name, 'content': content};
@@ -49,7 +54,7 @@ class THStringPart extends THPart {
 
     if (content.isEmpty) {
       asString = r'""';
-    } else if ((content.contains(' ')) || (content.contains(mpDoubleQuote))) {
+    } else if (content.contains(_needsQuotesRegExp)) {
       asString = asString.replaceAll(_quoteRegex, mpDoubleQuotePair);
       asString = '"$asString"';
     }

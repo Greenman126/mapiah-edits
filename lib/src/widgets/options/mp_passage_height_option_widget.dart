@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter/services.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_text_to_user.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
@@ -118,29 +119,39 @@ class _MPPassageHeightOptionWidgetState
       case '':
         _isValid = false;
       case 'height':
-        final double? height = double.tryParse(_heightController.text);
+        final double? height = MPNumericAux.tryParseNumber(
+          _heightController.text,
+        );
 
         _isValid = (height != null) && (_selectedUnit.isNotEmpty);
         _heigthWarningMessage = _isValid
             ? null
             : appLocalizations.mpPassageHeightHeightWarning;
       case 'depth':
-        final double? depth = double.tryParse(_depthController.text);
+        final double? depth = MPNumericAux.tryParseNumber(
+          _depthController.text,
+        );
 
         _isValid = (depth != null) && (_selectedUnit.isNotEmpty);
         _depthWarningMessage = _isValid
             ? null
             : appLocalizations.mpPassageHeightDepthWarning;
       case 'distanceBetweenFloorAndCeiling':
-        final double? height = double.tryParse(_heightController.text);
+        final double? height = MPNumericAux.tryParseNumber(
+          _heightController.text,
+        );
 
         _isValid = (height != null) && (_selectedUnit.isNotEmpty);
         _heigthWarningMessage = _isValid
             ? null
             : appLocalizations.mpPassageHeightHeightWarning;
       case 'distanceToCeilingAndDistanceToFloor':
-        final double? height = double.tryParse(_heightController.text);
-        final double? depth = double.tryParse(_depthController.text);
+        final double? height = MPNumericAux.tryParseNumber(
+          _heightController.text,
+        );
+        final double? depth = MPNumericAux.tryParseNumber(
+          _depthController.text,
+        );
 
         _isValid =
             (height != null) && (depth != null) && (_selectedUnit.isNotEmpty);
@@ -309,6 +320,8 @@ class _MPPassageHeightOptionWidgetState
     THCommandOption? newOption;
 
     switch (_selectedChoice) {
+      case mpUnsetOptionID:
+        newOption = null;
       case 'height':
         newOption = THPassageHeightValueCommandOption.withParentMPID(
           parentMPID: mpParentMPIDPlaceholder,

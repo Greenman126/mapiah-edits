@@ -2328,6 +2328,12 @@ abstract class AppLocalizations {
   /// **'ID is required'**
   String get mpIDMissingErrorMessage;
 
+  /// The error message when the ID of a border of an area would be removed. Used on: lib/src/widgets/options/mp_id_option_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'An area has this line as a border, so it needs an ID.'**
+  String get mpIDNeededByAreaErrorMessage;
+
   /// The error message for non-unique ID value. Used on: _MPAddScrapDialogWidgetState._computeScrapIDError, lib/src/widgets/options/mp_id_option_widget.dart
   ///
   /// In en, this message translates to:
@@ -2345,6 +2351,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Increase'**
   String get mpIntSpinBoxIncrease;
+
+  /// Warning under a field for a mark or a subtype that has a character Therion does not accept. Used on: lib/src/widgets/options/mp_text_type_option_widget.dart, lib/src/widgets/options/mp_subtype_option_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Use only letters without accents, digits, _ and -, and don\'t start with -.'**
+  String get mpInvalidKeywordWarning;
 
   /// The Alt key, as keyboards and shortcuts name it. Used on: MPShortcutAux.label
   ///

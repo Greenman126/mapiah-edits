@@ -117,3 +117,118 @@ or pasting a whole big drawing.
 has too when run as root, as here (`t3980`, "a failed restore of a broken file
 gets the emptied message": it takes write permission away from a file, and
 root can write anyway).
+
+## Phase 2: tests that try to break it
+
+New tests, all repeatable (the random ones take `FUZZ_SEED` and `FUZZ_ROUNDS`):
+
+| Test | What it does |
+|---|---|
+| `t4266`, `t4267` | the simplification of lines keeps its promises: error limit, ends, corners, no loops |
+| `t4268` | Bézier splitting, crossings and areas against a brute-force count, on random curves |
+| `t4269` | damages every `.th2`, `.th`, configuration and XVI file of the test folder at random; what is read as right must be written and read again the same |
+| `t4270` | random sequences of up to 12 editing operations, with undo and redo of all of them, saving and reading after each step |
+| `t4271`, `t4272` | one shortest case for each bug found in editing and in files |
+| `t4273` | every kind of element and option equals its copy and what is read back from its JSON |
+| `t4274` | random input for highlighting, folding, suggestions, comments, line differences, search, line edits, numbers and zoom |
+| `t4275` | fills in every option window at random; what it accepts must be written, read again and undone |
+| `t4276` | the values that the option windows accepted wrongly |
+
+Concurrency: the parts that run at the same time are file loads, and the
+existing tests of late, repeated and discarded loads (`t3944`, `t3964`) already
+cover them. No new fault was found there.
+
+Coverage went from 84.3% to 86.6% (1,804 more lines, mostly the option
+windows, 48% to 82% of their lines). It isn't complete: see _What is left_.
+
+### Bugs found, all in the original code
+
+Editing:
+
+1. Simplifying a line could exceed the error limit, move corners and make loops.
+2. Deleting an area together with its border lines threw an exception.
+3. Deleting all the borders of an area left the area without any.
+4. Deleting all the points of a line removed the line without undo, and threw.
+5. Undoing a list of commands threw when one needs an element that an earlier one adds.
+6. The options of duplicated, split, joined and merged elements belonged to the
+   original element, so undo changed the original or threw.
+7. Splitting a line at its first point made a line of one point, whose infinite
+   size turned into `NaN` coordinates, and into a file that couldn't be read.
+8. Splitting or merging lines that lie on top of each other froze Mapiah.
+9. Split lines could get an id that was already taken.
+10. So could pasted ones.
+11. Merging areas that lie on top of each other threw.
+12. Undoing the deletion of a point with a `-dist` threw.
+13. Giving a border line a new id made its area lose the line, and the saved
+    file could no longer be opened as a drawing.
+14. So did removing the id. Now it is refused, with the reason.
+
+Files:
+
+15. Writing a `.th` file added `endsurvey`s and dropped lines that it didn't understand.
+16. An empty line after a backslash was lost in configuration files.
+17. `-explored 10m` and `-dist [10 m]` were written as `[ 10 m ]`, which Mapiah couldn't read.
+18. A `##MAPIAH##` command of a newer version was replaced by an error text.
+19. An image line that is cut off threw an exception.
+20. A long comment grew with each save.
+21. A comment that ends in a backslash swallowed the next line.
+22. A number too large for a double was written as `Infinity`.
+23. Very large numbers changed a little with each save.
+24. Quotes in the name of an author doubled with each save.
+25. A label such as `#1`, or one with a tab, lost its quotes, which changes it for Therion.
+26. In files of Windows, a line added after a last line without a line ending
+    left that one with an ending of Unix.
+27. An element with an unknown command never equaled its copy, and the JSON of
+    a whole drawing couldn't be made.
+
+Option windows:
+
+28. `NaN`, `Infinity` and `1e999` were accepted as numbers (altitude,
+    dimensions, distance, height, scale, orientation).
+29. Negative dimensions, which Therion refuses, were accepted.
+30. Dates such as `2020.13.45` threw an exception.
+31. The `walls` option of a scrap couldn't be set: it threw.
+32. The height of a passage couldn't be unset: it threw.
+33. A context was written as `archeoExcavation:` instead of `archeo-excavation`.
+34. A context couldn't be unset.
+35. A section could get an empty scrap, and any wrong character cleared the field.
+36. A scrap could get an empty list of stations, or names with spaces.
+37. Marks and subtypes accepted any character.
+38. Station names that start with `-` were written without quotes, and read as options.
+39. Whole lines were offered an altitude, which only their points can have.
+40. A dimension, distance or number couldn't be unset after typing a wrong value.
+41. Stations of nested surveys (`1@side.main`) were refused.
+
+28, 29, 33 and 35 to 39 gave files that Mapiah couldn't open again as drawings.
+
+### Existing tests whose expected values changed
+
+The rule was not to loosen any test. These 14 had the old result of a bug as
+the expected one, and have the new exact result now:
+
+- 10 in `t1100`, 1 in `t1110`, 1 in `t2500` and the file of `t3160`: the points
+  that the simplification of a line gives (bug 1).
+- 1 in `t2610`: it expected the options of a joined line to name the removed
+  line (bug 6). It now checks that they name the joined one.
+
+## Phase 3: fixes and simpler code
+
+- The 41 bugs are fixed where they start, not where they show.
+- `THFileParser.parseString` (391 lines) is now several short functions, with
+  one reader for all kinds of blocks.
+- The bounded Bézier crossing replaces the recursive one, and the copies of the
+  Bézier evaluation are one function.
+- `MPNumericAux.tryParseNumber` is the only way that option fields read a number.
+- `THCommandOption.byType` no longer falls through from types it doesn't know
+  to the next one.
+- Three of the four silent failures are logged now, and the fourth, a `catch` around a
+  `dynamic` call, is gone.
+
+Tried and withdrawn: opening a drawing that uses an id twice, with a problem on
+its line. 17 existing tests state that such a file is refused as a whole, so
+that is on purpose.
+
+### Checks
+
+`flutter analyze`: no issues. Whole suite: 6,120 tests pass, and `t3980` fails
+as in phase 1, because it can't run as root.

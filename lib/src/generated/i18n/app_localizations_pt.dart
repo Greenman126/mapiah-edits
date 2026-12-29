@@ -1324,6 +1324,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mpIDMissingErrorMessage => 'ID é obrigatório.';
 
   @override
+  String get mpIDNeededByAreaErrorMessage =>
+      'Uma área tem esta linha como borda, então ela precisa de um ID.';
+
+  @override
   String get mpIDNonUniqueValueErrorMessage => 'IDs devem ser únicos.';
 
   @override
@@ -1331,6 +1335,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mpIntSpinBoxIncrease => 'Aumentar';
+
+  @override
+  String get mpInvalidKeywordWarning =>
+      'Use só letras sem acentos, algarismos, _ e -, e não comece com -.';
 
   @override
   String get mpKeyAlt => 'Alt';

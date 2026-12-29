@@ -185,12 +185,16 @@ class MPGeometryAux {
     return results;
   }
 
-  /// Finds intersections between two cubic Bézier curves using recursive AABB
-  /// subdivision (de Casteljau).
+  /// Finds the crossings of two cubic Bézier curves.
+  ///
+  /// Both curves are halved where their bounding boxes touch, until the pieces
+  /// are almost straight. The crossing of two such pieces is then refined on
+  /// the curves themselves.
   ///
   /// Returns a list of intersections sorted by tA, where both tA and tB are
   /// strictly in the interior (epsilon, 1-epsilon).
-  /// Returns an empty list when the curves do not intersect.
+  /// Returns an empty list when the curves do not intersect, and also when they
+  /// lie on top of each other: such curves share a stretch, not points.
   static List<BezierBezierIntersection> bezierBezierIntersection(
     Offset p0,
     Offset p1,
@@ -202,213 +206,165 @@ class MPGeometryAux {
     Offset q3, {
     double epsilon = mpDoubleComparisonEpsilon,
   }) {
-    final List<BezierBezierIntersection> raw = [];
+    final _BezierPiece curveA = _BezierPiece(p0, p1, p2, p3, 0.0, 1.0);
+    final _BezierPiece curveB = _BezierPiece(q0, q1, q2, q3, 0.0, 1.0);
+    final double flatness =
+        max(curveA.size, curveB.size) * mpBezierBezierRelativeFlatness;
+    final List<BezierBezierIntersection> found = <BezierBezierIntersection>[];
+    final List<(_BezierPiece, _BezierPiece)> pending =
+        <(_BezierPiece, _BezierPiece)>[(curveA, curveB)];
 
-    _bezierBezierSubdivide(
-      p0,
-      p1,
-      p2,
-      p3,
-      0.0,
-      1.0,
-      q0,
-      q1,
-      q2,
-      q3,
-      0.0,
-      1.0,
-      raw,
-      0,
-    );
+    while (pending.isNotEmpty) {
+      final (_BezierPiece a, _BezierPiece b) = pending.removeLast();
 
-    // Deduplicate results that converged to the same intersection point.
-    final List<BezierBezierIntersection> deduped = [];
+      if (!a.touches(b)) {
+        continue;
+      }
 
-    for (final BezierBezierIntersection r in raw) {
-      final bool isDuplicate = deduped.any(
-        (BezierBezierIntersection e) =>
-            ((r.tA - e.tA).abs() < mpBezierBezierDeduplicationEpsilon) &&
-            ((r.tB - e.tB).abs() < mpBezierBezierDeduplicationEpsilon),
-      );
+      final bool splitsA = a.deviation > flatness;
+      final bool splitsB = b.deviation > flatness;
 
-      if (!isDuplicate) {
-        deduped.add(r);
+      if (splitsA && (!splitsB || (a.size >= b.size))) {
+        for (final _BezierPiece half in a.halves) {
+          pending.add((half, b));
+        }
+      } else if (splitsB) {
+        for (final _BezierPiece half in b.halves) {
+          pending.add((a, half));
+        }
+      } else {
+        final BezierBezierIntersection? crossing = _bezierPiecesCrossing(
+          curveA: curveA,
+          curveB: curveB,
+          pieceA: a,
+          pieceB: b,
+        );
+
+        if ((crossing != null) &&
+            _isInterior(crossing.tA, epsilon) &&
+            _isInterior(crossing.tB, epsilon) &&
+            !found.any(
+              (BezierBezierIntersection other) =>
+                  _isSameCrossing(crossing, other),
+            )) {
+          found.add(crossing);
+          if (found.length > mpBezierBezierMaxCrossings) {
+            return <BezierBezierIntersection>[];
+          }
+        }
       }
     }
 
-    // Remove endpoint-only touches (both parameters must be interior).
-    deduped.removeWhere(
-      (BezierBezierIntersection r) =>
-          (r.tA <= epsilon) ||
-          (r.tA >= 1.0 - epsilon) ||
-          (r.tB <= epsilon) ||
-          (r.tB >= 1.0 - epsilon),
-    );
-
-    deduped.sort(
+    found.sort(
       (BezierBezierIntersection a, BezierBezierIntersection b) =>
           a.tA.compareTo(b.tA),
     );
 
-    return deduped;
+    return found;
   }
 
-  static void _bezierBezierSubdivide(
+  static bool _isInterior(double t, double epsilon) =>
+      (t > epsilon) && (t < 1.0 - epsilon);
+
+  static bool _isSameCrossing(
+    BezierBezierIntersection a,
+    BezierBezierIntersection b,
+  ) =>
+      ((a.tA - b.tA).abs() < mpBezierBezierDeduplicationEpsilon) &&
+      ((a.tB - b.tB).abs() < mpBezierBezierDeduplicationEpsilon);
+
+  /// The crossing of two almost straight pieces of two curves: that of their
+  /// chords, moved to the curves with Newton's method.
+  static BezierBezierIntersection? _bezierPiecesCrossing({
+    required _BezierPiece curveA,
+    required _BezierPiece curveB,
+    required _BezierPiece pieceA,
+    required _BezierPiece pieceB,
+  }) {
+    final Offset? chordParameters = _solveCrossing(
+      directionA: pieceA.p3 - pieceA.p0,
+      directionB: pieceB.p3 - pieceB.p0,
+      startDifference: pieceB.p0 - pieceA.p0,
+    );
+
+    if ((chordParameters == null) ||
+        !_isOnChord(chordParameters.dx) ||
+        !_isOnChord(chordParameters.dy)) {
+      return null;
+    }
+
+    double tA =
+        pieceA.tMin + (chordParameters.dx * (pieceA.tMax - pieceA.tMin));
+    double tB =
+        pieceB.tMin + (chordParameters.dy * (pieceB.tMax - pieceB.tMin));
+
+    for (int i = 0; i < mpBezierBezierNewtonIterations; i++) {
+      final Offset? step = _solveCrossing(
+        directionA: curveA.derivativeAt(tA),
+        directionB: curveB.derivativeAt(tB),
+        startDifference: curveB.pointAt(tB) - curveA.pointAt(tA),
+      );
+
+      if (step == null) {
+        break;
+      }
+      tA += step.dx;
+      tB += step.dy;
+    }
+
+    return (tA: tA, tB: tB, point: curveA.pointAt(tA));
+  }
+
+  static bool _isOnChord(double parameter) =>
+      (parameter > -mpBezierBezierChordTolerance) &&
+      (parameter < 1.0 + mpBezierBezierChordTolerance);
+
+  /// The (a, b) for which `a·directionA - b·directionB = startDifference`, or
+  /// null when the directions are parallel.
+  static Offset? _solveCrossing({
+    required Offset directionA,
+    required Offset directionB,
+    required Offset startDifference,
+  }) {
+    final double determinant =
+        (directionA.dx * directionB.dy) - (directionA.dy * directionB.dx);
+
+    if (determinant.abs() <=
+        (directionA.distance *
+            directionB.distance *
+            mpBezierBezierParallelSine)) {
+      return null;
+    }
+
+    return Offset(
+      ((startDifference.dx * directionB.dy) -
+              (startDifference.dy * directionB.dx)) /
+          determinant,
+      ((startDifference.dx * directionA.dy) -
+              (startDifference.dy * directionA.dx)) /
+          determinant,
+    );
+  }
+
+  /// Twice the area between a cubic Bézier curve and the origin, positive when
+  /// the curve goes from the x axis to the y axis. The sum over the curves of a
+  /// closed line is twice its area.
+  static double bezierDoubleAreaToOrigin(
     Offset p0,
     Offset p1,
     Offset p2,
     Offset p3,
-    double tAMin,
-    double tAMax,
-    Offset q0,
-    Offset q1,
-    Offset q2,
-    Offset q3,
-    double tBMin,
-    double tBMax,
-    List<BezierBezierIntersection> results,
-    int depth,
   ) {
-    if (!_bezierAABBsOverlap(p0, p1, p2, p3, q0, q1, q2, q3)) {
-      return;
-    }
+    double cross(Offset a, Offset b) => (a.dx * b.dy) - (a.dy * b.dx);
 
-    final double sizeA = _bezierAABBSize(p0, p1, p2, p3);
-    final double sizeB = _bezierAABBSize(q0, q1, q2, q3);
-
-    if ((max(sizeA, sizeB) < mpBezierBezierConvergenceThreshold) ||
-        (depth >= mpBezierBezierMaxDepth)) {
-      final double tA = (tAMin + tAMax) / 2.0;
-      final double tB = (tBMin + tBMax) / 2.0;
-      final Offset point = _evalBezier(p0, p1, p2, p3, 0.5);
-
-      results.add((tA: tA, tB: tB, point: point));
-
-      return;
-    }
-
-    // Split the larger curve first to minimise recursion depth.
-    if (sizeA >= sizeB) {
-      final double tAMid = (tAMin + tAMax) / 2.0;
-      final Offset m01 = Offset.lerp(p0, p1, 0.5)!;
-      final Offset m12 = Offset.lerp(p1, p2, 0.5)!;
-      final Offset m23 = Offset.lerp(p2, p3, 0.5)!;
-      final Offset m012 = Offset.lerp(m01, m12, 0.5)!;
-      final Offset m123 = Offset.lerp(m12, m23, 0.5)!;
-      final Offset split = Offset.lerp(m012, m123, 0.5)!;
-
-      _bezierBezierSubdivide(
-        p0,
-        m01,
-        m012,
-        split,
-        tAMin,
-        tAMid,
-        q0,
-        q1,
-        q2,
-        q3,
-        tBMin,
-        tBMax,
-        results,
-        depth + 1,
-      );
-      _bezierBezierSubdivide(
-        split,
-        m123,
-        m23,
-        p3,
-        tAMid,
-        tAMax,
-        q0,
-        q1,
-        q2,
-        q3,
-        tBMin,
-        tBMax,
-        results,
-        depth + 1,
-      );
-    } else {
-      final double tBMid = (tBMin + tBMax) / 2.0;
-      final Offset m01 = Offset.lerp(q0, q1, 0.5)!;
-      final Offset m12 = Offset.lerp(q1, q2, 0.5)!;
-      final Offset m23 = Offset.lerp(q2, q3, 0.5)!;
-      final Offset m012 = Offset.lerp(m01, m12, 0.5)!;
-      final Offset m123 = Offset.lerp(m12, m23, 0.5)!;
-      final Offset split = Offset.lerp(m012, m123, 0.5)!;
-
-      _bezierBezierSubdivide(
-        p0,
-        p1,
-        p2,
-        p3,
-        tAMin,
-        tAMax,
-        q0,
-        m01,
-        m012,
-        split,
-        tBMin,
-        tBMid,
-        results,
-        depth + 1,
-      );
-      _bezierBezierSubdivide(
-        p0,
-        p1,
-        p2,
-        p3,
-        tAMin,
-        tAMax,
-        split,
-        m123,
-        m23,
-        q3,
-        tBMid,
-        tBMax,
-        results,
-        depth + 1,
-      );
-    }
+    return ((6.0 * (cross(p0, p1) + cross(p2, p3))) +
+            (3.0 * (cross(p0, p2) + cross(p1, p2) + cross(p1, p3))) +
+            cross(p0, p3)) /
+        10.0;
   }
 
-  static bool _bezierAABBsOverlap(
-    Offset p0,
-    Offset p1,
-    Offset p2,
-    Offset p3,
-    Offset q0,
-    Offset q1,
-    Offset q2,
-    Offset q3,
-  ) {
-    final double aMinX = min(min(p0.dx, p1.dx), min(p2.dx, p3.dx));
-    final double aMaxX = max(max(p0.dx, p1.dx), max(p2.dx, p3.dx));
-    final double aMinY = min(min(p0.dy, p1.dy), min(p2.dy, p3.dy));
-    final double aMaxY = max(max(p0.dy, p1.dy), max(p2.dy, p3.dy));
-
-    final double bMinX = min(min(q0.dx, q1.dx), min(q2.dx, q3.dx));
-    final double bMaxX = max(max(q0.dx, q1.dx), max(q2.dx, q3.dx));
-    final double bMinY = min(min(q0.dy, q1.dy), min(q2.dy, q3.dy));
-    final double bMaxY = max(max(q0.dy, q1.dy), max(q2.dy, q3.dy));
-
-    return (aMinX <= bMaxX) &&
-        (aMaxX >= bMinX) &&
-        (aMinY <= bMaxY) &&
-        (aMaxY >= bMinY);
-  }
-
-  static double _bezierAABBSize(Offset p0, Offset p1, Offset p2, Offset p3) {
-    final double minX = min(min(p0.dx, p1.dx), min(p2.dx, p3.dx));
-    final double maxX = max(max(p0.dx, p1.dx), max(p2.dx, p3.dx));
-    final double minY = min(min(p0.dy, p1.dy), min(p2.dy, p3.dy));
-    final double maxY = max(max(p0.dy, p1.dy), max(p2.dy, p3.dy));
-
-    return max(maxX - minX, maxY - minY);
-  }
-
-  static Offset _evalBezier(
+  /// The point of a cubic Bézier curve at [t].
+  static Offset bezierPoint(
     Offset p0,
     Offset p1,
     Offset p2,
@@ -528,5 +484,68 @@ class MPGeometryAux {
 
     roots.sort();
     return roots;
+  }
+}
+
+/// The piece of a cubic Bézier curve between two values of its parameter.
+class _BezierPiece {
+  final Offset p0;
+  final Offset p1;
+  final Offset p2;
+  final Offset p3;
+  final double tMin;
+  final double tMax;
+  final double left;
+  final double top;
+  final double right;
+  final double bottom;
+
+  _BezierPiece(this.p0, this.p1, this.p2, this.p3, this.tMin, this.tMax)
+    : left = min(min(p0.dx, p1.dx), min(p2.dx, p3.dx)),
+      top = min(min(p0.dy, p1.dy), min(p2.dy, p3.dy)),
+      right = max(max(p0.dx, p1.dx), max(p2.dx, p3.dx)),
+      bottom = max(max(p0.dy, p1.dy), max(p2.dy, p3.dy));
+
+  /// The longer side of the box around the control points.
+  double get size => max(right - left, bottom - top);
+
+  /// How far the control points are from where those of a straight line would
+  /// be. The curve is never farther than that from its chord.
+  late final double deviation = max(
+    (p1 - Offset.lerp(p0, p3, 1 / 3)!).distance,
+    (p2 - Offset.lerp(p0, p3, 2 / 3)!).distance,
+  );
+
+  late final List<_BezierPiece> halves = _halves();
+
+  bool touches(_BezierPiece other) =>
+      (left <= other.right) &&
+      (right >= other.left) &&
+      (top <= other.bottom) &&
+      (bottom >= other.top);
+
+  Offset pointAt(double t) => MPGeometryAux.bezierPoint(p0, p1, p2, p3, t);
+
+  Offset derivativeAt(double t) {
+    final double oneMinusT = 1.0 - t;
+
+    return ((p1 - p0) * (3.0 * oneMinusT * oneMinusT)) +
+        ((p2 - p1) * (6.0 * oneMinusT * t)) +
+        ((p3 - p2) * (3.0 * t * t));
+  }
+
+  List<_BezierPiece> _halves() {
+    final double tMiddle = (tMin + tMax) / 2.0;
+    final Offset m01 = Offset.lerp(p0, p1, 0.5)!;
+    final Offset m12 = Offset.lerp(p1, p2, 0.5)!;
+    final Offset m23 = Offset.lerp(p2, p3, 0.5)!;
+    final Offset m012 = Offset.lerp(m01, m12, 0.5)!;
+    final Offset m123 = Offset.lerp(m12, m23, 0.5)!;
+    final Offset middle = Offset.lerp(m012, m123, 0.5)!;
+
+    return <_BezierPiece>[
+      _BezierPiece(p0, m01, m012, middle, tMin, tMiddle),
+      _BezierPiece(middle, m123, m23, p3, tMiddle, tMax),
+    ];
   }
 }

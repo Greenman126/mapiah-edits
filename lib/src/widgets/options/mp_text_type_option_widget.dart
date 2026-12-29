@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_element_edit_aux.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart';
@@ -173,10 +174,17 @@ class _MPTextTypeOptionWidgetState extends State<MPTextTypeOptionWidget>
       case mpUnsetOptionID:
         _isValid = true;
       case mpNonMultipleChoiceSetID:
-        _isValid = text.isNotEmpty;
+        final bool isKeywordNeeded =
+            widget.optionInfo.type == THCommandOptionType.mark;
+
+        _isValid =
+            text.isNotEmpty &&
+            (!isKeywordNeeded || MPElementEditAux.isKeyword(text));
         _warningMessage = _isValid
             ? null
-            : appLocalizations.mpTextTypeOptionWarning;
+            : text.isEmpty
+            ? appLocalizations.mpTextTypeOptionWarning
+            : appLocalizations.mpInvalidKeywordWarning;
     }
 
     _updateIsOkButtonEnabled();

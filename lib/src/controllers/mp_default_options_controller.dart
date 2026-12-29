@@ -55,8 +55,13 @@ abstract class MPDefaultOptionsControllerBase with Store {
         );
 
         optionMap[option.type] = option;
-      } catch (_) {
-        // Ignore malformed stored entries.
+      } catch (error, stackTrace) {
+        mpLocator.mpLog.w(
+          '[MPDefaultOptionsController] dropped an unreadable default option '
+          'of $elementType: $json',
+          error: error,
+          stackTrace: stackTrace,
+        );
       }
     }
 

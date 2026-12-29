@@ -134,9 +134,13 @@ class _MPIDOptionWidgetState extends State<MPIDOptionWidget>
 
   void _updateIsValid() {
     if (_selectedChoice == mpUnsetOptionID) {
+      final bool isNeeded = _isBorderOfAnArea();
+
       setState(() {
-        _warningMessage = null;
-        _isValid = true;
+        _warningMessage = isNeeded
+            ? appLocalizations.mpIDNeededByAreaErrorMessage
+            : null;
+        _isValid = !isNeeded;
         _updateOkButtonEnabled();
       });
     } else if (MPInteractionAux.isValidID(_thIDController.text)) {
@@ -167,6 +171,15 @@ class _MPIDOptionWidgetState extends State<MPIDOptionWidget>
         _updateOkButtonEnabled();
       });
     }
+  }
+
+  /// An area names the lines around it by their ids.
+  bool _isBorderOfAnArea() {
+    final int? mpID = widget.optionInfo.option?.parentMPID;
+
+    return (mpID != null) &&
+        (widget.th2FileEditController.th2File.getAreaMPIDByLineMPID(mpID) !=
+            null);
   }
 
   void _updateOkButtonEnabled() {
@@ -224,6 +237,13 @@ class _MPIDOptionWidgetState extends State<MPIDOptionWidget>
                 ],
               ),
             ),
+
+            if ((_selectedChoice == mpUnsetOptionID) &&
+                (_warningMessage != null))
+              Text(
+                _warningMessage!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
 
             // Additional Inputs for "Set" Option
             if (_selectedChoice == mpNonMultipleChoiceSetID) ...[
