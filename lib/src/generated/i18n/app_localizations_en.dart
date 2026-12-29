@@ -437,6 +437,73 @@ class AppLocalizationsEn extends AppLocalizations {
       'Mapiah: a user-friendly graphical interface for cave mapping with Therion.';
 
   @override
+  String get interfaceGuideDrawMouse =>
+      'Press Draw. Then drag over the page to draw a wall, as with a pencil.';
+
+  @override
+  String get interfaceGuideDrawTitle => 'Draw a line';
+
+  @override
+  String get interfaceGuideDrawTouch =>
+      'Tap Draw. Then drag one finger over the page to draw a wall, as with a pencil.';
+
+  @override
+  String get interfaceGuideEnd => 'Finish';
+
+  @override
+  String get interfaceGuideEndText =>
+      'All symbols shows every line, point and area. This button, View, changes how Mapiah looks and has this tutorial if you want it again.';
+
+  @override
+  String get interfaceGuideEndTitle => 'You are ready';
+
+  @override
+  String get interfaceGuideMoveMouse =>
+      'Turn the wheel to zoom. Hold the space bar and drag to move the page.';
+
+  @override
+  String get interfaceGuideMoveTitle => 'Look around';
+
+  @override
+  String get interfaceGuideMoveTouch =>
+      'Spread or pinch two fingers to zoom. Drag with two fingers to move the page.';
+
+  @override
+  String get interfaceGuideNext => 'Next';
+
+  @override
+  String get interfaceGuidePointText =>
+      'Press Point. Then press the page where the symbol goes.';
+
+  @override
+  String get interfaceGuidePointTitle => 'Place a symbol';
+
+  @override
+  String get interfaceGuideSelectText =>
+      'Press Select, then press your line. What you can do with it appears, such as Options and Delete.';
+
+  @override
+  String get interfaceGuideSelectTitle => 'Change what you drew';
+
+  @override
+  String get interfaceGuideStepDone => 'Done';
+
+  @override
+  String interfaceGuideStepOf(int step, int count) {
+    return '$step of $count';
+  }
+
+  @override
+  String get interfaceGuideTutorial => 'Tutorial';
+
+  @override
+  String get interfaceGuideUndoText =>
+      'Press the arrow at the top to undo. The one beside it brings the change back.';
+
+  @override
+  String get interfaceGuideUndoTitle => 'Undo a mistake';
+
+  @override
   String get interfaceStyleActionActions => 'Actions';
 
   @override

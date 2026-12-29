@@ -9,6 +9,7 @@ import 'package:mapiah/src/auxiliary/mp_interaction_aux.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_global_key_widget_type.dart';
 import 'package:mapiah/src/elements/types/mp_pla_type_subtype.dart';
+import 'package:mapiah/src/interface_styles/mp_guide.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_radial_layout.dart';
 import 'package:mapiah/src/interface_styles/mp_sketchbook_layout.dart';
@@ -92,34 +93,68 @@ class MPStyledEditor extends StatelessWidget {
                         dimension: 1,
                       ),
                     ),
+                ],
+              );
+
+              /// Under what Sketchbook has in the corners.
+              final double top = (scope.style == MPInterfaceStyle.workbench)
+                  ? metrics.gap
+                  : metrics.button + (metrics.gap * 2);
+              final Widget pageWithGuide = Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  page,
                   if (scope.style != MPInterfaceStyle.radial)
                     Positioned(
                       left: metrics.gap,
                       right: metrics.gap,
-
-                      /// Under what Sketchbook has in the corners.
-                      top: (scope.style == MPInterfaceStyle.workbench)
-                          ? metrics.gap
-                          : metrics.button + (metrics.gap * 2),
+                      top: top,
                       child: Align(
                         alignment: Alignment.topLeft,
                         heightFactor: 1,
                         child: MPStyleWallWarnings(controller: controller),
                       ),
                     ),
+                  Observer(
+                    builder: (_) => Positioned.fill(
+                      left: metrics.gap,
+                      right: metrics.gap,
+                      bottom: metrics.gap,
+
+                      /// Under the warnings, where there are any.
+                      top:
+                          top +
+                          (controller
+                                  .wallCheckController
+                                  .wallCheck
+                                  .problems
+                                  .isEmpty
+                              ? 0
+                              : metrics.button + metrics.gap),
+                      child: MPGuideCard(
+                        key: ValueKey<String>(
+                          'MPGuideCard|${controller.th2FileMPID}',
+                        ),
+                        controller: controller,
+                      ),
+                    ),
+                  ),
                 ],
               );
 
               return switch (scope.style) {
                 MPInterfaceStyle.sketchbook => MPSketchbookLayout(
                   controller: controller,
-                  page: page,
+                  page: pageWithGuide,
                 ),
                 MPInterfaceStyle.radial => MPRadialLayout(
                   controller: controller,
-                  page: page,
+                  page: pageWithGuide,
                 ),
-                _ => MPWorkbenchLayout(controller: controller, page: page),
+                _ => MPWorkbenchLayout(
+                  controller: controller,
+                  page: pageWithGuide,
+                ),
               };
             },
           ),
