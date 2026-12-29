@@ -3036,6 +3036,24 @@ class AppLocalizationsPt extends AppLocalizations {
       'Endireitar a linha ao terminá-la';
 
   @override
+  String quickDrawingSavedSymbolDone(String symbol) {
+    return 'Símbolo salvo: $symbol';
+  }
+
+  @override
+  String get quickDrawingSavedSymbolRemove => 'Remover dos símbolos salvos';
+
+  @override
+  String get quickDrawingSavedSymbolSave => 'Salvar símbolo';
+
+  @override
+  String get quickDrawingSavedSymbols => 'Símbolos salvos';
+
+  @override
+  String get quickDrawingSavedSymbolsEmpty =>
+      'Desenhe um símbolo, defina as opções dele, selecione-o e escolha Salvar símbolo. Depois você pode desenhar outros iguais daqui.';
+
+  @override
   String get renameFileBusy =>
       'O arquivo não foi renomeado, porque o Therion está em execução ou um arquivo está sendo lido ou salvo. Tente novamente depois.';
 

@@ -5003,6 +5003,36 @@ abstract class AppLocalizations {
   /// **'Straighten the line when it is finished'**
   String get quickDrawingFinishStraightTooltip;
 
+  /// Shown for a moment after a symbol was saved. Used on: saveSelectedMPSymbol
+  ///
+  /// In en, this message translates to:
+  /// **'Symbol saved: {symbol}'**
+  String quickDrawingSavedSymbolDone(String symbol);
+
+  /// The tooltip of the button that forgets a saved symbol. Used on: MPSavedSymbolsDialog
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved symbols'**
+  String get quickDrawingSavedSymbolRemove;
+
+  /// The button that saves the symbol of the selected element with its options, to draw more like it. Used on: MPSavedSymbolsDialog
+  ///
+  /// In en, this message translates to:
+  /// **'Save symbol'**
+  String get quickDrawingSavedSymbolSave;
+
+  /// The title of the list of symbols saved with their options set, and the tooltip of the button that opens it. Used on: MPSavedSymbolsDialog
+  ///
+  /// In en, this message translates to:
+  /// **'Saved symbols'**
+  String get quickDrawingSavedSymbols;
+
+  /// Shown while there are no saved symbols. Used on: MPSavedSymbolsDialog
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a symbol, set its options, select it and choose Save symbol. Then you can draw more like it from here.'**
+  String get quickDrawingSavedSymbolsEmpty;
+
   /// Error of the rename file dialog. Used on: MPRenameFileDialogWidget
   ///
   /// In en, this message translates to:

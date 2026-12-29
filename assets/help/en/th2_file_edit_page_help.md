@@ -63,6 +63,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
   - [Sketches of a scrap](#sketches-of-a-scrap)
   - [Options in a window of their own](#options-in-a-window-of-their-own)
 - [Default options](#default-options)
+- [Saved symbols](#saved-symbols)
 - [Save](#save)
   - [Original file format](#original-file-format)
 - [Images](#images)
@@ -850,6 +851,24 @@ Default options are given to each new point, line or area. They save you from se
 They are used until you change them. To remove one, unset it. To remove all those of the current tab, click _Reset_.
 
 A new element only gets the options that its type accepts. For example, a default `clip` for lines is only used for the types of line that have this option.
+
+## Saved symbols
+
+A saved symbol keeps the type of a point, line or area together with its options, such as its size, so you can draw more like it.
+
+To save one:
+
+1. Select the element.
+2. Click _Save symbol_ in the top left corner.
+
+To draw with one:
+
+1. Click _Saved symbols_ in the top left corner, with nothing selected.
+2. Click the symbol.
+
+New elements get its options until you choose another symbol or another tool. The options that belong to one element, such as its ID, the name of a station or the scrap of a cross-section, are not saved. Nor are the ones of the `-attr` type.
+
+Mapiah remembers the last 24. To remove one, click the bin beside it.
 
 ## Save
 

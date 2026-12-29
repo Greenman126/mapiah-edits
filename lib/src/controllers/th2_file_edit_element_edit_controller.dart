@@ -339,6 +339,9 @@ abstract class TH2FileEditElementEditControllerBase with Store {
   }
 
   void setPLATypeSubtypeForNewElement(MPPLATypeSubtype? plaTypeSubtype) {
+    if (plaTypeSubtype != null) {
+      _th2FileEditController.defaultOptionsController.savedSymbolInUse = null;
+    }
     _plaTypeSubtypeForNewElement = plaTypeSubtype;
   }
 

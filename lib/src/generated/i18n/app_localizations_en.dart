@@ -2998,6 +2998,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Straighten the line when it is finished';
 
   @override
+  String quickDrawingSavedSymbolDone(String symbol) {
+    return 'Symbol saved: $symbol';
+  }
+
+  @override
+  String get quickDrawingSavedSymbolRemove => 'Remove from saved symbols';
+
+  @override
+  String get quickDrawingSavedSymbolSave => 'Save symbol';
+
+  @override
+  String get quickDrawingSavedSymbols => 'Saved symbols';
+
+  @override
+  String get quickDrawingSavedSymbolsEmpty =>
+      'Draw a symbol, set its options, select it and choose Save symbol. Then you can draw more like it from here.';
+
+  @override
   String get renameFileBusy =>
       'The file wasn\'t renamed, because Therion is running or a file is being read or saved. Try again afterwards.';
 

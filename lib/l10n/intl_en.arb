@@ -4499,6 +4499,37 @@
     "description": "The tooltip of quickDrawingFinishStraight. Used on: MPLineFinishBar",
     "type": "text"
   },
+  "quickDrawingSavedSymbolDone": "Symbol saved: {symbol}",
+  "@quickDrawingSavedSymbolDone": {
+    "description": "Shown for a moment after a symbol was saved. Used on: saveSelectedMPSymbol",
+    "type": "text",
+    "placeholders": {
+      "symbol": {
+        "type": "String",
+        "example": "Blocks"
+      }
+    }
+  },
+  "quickDrawingSavedSymbolRemove": "Remove from saved symbols",
+  "@quickDrawingSavedSymbolRemove": {
+    "description": "The tooltip of the button that forgets a saved symbol. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbolSave": "Save symbol",
+  "@quickDrawingSavedSymbolSave": {
+    "description": "The button that saves the symbol of the selected element with its options, to draw more like it. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbols": "Saved symbols",
+  "@quickDrawingSavedSymbols": {
+    "description": "The title of the list of symbols saved with their options set, and the tooltip of the button that opens it. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbolsEmpty": "Draw a symbol, set its options, select it and choose Save symbol. Then you can draw more like it from here.",
+  "@quickDrawingSavedSymbolsEmpty": {
+    "description": "Shown while there are no saved symbols. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
   "renameFileBusy": "The file wasn't renamed, because Therion is running or a file is being read or saved. Try again afterwards.",
   "@renameFileBusy": {
     "description": "Error of the rename file dialog. Used on: MPRenameFileDialogWidget",

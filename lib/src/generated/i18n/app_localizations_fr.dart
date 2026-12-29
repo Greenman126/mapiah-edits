@@ -3059,6 +3059,25 @@ class AppLocalizationsFr extends AppLocalizations {
       'Redresser la ligne une fois terminée';
 
   @override
+  String quickDrawingSavedSymbolDone(String symbol) {
+    return 'Symbole enregistré : $symbol';
+  }
+
+  @override
+  String get quickDrawingSavedSymbolRemove =>
+      'Retirer des symboles enregistrés';
+
+  @override
+  String get quickDrawingSavedSymbolSave => 'Enregistrer le symbole';
+
+  @override
+  String get quickDrawingSavedSymbols => 'Symboles enregistrés';
+
+  @override
+  String get quickDrawingSavedSymbolsEmpty =>
+      'Dessinez un symbole, réglez ses options, sélectionnez-le et choisissez Enregistrer le symbole. Vous pourrez ensuite en dessiner d\'autres d\'ici.';
+
+  @override
   String get renameFileBusy =>
       'The file wasn\'t renamed, because Therion is running or a file is being read or saved. Try again afterwards.';
 

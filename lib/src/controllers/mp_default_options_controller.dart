@@ -11,6 +11,7 @@ import 'package:mapiah/src/elements/th_element.dart';
 import 'package:mapiah/src/elements/types/th_area_type.dart';
 import 'package:mapiah/src/elements/types/th_line_type.dart';
 import 'package:mapiah/src/elements/types/th_point_type.dart';
+import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
 import 'package:mobx/mobx.dart';
 
 part 'mp_default_options_controller.g.dart';
@@ -29,6 +30,16 @@ abstract class MPDefaultOptionsControllerBase with Store {
   // Incremented by every mutating action so @computed getters react to changes.
   @observable
   int _defaultOptionsVersion = 0;
+
+  final Observable<MPSavedSymbol?> _savedSymbolInUse =
+      Observable<MPSavedSymbol?>(null);
+
+  /// The saved symbol being drawn, if any: its options go to the new elements
+  /// of its type, instead of the default ones.
+  MPSavedSymbol? get savedSymbolInUse => _savedSymbolInUse.value;
+
+  set savedSymbolInUse(MPSavedSymbol? saved) =>
+      runInAction(() => _savedSymbolInUse.value = saved);
 
   @computed
   bool get hasAnyDefaults {
@@ -118,8 +129,15 @@ abstract class MPDefaultOptionsControllerBase with Store {
     required THElementType elementType,
     required String typeString,
   }) {
+    final MPSavedSymbol? saved = savedSymbolInUse;
     final Map<THCommandOptionType, THCommandOption> stored =
-        _defaultOptionsMap[elementType]!;
+        <THCommandOptionType, THCommandOption>{
+          ..._defaultOptionsMap[elementType]!,
+          if ((saved != null) &&
+              (saved.elementType == elementType) &&
+              (saved.symbol.type == typeString))
+            ...saved.options,
+        };
 
     if (stored.isEmpty) {
       return const [];

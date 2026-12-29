@@ -63,6 +63,7 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
   - [Esboços de um croqui](#esboços-de-um-croqui)
   - [Opções em uma janela própria](#opções-em-uma-janela-própria)
 - [Opções padrão](#opções-padrão)
+- [Símbolos salvos](#símbolos-salvos)
 - [Salvar](#salvar)
   - [Formato original do arquivo](#formato-original-do-arquivo)
 - [Imagens](#imagens)
@@ -850,6 +851,24 @@ As opções padrão são dadas a cada novo ponto, linha ou área. Elas evitam qu
 Elas são usadas até que você as altere. Para remover uma, deixe-a como não definida. Para remover todas as da aba atual, clique em _Redefinir_.
 
 Um novo elemento só recebe as opções que o tipo dele aceita. Por exemplo, um `clip` padrão para linhas só é usado nos tipos de linha que têm essa opção.
+
+## Símbolos salvos
+
+Um símbolo salvo guarda o tipo de um ponto, linha ou área junto com as opções dele, como o tamanho, para você desenhar outros iguais.
+
+Para salvar um:
+
+1. Selecione o elemento.
+2. Clique em _Salvar símbolo_ no canto superior esquerdo.
+
+Para desenhar com um:
+
+1. Clique em _Símbolos salvos_ no canto superior esquerdo, sem nada selecionado.
+2. Clique no símbolo.
+
+Os novos elementos recebem as opções dele até você escolher outro símbolo ou outra ferramenta. As opções que são de um só elemento, como o ID, o nome de uma base ou o croqui de um corte, não são salvas. As do tipo `-attr` também não.
+
+O Mapiah lembra os últimos 24. Para remover um, clique na lixeira ao lado dele.
 
 ## Salvar
 
