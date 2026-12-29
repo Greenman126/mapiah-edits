@@ -40,7 +40,6 @@ survey rabbit -title "Rabbit Cave"
   endcentreline
 
   input rabbit.th2
-  input survey-only.th2
   
   join ew1:0 ew2:end
   join ew1:end ew2:0
