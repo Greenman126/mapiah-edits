@@ -482,6 +482,13 @@ point 702.25 483.25 stalactite
 
 point 694.75 563.5 stalactite
 
+point 520.0 470.0 blocks
+
+line pit
+  455.0 470.0
+  470.0 455.0 490.0 452.0 505.0 462.0
+endline
+
 endscrap
 
 

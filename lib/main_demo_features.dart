@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/auxiliary/mp_dialog_aux.dart';
 import 'package:mapiah/src/controllers/mp_workspace_window_controller.dart';
+import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/interface_styles/mp_guide.dart';
 
@@ -22,12 +23,16 @@ class _Feature {
   /// The file it is tried on.
   final String file;
 
+  /// The scrap to draw on, of the cave's drawing.
+  final String scrap;
+
   const _Feature({
     required this.id,
     required this.title,
     required this.text,
     this.button,
     this.file = 'rabbit.th2',
+    this.scrap = 'ps1',
   });
 }
 
@@ -55,7 +60,7 @@ class MPDemoFeatures {
       id: 'saved',
       title: 'Saved symbols',
       text:
-          'Tap Select, then a symbol of the red scrap. Change its Options if '
+          'Tap Select, then a symbol of the cave. Change its Options if '
           'you like, then tap Save symbol. It becomes the first of your '
           'symbols, with its options.',
       button: 'select',
@@ -83,8 +88,8 @@ class MPDemoFeatures {
       id: 'measure',
       title: 'Measure',
       text:
-          'Tap Measure, then drag across the drawing. The card shows the '
-          'distance and the direction. Tap Select to stop.',
+          'Tap Measure, then drag across the drawing. The distance and the '
+          'direction show at the top. Tap Select to stop.',
       button: 'measure',
     ),
     _Feature(
@@ -105,10 +110,19 @@ class MPDemoFeatures {
       button: 'view',
     ),
     _Feature(
+      id: 'compare',
+      title: 'Compare two versions',
+      text:
+          'Tap View, then Compare with an earlier version near the end of the '
+          'list, and pick rabbit-earlier.th2. The arrows at the bottom go from '
+          'one change to the next.',
+      button: 'view',
+    ),
+    _Feature(
       id: 'export',
       title: 'Export as a picture',
       text:
-          'Tap View, then Export as picture at the bottom of the list. The '
+          'Tap View, then Export as picture near the end of the list. The '
           'finished picture shows at once. If Save does nothing here, hold a '
           'finger on the picture to save it.',
       button: 'view',
@@ -128,6 +142,7 @@ class MPDemoFeatures {
           'The other scraps of the cave now show faded around the one you '
           'draw, joined as on the map. View, at the top right, has the switch.',
       button: 'view',
+      scrap: 'ps2',
     ),
     _Feature(
       id: 'warnings',
@@ -166,12 +181,20 @@ class MPDemoFeatures {
               title: feature.title,
               text: feature.text,
               highlight: (_) => feature.button,
-              onStart: (_) => _start(feature, path: pathOf(feature.file)),
+              onStart: (TH2FileEditController controller) => _start(
+                feature,
+                path: pathOf(feature.file),
+                controller: controller,
+              ),
             ),
         ],
       );
 
-  static void _start(_Feature feature, {required String path}) {
+  static void _start(
+    _Feature feature, {
+    required String path,
+    required TH2FileEditController controller,
+  }) {
     final MPWorkspaceWindowController window =
         mpLocator.mpGeneralController.mainWindow;
 
@@ -183,6 +206,14 @@ class MPDemoFeatures {
       }
 
       return;
+    }
+
+    if (feature.file == 'rabbit.th2') {
+      final int? scrapID = controller.th2File.mpIDByTHID(feature.scrap);
+
+      if (scrapID != null) {
+        controller.setActiveScrap(scrapID);
+      }
     }
 
     /// Only there, as they would be in the way of the other features.

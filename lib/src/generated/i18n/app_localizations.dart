@@ -2868,6 +2868,185 @@ abstract class AppLocalizations {
   /// **'Toggle visibility option'**
   String get mpCommandDescriptionToggleVisibilityOption;
 
+  /// How many elements were added to the drawing. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'{count} added'**
+  String mpCompareAdded(int count);
+
+  /// How many elements of the drawing were changed. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'{count} changed'**
+  String mpCompareChanged(int count);
+
+  /// Shown when one of the versions of a drawing can't be read. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'These versions can’t be compared: one of them has nothing to show or can’t be read.'**
+  String get mpCompareFailed;
+
+  /// The difference shown now. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'{index} of {count}: {elementName}, {change}'**
+  String mpCompareFocused(
+    int index,
+    int count,
+    String elementName,
+    String change,
+  );
+
+  /// Shown before the first difference is chosen. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an arrow to see each change'**
+  String get mpCompareHint;
+
+  /// Choice of what to compare the drawing with: the file as it was saved. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Last saved version'**
+  String get mpCompareLastSaved;
+
+  /// Explains the choice to compare the drawing with the saved file. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart
+  ///
+  /// In en, this message translates to:
+  /// **'What you changed since you saved'**
+  String get mpCompareLastSavedHint;
+
+  /// Menu entry and command that open the choice of the version to compare the drawing with. Used on: lib/src/widgets/mp_workspace_window_widget.dart, lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with an earlier version…'**
+  String get mpCompareMenu;
+
+  /// What happened to a point of the drawing, after its name. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'moved'**
+  String get mpCompareMoved;
+
+  /// Tooltip of the button that shows the next difference. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Next change'**
+  String get mpCompareNext;
+
+  /// Shown instead of the list of files to compare the drawing with. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart
+  ///
+  /// In en, this message translates to:
+  /// **'There are no other drawings in this folder.'**
+  String get mpCompareNoOthers;
+
+  /// Why the last saved version can't be chosen: it is the same drawing. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart
+  ///
+  /// In en, this message translates to:
+  /// **'There are no changes to save'**
+  String get mpCompareNoUnsaved;
+
+  /// Label of the drawing as it is now, beside its earlier version. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get mpCompareNow;
+
+  /// Opens the window to choose a file to compare the drawing with. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Other file…'**
+  String get mpCompareOtherFile;
+
+  /// What happened to an element of the drawing, after its name. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'other options'**
+  String get mpCompareOtherOptions;
+
+  /// What type an element of the drawing had before, after the name of the one it has now. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'was {typeName}'**
+  String mpCompareOtherType(String typeName);
+
+  /// Shows the two versions of the drawing one over the other. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'One over the other'**
+  String get mpCompareOverlay;
+
+  /// Label of the view with one version over the other. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Now, with {versionName} in red'**
+  String mpCompareOverlayLabel(String versionName);
+
+  /// Title of the choice of the version to compare the drawing with. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the drawing with'**
+  String get mpComparePickTitle;
+
+  /// Tooltip of the button that shows the previous difference. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Previous change'**
+  String get mpComparePrevious;
+
+  /// How many elements were removed from the drawing. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'{count} removed'**
+  String mpCompareRemoved(int count);
+
+  /// What happened to a line or area of the drawing, after its name. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'other shape'**
+  String get mpCompareReshaped;
+
+  /// Shown when no difference was found between two versions of a drawing. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Both versions are the same.'**
+  String get mpCompareSame;
+
+  /// Heading over the list of files to compare the drawing with. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Drawings in the same folder'**
+  String get mpCompareSameFolder;
+
+  /// Tooltip of the button that zooms out to all of the drawing. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Show the whole drawing'**
+  String get mpCompareShowAll;
+
+  /// Shows the two versions of the drawing beside each other. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Side by side'**
+  String get mpCompareSideBySide;
+
+  /// Title of the page that compares two versions of a drawing. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'What changed'**
+  String get mpCompareTitle;
+
+  /// What happened to an element of the drawing, after its name. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'added'**
+  String get mpCompareWasAdded;
+
+  /// What happened to an element of the drawing, after its name. Used on: lib/src/drawing_comparison/mp_comparison_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'removed'**
+  String get mpCompareWasRemoved;
+
   /// The error message for invalid context value. Used on: lib/src/widgets/options/mp_context_option_widget.dart
   ///
   /// In en, this message translates to:

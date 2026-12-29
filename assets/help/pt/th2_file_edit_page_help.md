@@ -74,6 +74,7 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
 - [Salvar](#salvar)
   - [Formato original do arquivo](#formato-original-do-arquivo)
   - [Exportar como imagem](#exportar-como-imagem)
+  - [Comparar com uma versão anterior](#comparar-com-uma-versão-anterior)
 - [Imagens](#imagens)
   - [A lista de imagens](#a-lista-de-imagens)
   - [Visibilidade da imagem](#visibilidade-da-imagem)
@@ -1057,6 +1058,22 @@ A janela mostra a imagem pronta. É uma imagem PNG sobre branco, também com o t
 _Nome e escala embaixo do desenho_ acrescenta o nome do arquivo e uma barra de escala. A barra precisa de um croqui com escala. _Imagens atrás do desenho_ acrescenta as imagens visíveis.
 
 Os croquis são desenhados como estão no arquivo. O Therion os deforma e junta ao fazer o mapa, por isso o mapa pode ficar um pouco diferente.
+
+### Comparar com uma versão anterior
+
+_Comparar com uma versão anterior…_, no menu _Mais ações_, mostra o que mudou entre duas versões de um desenho. Nos estilos Workbench e Sketchbook, também está na janela _Visualização_. Nada muda nos arquivos.
+
+1. Escolha a outra versão: a última salva ou outro arquivo `.th2`.
+2. Escolha como vê-las: _Lado a lado_ ou _Um sobre o outro_.
+3. Clique nas setas para ir de uma mudança à próxima.
+
+Os dois desenhos se movem e mudam de zoom juntos. Arraste para movê-los, e use dois dedos ou a roda do mouse para mudar o zoom.
+
+O que é novo aparece marcado em verde, o que foi removido em vermelho e o que mudou em azul. Clique em _Novos_, _Removidos_ ou _Mudados_ para esconder ou mostrar essas marcas.
+
+_Um sobre o outro_ mostra o desenho como está agora. As linhas vermelhas mostram onde estavam as linhas que mudaram ou foram removidas. Uma cruz vermelha mostra o mesmo para os pontos.
+
+O Mapiah relaciona os elementos das duas versões pelo ID, depois pelos pontos de linha em comum, depois pela proximidade. Um elemento que mudou muito pode aparecer como um removido e um novo. Mudanças nos próprios croquis, como a escala, nas imagens e nos comentários não são mostradas.
 
 ## Imagens
 
