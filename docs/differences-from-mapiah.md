@@ -10,7 +10,7 @@ This is a running document. Every feature added to this version gets a row in th
 
 ## In short
 
-Files stay normal Therion files, and a user who changes no setting still gets the original window. What differs:
+Files stay normal Therion files. A user who changes no setting still gets the original window, plus the wall warnings and the banner about repeated IDs. What differs:
 
 | Part | What the user notices | On by default | Can be taken alone |
 |---|---|---|---|
@@ -18,22 +18,26 @@ Files stay normal Therion files, and a user who changes no setting still gets th
 | [Better line simplification](#better-line-simplification) | _Simplify lines_ removes more points and keeps to its error limit | Yes | Yes |
 | [Faster editing](#faster-editing) | Long lines and big selections no longer lag | Yes | Yes, in two steps |
 | [Clipping at the walls](#clipping-at-the-walls) | What crosses the walls is cut off, as on Therion's map | No: key W, or a switch | Yes, with one function added |
+| [Wall warnings](#wall-warnings) | Orange rings mark walls that cross or leave a small gap | Yes: Shift+W, or a switch, turns them off | Yes |
+| [Repeated IDs](#repeated-ids) | A drawing that uses an ID twice opens, with a dialog that fixes it | Yes | Yes |
 | [Workbench and Sketchbook](#workbench-and-sketchbook) | Two new interfaces, for computers and for tablets and phones | No: chosen in the top bar | Yes, as a block |
 | [Symbols while drawing](#symbols-while-drawing) | A line shows its real symbol while it is being drawn | Only in the new interfaces | Yes: a patch of 3 files |
 | [Browser demo](#browser-demo) | Mapiah can be tried in a web page | Not part of the app | Goes with the new interfaces |
 
-Planned, each on a branch of its own, and not in this version yet: showing neighboring scraps, warnings about unclosed or self-crossing walls, and opening files that use an ID twice.
+Planned, on a branch of its own, and not in this version yet: showing neighboring scraps.
 
 ## Which parts to offer first
 
 From the easiest to accept to the hardest:
 
 1. **Bug fixes.** They change no feature, and each bug has a test.
-2. **Symbols while drawing.** Small, and visible at once.
-3. **Clipping at the walls.** Off by default, so nobody is surprised.
-4. **Better line simplification.** It changes results that existing tests expected, so it needs a look at real drawings.
-5. **Faster editing.** No visible change except speed, but it touches how undo works.
-6. **Workbench and Sketchbook.** The largest part, and a matter of taste. It is best discussed with Mapiah's author before offering it.
+2. **Repeated IDs.** It solves a real dead end: today such a drawing opens only as text.
+3. **Symbols while drawing.** Small, and visible at once.
+4. **Wall warnings.** They stand on their own. Mapiah's author may prefer them off by default.
+5. **Clipping at the walls.** Off by default, so nobody is surprised. It shares its outline code with the wall warnings.
+6. **Better line simplification.** It changes results that existing tests expected, so it needs a look at real drawings.
+7. **Faster editing.** No visible change except speed, but it touches how undo works.
+8. **Workbench and Sketchbook.** The largest part, and a matter of taste. It is best discussed with Mapiah's author before offering it.
 
 ## The parts, one by one
 
@@ -85,6 +89,27 @@ Each part was tried this way on `e85ca82`: the code analysis had no issues and t
 - **Tests:** `t4278`, and additions to `t3743`.
 - **Risk:** low while it is off. Very large scraps may draw more slowly with it on.
 
+### Wall warnings
+
+- **What:** while you draw, orange rings mark where walls cross, where they leave a gap of up to 25 cm, and where the straight line with which Therion closes an opening goes through a wall. Thin dashed lines mark the other openings. A count goes from one warning to the next.
+- **Where:** branch `claude/project-thread-ptjg9g`, commit `3d2503a`. The checks are in `lib/src/auxiliary/mp_wall_check_aux.dart`.
+- **Needs:** nothing else. It has its own copy of the outline code of the clipping.
+- **Take it alone:** `git cherry-pick 3d2503a`.
+- **With the clipping:** five files conflict. Take `mp_scrap_outline_aux.dart` from the wall warnings and `mp_geometry_aux.dart` from the clipping. Keep both sides in the changelog and in the Portuguese page of shortcuts. In `t4189`, the W key becomes `[_none, _shift]`.
+- **With the new interfaces:** also take `09e0b7a`, which shows the count over the drawing and says there what each warning is. Without it, the rings show but the count does not. That commit also changes the lines added by `d9dad77`, the clipping switch, so take that one first.
+- **Tests:** `t4310` and `t4311`.
+- **Risk:** it is on by default, so every user sees it.
+
+### Repeated IDs
+
+- **What:** a drawing that uses an ID twice was refused, except as text. Now it opens with a banner. _Fix repeated IDs…_ suggests new IDs and changes them in one undo step.
+- **Where:** branch `claude/project-thread-ldy37g`, commits `a685a3b` and `540e77d`. The core is in `lib/src/elements/th2_file.dart`, which now keeps every element that has an ID.
+- **Needs:** nothing else.
+- **Take it alone:** `git cherry-pick a685a3b 540e77d`.
+- **With the bug fixes:** one conflict, in `getNewTHID` of `th2_file.dart`: keep the side that uses `_mpIDsByTHID`.
+- **Tests:** `t4330`.
+- **Risk:** 22 existing tests used a repeated ID as an example of a broken file, and now use another kind of error. Refusing these files was on purpose in Mapiah, so its author has to agree. Its texts are not in French yet, so French users see them in English.
+
 ### Workbench and Sketchbook
 
 - **What:** two more arrangements of the window. Workbench has panels beside the drawing, for computers. Sketchbook has big buttons at the edges, for tablets and phones. Both have symbols chosen by picture, a search for symbols and commands, zoom with two fingers, option windows that fit a finger, buttons of adjustable size and a left-handed mode. The original window is called Classic and stays the default. A third one, Radial, is in the code but is not offered.
@@ -129,15 +154,19 @@ These pieces of it can be taken with little else:
 
 - The three branches merged without conflicts, in `117f9ab`.
 - One gap showed up: on a touch screen the new interfaces had no way to turn on clipping. `d9dad77` adds a switch and a search entry.
-- The original branches `opt/deep-audit`, `feature/clip-at-walls` and `interface-styles` stay as they are, so each part can still be taken from them.
+- The wall warnings and the repeated IDs were merged after that, with the conflicts described in their sections.
+- Clipping (W) and the wall warnings (Shift+W) work at the same time and share one outline.
+- The new interfaces got a button for the wall warnings, in `09e0b7a`. The banner about repeated IDs needed no change in them.
+- In Radial, which is not offered, the top bar can cover the banner about repeated IDs.
+- The original branches stay as they are, so each part can still be taken from them.
 
 ## Checks of the combined version
 
-2026-12-29, at `d9dad77`, with Flutter 3.50.4 on Linux:
+2026-12-29, at `27a95a3`, with Flutter 3.50.4 on Linux:
 
 - `flutter analyze` found no issues.
-- All 6,268 tests pass. `t3980` fails when run as root, so it was run again without root's file privileges and passed.
-- The Linux release build was opened in a window. Changing the style, clipping, drawing a line and undoing it worked.
+- All 6,389 tests pass. `t3980` fails when run as root, so it was run again without root's file privileges and passed.
+- The Linux release build was opened in a window. Changing the style, clipping, drawing a line, undoing it, going through the wall warnings and opening the dialog for repeated IDs worked, with all of them on at once.
 - It was not run on Windows, macOS or Android.
 
 ## Keeping this document up to date
