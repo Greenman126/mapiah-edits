@@ -66,6 +66,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
 - [Default options](#default-options)
 - [Save](#save)
   - [Original file format](#original-file-format)
+  - [Export as picture](#export-as-picture)
 - [Images](#images)
   - [The list of images](#the-list-of-images)
   - [Image visibility](#image-visibility)
@@ -899,6 +900,20 @@ Even so, some things are corrected when the file is read, and the corrections ar
 * **Settings found further down** move up to the settings at the top of the file.
 
 The settings at the top go from the `encoding` line to the first element that isn't a setting, a comment or an empty line. Comments and empty lines between settings are kept. The settings that move up go before the last empty lines of this part. Nothing else moves.
+
+### Export as picture
+
+_Export as picture…_, in the _More actions_ menu, makes a picture of the drawing to send to someone or put in a report. In the Workbench and Sketchbook styles it is also in the _View_ window.
+
+1. Choose the whole drawing or only one scrap.
+2. Choose the size: small, medium or large.
+3. Click _Save_ to keep the picture, or _Share_ to send it to another app. _Share_ only shows where the browser can share pictures.
+
+The window shows the finished picture. It is a PNG image on white, also with the dark theme, and has what you see in the drawing, without the line points and the selection.
+
+_Name and scale under the drawing_ adds the name of the file and a scale bar. The bar needs a scrap with a scale. _Images behind the drawing_ adds the images that are visible.
+
+The scraps are drawn as they are in the file. Therion bends and joins them when it makes the map, so the map can look a little different.
 
 ## Images
 

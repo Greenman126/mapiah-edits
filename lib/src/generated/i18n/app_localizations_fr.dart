@@ -1559,6 +1559,114 @@ class AppLocalizationsFr extends AppLocalizations {
       'Changer l\'option de visibilité';
 
   @override
+  String mpCompareAdded(int count) {
+    return 'Ajoutés : $count';
+  }
+
+  @override
+  String mpCompareChanged(int count) {
+    return 'Modifiés : $count';
+  }
+
+  @override
+  String get mpCompareFailed =>
+      'Impossible de comparer ces versions : l’une d’elles n’a rien à afficher ou ne peut pas être lue.';
+
+  @override
+  String mpCompareFocused(
+    int index,
+    int count,
+    String elementName,
+    String change,
+  ) {
+    return '$index sur $count : $elementName, $change';
+  }
+
+  @override
+  String get mpCompareHint =>
+      'Touchez une flèche pour voir chaque modification';
+
+  @override
+  String get mpCompareLastSaved => 'Dernière version enregistrée';
+
+  @override
+  String get mpCompareLastSavedHint =>
+      'Ce que vous avez modifié depuis l’enregistrement';
+
+  @override
+  String get mpCompareMenu => 'Comparer avec une version précédente…';
+
+  @override
+  String get mpCompareMoved => 'déplacé';
+
+  @override
+  String get mpCompareNext => 'Modification suivante';
+
+  @override
+  String get mpCompareNoOthers =>
+      'Il n’y a pas d’autre dessin dans ce dossier.';
+
+  @override
+  String get mpCompareNoUnsaved => 'Aucune modification à enregistrer';
+
+  @override
+  String get mpCompareNow => 'Maintenant';
+
+  @override
+  String get mpCompareOtherFile => 'Autre fichier…';
+
+  @override
+  String get mpCompareOtherOptions => 'autres options';
+
+  @override
+  String mpCompareOtherType(String typeName) {
+    return 'était $typeName';
+  }
+
+  @override
+  String get mpCompareOverlay => 'L’un sur l’autre';
+
+  @override
+  String mpCompareOverlayLabel(String versionName) {
+    return 'Maintenant, avec $versionName en rouge';
+  }
+
+  @override
+  String get mpComparePickTitle => 'Comparer le dessin avec';
+
+  @override
+  String get mpComparePrevious => 'Modification précédente';
+
+  @override
+  String mpCompareRemoved(int count) {
+    return 'Supprimés : $count';
+  }
+
+  @override
+  String get mpCompareReshaped => 'autre forme';
+
+  @override
+  String get mpCompareSame => 'Les deux versions sont identiques.';
+
+  @override
+  String get mpCompareSameFolder => 'Dessins du même dossier';
+
+  @override
+  String get mpCompareShowAll => 'Afficher tout le dessin';
+
+  @override
+  String get mpCompareSideBySide => 'Côte à côte';
+
+  @override
+  String get mpCompareTitle => 'Ce qui a changé';
+
+  @override
+  String get mpCompareWasAdded => 'ajouté';
+
+  @override
+  String get mpCompareWasRemoved => 'supprimé';
+
+  @override
   String get mpContextInvalidValueErrorMessage =>
       'Les deux champs sont obligatoires';
 
@@ -1658,6 +1766,61 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mpExploredLengthLabel => 'Longueur';
+
+  @override
+  String get mpExportPictureAllScraps => 'Dessin entier';
+
+  @override
+  String get mpExportPictureCaption => 'Nom et échelle sous le dessin';
+
+  @override
+  String mpExportPictureDownloaded(String fileName) {
+    return 'Cherchez $fileName dans vos téléchargements. S\'il n\'y est pas, gardez le doigt sur l\'image ci-dessus pour l\'enregistrer.';
+  }
+
+  @override
+  String get mpExportPictureFailed =>
+      'Il n\'y a rien à dessiner, ou le dessin a des problèmes à corriger d\'abord.';
+
+  @override
+  String get mpExportPictureImages => 'Images derrière le dessin';
+
+  @override
+  String get mpExportPictureMenu => 'Exporter en image…';
+
+  @override
+  String get mpExportPictureNotShared =>
+      'L\'image n\'a pas été partagée. Vous pouvez l\'enregistrer.';
+
+  @override
+  String mpExportPictureOneScrap(String scrapName) {
+    return 'Seulement $scrapName';
+  }
+
+  @override
+  String get mpExportPictureSave => 'Enregistrer';
+
+  @override
+  String get mpExportPictureSaveFailed =>
+      'L\'image n\'a pas pu être enregistrée à cet endroit. Essayez un autre dossier.';
+
+  @override
+  String get mpExportPictureSaved => 'Image enregistrée.';
+
+  @override
+  String get mpExportPictureShare => 'Partager';
+
+  @override
+  String get mpExportPictureSizeLarge => 'Grande';
+
+  @override
+  String get mpExportPictureSizeMedium => 'Moyenne';
+
+  @override
+  String get mpExportPictureSizeSmall => 'Petite';
+
+  @override
+  String get mpExportPictureTitle => 'Exporter en image';
 
   @override
   String get mpExtendStationLabel => 'Station';

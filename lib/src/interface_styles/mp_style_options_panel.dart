@@ -183,6 +183,28 @@ class MPStyleOptionsPanel extends StatelessWidget {
                 MPInterfaceStyles.isLeftHanded,
                 (bool value) => MPInterfaceStyles.isLeftHanded = value,
               ),
+              if (controller != null)
+                for (final MPStyleCommand command in <MPStyleCommand>[
+                  MPStyleCommands(controller).exportPicture,
+                ])
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: metrics.gap),
+                      child: MPStyleButton(
+                        MPStyleCommand(
+                          id: command.id,
+                          label: command.label,
+                          icon: command.icon,
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            command.onTap!();
+                          },
+                        ),
+                        shape: MPStyleButtonShape.chip,
+                      ),
+                    ),
+                  ),
               if (onShowProject != null)
                 Align(
                   alignment: Alignment.centerLeft,

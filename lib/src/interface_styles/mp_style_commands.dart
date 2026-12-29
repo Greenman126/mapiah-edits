@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
+import 'dart:async';
+
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/auxiliary/mp_shortcut.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
@@ -7,6 +9,7 @@ import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/controllers/types/mp_zoom_to_fit_type.dart';
 import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
+import 'package:mapiah/src/picture_export/mp_picture_export_dialog.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobx/mobx.dart';
@@ -213,6 +216,31 @@ class MPStyleCommands {
     onTap: () =>
         MPInterfaceStyles.isFinishedLook = !MPInterfaceStyles.isFinishedLook,
   );
+
+  MPStyleCommand get exportPicture => MPStyleCommand(
+    id: 'exportPicture',
+    label: mpLocator.appLocalizations.mpExportPictureMenu,
+    icon: Icons.ios_share,
+    onTap: () => _inWindow(
+      (BuildContext context) => showMPPictureExport(context, controller),
+    ),
+  );
+
+  /// Opens a dialog, after the search or the sheet with this command closed.
+  static void _inWindow(Future<void> Function(BuildContext context) show) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final BuildContext? context = mpLocator
+          .mpGeneralController
+          .activeWindow
+          .navigatorKey
+          .currentContext;
+
+      if (context != null) {
+        unawaited(show(context));
+      }
+    });
+    WidgetsBinding.instance.scheduleFrame();
+  }
 
   MPStyleCommand get darkTheme {
     final bool isOn = MPDarkTheme.isChosen;
@@ -449,6 +477,7 @@ class MPStyleCommands {
     clip,
     wallWarnings,
     darkTheme,
+    exportPicture,
     loupe,
     _command(
       id: 'selectAll',

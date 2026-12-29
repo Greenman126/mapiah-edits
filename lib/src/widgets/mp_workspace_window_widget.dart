@@ -11,6 +11,7 @@ import 'package:mapiah/src/auxiliary/mp_edit_command_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_project_command_start.dart';
 import 'package:mapiah/src/auxiliary/mp_shortcut.dart';
 import 'package:mapiah/src/auxiliary/mp_text_context_menu_aux.dart';
+import 'package:mapiah/src/picture_export/mp_picture_export_dialog.dart';
 import 'package:mapiah/src/widgets/th_project_tree_node_widget.dart';
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/auxiliary/mp_desktop_aux.dart';
@@ -65,6 +66,7 @@ enum _MPWorkspaceWindowAction {
   save,
   saveAs,
   saveAll,
+  exportPicture,
   runTherion,
   closeProject,
   interfaceStyle,
@@ -944,8 +946,19 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
         label: MPShortcut.saveAll.tooltip(appLocalizations.mpSaveAllTooltip),
         enabled: _isCommandUseful(MPShortcut.saveAll),
       ),
+      _overflowMenuItem(
+        action: _MPWorkspaceWindowAction.exportPicture,
+        label: mpLocator.appLocalizations.mpExportPictureMenu,
+        enabled: _isDrawing(controller),
+      ),
     ];
   }
+
+  /// Whether [controller] is of the active tab and shows a drawing.
+  static bool _isDrawing(TH2FileEditController? controller) =>
+      (controller != null) &&
+      !controller.isBroken &&
+      (controller.editMode == TH2EditMode.canvas);
 
   /// Creates the Therion entries for the compact app bar menu.
   List<PopupMenuEntry<_MPWorkspaceWindowAction>> _buildTherionMenuEntries(
@@ -1065,6 +1078,8 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
         }
       case _MPWorkspaceWindowAction.saveAll:
         unawaited(_saveAll());
+      case _MPWorkspaceWindowAction.exportPicture:
+        unawaited(showMPPictureExport(context, controller!));
       case _MPWorkspaceWindowAction.runTherion:
         _rerunTherionForOpenProject();
       case _MPWorkspaceWindowAction.closeProject:

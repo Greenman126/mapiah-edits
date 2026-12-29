@@ -1529,6 +1529,111 @@ class AppLocalizationsEn extends AppLocalizations {
       'Toggle visibility option';
 
   @override
+  String mpCompareAdded(int count) {
+    return '$count added';
+  }
+
+  @override
+  String mpCompareChanged(int count) {
+    return '$count changed';
+  }
+
+  @override
+  String get mpCompareFailed =>
+      'These versions can’t be compared: one of them has nothing to show or can’t be read.';
+
+  @override
+  String mpCompareFocused(
+    int index,
+    int count,
+    String elementName,
+    String change,
+  ) {
+    return '$index of $count: $elementName, $change';
+  }
+
+  @override
+  String get mpCompareHint => 'Tap an arrow to see each change';
+
+  @override
+  String get mpCompareLastSaved => 'Last saved version';
+
+  @override
+  String get mpCompareLastSavedHint => 'What you changed since you saved';
+
+  @override
+  String get mpCompareMenu => 'Compare with an earlier version…';
+
+  @override
+  String get mpCompareMoved => 'moved';
+
+  @override
+  String get mpCompareNext => 'Next change';
+
+  @override
+  String get mpCompareNoOthers => 'There are no other drawings in this folder.';
+
+  @override
+  String get mpCompareNoUnsaved => 'There are no changes to save';
+
+  @override
+  String get mpCompareNow => 'Now';
+
+  @override
+  String get mpCompareOtherFile => 'Other file…';
+
+  @override
+  String get mpCompareOtherOptions => 'other options';
+
+  @override
+  String mpCompareOtherType(String typeName) {
+    return 'was $typeName';
+  }
+
+  @override
+  String get mpCompareOverlay => 'One over the other';
+
+  @override
+  String mpCompareOverlayLabel(String versionName) {
+    return 'Now, with $versionName in red';
+  }
+
+  @override
+  String get mpComparePickTitle => 'Compare the drawing with';
+
+  @override
+  String get mpComparePrevious => 'Previous change';
+
+  @override
+  String mpCompareRemoved(int count) {
+    return '$count removed';
+  }
+
+  @override
+  String get mpCompareReshaped => 'other shape';
+
+  @override
+  String get mpCompareSame => 'Both versions are the same.';
+
+  @override
+  String get mpCompareSameFolder => 'Drawings in the same folder';
+
+  @override
+  String get mpCompareShowAll => 'Show the whole drawing';
+
+  @override
+  String get mpCompareSideBySide => 'Side by side';
+
+  @override
+  String get mpCompareTitle => 'What changed';
+
+  @override
+  String get mpCompareWasAdded => 'added';
+
+  @override
+  String get mpCompareWasRemoved => 'removed';
+
+  @override
   String get mpContextInvalidValueErrorMessage => 'Both fields are mandatory';
 
   @override
@@ -1624,6 +1729,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mpExploredLengthLabel => 'Length';
+
+  @override
+  String get mpExportPictureAllScraps => 'Whole drawing';
+
+  @override
+  String get mpExportPictureCaption => 'Name and scale under the drawing';
+
+  @override
+  String mpExportPictureDownloaded(String fileName) {
+    return 'Look for $fileName in your downloads. If it isn\'t there, hold your finger on the picture above to save it.';
+  }
+
+  @override
+  String get mpExportPictureFailed =>
+      'There is nothing to draw, or the drawing has problems to fix first.';
+
+  @override
+  String get mpExportPictureImages => 'Images behind the drawing';
+
+  @override
+  String get mpExportPictureMenu => 'Export as picture…';
+
+  @override
+  String get mpExportPictureNotShared =>
+      'The picture was not shared. You can save it instead.';
+
+  @override
+  String mpExportPictureOneScrap(String scrapName) {
+    return 'Only $scrapName';
+  }
+
+  @override
+  String get mpExportPictureSave => 'Save';
+
+  @override
+  String get mpExportPictureSaveFailed =>
+      'The picture could not be saved there. Try another folder.';
+
+  @override
+  String get mpExportPictureSaved => 'Picture saved.';
+
+  @override
+  String get mpExportPictureShare => 'Share';
+
+  @override
+  String get mpExportPictureSizeLarge => 'Large';
+
+  @override
+  String get mpExportPictureSizeMedium => 'Medium';
+
+  @override
+  String get mpExportPictureSizeSmall => 'Small';
+
+  @override
+  String get mpExportPictureTitle => 'Export as picture';
 
   @override
   String get mpExtendStationLabel => 'Station';

@@ -1220,6 +1220,11 @@ abstract class MPVisualControllerBase with Store {
     bool isSlopeWithoutLSize = false,
   }) {
     final List<Paint> highlightBorders = [];
+
+    if (_th2FileEditController.isDrawingCopy) {
+      return highlightBorders;
+    }
+
     final bool isSpecialBorderForVisibilityOffEnabled = mpLocator
         .mpSettingsController
         .isTH2EditSpecialBorderForVisibilityOffEnabled;

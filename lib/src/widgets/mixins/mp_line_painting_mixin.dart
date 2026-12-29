@@ -103,11 +103,13 @@ mixin MPLinePaintingMixin {
     final TH2File th2File = th2FileEditController.th2File;
     final MPVisualController visualController =
         th2FileEditController.visualController;
-    final bool showLinePoints = MPInterfaceStyles.showLinePoints(
-      mpLocator.mpSettingsController.getBoolWithDefault(
-        MPSettingID.TH2Edit_ShowLinePoints,
-      ),
-    );
+    final bool showLinePoints =
+        !th2FileEditController.isDrawingCopy &&
+        MPInterfaceStyles.showLinePoints(
+          mpLocator.mpSettingsController.getBoolWithDefault(
+            MPSettingID.TH2Edit_ShowLinePoints,
+          ),
+        );
     final (
       LinkedHashMap<int, THLinePainterLineSegment> segmentsMap,
       _,
