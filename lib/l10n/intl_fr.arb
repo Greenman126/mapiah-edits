@@ -909,7 +909,7 @@
   "quickDrawingFinishSmoothTooltip": "Lisser la ligne une fois terminée",
   "quickDrawingFinishStraight": "Droite",
   "quickDrawingFinishStraightTooltip": "Redresser la ligne une fois terminée",
-  "quickDrawingSavedSymbolDone": "Symbole enregistré : {symbol}",
+  "quickDrawingSavedSymbolDone": "Symbole enregistré : {symbol}",
   "quickDrawingSavedSymbolRemove": "Retirer des symboles enregistrés",
   "quickDrawingSavedSymbolSave": "Enregistrer le symbole",
   "quickDrawingSavedSymbols": "Symboles enregistrés",
