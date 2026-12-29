@@ -43,7 +43,12 @@ class MPSuggestedWallsController {
   /// Observable.
   bool get isShowing => _isShowing.value;
 
-  void toggle() => runInAction(() => _isShowing.value = !_isShowing.value);
+  void toggle() {
+    if (!isShowing && th2FileEditController.isMeasuring) {
+      th2FileEditController.toggleMeasuring();
+    }
+    runInAction(() => _isShowing.value = !_isShowing.value);
+  }
 
   void cancel() => runInAction(() => _isShowing.value = false);
 

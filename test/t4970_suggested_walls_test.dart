@@ -484,6 +484,17 @@ void main() {
       expect(card, findsNothing);
       expect(controller.hasUndo, isFalse);
 
+      /// One of the two cards at a time.
+      await pressShiftG();
+      controller.toggleMeasuring();
+      await tester.pumpAndSettle();
+      expect(card, findsNothing);
+      expect(controller.isMeasuring, isTrue);
+      await pressShiftG();
+      expect(card, findsOneWidget);
+      expect(controller.isMeasuring, isFalse);
+      await pressShiftG();
+
       await pressShiftG();
       await tester.tap(add);
       await tester.pumpAndSettle();

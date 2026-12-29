@@ -661,11 +661,15 @@ abstract class TH2FileEditControllerBase
   /// Whether the measuring tool is in use. Observable.
   bool get isMeasuring => stateController.state is MPTH2FileEditStateMeasure;
 
-  void toggleMeasuring() => stateController.setState(
-    isMeasuring
-        ? MPTH2FileEditStateType.selectEmptySelection
-        : MPTH2FileEditStateType.measure,
-  );
+  void toggleMeasuring() {
+    /// Its card would be over the one with the measurements.
+    suggestedWallsController.cancel();
+    stateController.setState(
+      isMeasuring
+          ? MPTH2FileEditStateType.selectEmptySelection
+          : MPTH2FileEditStateType.measure,
+    );
+  }
 
   @computed
   bool get isInElementRotateState =>
