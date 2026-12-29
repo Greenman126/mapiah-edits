@@ -3440,7 +3440,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String quickDrawingSavedSymbolDone(String symbol) {
-    return 'Symbole enregistré : $symbol';
+    return 'Symbole enregistré : $symbol';
   }
 
   @override
