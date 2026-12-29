@@ -4967,6 +4967,42 @@ abstract class AppLocalizations {
   /// **'Undo \"{command}\"?'**
   String projectUndoRenameFileDialogTitle(String command);
 
+  /// A choice of what is done to a freehand line when it is finished: nothing but simplifying it. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'As drawn'**
+  String get quickDrawingFinishAsDrawn;
+
+  /// The tooltip of quickDrawingFinishAsDrawn. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the line as drawn'**
+  String get quickDrawingFinishAsDrawnTooltip;
+
+  /// A choice of what is done to a freehand line when it is finished: curves without the tremor of the hand. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Smooth'**
+  String get quickDrawingFinishSmooth;
+
+  /// The tooltip of quickDrawingFinishSmooth. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Smooth the line when it is finished'**
+  String get quickDrawingFinishSmoothTooltip;
+
+  /// A choice of what is done to a freehand line when it is finished: straight lines from corner to corner. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Straight'**
+  String get quickDrawingFinishStraight;
+
+  /// The tooltip of quickDrawingFinishStraight. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Straighten the line when it is finished'**
+  String get quickDrawingFinishStraightTooltip;
+
   /// Error of the rename file dialog. Used on: MPRenameFileDialogWidget
   ///
   /// In en, this message translates to:
@@ -5858,7 +5894,7 @@ abstract class AppLocalizations {
   /// The status bar message for the freehand line tool. Used on: lib/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state_add_freehand_line.dart
   ///
   /// In en, this message translates to:
-  /// **'Draw a freehand {type} line as a series of straight segments'**
+  /// **'Draw a freehand {type} line'**
   String th2FileEditPageAddFreehandLineStatusBarMessage(Object type);
 
   /// The label for the add image button. Used on: _MPAvailableImagesWidgetState.build, _TH2FileEditPageState._addElementButtons

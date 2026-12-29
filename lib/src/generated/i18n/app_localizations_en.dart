@@ -2978,6 +2978,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quickDrawingFinishAsDrawn => 'As drawn';
+
+  @override
+  String get quickDrawingFinishAsDrawnTooltip => 'Keep the line as drawn';
+
+  @override
+  String get quickDrawingFinishSmooth => 'Smooth';
+
+  @override
+  String get quickDrawingFinishSmoothTooltip =>
+      'Smooth the line when it is finished';
+
+  @override
+  String get quickDrawingFinishStraight => 'Straight';
+
+  @override
+  String get quickDrawingFinishStraightTooltip =>
+      'Straighten the line when it is finished';
+
+  @override
   String get renameFileBusy =>
       'The file wasn\'t renamed, because Therion is running or a file is being read or saved. Try again afterwards.';
 
@@ -3549,7 +3569,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String th2FileEditPageAddFreehandLineStatusBarMessage(Object type) {
-    return 'Draw a freehand $type line as a series of straight segments';
+    return 'Draw a freehand $type line';
   }
 
   @override

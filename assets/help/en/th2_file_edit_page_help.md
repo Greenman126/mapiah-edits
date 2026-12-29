@@ -50,6 +50,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
 - [Drawing lines](#drawing-lines)
   - [How dragging makes a curve](#how-dragging-makes-a-curve)
   - [Map connection](#map-connection)
+  - [Freehand lines](#freehand-lines)
 - [Selecting elements](#selecting-elements)
   - [Areas and their border lines](#areas-and-their-border-lines)
 - [Element operations](#element-operations)
@@ -603,7 +604,7 @@ While you edit a line, you go on editing it if only that line changed. The line 
 * ![Add element button](assets/help/images/buttonAddElement.png "Add element") _Add element_: rest the pointer on it to see the buttons below.
   * ![Add point button](assets/help/images/buttonAddPoint.png "Add point") _Add point_ (P).
   * ![Add line button](assets/help/images/buttonAddLine.png "Add line") _Add line_ (L): see [Drawing lines](#drawing-lines).
-  * ![Add freehand line button](assets/help/images/buttonAddFreehandLine.png "Add freehand line") _Add freehand line_ (F): drag the pointer to draw. The line is simplified and made of straight line segments.
+  * ![Add freehand line button](assets/help/images/buttonAddFreehandLine.png "Add freehand line") _Add freehand line_ (F): drag the pointer to draw. The bar at the bottom says what is done to the line when you finish it (see [Freehand lines](#freehand-lines)).
   * ![Add area button](assets/help/images/buttonAddArea.png "Add area") _Add area_ (A): click the lines that are the border of the area.
   * _Add image_ (I) and _Add scrap_ (K).
 * ![Zoom options button](assets/help/images/buttonZoomOptions.png "Zoom options") _Zoom options_: rest the pointer on it to see the zoom buttons (see [Zoom and panning](#zoom-and-panning)).
@@ -685,6 +686,16 @@ A map connection is a line that links a cross-section to its station. Mapiah can
 2. Press M, or click _Create map connection lines_.
 
 The `-scrap` option of each point must end with `-xs-` and the name of the station, as in `cave-xs-12`. The active scrap must have a `station` point with that name. If both exist, Mapiah draws a line of the type _Map connection_ between the two points.
+
+### Freehand lines
+
+With _Add freehand line_ (F), a bar at the bottom of the drawing says what is done to each line when you finish it:
+
+* _As drawn_: the line follows your hand, in straight line segments.
+* _Smooth_: the line becomes smooth curves, without the tremor of your hand. Sharp corners stay sharp, and a line that is almost straight becomes straight.
+* _Straight_: the line becomes straight lines from corner to corner.
+
+The line always starts and ends where you started and ended it. Zoom in to keep smaller details. Mapiah remembers the choice.
 
 ## Selecting elements
 

@@ -118,6 +118,7 @@ final class MPLinuxSettingsStore extends SharedPreferencesAsyncPlatform {
     MPSettingID.Internal_DefaultAreaOptions.name,
     MPSettingID.Internal_DefaultLineOptions.name,
     MPSettingID.Internal_DefaultPointOptions.name,
+    MPSettingID.Internal_FreehandLineFinish.name,
   };
 
   final MPLinuxSettingsFile settings;

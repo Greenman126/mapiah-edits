@@ -12,6 +12,8 @@ import 'package:mapiah/src/elements/command_options/th_command_option.dart';
 import 'package:mapiah/src/elements/parts/th_position_part.dart';
 import 'package:mapiah/src/elements/th_element.dart';
 import 'package:mapiah/src/elements/types/mp_pla_type_subtype.dart';
+import 'package:mapiah/src/quick_drawing/mp_line_finish.dart';
+import 'package:mapiah/src/quick_drawing/mp_stroke_tidy_aux.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobx/mobx.dart';
 
@@ -21,9 +23,8 @@ class TH2FileEditFreehandLineCreationController = TH2FileEditFreehandLineCreatio
     with _$TH2FileEditFreehandLineCreationController;
 
 /// Captures an in-memory freehand pointer stroke and, on success, commits it
-/// as one complete, undoable [THLine] made only of [THStraightLineSegment]
-/// children. Kept separate from [TH2FileEditAreaLineCreationController]
-/// (which edits the file model incrementally for the click-based line tool)
+/// as one complete, undoable [THLine], tidied as [MPLineFinish] says. Kept
+/// separate from [TH2FileEditAreaLineCreationController] (which edits the file model incrementally for the click-based line tool)
 /// because freehand capture must stay transient until pointer-up.
 abstract class TH2FileEditFreehandLineCreationControllerBase with Store {
   @readonly
@@ -97,7 +98,7 @@ abstract class TH2FileEditFreehandLineCreationControllerBase with Store {
   }
 
   /// Ends capture at [screenPosition], always retaining it as the snapped
-  /// final point, then simplifies the stroke and commits one [THLine] in
+  /// final point, then tidies the stroke and commits one [THLine] in
   /// one undoable [MPAddLineCommand]. A stroke shorter than
   /// [mpFreehandMinimumCommittedStrokeLengthOnScreen] is abandoned instead of
   /// committed. Clears all transient state on every exit path.
@@ -128,25 +129,33 @@ abstract class TH2FileEditFreehandLineCreationControllerBase with Store {
         parentMPID: _th2FileEditController.activeScrapID,
         lineTypeString: typeSubtype.type,
       );
-      final List<THStraightLineSegment>? straightLineSegments =
-          MPFreehandLineAux.simplifyStrokeToStraightLineSegments(
-            rawCanvasPoints: List<Offset>.of(_sampledCanvasPoints),
-            rawBoundingBox: _rawStrokeBoundingBox!,
-            lineMPID: newLine.mpID,
-            decimalPositions: _th2FileEditController.currentDecimalPositions,
-          );
+      final MPLineFinish finish = MPLineFinish.current;
+      final List<THLineSegment>? lineSegments = (finish == MPLineFinish.asDrawn)
+          ? MPFreehandLineAux.simplifyStrokeToStraightLineSegments(
+              rawCanvasPoints: List<Offset>.of(_sampledCanvasPoints),
+              rawBoundingBox: _rawStrokeBoundingBox!,
+              lineMPID: newLine.mpID,
+              decimalPositions: _th2FileEditController.currentDecimalPositions,
+            )
+          : MPStrokeTidyAux.tidy(
+              canvasPoints: List<Offset>.of(_sampledCanvasPoints),
+              finish: finish,
+              pixel: _th2FileEditController.scaleScreenToCanvas(1),
+              lineMPID: newLine.mpID,
+              decimalPositions: _th2FileEditController.currentDecimalPositions,
+            );
 
-      if (straightLineSegments == null) {
+      if (lineSegments == null) {
         return;
       }
 
       final THLineSegment? closingLineSegment = _closingLineSegment(
         line: newLine,
         typeString: typeSubtype.type,
-        lineSegments: straightLineSegments,
+        lineSegments: lineSegments,
       );
       final List<THElement> lineChildren = [
-        ...straightLineSegments,
+        ...lineSegments,
         ?closingLineSegment,
         THEndline(parentMPID: newLine.mpID),
       ];

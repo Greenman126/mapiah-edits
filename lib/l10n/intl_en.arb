@@ -4469,6 +4469,36 @@
       }
     }
   },
+  "quickDrawingFinishAsDrawn": "As drawn",
+  "@quickDrawingFinishAsDrawn": {
+    "description": "A choice of what is done to a freehand line when it is finished: nothing but simplifying it. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishAsDrawnTooltip": "Keep the line as drawn",
+  "@quickDrawingFinishAsDrawnTooltip": {
+    "description": "The tooltip of quickDrawingFinishAsDrawn. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishSmooth": "Smooth",
+  "@quickDrawingFinishSmooth": {
+    "description": "A choice of what is done to a freehand line when it is finished: curves without the tremor of the hand. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishSmoothTooltip": "Smooth the line when it is finished",
+  "@quickDrawingFinishSmoothTooltip": {
+    "description": "The tooltip of quickDrawingFinishSmooth. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishStraight": "Straight",
+  "@quickDrawingFinishStraight": {
+    "description": "A choice of what is done to a freehand line when it is finished: straight lines from corner to corner. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishStraightTooltip": "Straighten the line when it is finished",
+  "@quickDrawingFinishStraightTooltip": {
+    "description": "The tooltip of quickDrawingFinishStraight. Used on: MPLineFinishBar",
+    "type": "text"
+  },
   "renameFileBusy": "The file wasn't renamed, because Therion is running or a file is being read or saved. Try again afterwards.",
   "@renameFileBusy": {
     "description": "Error of the rename file dialog. Used on: MPRenameFileDialogWidget",
@@ -5296,7 +5326,7 @@
     "description": "The label for the add freehand line button. Used on: lib/src/pages/th2_file_edit_page.dart",
     "type": "text"
   },
-  "th2FileEditPageAddFreehandLineStatusBarMessage": "Draw a freehand {type} line as a series of straight segments",
+  "th2FileEditPageAddFreehandLineStatusBarMessage": "Draw a freehand {type} line",
   "@th2FileEditPageAddFreehandLineStatusBarMessage": {
     "description": "The status bar message for the freehand line tool. Used on: lib/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state_add_freehand_line.dart",
     "type": "text",

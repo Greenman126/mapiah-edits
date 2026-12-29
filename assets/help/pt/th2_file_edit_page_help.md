@@ -50,6 +50,7 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
 - [Desenhando linhas](#desenhando-linhas)
   - [Como arrastar faz uma curva](#como-arrastar-faz-uma-curva)
   - [Conexão de mapa](#conexão-de-mapa)
+  - [Linhas à mão livre](#linhas-à-mão-livre)
 - [Selecionando elementos](#selecionando-elementos)
   - [Áreas e as suas linhas de borda](#áreas-e-as-suas-linhas-de-borda)
 - [Operações com elementos](#operações-com-elementos)
@@ -603,7 +604,7 @@ Durante a edição de uma linha, a edição continua se só essa linha foi alter
 * ![Botão adicionar elemento](assets/help/images/buttonAddElement.png "Adicionar elemento") _Criar elemento_: deixe o ponteiro sobre ele para ver os botões abaixo.
   * ![Botão adicionar ponto](assets/help/images/buttonAddPoint.png "Adicionar ponto") _Criar ponto_ (P).
   * ![Botão adicionar linha](assets/help/images/buttonAddLine.png "Adicionar linha") _Criar linha_ (L): veja [Desenhando linhas](#desenhando-linhas).
-  * ![Botão adicionar linha à mão livre](assets/help/images/buttonAddFreehandLine.png "Adicionar linha à mão livre") _Criar linha à mão livre_ (F): arraste o ponteiro para desenhar. A linha é simplificada e feita de segmentos de linha retos.
+  * ![Botão adicionar linha à mão livre](assets/help/images/buttonAddFreehandLine.png "Adicionar linha à mão livre") _Criar linha à mão livre_ (F): arraste o ponteiro para desenhar. A barra na parte de baixo diz o que é feito com a linha quando você a termina (veja [Linhas à mão livre](#linhas-à-mão-livre)).
   * ![Botão adicionar área](assets/help/images/buttonAddArea.png "Adicionar área") _Criar área_ (A): clique nas linhas que são a borda da área.
   * _Adicionar imagem_ (I) e _Adicionar croqui_ (K).
 * ![Botão opções de zoom](assets/help/images/buttonZoomOptions.png "Opções de zoom") _Opções de zoom_: deixe o ponteiro sobre ele para ver os botões de zoom (veja [Zoom e pan](#zoom-e-pan)).
@@ -685,6 +686,16 @@ Uma conexão de mapa é uma linha que liga um corte à sua base. O Mapiah pode d
 2. Pressione M, ou clique em _Criar linhas de conexão de mapa_.
 
 A opção `-scrap` de cada ponto precisa terminar com `-xs-` e o nome da base, como em `caverna-xs-12`. O croqui ativo precisa ter um ponto `station` com esse nome. Se os dois existem, o Mapiah desenha uma linha do tipo _Conexão de mapa_ entre os dois pontos.
+
+### Linhas à mão livre
+
+Com _Criar linha à mão livre_ (F), uma barra na parte de baixo do desenho diz o que é feito com cada linha quando você a termina:
+
+* _Como desenhada_: a linha segue a sua mão, em segmentos de linha retos.
+* _Suavizar_: a linha vira curvas suaves, sem o tremor da mão. Os cantos vivos continuam vivos, e uma linha quase reta fica reta.
+* _Reta_: a linha vira linhas retas de canto a canto.
+
+A linha sempre começa e termina onde você a começou e terminou. Aproxime o zoom para manter detalhes menores. O Mapiah lembra a escolha.
 
 ## Selecionando elementos
 
