@@ -17,6 +17,7 @@ import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations_en.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations_fr.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations_pt.dart';
+import 'package:mapiah/src/interface_styles/mp_guide.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_radial_layout.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
@@ -88,6 +89,7 @@ void main() {
     project.write('a.th2', _drawing);
     addTearDown(project.delete);
     addTearDown(() {
+      MPGuides.reset();
       MPInterfaceStyles.current = MPInterfaceStyle.classic;
       MPInterfaceStyles.userScale = 1;
       MPInterfaceStyles.isTouch = false;

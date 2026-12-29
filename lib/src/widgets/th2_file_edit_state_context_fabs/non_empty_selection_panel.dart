@@ -11,6 +11,8 @@ import 'package:mapiah/src/controllers/th_project_controller.dart';
 import 'package:mapiah/src/elements/th_project/th2_file_node.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:mapiah/src/selected/mp_selected_element.dart';
+import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
+import 'package:mapiah/src/quick_drawing/mp_saved_symbols_dialog.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
 import 'package:mapiah/src/widgets/th2_file_edit_state_context_fabs/shared_widgets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -74,6 +76,20 @@ class TH2FileEditNonEmptySelectionContextFABsPanel extends StatelessWidget {
                   tooltip: MPShortcut.toggleHidden.tooltip(
                     appLocalizations.th2FileEditPageHideSelectedElements,
                   ),
+                ),
+                TH2FileEditStateContextFABButton(
+                  context: context,
+                  heroTag: '${heroPrefix}_ctx_save_symbol',
+                  onPressed:
+                      MPSavedSymbols.ofSelection(th2FileEditController) == null
+                      ? null
+                      : () => saveSelectedMPSymbol(
+                          context,
+                          th2FileEditController,
+                        ),
+                  category: TH2FileEditStateContextFABCategory.other,
+                  icon: Icons.bookmark_add_outlined,
+                  tooltip: appLocalizations.quickDrawingSavedSymbolSave,
                 ),
               ],
             ),

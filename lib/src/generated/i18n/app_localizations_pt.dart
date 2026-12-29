@@ -438,6 +438,73 @@ class AppLocalizationsPt extends AppLocalizations {
       'Mapiah: uma interface gráfica amigável para mapeamento de cavernas com o Therion.';
 
   @override
+  String get interfaceGuideDrawMouse =>
+      'Clique em Desenhar. Depois arraste sobre a página para traçar uma parede, como com um lápis.';
+
+  @override
+  String get interfaceGuideDrawTitle => 'Traçar uma linha';
+
+  @override
+  String get interfaceGuideDrawTouch =>
+      'Toque em Desenhar. Depois arraste um dedo sobre a página para traçar uma parede, como com um lápis.';
+
+  @override
+  String get interfaceGuideEnd => 'Concluir';
+
+  @override
+  String get interfaceGuideEndText =>
+      'Todos os símbolos mostra cada linha, ponto e área. Este botão, Visualização, muda a aparência do Mapiah e tem este tutorial, se quiser revê-lo.';
+
+  @override
+  String get interfaceGuideEndTitle => 'Tudo pronto';
+
+  @override
+  String get interfaceGuideMoveMouse =>
+      'Gire a roda para ampliar. Segure a barra de espaço e arraste para mover a página.';
+
+  @override
+  String get interfaceGuideMoveTitle => 'Mover a página';
+
+  @override
+  String get interfaceGuideMoveTouch =>
+      'Afaste ou junte dois dedos para ampliar. Arraste com dois dedos para mover a página.';
+
+  @override
+  String get interfaceGuideNext => 'Próximo';
+
+  @override
+  String get interfaceGuidePointText =>
+      'Toque em Ponto. Depois toque na página onde fica o símbolo.';
+
+  @override
+  String get interfaceGuidePointTitle => 'Colocar um símbolo';
+
+  @override
+  String get interfaceGuideSelectText =>
+      'Toque em Seleção e depois na sua linha. Aparece o que você pode fazer com ela, como Opções e Apagar.';
+
+  @override
+  String get interfaceGuideSelectTitle => 'Alterar o desenho';
+
+  @override
+  String get interfaceGuideStepDone => 'Feito';
+
+  @override
+  String interfaceGuideStepOf(int step, int count) {
+    return '$step de $count';
+  }
+
+  @override
+  String get interfaceGuideTutorial => 'Tutorial';
+
+  @override
+  String get interfaceGuideUndoText =>
+      'Toque na seta no alto para desfazer. A do lado traz a mudança de volta.';
+
+  @override
+  String get interfaceGuideUndoTitle => 'Desfazer um erro';
+
+  @override
   String get interfaceStyleActionActions => 'Ações';
 
   @override
@@ -3472,6 +3539,78 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get quickDrawingBrush => 'Pincel';
+
+  @override
+  String get quickDrawingBrushDense => 'Próximos';
+
+  @override
+  String get quickDrawingBrushMedium => 'Pincel médio';
+
+  @override
+  String get quickDrawingBrushNarrow => 'Pincel estreito';
+
+  @override
+  String get quickDrawingBrushNormal => 'Distância normal';
+
+  @override
+  String get quickDrawingBrushSparse => 'Afastados';
+
+  @override
+  String get quickDrawingBrushTooltip =>
+      'Arraste para espalhar muitos símbolos';
+
+  @override
+  String get quickDrawingBrushVaried => 'Variar tamanhos e direções';
+
+  @override
+  String get quickDrawingBrushWide => 'Pincel largo';
+
+  @override
+  String get quickDrawingFinishAsDrawn => 'Como desenhada';
+
+  @override
+  String get quickDrawingFinishAsDrawnTooltip =>
+      'Manter a linha como desenhada';
+
+  @override
+  String quickDrawingFinishLabel(String finish) {
+    return 'Linhas terminadas: $finish';
+  }
+
+  @override
+  String get quickDrawingFinishSmooth => 'Suavizar';
+
+  @override
+  String get quickDrawingFinishSmoothTooltip =>
+      'Suavizar a linha ao terminá-la';
+
+  @override
+  String get quickDrawingFinishStraight => 'Reta';
+
+  @override
+  String get quickDrawingFinishStraightTooltip =>
+      'Endireitar a linha ao terminá-la';
+
+  @override
+  String quickDrawingSavedSymbolDone(String symbol) {
+    return 'Símbolo salvo: $symbol';
+  }
+
+  @override
+  String get quickDrawingSavedSymbolRemove => 'Remover dos símbolos salvos';
+
+  @override
+  String get quickDrawingSavedSymbolSave => 'Salvar símbolo';
+
+  @override
+  String get quickDrawingSavedSymbols => 'Símbolos salvos';
+
+  @override
+  String get quickDrawingSavedSymbolsEmpty =>
+      'Desenhe um símbolo, defina as opções dele, selecione-o e escolha Salvar símbolo. Depois você pode desenhar outros iguais daqui.';
+
+  @override
   String get renameFileBusy =>
       'O arquivo não foi renomeado, porque o Therion está em execução ou um arquivo está sendo lido ou salvo. Tente novamente depois.';
 
@@ -4091,7 +4230,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String th2FileEditPageAddFreehandLineStatusBarMessage(Object type) {
-    return 'Desenhe uma linha $type à mão livre como uma série de segmentos retos';
+    return 'Desenhe uma linha $type à mão livre';
   }
 
   @override

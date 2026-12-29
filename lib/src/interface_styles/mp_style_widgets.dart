@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter/gestures.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/interface_styles/mp_guide.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_scope.dart';
@@ -98,46 +99,51 @@ class MPStyleButton extends StatelessWidget {
       MPStyleButtonShape.chip => (width, metrics.button),
     };
 
-    return Tooltip(
-      message: command.tooltip,
-      waitDuration: const Duration(milliseconds: 500),
-      child: Semantics(
-        button: true,
-        enabled: command.isEnabled,
-        toggled: command.isOn,
-        label: command.label,
-        excludeSemantics: true,
-        onTap: command.onTap,
-        child: Material(
-          color: command.isOn ? theme.accent : Colors.transparent,
-          borderRadius: BorderRadius.circular(8 * metrics.scale),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: command.onTap,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight: boxHeight,
-                minWidth: boxWidth ?? 0,
-                maxWidth: boxWidth ?? double.infinity,
-              ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: switch (shape) {
-                    MPStyleButtonShape.chip => 10 * metrics.scale,
-                    MPStyleButtonShape.tool => 2 * metrics.scale,
-                    MPStyleButtonShape.icon => 0,
-                  },
+    return MPGuideHighlight(
+      id: command.id,
+      child: Tooltip(
+        message: command.tooltip,
+        waitDuration: const Duration(milliseconds: 500),
+        child: Semantics(
+          button: true,
+          enabled: command.isEnabled,
+          toggled: command.isOn,
+          label: command.label,
+          excludeSemantics: true,
+          onTap: command.onTap,
+          child: Material(
+            color: command.isOn ? theme.accent : Colors.transparent,
+            borderRadius: BorderRadius.circular(8 * metrics.scale),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: command.onTap,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: boxHeight,
+                  minWidth: boxWidth ?? 0,
+                  maxWidth: boxWidth ?? double.infinity,
                 ),
-                child: SizedBox(
-                  height: (shape == MPStyleButtonShape.tool) ? null : boxHeight,
-                  child: (shape == MPStyleButtonShape.tool)
-                      ? Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 4 * metrics.scale,
-                          ),
-                          child: content,
-                        )
-                      : content,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: switch (shape) {
+                      MPStyleButtonShape.chip => 10 * metrics.scale,
+                      MPStyleButtonShape.tool => 2 * metrics.scale,
+                      MPStyleButtonShape.icon => 0,
+                    },
+                  ),
+                  child: SizedBox(
+                    height: (shape == MPStyleButtonShape.tool)
+                        ? null
+                        : boxHeight,
+                    child: (shape == MPStyleButtonShape.tool)
+                        ? Padding(
+                            padding: EdgeInsets.symmetric(
+                              vertical: 4 * metrics.scale,
+                            ),
+                            child: content,
+                          )
+                        : content,
+                  ),
                 ),
               ),
             ),

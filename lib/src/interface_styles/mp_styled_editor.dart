@@ -9,6 +9,7 @@ import 'package:mapiah/src/auxiliary/mp_interaction_aux.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_global_key_widget_type.dart';
 import 'package:mapiah/src/elements/types/mp_pla_type_subtype.dart';
+import 'package:mapiah/src/interface_styles/mp_guide.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_radial_layout.dart';
 import 'package:mapiah/src/interface_styles/mp_sketchbook_layout.dart';
@@ -22,6 +23,9 @@ import 'package:mapiah/src/interface_styles/mp_workbench_layout.dart';
 import 'package:mapiah/src/measuring/mp_measure_widget.dart';
 import 'package:mapiah/src/scrap_totals/mp_scrap_totals_widget.dart';
 import 'package:mapiah/src/suggested_walls/mp_suggested_walls_widget.dart';
+import 'package:mapiah/src/quick_drawing/mp_line_finish.dart';
+import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
+import 'package:mapiah/src/quick_drawing/mp_scatter_brush_widgets.dart';
 import 'package:mapiah/src/widgets/mp_loupe_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -78,6 +82,15 @@ class MPStyledEditor extends StatelessWidget {
                     ),
                   ),
 
+                  Theme(
+                    data: pageTheme,
+                    child: MPLineFinishBar(controller: controller),
+                  ),
+                  Theme(
+                    data: pageTheme,
+                    child: MPScatterBrushBar(controller: controller),
+                  ),
+
                   /// Where the windows of the snap targets and of the images
                   /// open beside.
                   for (final MPGlobalKeyWidgetType type
@@ -96,34 +109,68 @@ class MPStyledEditor extends StatelessWidget {
                       ),
                     ),
                   Theme(data: pageTheme, child: _cards(scope)),
+                ],
+              );
+
+              /// Under what Sketchbook has in the corners.
+              final double top = (scope.style == MPInterfaceStyle.workbench)
+                  ? metrics.gap
+                  : metrics.button + (metrics.gap * 2);
+              final Widget pageWithGuide = Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  page,
                   if (scope.style != MPInterfaceStyle.radial)
                     Positioned(
                       left: metrics.gap,
                       right: metrics.gap,
-
-                      /// Under what Sketchbook has in the corners.
-                      top: (scope.style == MPInterfaceStyle.workbench)
-                          ? metrics.gap
-                          : metrics.button + (metrics.gap * 2),
+                      top: top,
                       child: Align(
                         alignment: Alignment.topLeft,
                         heightFactor: 1,
                         child: MPStyleWallWarnings(controller: controller),
                       ),
                     ),
+                  Observer(
+                    builder: (_) => Positioned.fill(
+                      left: metrics.gap,
+                      right: metrics.gap,
+                      bottom: metrics.gap,
+
+                      /// Under the warnings, where there are any.
+                      top:
+                          top +
+                          (controller
+                                  .wallCheckController
+                                  .wallCheck
+                                  .problems
+                                  .isEmpty
+                              ? 0
+                              : metrics.button + metrics.gap),
+                      child: MPGuideCard(
+                        key: ValueKey<String>(
+                          'MPGuideCard|${controller.th2FileMPID}',
+                        ),
+                        controller: controller,
+                      ),
+                    ),
+                  ),
                 ],
               );
 
               return switch (scope.style) {
                 MPInterfaceStyle.sketchbook => MPSketchbookLayout(
                   controller: controller,
-                  page: page,
+                  page: pageWithGuide,
                 ),
                 MPInterfaceStyle.radial => MPRadialLayout(
                   controller: controller,
-                  page: page,
+                  page: pageWithGuide,
                 ),
-                _ => MPWorkbenchLayout(controller: controller, page: page),
+                _ => MPWorkbenchLayout(
+                  controller: controller,
+                  page: pageWithGuide,
+                ),
               };
             },
           ),
@@ -415,7 +462,9 @@ class MPFavoritesStrip extends StatelessWidget {
           children: <Widget>[
             /// One picked elsewhere shows in the place of the button for all
             /// of them, so that the favorites never move.
-            if ((inUse != null) && !favorites.contains(inUse))
+            if ((inUse != null) &&
+                !favorites.contains(inUse) &&
+                (controller.defaultOptionsController.savedSymbolInUse == null))
               _tile(
                 metrics,
                 inUse,
@@ -432,6 +481,10 @@ class MPFavoritesStrip extends StatelessWidget {
                 shape: MPStyleButtonShape.tool,
                 width: 72 * metrics.scale,
               ),
+
+            /// Those with their options first: the user chose each one.
+            for (final MPSavedSymbol saved in MPSavedSymbols.all)
+              _tile(metrics, saved.symbol, saved: saved),
             for (final MPPLATypeSubtype symbol in favorites)
               _tile(metrics, symbol),
           ],
@@ -443,9 +496,11 @@ class MPFavoritesStrip extends StatelessWidget {
   Widget _tile(
     MPStyleMetrics metrics,
     MPPLATypeSubtype symbol, {
+    MPSavedSymbol? saved,
     VoidCallback? onTap,
   }) => MPSymbolTile(
     symbol: symbol,
+    saved: saved,
     onTap: onTap,
     controller: controller,
     width: 72 * metrics.scale,

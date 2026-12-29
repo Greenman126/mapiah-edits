@@ -5,6 +5,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/elements/th_element.dart';
 import 'package:mapiah/src/painters/types/mp_magnified_area.dart';
+import 'package:mapiah/src/quick_drawing/mp_scatter_brush_widgets.dart';
 import 'package:mapiah/src/widgets/mp_add_freehand_line_widget.dart';
 import 'package:mapiah/src/widgets/mp_add_line_widget.dart';
 import 'package:mapiah/src/widgets/mp_base_layers_widget.dart';
@@ -130,6 +131,10 @@ class TH2FileCanvasLayersWidget extends StatelessWidget {
               return SizedBox.shrink();
             }
           },
+        ),
+        MPScatterBrushWidget(
+          key: ValueKey("${keyPrefix}MPScatterBrushWidget|$thFileMPID"),
+          controller: th2FileEditController,
         ),
         Observer(
           builder: (_) {

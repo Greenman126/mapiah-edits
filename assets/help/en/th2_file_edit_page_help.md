@@ -56,6 +56,8 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
 - [Drawing lines](#drawing-lines)
   - [How dragging makes a curve](#how-dragging-makes-a-curve)
   - [Map connection](#map-connection)
+  - [Freehand lines](#freehand-lines)
+- [Scatter symbols with the brush](#scatter-symbols-with-the-brush)
 - [Selecting elements](#selecting-elements)
   - [Areas and their border lines](#areas-and-their-border-lines)
 - [Element operations](#element-operations)
@@ -68,6 +70,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
   - [Sketches of a scrap](#sketches-of-a-scrap)
   - [Options in a window of their own](#options-in-a-window-of-their-own)
 - [Default options](#default-options)
+- [Saved symbols](#saved-symbols)
 - [Save](#save)
   - [Original file format](#original-file-format)
 - [Images](#images)
@@ -628,7 +631,7 @@ While you edit a line, you go on editing it if only that line changed. The line 
 * ![Add element button](assets/help/images/buttonAddElement.png "Add element") _Add element_: rest the pointer on it to see the buttons below.
   * ![Add point button](assets/help/images/buttonAddPoint.png "Add point") _Add point_ (P).
   * ![Add line button](assets/help/images/buttonAddLine.png "Add line") _Add line_ (L): see [Drawing lines](#drawing-lines).
-  * ![Add freehand line button](assets/help/images/buttonAddFreehandLine.png "Add freehand line") _Add freehand line_ (F): drag the pointer to draw. The line is simplified and made of straight line segments.
+  * ![Add freehand line button](assets/help/images/buttonAddFreehandLine.png "Add freehand line") _Add freehand line_ (F): drag the pointer to draw. The bar at the bottom says what is done to the line when you finish it (see [Freehand lines](#freehand-lines)).
   * ![Add area button](assets/help/images/buttonAddArea.png "Add area") _Add area_ (A): click the lines that are the border of the area.
   * _Add image_ (I) and _Add scrap_ (K).
 * ![Zoom options button](assets/help/images/buttonZoomOptions.png "Zoom options") _Zoom options_: rest the pointer on it to see the zoom buttons (see [Zoom and panning](#zoom-and-panning)).
@@ -821,6 +824,33 @@ A map connection is a line that links a cross-section to its station. Mapiah can
 
 The `-scrap` option of each point must end with `-xs-` and the name of the station, as in `cave-xs-12`. The active scrap must have a `station` point with that name. If both exist, Mapiah draws a line of the type _Map connection_ between the two points.
 
+### Freehand lines
+
+With _Add freehand line_ (F), a bar at the bottom of the drawing says what is done to each line when you finish it:
+
+* _As drawn_: the line follows your hand, in straight line segments.
+* _Smooth_: the line becomes smooth curves, without the tremor of your hand. Sharp corners stay sharp, and a line that is almost straight becomes straight.
+* _Straight_: the line becomes straight lines from corner to corner.
+
+The line always starts and ends where you started and ended it. Zoom in to keep smaller details. Mapiah remembers the choice.
+
+## Scatter symbols with the brush
+
+The brush draws many blocks, pebbles or other symbols in one stroke.
+
+1. Choose a type of point, such as _Blocks_, with _Add point_ (P).
+2. Click _Brush_ in the bar at the bottom of the drawing.
+3. Drag over the drawing. A click fills only the place under the brush.
+
+The other buttons of the bar set the width of the brush, how close the symbols are, and whether their sizes and directions vary. What lies on the floor, such as blocks, gets any direction. Symbols that hang or stand, such as stalactites, keep theirs. Mapiah remembers these choices.
+
+* A stroke is one undo step.
+* Press Esc before you release the mouse button to give up the stroke.
+* A new stroke over an old one only fills the gaps between symbols of the same type.
+* Symbols keep their size on the screen, so zoom in to put more of them in the same place.
+
+Types that belong to one place or need a value, such as stations and labels, have no brush. With one of them chosen, _Brush_ changes the type to blocks.
+
 ## Selecting elements
 
 With the _Select_ tool (C):
@@ -974,6 +1004,24 @@ Default options are given to each new point, line or area. They save you from se
 They are used until you change them. To remove one, unset it. To remove all those of the current tab, click _Reset_.
 
 A new element only gets the options that its type accepts. For example, a default `clip` for lines is only used for the types of line that have this option.
+
+## Saved symbols
+
+A saved symbol keeps the type of a point, line or area together with its options, such as its size, so you can draw more like it.
+
+To save one:
+
+1. Select the element.
+2. Click _Save symbol_ in the top left corner.
+
+To draw with one:
+
+1. Click _Saved symbols_ in the top left corner, with nothing selected.
+2. Click the symbol.
+
+New elements get its options until you choose another symbol or another tool. The options that belong to one element, such as its ID, the name of a station or the scrap of a cross-section, are not saved. Nor are the ones of the `-attr` type.
+
+Mapiah remembers the last 24. To remove one, click the bin beside it.
 
 ## Save
 

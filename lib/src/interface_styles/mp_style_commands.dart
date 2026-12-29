@@ -8,6 +8,9 @@ import 'package:mapiah/src/controllers/types/mp_zoom_to_fit_type.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/neighboring_scraps/mp_neighboring_scraps_controller.dart';
 import 'package:mapiah/src/scrap_totals/mp_scrap_totals_controller.dart';
+import 'package:mapiah/src/quick_drawing/mp_line_finish.dart';
+import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
+import 'package:mapiah/src/quick_drawing/mp_saved_symbols_dialog.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobx/mobx.dart';
@@ -361,6 +364,65 @@ class MPStyleCommands {
         : null,
   );
 
+  /// Keeps the selected symbol with its options, to draw more like it.
+  MPStyleCommand get saveSymbol {
+    final BuildContext? context = _context;
+
+    return MPStyleCommand(
+      id: 'saveSymbol',
+      label: mpLocator.appLocalizations.quickDrawingSavedSymbolSave,
+      icon: Icons.bookmark_add_outlined,
+      onTap:
+          ((context == null) ||
+              (MPSavedSymbols.ofSelection(controller) == null))
+          ? null
+          : () => saveSelectedMPSymbol(context, controller),
+    );
+  }
+
+  MPStyleCommand get savedSymbols {
+    final BuildContext? context = _context;
+
+    return MPStyleCommand(
+      id: 'savedSymbols',
+      label: mpLocator.appLocalizations.quickDrawingSavedSymbols,
+      icon: Icons.bookmarks_outlined,
+      isOn: controller.defaultOptionsController.savedSymbolInUse != null,
+      onTap: (context == null)
+          ? null
+          : () => showMPSavedSymbols(context, controller),
+    );
+  }
+
+  /// The brush that scatters the symbol of the point tool, or blocks when
+  /// that one doesn't come in numbers.
+  MPStyleCommand get brush => MPStyleCommand(
+    id: 'brush',
+    label: mpLocator.appLocalizations.quickDrawingBrush,
+    icon: Icons.brush_outlined,
+    isOn: controller.scatterBrush.isInUse,
+    onTap: () {
+      if (!controller.scatterBrush.isPointToolInUse) {
+        _press(MPButtonType.addPoint);
+      }
+      controller.scatterBrush.toggle();
+    },
+  );
+
+  /// What is done to the lines drawn by hand when they are finished.
+  List<MPStyleCommand> get lineFinishes => <MPStyleCommand>[
+    for (final MPLineFinish finish in MPLineFinish.values)
+      MPStyleCommand(
+        id: 'lineFinish${finish.name}',
+        label: mpLocator.appLocalizations.quickDrawingFinishLabel(finish.label),
+        icon: finish.icon,
+        isOn: finish == MPLineFinish.current,
+        onTap: () => MPLineFinish.current = finish,
+      ),
+  ];
+
+  BuildContext? get _context => controller.th2FileFocusNode.context;
+
   bool get hasSelection =>
       controller.selectionController.mpSelectedElementsLogical.isNotEmpty;
 
@@ -370,6 +432,7 @@ class MPStyleCommands {
     options,
     delete,
     duplicate,
+    saveSymbol,
     if (controller.enableNodeEditButton && !controller.isEditLineMode)
       editPoints,
     _command(
@@ -459,6 +522,9 @@ class MPStyleCommands {
   /// Everything the search finds by name.
   List<MPStyleCommand> get all => <MPStyleCommand>[
     ...tools,
+    brush,
+    savedSymbols,
+    ...lineFinishes,
     undo,
     redo,
     addScrap,

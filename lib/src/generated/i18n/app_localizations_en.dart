@@ -437,6 +437,73 @@ class AppLocalizationsEn extends AppLocalizations {
       'Mapiah: a user-friendly graphical interface for cave mapping with Therion.';
 
   @override
+  String get interfaceGuideDrawMouse =>
+      'Press Draw. Then drag over the page to draw a wall, as with a pencil.';
+
+  @override
+  String get interfaceGuideDrawTitle => 'Draw a line';
+
+  @override
+  String get interfaceGuideDrawTouch =>
+      'Tap Draw. Then drag one finger over the page to draw a wall, as with a pencil.';
+
+  @override
+  String get interfaceGuideEnd => 'Finish';
+
+  @override
+  String get interfaceGuideEndText =>
+      'All symbols shows every line, point and area. This button, View, changes how Mapiah looks and has this tutorial if you want it again.';
+
+  @override
+  String get interfaceGuideEndTitle => 'You are ready';
+
+  @override
+  String get interfaceGuideMoveMouse =>
+      'Turn the wheel to zoom. Hold the space bar and drag to move the page.';
+
+  @override
+  String get interfaceGuideMoveTitle => 'Look around';
+
+  @override
+  String get interfaceGuideMoveTouch =>
+      'Spread or pinch two fingers to zoom. Drag with two fingers to move the page.';
+
+  @override
+  String get interfaceGuideNext => 'Next';
+
+  @override
+  String get interfaceGuidePointText =>
+      'Press Point. Then press the page where the symbol goes.';
+
+  @override
+  String get interfaceGuidePointTitle => 'Place a symbol';
+
+  @override
+  String get interfaceGuideSelectText =>
+      'Press Select, then press your line. What you can do with it appears, such as Options and Delete.';
+
+  @override
+  String get interfaceGuideSelectTitle => 'Change what you drew';
+
+  @override
+  String get interfaceGuideStepDone => 'Done';
+
+  @override
+  String interfaceGuideStepOf(int step, int count) {
+    return '$step of $count';
+  }
+
+  @override
+  String get interfaceGuideTutorial => 'Tutorial';
+
+  @override
+  String get interfaceGuideUndoText =>
+      'Press the arrow at the top to undo. The one beside it brings the change back.';
+
+  @override
+  String get interfaceGuideUndoTitle => 'Undo a mistake';
+
+  @override
   String get interfaceStyleActionActions => 'Actions';
 
   @override
@@ -3432,6 +3499,76 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quickDrawingBrush => 'Brush';
+
+  @override
+  String get quickDrawingBrushDense => 'Close together';
+
+  @override
+  String get quickDrawingBrushMedium => 'Medium brush';
+
+  @override
+  String get quickDrawingBrushNarrow => 'Narrow brush';
+
+  @override
+  String get quickDrawingBrushNormal => 'Normal distance';
+
+  @override
+  String get quickDrawingBrushSparse => 'Far apart';
+
+  @override
+  String get quickDrawingBrushTooltip => 'Drag to scatter many symbols';
+
+  @override
+  String get quickDrawingBrushVaried => 'Vary sizes and directions';
+
+  @override
+  String get quickDrawingBrushWide => 'Wide brush';
+
+  @override
+  String get quickDrawingFinishAsDrawn => 'As drawn';
+
+  @override
+  String get quickDrawingFinishAsDrawnTooltip => 'Keep the line as drawn';
+
+  @override
+  String quickDrawingFinishLabel(String finish) {
+    return 'Finished lines: $finish';
+  }
+
+  @override
+  String get quickDrawingFinishSmooth => 'Smooth';
+
+  @override
+  String get quickDrawingFinishSmoothTooltip =>
+      'Smooth the line when it is finished';
+
+  @override
+  String get quickDrawingFinishStraight => 'Straight';
+
+  @override
+  String get quickDrawingFinishStraightTooltip =>
+      'Straighten the line when it is finished';
+
+  @override
+  String quickDrawingSavedSymbolDone(String symbol) {
+    return 'Symbol saved: $symbol';
+  }
+
+  @override
+  String get quickDrawingSavedSymbolRemove => 'Remove from saved symbols';
+
+  @override
+  String get quickDrawingSavedSymbolSave => 'Save symbol';
+
+  @override
+  String get quickDrawingSavedSymbols => 'Saved symbols';
+
+  @override
+  String get quickDrawingSavedSymbolsEmpty =>
+      'Draw a symbol, set its options, select it and choose Save symbol. Then you can draw more like it from here.';
+
+  @override
   String get renameFileBusy =>
       'The file wasn\'t renamed, because Therion is running or a file is being read or saved. Try again afterwards.';
 
@@ -4047,7 +4184,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String th2FileEditPageAddFreehandLineStatusBarMessage(Object type) {
-    return 'Draw a freehand $type line as a series of straight segments';
+    return 'Draw a freehand $type line';
   }
 
   @override
