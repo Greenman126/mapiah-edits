@@ -20,11 +20,12 @@ Files stay normal Therion files. A user who changes no setting still gets the or
 | [Clipping at the walls](#clipping-at-the-walls) | What crosses the walls is cut off, as on Therion's map | No: key W, or a switch | Yes, with one function added |
 | [Wall warnings](#wall-warnings) | Orange rings mark walls that cross or leave a small gap | Yes: Shift+W, or a switch, turns them off | Yes |
 | [Repeated IDs](#repeated-ids) | A drawing that uses an ID twice opens, with a dialog that fixes it | Yes | Yes |
+| [Neighboring scraps](#neighboring-scraps) | The scraps around the one being drawn show in place, joined to it as on the map | No: Shift+N, or a switch | Yes |
 | [Workbench and Sketchbook](#workbench-and-sketchbook) | Two new interfaces, for computers and for tablets and phones | No: chosen in the top bar | Yes, as a block |
 | [Symbols while drawing](#symbols-while-drawing) | A line shows its real symbol while it is being drawn | Only in the new interfaces | Yes: a patch of 3 files |
 | [Browser demo](#browser-demo) | Mapiah can be tried in a web page | Not part of the app | Goes with the new interfaces |
 
-Planned, on a branch of its own, and not in this version yet: showing neighboring scraps.
+Ten more features are being built, and each gets its row and section when it is added.
 
 ## Which parts to offer first
 
@@ -35,9 +36,10 @@ From the easiest to accept to the hardest:
 3. **Symbols while drawing.** Small, and visible at once.
 4. **Wall warnings.** They stand on their own. Mapiah's author may prefer them off by default.
 5. **Clipping at the walls.** Off by default, so nobody is surprised. It shares its outline code with the wall warnings.
-6. **Better line simplification.** It changes results that existing tests expected, so it needs a look at real drawings.
-7. **Faster editing.** No visible change except speed, but it touches how undo works.
-8. **Workbench and Sketchbook.** The largest part, and a matter of taste. It is best discussed with Mapiah's author before offering it.
+6. **Neighboring scraps.** Off by default and in its own folder, but it is a large amount of new code to look after.
+7. **Better line simplification.** It changes results that existing tests expected, so it needs a look at real drawings.
+8. **Faster editing.** No visible change except speed, but it touches how undo works.
+9. **Workbench and Sketchbook.** The largest part, and a matter of taste. It is best discussed with Mapiah's author before offering it.
 
 ## The parts, one by one
 
@@ -109,6 +111,17 @@ Each part was tried this way on `e85ca82`: the code analysis had no issues and t
 - **With the bug fixes:** one conflict, in `getNewTHID` of `th2_file.dart`: keep the side that uses `_mpIDsByTHID`.
 - **Tests:** `t4330`.
 - **Risk:** 22 existing tests used a repeated ID as an example of a broken file, and now use another kind of error. Refusing these files was on purpose in Mapiah, so its author has to agree. Its texts are not in French yet, so French users see them in English.
+
+### Neighboring scraps
+
+- **What:** the scraps around the active one are drawn faded around it, also those in other files of the project, joined as they will be on the map. The active scrap stays as it is drawn.
+- **Where:** branch `claude/project-thread-nc4ief`, commits `447e0a8` and `7f39093`. The new code is all in `lib/src/neighboring_scraps/`, with small additions to 13 existing files.
+- **Needs:** nothing else.
+- **Take it alone:** `git cherry-pick 447e0a8 7f39093`.
+- **With the other parts:** where two parts add a setting, a text or a help section at the same place, keep both and run `flutter gen-l10n`. With the new interfaces, `mp_line_painting_mixin.dart` needs both conditions for the line points.
+- **With the new interfaces:** also take `2f6b221`, which adds the switch to them. It follows the commits for the clipping and the wall warnings.
+- **Tests:** `t4950` and `t4951`, which compare with maps exported by Therion.
+- **Risk:** low while it is off. Extra points that give the width of a passage aren't used, and neither is the magnetic declination by date. Clipping doesn't cut the neighboring scraps.
 
 ### Workbench and Sketchbook
 
