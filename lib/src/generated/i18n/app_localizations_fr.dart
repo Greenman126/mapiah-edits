@@ -3421,7 +3421,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String quickDrawingFinishLabel(String finish) {
-    return 'Lignes terminées : $finish';
+    return 'Lignes terminées : $finish';
   }
 
   @override
