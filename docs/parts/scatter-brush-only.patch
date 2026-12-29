@@ -1,0 +1,1624 @@
+diff --git a/assets/help/en/th2_file_edit_page_help.md b/assets/help/en/th2_file_edit_page_help.md
+index 8521911..eea0a61 100644
+--- a/assets/help/en/th2_file_edit_page_help.md
++++ b/assets/help/en/th2_file_edit_page_help.md
+@@ -50,6 +50,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
+ - [Drawing lines](#drawing-lines)
+   - [How dragging makes a curve](#how-dragging-makes-a-curve)
+   - [Map connection](#map-connection)
++- [Scatter symbols with the brush](#scatter-symbols-with-the-brush)
+ - [Selecting elements](#selecting-elements)
+   - [Areas and their border lines](#areas-and-their-border-lines)
+ - [Element operations](#element-operations)
+@@ -686,6 +687,23 @@ A map connection is a line that links a cross-section to its station. Mapiah can
+ 
+ The `-scrap` option of each point must end with `-xs-` and the name of the station, as in `cave-xs-12`. The active scrap must have a `station` point with that name. If both exist, Mapiah draws a line of the type _Map connection_ between the two points.
+ 
++## Scatter symbols with the brush
++
++The brush draws many blocks, pebbles or other symbols in one stroke.
++
++1. Choose a type of point, such as _Blocks_, with _Add point_ (P).
++2. Click _Brush_ in the bar at the bottom of the drawing.
++3. Drag over the drawing. A click fills only the place under the brush.
++
++The other buttons of the bar set the width of the brush, how close the symbols are, and whether their sizes and directions vary. What lies on the floor, such as blocks, gets any direction. Symbols that hang or stand, such as stalactites, keep theirs. Mapiah remembers these choices.
++
++* A stroke is one undo step.
++* Press Esc before you release the mouse button to give up the stroke.
++* A new stroke over an old one only fills the gaps between symbols of the same type.
++* Symbols keep their size on the screen, so zoom in to put more of them in the same place.
++
++Types that belong to one place or need a value, such as stations and labels, have no brush. With one of them chosen, _Brush_ changes the type to blocks.
++
+ ## Selecting elements
+ 
+ With the _Select_ tool (C):
+diff --git a/assets/help/pt/th2_file_edit_page_help.md b/assets/help/pt/th2_file_edit_page_help.md
+index a165af9..6e9879e 100644
+--- a/assets/help/pt/th2_file_edit_page_help.md
++++ b/assets/help/pt/th2_file_edit_page_help.md
+@@ -50,6 +50,7 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
+ - [Desenhando linhas](#desenhando-linhas)
+   - [Como arrastar faz uma curva](#como-arrastar-faz-uma-curva)
+   - [Conexão de mapa](#conexão-de-mapa)
++- [Espalhar símbolos com o pincel](#espalhar-símbolos-com-o-pincel)
+ - [Selecionando elementos](#selecionando-elementos)
+   - [Áreas e as suas linhas de borda](#áreas-e-as-suas-linhas-de-borda)
+ - [Operações com elementos](#operações-com-elementos)
+@@ -686,6 +687,23 @@ Uma conexão de mapa é uma linha que liga um corte à sua base. O Mapiah pode d
+ 
+ A opção `-scrap` de cada ponto precisa terminar com `-xs-` e o nome da base, como em `caverna-xs-12`. O croqui ativo precisa ter um ponto `station` com esse nome. Se os dois existem, o Mapiah desenha uma linha do tipo _Conexão de mapa_ entre os dois pontos.
+ 
++## Espalhar símbolos com o pincel
++
++O pincel desenha muitos blocos, seixos ou outros símbolos de uma vez.
++
++1. Escolha um tipo de ponto, como _Blocos_, com _Criar ponto_ (P).
++2. Clique em _Pincel_ na barra na parte de baixo do desenho.
++3. Arraste sobre o desenho. Um clique preenche só o lugar sob o pincel.
++
++Os outros botões da barra definem a largura do pincel, a distância entre os símbolos e se os tamanhos e direções deles variam. O que fica no chão, como blocos, recebe qualquer direção. Os símbolos que pendem ou ficam em pé, como estalactites, mantêm a deles. O Mapiah lembra essas escolhas.
++
++* Cada passada do pincel é um só passo de desfazer.
++* Pressione Esc antes de soltar o botão do mouse para desistir da passada.
++* Uma nova passada sobre outra só preenche os espaços entre símbolos do mesmo tipo.
++* Os símbolos mantêm o tamanho na tela, então aproxime o zoom para pôr mais deles no mesmo lugar.
++
++Os tipos que são de um só lugar ou precisam de um valor, como bases e rótulos, não têm pincel. Com um deles escolhido, _Pincel_ muda o tipo para blocos.
++
+ ## Selecionando elementos
+ 
+ Com a ferramenta _Selecionar_ (C):
+diff --git a/changelog/CHANGELOG-2.0.0.md b/changelog/CHANGELOG-2.0.0.md
+index e312d9f..130c696 100644
+--- a/changelog/CHANGELOG-2.0.0.md
++++ b/changelog/CHANGELOG-2.0.0.md
+@@ -74,6 +74,7 @@
+   * The special borders have new colors, which stand out both from the black of Therion's symbols and from the colors of Mapiah's placeholders: pink for `visibility off`, blue for an ID and amber for a slope line without `l-size`.
+   * The zoom tool of the key 5 is now called _Draw zoom rectangle_, instead of _Zoom selection window_, so it is no longer taken for _Zoom to selection_ (2). Its status bar message now says to drag. In English and Portuguese.
+   * Entering the text mode of a drawing now also shows the 5 lines before and after the selected element, which was at the top edge of the text. Added `t4257`.
++  * The new _Brush_ of the _Add point_ tool scatters blocks, pebbles or any other symbol that comes in numbers: drag over the drawing instead of adding them one by one. Its bar at the bottom of the drawing sets the width of the brush, how close the symbols are and whether their sizes and directions vary. A stroke is one undo step. Added `t4962`.
+ * Fixes:
+   * Moving the mouse over a drawing no longer keeps a processor core at 100%. In a drawing of about 2,000 lines of text, it takes about 20% of a core with the loupe, and 4% without it, and the loupe follows the mouse three times as smoothly. Mapiah now keeps the drawing, and what the loupe shows, as images once the drawing stays the same for a moment, in files of nearly any size, and moves of the mouse that change nothing visible draw nothing. The files in tabs that aren't active release their images. Changing the mouse pointer, such as from the arrow to the hand over an element, draws nothing either. Added `t4255`, `t4256` and a benchmark.
+   * The handles that scale and rotate the selected elements follow the drawing in a pan or a zoom made with the mouse still. Added a test to `t4255`.
+diff --git a/lib/l10n/intl_en.arb b/lib/l10n/intl_en.arb
+index 60dac56..2f7eadf 100644
+--- a/lib/l10n/intl_en.arb
++++ b/lib/l10n/intl_en.arb
+@@ -4469,6 +4469,51 @@
+       }
+     }
+   },
++  "quickDrawingBrush": "Brush",
++  "@quickDrawingBrush": {
++    "description": "The switch of the brush that scatters many copies of a symbol along a stroke. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushDense": "Close together",
++  "@quickDrawingBrushDense": {
++    "description": "How close the symbols scattered by the brush are: close to each other. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushMedium": "Medium brush",
++  "@quickDrawingBrushMedium": {
++    "description": "The middle width of the brush that scatters symbols. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushNarrow": "Narrow brush",
++  "@quickDrawingBrushNarrow": {
++    "description": "The narrowest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushNormal": "Normal distance",
++  "@quickDrawingBrushNormal": {
++    "description": "How close the symbols scattered by the brush are: neither far nor close. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushSparse": "Far apart",
++  "@quickDrawingBrushSparse": {
++    "description": "How close the symbols scattered by the brush are: far from each other. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushTooltip": "Drag to scatter many symbols",
++  "@quickDrawingBrushTooltip": {
++    "description": "The tooltip of quickDrawingBrush. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushVaried": "Vary sizes and directions",
++  "@quickDrawingBrushVaried": {
++    "description": "The switch that gives the symbols scattered by the brush different sizes and directions. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushWide": "Wide brush",
++  "@quickDrawingBrushWide": {
++    "description": "The largest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
+   "renameFileBusy": "The file wasn't renamed, because Therion is running or a file is being read or saved. Try again afterwards.",
+   "@renameFileBusy": {
+     "description": "Error of the rename file dialog. Used on: MPRenameFileDialogWidget",
+diff --git a/lib/l10n/intl_fr.arb b/lib/l10n/intl_fr.arb
+index f3e76ab..c670542 100644
+--- a/lib/l10n/intl_fr.arb
++++ b/lib/l10n/intl_fr.arb
+@@ -740,6 +740,15 @@
+   "projectTreeUnincludedRefresh": "Actualiser",
+   "projectTreeUnincludedTooltip": "Non inclus dans le projet : Therion ne lit pas ce fichier.",
+   "projectTreeUnincludedTruncated": "Certains dossiers n'ont pas été parcourus",
++  "quickDrawingBrush": "Pinceau",
++  "quickDrawingBrushDense": "Serrés",
++  "quickDrawingBrushMedium": "Pinceau moyen",
++  "quickDrawingBrushNarrow": "Pinceau étroit",
++  "quickDrawingBrushNormal": "Distance normale",
++  "quickDrawingBrushSparse": "Espacés",
++  "quickDrawingBrushTooltip": "Faites glisser pour disperser des symboles",
++  "quickDrawingBrushVaried": "Varier tailles et directions",
++  "quickDrawingBrushWide": "Pinceau large",
+   "renameScrapDialogTitle": "Renommer un scrap",
+   "renameScrapEndscrapWarning": "Therion n'accepte pas cet ID sur la ligne endscrap : il en sera retiré. Rien d'autre n'en dépend.",
+   "renameScrapFailed": "Le scrap n'a pas pu être renommé.",
+diff --git a/lib/l10n/intl_pt.arb b/lib/l10n/intl_pt.arb
+index 866a651..fae1f22 100644
+--- a/lib/l10n/intl_pt.arb
++++ b/lib/l10n/intl_pt.arb
+@@ -866,6 +866,51 @@
+   "projectUndoNotNowMessage": "Nenhum arquivo foi alterado, porque um arquivo estava ocupado. Tente de novo.",
+   "projectUndoOnlyHereMessage": "\"{command}\" foi desfeito só neste arquivo. Estes arquivos mudaram depois ou perderam o histórico de desfazer: {files}.",
+   "projectUndoRenameFileDialogTitle": "Desfazer \"{command}\"?",
++  "quickDrawingBrush": "Pincel",
++  "@quickDrawingBrush": {
++    "description": "The switch of the brush that scatters many copies of a symbol along a stroke. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushDense": "Próximos",
++  "@quickDrawingBrushDense": {
++    "description": "How close the symbols scattered by the brush are: close to each other. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushMedium": "Pincel médio",
++  "@quickDrawingBrushMedium": {
++    "description": "The middle width of the brush that scatters symbols. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushNarrow": "Pincel estreito",
++  "@quickDrawingBrushNarrow": {
++    "description": "The narrowest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushNormal": "Distância normal",
++  "@quickDrawingBrushNormal": {
++    "description": "How close the symbols scattered by the brush are: neither far nor close. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushSparse": "Afastados",
++  "@quickDrawingBrushSparse": {
++    "description": "How close the symbols scattered by the brush are: far from each other. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushTooltip": "Arraste para espalhar muitos símbolos",
++  "@quickDrawingBrushTooltip": {
++    "description": "The tooltip of quickDrawingBrush. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushVaried": "Variar tamanhos e direções",
++  "@quickDrawingBrushVaried": {
++    "description": "The switch that gives the symbols scattered by the brush different sizes and directions. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
++  "quickDrawingBrushWide": "Pincel largo",
++  "@quickDrawingBrushWide": {
++    "description": "The largest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
++    "type": "text"
++  },
+   "renameFileBusy": "O arquivo não foi renomeado, porque o Therion está em execução ou um arquivo está sendo lido ou salvo. Tente novamente depois.",
+   "renameFileDialogTitle": "Renomear {fileName}",
+   "renameFileEmptyName": "Digite um nome.",
+diff --git a/lib/src/auxiliary/mp_linux_settings_store.dart b/lib/src/auxiliary/mp_linux_settings_store.dart
+index 5e31721..1a432c6 100644
+--- a/lib/src/auxiliary/mp_linux_settings_store.dart
++++ b/lib/src/auxiliary/mp_linux_settings_store.dart
+@@ -118,6 +118,7 @@ final class MPLinuxSettingsStore extends SharedPreferencesAsyncPlatform {
+     MPSettingID.Internal_DefaultAreaOptions.name,
+     MPSettingID.Internal_DefaultLineOptions.name,
+     MPSettingID.Internal_DefaultPointOptions.name,
++    MPSettingID.Internal_ScatterBrush.name,
+   };
+ 
+   final MPLinuxSettingsFile settings;
+diff --git a/lib/src/controllers/th2_file_edit_controller.dart b/lib/src/controllers/th2_file_edit_controller.dart
+index daa2839..9dc598a 100644
+--- a/lib/src/controllers/th2_file_edit_controller.dart
++++ b/lib/src/controllers/th2_file_edit_controller.dart
+@@ -79,6 +79,7 @@ import 'package:mapiah/src/mp_file_read_write/th2_file_writer.dart';
+ import 'package:mapiah/src/mp_file_read_write/th_project_path_resolver.dart';
+ import 'package:mapiah/src/selectable/mp_selectable.dart';
+ import 'package:mapiah/src/selected/mp_selected_element.dart';
++import 'package:mapiah/src/quick_drawing/mp_scatter_brush.dart';
+ import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state.dart';
+ import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
+ import 'package:mapiah/src/widgets/mp_detached_line_simplification_widget.dart';
+@@ -164,6 +165,10 @@ abstract class TH2FileEditControllerBase
+   late final MPDefaultOptionsController defaultOptionsController;
+   late final TH2FilePropertiesController propertiesController;
+   late final TH2FileEditAreaLineCreationController areaLineCreationController;
++  late final MPScatterBrush scatterBrush = MPScatterBrush(
++    this as TH2FileEditController,
++  );
++
+   late final TH2FileEditFreehandLineCreationController
+   freehandLineCreationController;
+   late final TH2FileHideElementController hideElementController;
+diff --git a/lib/src/controllers/th2_file_edit_element_edit_controller.dart b/lib/src/controllers/th2_file_edit_element_edit_controller.dart
+index 783d58d..7a123e5 100644
+--- a/lib/src/controllers/th2_file_edit_element_edit_controller.dart
++++ b/lib/src/controllers/th2_file_edit_element_edit_controller.dart
+@@ -92,7 +92,14 @@ abstract class TH2FileEditElementEditControllerBase with Store {
+   @readonly
+   String _lastUsedStationName = '';
+ 
+-  MPPLATypeSubtype? _plaTypeSubtypeForNewElement;
++  /// Observable, because the bar of the brush depends on the type.
++  final Observable<MPPLATypeSubtype?> _newElementType =
++      Observable<MPPLATypeSubtype?>(null);
++
++  MPPLATypeSubtype? get _plaTypeSubtypeForNewElement => _newElementType.value;
++
++  set _plaTypeSubtypeForNewElement(MPPLATypeSubtype? type) =>
++      runInAction(() => _newElementType.value = type);
+ 
+   THCommandOptionType? _currentOptionTypeBeingEdited;
+ 
+diff --git a/lib/src/controllers/types/mp_setting_type.dart b/lib/src/controllers/types/mp_setting_type.dart
+index eb68d38..00e8723 100644
+--- a/lib/src/controllers/types/mp_setting_type.dart
++++ b/lib/src/controllers/types/mp_setting_type.dart
+@@ -19,6 +19,7 @@ enum MPSettingID {
+   Internal_LastUpdateCheckFailureReportMS,
+   Internal_LoupePosition,
+   Internal_RecentProjects,
++  Internal_ScatterBrush,
+   Internal_TelemetryCurrentDate,
+   Internal_TelemetryCurrentDayTH2Files,
+   Internal_TelemetryCurrentDayTH2OpenCount,
+@@ -77,6 +78,7 @@ enum MPSettingID {
+     MPSettingID.Internal_LastUpdateCheckFailureReportMS: MPSettingType.int,
+     MPSettingID.Internal_LoupePosition: MPSettingType.string,
+     MPSettingID.Internal_RecentProjects: MPSettingType.stringList,
++    MPSettingID.Internal_ScatterBrush: MPSettingType.stringList,
+     MPSettingID.Internal_TelemetryCurrentDate: MPSettingType.string,
+     MPSettingID.Internal_TelemetryCurrentDayTH2Files: MPSettingType.stringList,
+     MPSettingID.Internal_TelemetryCurrentDayTH2OpenCount: MPSettingType.int,
+diff --git a/lib/src/generated/i18n/app_localizations.dart b/lib/src/generated/i18n/app_localizations.dart
+index c197131..215138a 100644
+--- a/lib/src/generated/i18n/app_localizations.dart
++++ b/lib/src/generated/i18n/app_localizations.dart
+@@ -4967,6 +4967,60 @@ abstract class AppLocalizations {
+   /// **'Undo \"{command}\"?'**
+   String projectUndoRenameFileDialogTitle(String command);
+ 
++  /// The switch of the brush that scatters many copies of a symbol along a stroke. Used on: MPScatterBrushBar
++  ///
++  /// In en, this message translates to:
++  /// **'Brush'**
++  String get quickDrawingBrush;
++
++  /// How close the symbols scattered by the brush are: close to each other. Used on: MPScatterBrushBar
++  ///
++  /// In en, this message translates to:
++  /// **'Close together'**
++  String get quickDrawingBrushDense;
++
++  /// The middle width of the brush that scatters symbols. Used on: MPScatterBrushBar
++  ///
++  /// In en, this message translates to:
++  /// **'Medium brush'**
++  String get quickDrawingBrushMedium;
++
++  /// The narrowest width of the brush that scatters symbols. Used on: MPScatterBrushBar
++  ///
++  /// In en, this message translates to:
++  /// **'Narrow brush'**
++  String get quickDrawingBrushNarrow;
++
++  /// How close the symbols scattered by the brush are: neither far nor close. Used on: MPScatterBrushBar
++  ///
++  /// In en, this message translates to:
++  /// **'Normal distance'**
++  String get quickDrawingBrushNormal;
++
++  /// How close the symbols scattered by the brush are: far from each other. Used on: MPScatterBrushBar
++  ///
++  /// In en, this message translates to:
++  /// **'Far apart'**
++  String get quickDrawingBrushSparse;
++
++  /// The tooltip of quickDrawingBrush. Used on: MPScatterBrushBar
++  ///
++  /// In en, this message translates to:
++  /// **'Drag to scatter many symbols'**
++  String get quickDrawingBrushTooltip;
++
++  /// The switch that gives the symbols scattered by the brush different sizes and directions. Used on: MPScatterBrushBar
++  ///
++  /// In en, this message translates to:
++  /// **'Vary sizes and directions'**
++  String get quickDrawingBrushVaried;
++
++  /// The largest width of the brush that scatters symbols. Used on: MPScatterBrushBar
++  ///
++  /// In en, this message translates to:
++  /// **'Wide brush'**
++  String get quickDrawingBrushWide;
++
+   /// Error of the rename file dialog. Used on: MPRenameFileDialogWidget
+   ///
+   /// In en, this message translates to:
+diff --git a/lib/src/generated/i18n/app_localizations_en.dart b/lib/src/generated/i18n/app_localizations_en.dart
+index 9fbd10e..02bf9f7 100644
+--- a/lib/src/generated/i18n/app_localizations_en.dart
++++ b/lib/src/generated/i18n/app_localizations_en.dart
+@@ -2977,6 +2977,33 @@ class AppLocalizationsEn extends AppLocalizations {
+     return 'Undo \"$command\"?';
+   }
+ 
++  @override
++  String get quickDrawingBrush => 'Brush';
++
++  @override
++  String get quickDrawingBrushDense => 'Close together';
++
++  @override
++  String get quickDrawingBrushMedium => 'Medium brush';
++
++  @override
++  String get quickDrawingBrushNarrow => 'Narrow brush';
++
++  @override
++  String get quickDrawingBrushNormal => 'Normal distance';
++
++  @override
++  String get quickDrawingBrushSparse => 'Far apart';
++
++  @override
++  String get quickDrawingBrushTooltip => 'Drag to scatter many symbols';
++
++  @override
++  String get quickDrawingBrushVaried => 'Vary sizes and directions';
++
++  @override
++  String get quickDrawingBrushWide => 'Wide brush';
++
+   @override
+   String get renameFileBusy =>
+       'The file wasn\'t renamed, because Therion is running or a file is being read or saved. Try again afterwards.';
+diff --git a/lib/src/generated/i18n/app_localizations_fr.dart b/lib/src/generated/i18n/app_localizations_fr.dart
+index 7620a49..7026bd2 100644
+--- a/lib/src/generated/i18n/app_localizations_fr.dart
++++ b/lib/src/generated/i18n/app_localizations_fr.dart
+@@ -3038,6 +3038,34 @@ class AppLocalizationsFr extends AppLocalizations {
+     return 'Undo \"$command\"?';
+   }
+ 
++  @override
++  String get quickDrawingBrush => 'Pinceau';
++
++  @override
++  String get quickDrawingBrushDense => 'Serrés';
++
++  @override
++  String get quickDrawingBrushMedium => 'Pinceau moyen';
++
++  @override
++  String get quickDrawingBrushNarrow => 'Pinceau étroit';
++
++  @override
++  String get quickDrawingBrushNormal => 'Distance normale';
++
++  @override
++  String get quickDrawingBrushSparse => 'Espacés';
++
++  @override
++  String get quickDrawingBrushTooltip =>
++      'Faites glisser pour disperser des symboles';
++
++  @override
++  String get quickDrawingBrushVaried => 'Varier tailles et directions';
++
++  @override
++  String get quickDrawingBrushWide => 'Pinceau large';
++
+   @override
+   String get renameFileBusy =>
+       'The file wasn\'t renamed, because Therion is running or a file is being read or saved. Try again afterwards.';
+diff --git a/lib/src/generated/i18n/app_localizations_pt.dart b/lib/src/generated/i18n/app_localizations_pt.dart
+index 02e74c6..239b886 100644
+--- a/lib/src/generated/i18n/app_localizations_pt.dart
++++ b/lib/src/generated/i18n/app_localizations_pt.dart
+@@ -3014,6 +3014,34 @@ class AppLocalizationsPt extends AppLocalizations {
+     return 'Desfazer \"$command\"?';
+   }
+ 
++  @override
++  String get quickDrawingBrush => 'Pincel';
++
++  @override
++  String get quickDrawingBrushDense => 'Próximos';
++
++  @override
++  String get quickDrawingBrushMedium => 'Pincel médio';
++
++  @override
++  String get quickDrawingBrushNarrow => 'Pincel estreito';
++
++  @override
++  String get quickDrawingBrushNormal => 'Distância normal';
++
++  @override
++  String get quickDrawingBrushSparse => 'Afastados';
++
++  @override
++  String get quickDrawingBrushTooltip =>
++      'Arraste para espalhar muitos símbolos';
++
++  @override
++  String get quickDrawingBrushVaried => 'Variar tamanhos e direções';
++
++  @override
++  String get quickDrawingBrushWide => 'Pincel largo';
++
+   @override
+   String get renameFileBusy =>
+       'O arquivo não foi renomeado, porque o Therion está em execução ou um arquivo está sendo lido ou salvo. Tente novamente depois.';
+diff --git a/lib/src/quick_drawing/mp_quick_drawing_bar.dart b/lib/src/quick_drawing/mp_quick_drawing_bar.dart
+new file mode 100644
+index 0000000..49bc7e6
+--- /dev/null
++++ b/lib/src/quick_drawing/mp_quick_drawing_bar.dart
+@@ -0,0 +1,152 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2023- Mapiah Ltda
++import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
++import 'package:material_ui/material_ui.dart';
++
++/// The small bar over the bottom of the drawing with the choices of the tool
++/// in use. Its buttons are large enough for a finger. Put it in the stack of
++/// the drawing.
++class MPQuickDrawingBar extends StatelessWidget {
++  static const double _margin = 12;
++  static const double _padding = 4;
++  static const double _elevation = 3;
++
++  final List<Widget> children;
++
++  const MPQuickDrawingBar({required this.children, super.key});
++
++  @override
++  Widget build(BuildContext context) => Positioned(
++    left: _margin,
++    right: _margin,
++    bottom: _margin,
++    child: Align(
++      heightFactor: 1,
++      child: Material(
++        color: Theme.of(context).colorScheme.surfaceContainerLow,
++        elevation: _elevation,
++        borderRadius: BorderRadius.circular(MPQuickDrawingChoice.size / 2),
++        clipBehavior: Clip.antiAlias,
++        child: Padding(
++          padding: const EdgeInsets.all(_padding),
++          child: Wrap(
++            alignment: WrapAlignment.center,
++            crossAxisAlignment: WrapCrossAlignment.center,
++            children: children,
++          ),
++        ),
++      ),
++    ),
++  );
++}
++
++/// A button of [MPQuickDrawingBar]: its icon and, if there is one, its label.
++class MPQuickDrawingChoice extends StatelessWidget {
++  /// The least size that is easy to touch.
++  static const double size = 48;
++  static const double _iconSize = 22;
++  static const double _gap = 6;
++  static const double _sidePadding = 12;
++
++  final TH2FileEditController controller;
++  final IconData icon;
++  final String? label;
++  final String tooltip;
++  final bool isOn;
++  final VoidCallback onTap;
++
++  /// Replaces the icon, such as with a dot of the size of the brush.
++  final double? dotDiameter;
++
++  const MPQuickDrawingChoice({
++    required this.controller,
++    required this.icon,
++    required this.tooltip,
++    required this.isOn,
++    required this.onTap,
++    this.label,
++    this.dotDiameter,
++    super.key,
++  });
++
++  @override
++  Widget build(BuildContext context) {
++    final ColorScheme colors = Theme.of(context).colorScheme;
++    final Color foreground = isOn ? colors.onPrimary : colors.onSurfaceVariant;
++    final double? diameter = dotDiameter;
++    final String? text = label;
++
++    return Tooltip(
++      message: tooltip,
++      child: Semantics(
++        button: true,
++        selected: isOn,
++        label: tooltip,
++        excludeSemantics: true,
++        onTap: _choose,
++        child: Material(
++          color: isOn ? colors.primary : Colors.transparent,
++          borderRadius: BorderRadius.circular(size / 2),
++          clipBehavior: Clip.antiAlias,
++          child: InkWell(
++            onTap: _choose,
++            child: ConstrainedBox(
++              constraints: const BoxConstraints(
++                minHeight: size,
++                minWidth: size,
++              ),
++              child: Padding(
++                padding: EdgeInsets.symmetric(
++                  horizontal: (text == null) ? 0 : _sidePadding,
++                ),
++                child: Row(
++                  mainAxisSize: MainAxisSize.min,
++                  mainAxisAlignment: MainAxisAlignment.center,
++                  children: <Widget>[
++                    if (diameter == null)
++                      Icon(icon, size: _iconSize, color: foreground)
++                    else
++                      Container(
++                        width: diameter,
++                        height: diameter,
++                        decoration: BoxDecoration(
++                          color: foreground,
++                          shape: BoxShape.circle,
++                        ),
++                      ),
++                    if (text != null) ...<Widget>[
++                      const SizedBox(width: _gap),
++                      Text(text, style: TextStyle(color: foreground)),
++                    ],
++                  ],
++                ),
++              ),
++            ),
++          ),
++        ),
++      ),
++    );
++  }
++
++  /// The keys keep going to the drawing.
++  void _choose() {
++    onTap();
++    controller.activeFocusNode.requestFocus();
++  }
++}
++
++/// Between the groups of choices of [MPQuickDrawingBar].
++class MPQuickDrawingDivider extends StatelessWidget {
++  static const double _height = 28;
++  static const double _margin = 4;
++
++  const MPQuickDrawingDivider({super.key});
++
++  @override
++  Widget build(BuildContext context) => Container(
++    width: 1,
++    height: _height,
++    margin: const EdgeInsets.symmetric(horizontal: _margin),
++    color: Theme.of(context).colorScheme.outlineVariant,
++  );
++}
+diff --git a/lib/src/quick_drawing/mp_scatter_brush.dart b/lib/src/quick_drawing/mp_scatter_brush.dart
+new file mode 100644
+index 0000000..a2c1159
+--- /dev/null
++++ b/lib/src/quick_drawing/mp_scatter_brush.dart
+@@ -0,0 +1,435 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2023- Mapiah Ltda
++import 'dart:collection';
++import 'dart:math' as math;
++
++import 'package:mapiah/main.dart';
++import 'package:mapiah/src/commands/factories/mp_command_factory.dart';
++import 'package:mapiah/src/commands/mp_command.dart';
++import 'package:mapiah/src/commands/types/mp_command_description_type.dart';
++import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
++import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
++import 'package:mapiah/src/elements/command_options/th_command_option.dart';
++import 'package:mapiah/src/elements/parts/th_position_part.dart';
++import 'package:mapiah/src/elements/th_element.dart';
++import 'package:mapiah/src/elements/types/mp_pla_type_subtype.dart';
++import 'package:mapiah/src/elements/types/th_point_type.dart';
++import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
++import 'package:material_ui/material_ui.dart';
++import 'package:mobx/mobx.dart';
++
++/// How wide the brush is, in sizes of a symbol, so that it holds about as
++/// many of them on any screen.
++enum MPBrushWidth {
++  narrow(radius: 0.7),
++  medium(radius: 2),
++  wide(radius: 4);
++
++  final double radius;
++
++  const MPBrushWidth({required this.radius});
++}
++
++/// How close the symbols are, in sizes of a symbol.
++enum MPBrushDensity {
++  sparse(spacing: 2),
++  normal(spacing: 1.3),
++  dense(spacing: 0.85);
++
++  final double spacing;
++
++  const MPBrushDensity({required this.spacing});
++}
++
++/// Scatters the symbol of the point tool along a stroke. While the stroke is
++/// drawn, its symbols are only shown; at its end they are added to the
++/// drawing, all in one undo step.
++class MPScatterBrush {
++  /// Enough for any stroke, and few enough to stay fast.
++  static const int maxPointsPerStroke = 600;
++
++  /// Tries to place a symbol at each step of the brush. More fill the gaps
++  /// better, and take longer.
++  static const int _triesPerStep = 14;
++  static const double _stepBySpacing = 0.4;
++  static const double _minStepByRadius = 0.2;
++  static const int _maxStepsPerMove = 400;
++  static const int _directions = 360;
++  static const List<String> _sizes = <String>['s', 's', 'm', 'm', 'm', 'l'];
++
++  /// These have something to say about one place, or need a value.
++  static const Set<THPointType> _singleTypes = <THPointType>{
++    THPointType.altitude,
++    THPointType.continuation,
++    THPointType.date,
++    THPointType.dimensions,
++    THPointType.entrance,
++    THPointType.extra,
++    THPointType.height,
++    THPointType.label,
++    THPointType.mapConnection,
++    THPointType.passageHeight,
++    THPointType.remark,
++    THPointType.section,
++    THPointType.station,
++    THPointType.stationName,
++    THPointType.unknown,
++  };
++
++  /// What lies on the floor in any direction. The others hang, stand or
++  /// point somewhere.
++  static const Set<THPointType> _looseTypes = <THPointType>{
++    THPointType.blocks,
++    THPointType.bones,
++    THPointType.cavePearl,
++    THPointType.clay,
++    THPointType.crystal,
++    THPointType.debris,
++    THPointType.guano,
++    THPointType.gypsum,
++    THPointType.gypsumFlower,
++    THPointType.mud,
++    THPointType.pebbles,
++    THPointType.raft,
++    THPointType.sand,
++    THPointType.treeTrunk,
++    THPointType.vegetableDebris,
++  };
++
++  final TH2FileEditController _controller;
++  final math.Random _random;
++
++  final Observable<bool> _isOn = Observable<bool>(false);
++  final Observable<int> _redrawTrigger = Observable<int>(0);
++
++  final List<THPoint> _points = <THPoint>[];
++  MPPointSpacing? _taken;
++  Offset? _place;
++  double _untilNextStep = 0;
++
++  MPScatterBrush(this._controller, {math.Random? random})
++    : _random = random ?? math.Random();
++
++  /// Whether the user chose the brush. It only works with [isAvailable].
++  bool get isOn => _isOn.value;
++
++  set isOn(bool value) {
++    abandonStroke();
++    runInAction(() => _isOn.value = value);
++  }
++
++  bool get isPointToolInUse =>
++      _controller.isAddElementMode &&
++      (_controller.activeAddElementButton == MPButtonType.addPoint);
++
++  /// Whether the point tool is in use, with a symbol that comes in numbers.
++  bool get isAvailable =>
++      isPointToolInUse && !_singleTypes.contains(_pointType);
++
++  bool get isInUse => isOn && isAvailable;
++
++  /// Turns the brush of the point tool on or off. A symbol that doesn't come
++  /// in numbers, such as the station the tool starts with, gives way to
++  /// blocks.
++  void toggle() {
++    final bool isTurningOn = !isInUse;
++
++    if (isTurningOn && !isAvailable) {
++      _controller.elementEditController.activatePLATypeSubtypeForNewElement(
++        MPPLATypeSubtype(
++          pla: MPPLAType.point,
++          type: THPointType.blocks.name,
++          subtype: '',
++        ),
++      );
++    }
++    isOn = isTurningOn;
++  }
++
++  THPointType get _pointType => THPointType.fromString(
++    _controller.elementEditController.getPointTypeAndSubtypeForNewPoint().type,
++  );
++
++  static MPBrushWidth get width =>
++      _settings.whereType<MPBrushWidth>().firstOrNull ?? MPBrushWidth.medium;
++
++  static set width(MPBrushWidth value) => _store(value, density, isVaried);
++
++  static MPBrushDensity get density =>
++      _settings.whereType<MPBrushDensity>().firstOrNull ??
++      MPBrushDensity.normal;
++
++  static set density(MPBrushDensity value) => _store(width, value, isVaried);
++
++  /// Whether the symbols have different sizes and directions.
++  static bool get isVaried => !_storedSettings.contains(_sameName);
++
++  static set isVaried(bool value) => _store(width, density, value);
++
++  static const String _sameName = 'same';
++
++  static List<String> get _storedSettings {
++    mpLocator.mpSettingsController.getTrigger(
++      MPSettingID.Internal_ScatterBrush,
++    );
++
++    return mpLocator.mpSettingsController.getStringListWithDefault(
++      MPSettingID.Internal_ScatterBrush,
++    );
++  }
++
++  static Iterable<Enum> get _settings {
++    final List<String> stored = _storedSettings;
++
++    return <Enum>[
++      ...MPBrushWidth.values,
++      ...MPBrushDensity.values,
++    ].where((Enum value) => stored.contains(value.name));
++  }
++
++  static void _store(
++    MPBrushWidth width,
++    MPBrushDensity density,
++    bool isVaried,
++  ) => mpLocator.mpSettingsController.setStringList(
++    MPSettingID.Internal_ScatterBrush,
++    <String>[width.name, density.name, if (!isVaried) _sameName],
++  );
++
++  /// Changes with every symbol added to the stroke.
++  int get redrawTrigger => _redrawTrigger.value;
++
++  bool get isPainting => _place != null;
++
++  /// The symbols of the stroke being drawn.
++  List<THPoint> get points => UnmodifiableListView<THPoint>(_points);
++
++  /// The middle of the brush on the drawing, while a stroke is drawn.
++  Offset? get place => _place;
++
++  double get radiusOnCanvas => width.radius * _symbolSize;
++
++  /// The symbols keep their size on the screen at any zoom.
++  double get _symbolSize => _controller.scaleScreenToCanvas(
++    mpLocator.mpSettingsController.getDoubleWithDefault(
++          MPSettingID.TH2Edit_PointSymbolUnit,
++        ) /
++        _controller.devicePixelRatio,
++  );
++
++  double get _spacing => density.spacing * _symbolSize;
++
++  void startStroke(Offset screenPosition) {
++    abandonStroke();
++
++    final THPointType pointType = _pointType;
++    final MPPointSpacing taken = MPPointSpacing(_spacing);
++
++    /// A second stroke fills what the first one left, and nothing else.
++    for (final int mpID
++        in _controller.th2File
++            .scrapByMPID(_controller.activeScrapID)
++            .childrenMPIDs) {
++      final THElement element = _controller.th2File.elementByMPID(mpID);
++
++      if ((element is THPoint) && (element.pointType == pointType)) {
++        taken.add(element.position.coordinates);
++      }
++    }
++    _taken = taken;
++    _place = _controller.offsetScreenToCanvas(screenPosition);
++    _untilNextStep = _step;
++
++    /// The place touched comes first, so that a tap puts one there if there
++    /// is room.
++    _tryToAdd(_place!);
++    _scatterAround(_place!);
++    _redraw();
++  }
++
++  void continueStroke(Offset screenPosition) {
++    final Offset? start = _place;
++
++    if (start == null) {
++      return;
++    }
++
++    final Offset end = _controller.offsetScreenToCanvas(screenPosition);
++    final double length = (end - start).distance;
++
++    if (length == 0) {
++      return;
++    }
++
++    final double step = math.max(_step, length / _maxStepsPerMove);
++    double walked = _untilNextStep;
++
++    while (walked <= length) {
++      _scatterAround(Offset.lerp(start, end, walked / length)!);
++      walked += step;
++    }
++    _untilNextStep = walked - length;
++    _place = end;
++    _redraw();
++  }
++
++  void finishStroke(Offset screenPosition) {
++    if (!isPainting) {
++      return;
++    }
++    continueStroke(screenPosition);
++
++    final List<THPoint> points = _points.toList();
++    final MPPLATypeSubtype symbol = _controller.elementEditController
++        .getPointTypeAndSubtypeForNewPoint();
++
++    abandonStroke();
++    if (points.isEmpty) {
++      return;
++    }
++
++    final int positionInParent = _controller.elementEditController
++        .newElementPositionInActiveScrap();
++
++    _controller.execute(
++      MPCommandFactory.multipleCommandsFromList(
++        commandsList: <MPCommand>[
++          for (final THPoint point in points)
++            MPAddPointCommand(
++              newPoint: point,
++              pointPositionInParent: positionInParent,
++              posCommand: null,
++            ),
++        ],
++        descriptionType: MPCommandDescriptionType.addElements,
++        completionType:
++            MPMultipleElementsCommandCompletionType.elementsListChanged,
++      ),
++    );
++    _controller.elementEditController
++      ..setInsertionAnchor(points.last.mpID)
++      ..setUsedPointType(pointType: symbol.type, pointSubtype: symbol.subtype);
++    _controller.triggerNonSelectedElementsRedraw();
++  }
++
++  /// Forgets the stroke being drawn, if any.
++  void abandonStroke() {
++    if (!isPainting) {
++      return;
++    }
++    _points.clear();
++    _taken = null;
++    _place = null;
++    _redraw();
++  }
++
++  double get _step =>
++      math.max(_spacing * _stepBySpacing, radiusOnCanvas * _minStepByRadius);
++
++  void _scatterAround(Offset middle) {
++    final double radius = radiusOnCanvas;
++
++    for (int i = 0; i < _triesPerStep; i++) {
++      _tryToAdd(
++        middle +
++            Offset.fromDirection(
++              _random.nextDouble() * 2 * math.pi,
++              math.sqrt(_random.nextDouble()) * radius,
++            ),
++      );
++    }
++  }
++
++  void _tryToAdd(Offset place) {
++    if ((_points.length < maxPointsPerStroke) && _taken!.addIfFree(place)) {
++      _points.add(_newPoint(place));
++    }
++  }
++
++  THPoint _newPoint(Offset place) {
++    final MPPLATypeSubtype symbol = _controller.elementEditController
++        .getPointTypeAndSubtypeForNewPoint();
++    final THPoint point = THPoint.pointTypeFromString(
++      parentMPID: _controller.activeScrapID,
++      pointTypeString: symbol.type,
++      position: THPositionPart(
++        coordinates: place,
++        decimalPositions: _controller.currentDecimalPositions,
++      ),
++    );
++    final int mpID = point.mpID;
++
++    if (isVaried) {
++      if (_looseTypes.contains(point.pointType)) {
++        point.addUpdateOption(
++          THOrientationCommandOption.fromStringWithParentMPID(
++            parentMPID: mpID,
++            azimuth: _random.nextInt(_directions).toString(),
++          ),
++        );
++      }
++
++      final String size = _sizes[_random.nextInt(_sizes.length)];
++
++      if (size != 'm') {
++        point.addUpdateOption(
++          THPLScaleCommandOption.sizeAsNamedWithParentMPID(
++            parentMPID: mpID,
++            textScaleSize: size,
++          ),
++        );
++      }
++    }
++
++    /// What the user chose wins over chance.
++    for (final THCommandOption option
++        in _controller.defaultOptionsController.getApplicableDefaults(
++          elementType: THElementType.point,
++          typeString: symbol.type,
++        )) {
++      if (option.type != THCommandOptionType.subtype) {
++        point.addUpdateOption(option.copyWith(parentMPID: mpID));
++      }
++    }
++    if (symbol.hasSubtype) {
++      point.addUpdateOption(
++        THSubtypeCommandOption(parentMPID: mpID, subtype: symbol.subtype),
++      );
++    }
++
++    return point;
++  }
++
++  void _redraw() => runInAction(() => _redrawTrigger.value++);
++}
++
++/// Places at least [distance] from each other, found fast with a grid.
++class MPPointSpacing {
++  final double distance;
++  final Map<(int, int), List<Offset>> _cells = <(int, int), List<Offset>>{};
++
++  MPPointSpacing(this.distance);
++
++  (int, int) _cellOf(Offset place) =>
++      ((place.dx / distance).floor(), (place.dy / distance).floor());
++
++  void add(Offset place) => (_cells[_cellOf(place)] ??= <Offset>[]).add(place);
++
++  /// Returns whether there was room for [place].
++  bool addIfFree(Offset place) {
++    final (int x, int y) = _cellOf(place);
++
++    for (int i = x - 1; i <= x + 1; i++) {
++      for (int j = y - 1; j <= y + 1; j++) {
++        for (final Offset other in _cells[(i, j)] ?? const <Offset>[]) {
++          if ((other - place).distanceSquared < distance * distance) {
++            return false;
++          }
++        }
++      }
++    }
++    add(place);
++
++    return true;
++  }
++}
+diff --git a/lib/src/quick_drawing/mp_scatter_brush_widgets.dart b/lib/src/quick_drawing/mp_scatter_brush_widgets.dart
+new file mode 100644
+index 0000000..d52ee2d
+--- /dev/null
++++ b/lib/src/quick_drawing/mp_scatter_brush_widgets.dart
+@@ -0,0 +1,189 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2023- Mapiah Ltda
++import 'package:flutter_mobx/flutter_mobx.dart';
++import 'package:mapiah/main.dart';
++import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
++import 'package:mapiah/src/elements/th_element.dart';
++import 'package:mapiah/src/generated/i18n/app_localizations.dart';
++import 'package:mapiah/src/painters/th_elements_painter.dart';
++import 'package:mapiah/src/painters/th_point_painter.dart';
++import 'package:mapiah/src/quick_drawing/mp_quick_drawing_bar.dart';
++import 'package:mapiah/src/quick_drawing/mp_scatter_brush.dart';
++import 'package:material_ui/material_ui.dart';
++
++/// While the point tool is in use, the switch of the brush and, when it is
++/// on, how it scatters.
++class MPScatterBrushBar extends StatelessWidget {
++  static const double _smallestDot = 6;
++  static const double _dotStep = 6;
++
++  final TH2FileEditController controller;
++
++  const MPScatterBrushBar({required this.controller, super.key});
++
++  @override
++  Widget build(BuildContext context) => Observer(
++    builder: (_) {
++      final MPScatterBrush brush = controller.scatterBrush;
++
++      if (!brush.isPointToolInUse) {
++        return const SizedBox.shrink();
++      }
++
++      final AppLocalizations texts = mpLocator.appLocalizations;
++
++      return MPQuickDrawingBar(
++        children: <Widget>[
++          MPQuickDrawingChoice(
++            key: const ValueKey<String>('MPScatterBrush|on'),
++            controller: controller,
++            icon: Icons.brush_outlined,
++            label: texts.quickDrawingBrush,
++            tooltip: texts.quickDrawingBrushTooltip,
++            isOn: brush.isInUse,
++            onTap: brush.toggle,
++          ),
++          if (brush.isInUse) ...<Widget>[
++            Row(
++              mainAxisSize: MainAxisSize.min,
++              children: <Widget>[
++                const MPQuickDrawingDivider(),
++                for (final MPBrushWidth width in MPBrushWidth.values)
++                  MPQuickDrawingChoice(
++                    key: ValueKey<String>('MPScatterBrush|${width.name}'),
++                    controller: controller,
++                    icon: Icons.circle,
++                    dotDiameter: _smallestDot + (width.index * _dotStep),
++                    tooltip: switch (width) {
++                      MPBrushWidth.narrow => texts.quickDrawingBrushNarrow,
++                      MPBrushWidth.medium => texts.quickDrawingBrushMedium,
++                      MPBrushWidth.wide => texts.quickDrawingBrushWide,
++                    },
++                    isOn: width == MPScatterBrush.width,
++                    onTap: () => MPScatterBrush.width = width,
++                  ),
++              ],
++            ),
++            Row(
++              mainAxisSize: MainAxisSize.min,
++              children: <Widget>[
++                const MPQuickDrawingDivider(),
++                for (final MPBrushDensity density in MPBrushDensity.values)
++                  MPQuickDrawingChoice(
++                    key: ValueKey<String>('MPScatterBrush|${density.name}'),
++                    controller: controller,
++                    icon: switch (density) {
++                      MPBrushDensity.sparse => Icons.more_horiz,
++                      MPBrushDensity.normal => Icons.apps,
++                      MPBrushDensity.dense => Icons.grain,
++                    },
++                    tooltip: switch (density) {
++                      MPBrushDensity.sparse => texts.quickDrawingBrushSparse,
++                      MPBrushDensity.normal => texts.quickDrawingBrushNormal,
++                      MPBrushDensity.dense => texts.quickDrawingBrushDense,
++                    },
++                    isOn: density == MPScatterBrush.density,
++                    onTap: () => MPScatterBrush.density = density,
++                  ),
++                const MPQuickDrawingDivider(),
++                MPQuickDrawingChoice(
++                  key: const ValueKey<String>('MPScatterBrush|varied'),
++                  controller: controller,
++                  icon: Icons.shuffle,
++                  tooltip: texts.quickDrawingBrushVaried,
++                  isOn: MPScatterBrush.isVaried,
++                  onTap: () =>
++                      MPScatterBrush.isVaried = !MPScatterBrush.isVaried,
++                ),
++              ],
++            ),
++          ],
++        ],
++      );
++    },
++  );
++}
++
++/// The symbols of the stroke being drawn and the edge of the brush.
++class MPScatterBrushWidget extends StatelessWidget {
++  final TH2FileEditController controller;
++
++  const MPScatterBrushWidget({required this.controller, super.key});
++
++  @override
++  Widget build(BuildContext context) {
++    final Color color = Theme.of(context).colorScheme.primary;
++
++    return Observer(
++      builder: (_) {
++        final MPScatterBrush brush = controller.scatterBrush;
++
++        brush.redrawTrigger;
++
++        final Offset? place = brush.place;
++
++        if (place == null) {
++          return const SizedBox.shrink();
++        }
++
++        return RepaintBoundary(
++          child: CustomPaint(
++            size: controller.screenSize,
++            painter: THElementsPainter(
++              th2FileEditController: controller,
++              painters: <CustomPainter>[
++                for (final THPoint point in brush.points)
++                  THPointPainter(
++                    position: point.position.coordinates,
++                    pointPaint: controller.visualController
++                        .getUnselectedPointPaint(
++                          point: point,
++                          isFromActiveScrap: true,
++                        ),
++                    th2FileEditController: controller,
++                  ),
++                _BrushEdgePainter(
++                  place: place,
++                  radius: brush.radiusOnCanvas,
++                  thickness: controller.scaleScreenToCanvas(1.5),
++                  color: color,
++                ),
++              ],
++            ),
++          ),
++        );
++      },
++    );
++  }
++}
++
++class _BrushEdgePainter extends CustomPainter {
++  final Offset place;
++  final double radius;
++  final double thickness;
++  final Color color;
++
++  const _BrushEdgePainter({
++    required this.place,
++    required this.radius,
++    required this.thickness,
++    required this.color,
++  });
++
++  @override
++  void paint(Canvas canvas, Size size) => canvas.drawCircle(
++    place,
++    radius,
++    Paint()
++      ..style = PaintingStyle.stroke
++      ..strokeWidth = thickness
++      ..color = color,
++  );
++
++  @override
++  bool shouldRepaint(_BrushEdgePainter oldDelegate) =>
++      (place != oldDelegate.place) ||
++      (radius != oldDelegate.radius) ||
++      (thickness != oldDelegate.thickness) ||
++      (color != oldDelegate.color);
++}
+diff --git a/lib/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state_add_point.dart b/lib/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state_add_point.dart
+index fd1d6d8..bee3cd0 100644
+--- a/lib/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state_add_point.dart
++++ b/lib/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state_add_point.dart
+@@ -28,11 +28,55 @@ class MPTH2FileEditStateAddPoint extends MPTH2FileEditState
+ 
+   @override
+   void onStateExit(MPTH2FileEditState nextState) {
++    th2FileEditController.scatterBrush.abandonStroke();
+     th2FileEditController.setStatusBarMessage('');
+   }
+ 
++  /// Alt+click keeps choosing a scrap with the brush on.
++  @override
++  void onPrimaryButtonPointerDown(PointerDownEvent event) {
++    if (th2FileEditController.scatterBrush.isInUse &&
++        !MPInteractionAux.isAltPressed()) {
++      th2FileEditController.scatterBrush.startStroke(event.localPosition);
++    }
++  }
++
++  @override
++  void onPrimaryButtonDragUpdate(PointerMoveEvent event) {
++    th2FileEditController.scatterBrush.continueStroke(event.localPosition);
++  }
++
++  @override
++  void onPrimaryButtonDragEnd(PointerUpEvent event) {
++    th2FileEditController.scatterBrush.finishStroke(event.localPosition);
++  }
++
++  @override
++  void onPrimaryButtonPointerCancel(PointerCancelEvent event) {
++    th2FileEditController.scatterBrush.abandonStroke();
++  }
++
++  @override
++  bool onKeyDownEvent(KeyDownEvent event) {
++    if ((event.logicalKey == LogicalKeyboardKey.escape) &&
++        !MPInteractionAux.isAnyModifierPressed() &&
++        th2FileEditController.scatterBrush.isPainting) {
++      th2FileEditController.scatterBrush.abandonStroke();
++
++      return true;
++    }
++
++    return performCommandOfKeys(event);
++  }
++
+   @override
+   Future<void> onPrimaryButtonClick(PointerUpEvent event) async {
++    if (th2FileEditController.scatterBrush.isPainting) {
++      th2FileEditController.scatterBrush.finishStroke(event.localPosition);
++
++      return Future.value();
++    }
++
+     if (onAltPrimaryButtonClick(event)) {
+       return Future.value();
+     }
+diff --git a/lib/src/widgets/th2_file_canvas_layers_widget.dart b/lib/src/widgets/th2_file_canvas_layers_widget.dart
+index 63eaec0..c82278f 100644
+--- a/lib/src/widgets/th2_file_canvas_layers_widget.dart
++++ b/lib/src/widgets/th2_file_canvas_layers_widget.dart
+@@ -5,6 +5,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
+ import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
+ import 'package:mapiah/src/elements/th_element.dart';
+ import 'package:mapiah/src/painters/types/mp_magnified_area.dart';
++import 'package:mapiah/src/quick_drawing/mp_scatter_brush_widgets.dart';
+ import 'package:mapiah/src/widgets/mp_add_freehand_line_widget.dart';
+ import 'package:mapiah/src/widgets/mp_add_line_widget.dart';
+ import 'package:mapiah/src/widgets/mp_base_layers_widget.dart';
+@@ -130,6 +131,10 @@ class TH2FileCanvasLayersWidget extends StatelessWidget {
+             }
+           },
+         ),
++        MPScatterBrushWidget(
++          key: ValueKey("${keyPrefix}MPScatterBrushWidget|$thFileMPID"),
++          controller: th2FileEditController,
++        ),
+         Observer(
+           builder: (_) {
+             if (th2FileEditController.showEditLineSegment) {
+diff --git a/lib/src/widgets/th2_file_edit_body_widget.dart b/lib/src/widgets/th2_file_edit_body_widget.dart
+index 34d0ca4..bcbe5de 100644
+--- a/lib/src/widgets/th2_file_edit_body_widget.dart
++++ b/lib/src/widgets/th2_file_edit_body_widget.dart
+@@ -7,6 +7,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
+ import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
+ import 'package:mapiah/src/controllers/types/th2_edit_mode.dart';
+ import 'package:mapiah/src/generated/i18n/app_localizations.dart';
++import 'package:mapiah/src/quick_drawing/mp_scatter_brush_widgets.dart';
+ import 'package:mapiah/src/widgets/th2_file_edit_action_buttons_widget.dart';
+ import 'package:mapiah/src/widgets/th2_file_edit_bottom_status_bar_widget.dart';
+ import 'package:mapiah/src/widgets/th2_file_edit_last_used_pla_buttons_widget.dart';
+@@ -171,6 +172,7 @@ class _TH2FileEditBodyWidgetState extends State<TH2FileEditBodyWidget> {
+           heroPrefix: heroPrefix,
+           th2FileEditController: th2FileEditController,
+         ),
++        MPScatterBrushBar(controller: th2FileEditController),
+       ],
+     );
+ 
+diff --git a/test/t4962_scatter_brush_test.dart b/test/t4962_scatter_brush_test.dart
+new file mode 100644
+index 0000000..c855dcd
+--- /dev/null
++++ b/test/t4962_scatter_brush_test.dart
+@@ -0,0 +1,249 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2023- Mapiah Ltda
++import 'dart:math' as math;
++
++import 'package:collection/collection.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:mapiah/src/auxiliary/mp_locator.dart';
++import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
++import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
++import 'package:mapiah/src/elements/command_options/th_command_option.dart';
++import 'package:mapiah/src/elements/th_element.dart';
++import 'package:mapiah/src/elements/types/mp_pla_type_subtype.dart';
++import 'package:mapiah/src/generated/i18n/app_localizations_en.dart';
++import 'package:mapiah/src/quick_drawing/mp_scatter_brush.dart';
++import 'package:mapiah/src/quick_drawing/mp_scatter_brush_widgets.dart';
++import 'package:material_ui/material_ui.dart';
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++
++  final MPLocator mpLocator = MPLocator();
++
++  setUp(() {
++    mpLocator.appLocalizations = AppLocalizationsEn();
++    mpLocator.mpGeneralController.reset();
++  });
++
++  tearDown(() {
++    mpLocator.mpSettingsController.resetStringList(
++      MPSettingID.Internal_ScatterBrush,
++    );
++  });
++
++  void choose(TH2FileEditController controller, String type) =>
++      controller.elementEditController.activatePLATypeSubtypeForNewElement(
++        MPPLATypeSubtype(pla: MPPLAType.point, type: type, subtype: ''),
++      );
++
++  TH2FileEditController build({String type = 'blocks'}) {
++    final TH2FileEditController controller = mpLocator.mpGeneralController
++        .getTH2FileEditControllerForNewFile(
++          scrapTHID: 'scrap-1',
++          scrapOptions: const [],
++          encoding: 'utf-8',
++        );
++
++    controller.setCanvasScale(1);
++    choose(controller, type);
++
++    return controller;
++  }
++
++  List<THPoint> stroke(TH2FileEditController controller) {
++    final MPScatterBrush brush =
++        MPScatterBrush(controller, random: math.Random(1))
++          ..isOn = true
++          ..startStroke(const Offset(100, 100));
++
++    for (double x = 110; x < 400; x += 10) {
++      brush.continueStroke(Offset(x, 100));
++    }
++    brush.finishStroke(const Offset(400, 100));
++
++    return controller.th2File.getPoints().toList();
++  }
++
++  test('a stroke fills its band, with room between the symbols', () {
++    int? last;
++
++    for (final MPBrushDensity density in MPBrushDensity.values) {
++      MPScatterBrush.density = density;
++
++      final TH2FileEditController controller = build();
++      final List<Offset> places = <Offset>[
++        for (final THPoint point in stroke(controller))
++          controller.offsetCanvasToScreen(point.position.coordinates),
++      ];
++
++      /// 25 pixels is the size of a symbol.
++      expect(places.length, greaterThan(last ?? 10));
++      last = places.length;
++      for (final Offset place in places) {
++        final double x = place.dx.clamp(100, 400);
++
++        expect((place - Offset(x, 100)).distance, lessThanOrEqualTo(50.01));
++        for (final Offset other in places) {
++          if (!identical(place, other)) {
++            expect(
++              (place - other).distance,
++              greaterThan(25 * density.spacing - 0.01),
++            );
++          }
++        }
++      }
++
++      /// No large gap in the middle.
++      for (double x = 100; x <= 400; x += 5) {
++        expect(
++          places.map((Offset place) => (place - Offset(x, 100)).distance).min,
++          lessThan(25 * density.spacing * 1.5),
++        );
++      }
++      mpLocator.mpGeneralController.reset();
++    }
++  });
++
++  test('a stroke is one undo step, and a second one only fills gaps', () {
++    final TH2FileEditController controller = build();
++    final int first = stroke(controller).length;
++    final int second = stroke(controller).length;
++
++    expect(second - first, lessThan(first / 4));
++    if (second != first) {
++      controller.undo();
++    }
++    expect(controller.th2File.getPoints(), hasLength(first));
++    controller.undo();
++    expect(controller.th2File.getPoints(), isEmpty);
++    controller.redo();
++    expect(controller.th2File.getPoints(), hasLength(first));
++  });
++
++  test('sizes and directions vary unless told not to', () {
++    Set<String?> values(List<THPoint> points, THCommandOptionType type) =>
++        <String?>{
++          for (final THPoint point in points)
++            point.getOption(type)?.specToFile().trim(),
++        };
++
++    final List<THPoint> varied = stroke(build());
++
++    expect(
++      values(varied, THCommandOptionType.orientation).length,
++      greaterThan(20),
++    );
++    expect(values(varied, THCommandOptionType.plScale), <String?>{
++      null,
++      's',
++      'l',
++    });
++
++    mpLocator.mpGeneralController.reset();
++    expect(
++      values(
++        stroke(build(type: 'stalactite')),
++        THCommandOptionType.orientation,
++      ),
++      <String?>{null},
++    );
++
++    mpLocator.mpGeneralController.reset();
++    MPScatterBrush.isVaried = false;
++
++    final List<THPoint> same = stroke(build());
++
++    expect(values(same, THCommandOptionType.orientation), <String?>{null});
++    expect(values(same, THCommandOptionType.plScale), <String?>{null});
++  });
++
++  test('stations and labels have no brush, and a long stroke ends', () {
++    final TH2FileEditController controller = build();
++
++    expect(controller.scatterBrush.isAvailable, isTrue);
++    choose(controller, 'station');
++    expect(controller.scatterBrush.isAvailable, isFalse);
++    choose(controller, 'pebbles');
++    MPScatterBrush.width = MPBrushWidth.wide;
++    MPScatterBrush.density = MPBrushDensity.dense;
++
++    final Stopwatch watch = Stopwatch()..start();
++
++    controller.scatterBrush
++      ..startStroke(Offset.zero)
++      ..continueStroke(const Offset(20000, 0))
++      ..finishStroke(const Offset(20000, 9000));
++    printOnFailure('${watch.elapsedMilliseconds} ms');
++    expect(
++      controller.th2File.getPoints(),
++      hasLength(MPScatterBrush.maxPointsPerStroke),
++    );
++    expect(watch.elapsed, lessThan(const Duration(seconds: 5)));
++  });
++
++  testWidgets('the tool scatters while dragged, and a cancel adds nothing', (
++    WidgetTester tester,
++  ) async {
++    final TH2FileEditController controller = build();
++
++    await tester.pumpWidget(
++      MaterialApp(
++        home: Scaffold(
++          body: Stack(
++            children: <Widget>[MPScatterBrushBar(controller: controller)],
++          ),
++        ),
++      ),
++    );
++    expect(find.byIcon(Icons.shuffle), findsNothing);
++
++    /// From a station, the brush turns to blocks.
++    choose(controller, 'station');
++    await tester.pump();
++    await tester.tap(find.text('Brush'));
++    await tester.pump();
++    expect(controller.scatterBrush.isInUse, isTrue);
++    expect(
++      controller.elementEditController.getPointTypeAndSubtypeForNewPoint().type,
++      'blocks',
++    );
++    choose(controller, 'station');
++    await tester.pump();
++    expect(controller.scatterBrush.isInUse, isFalse);
++    expect(find.byIcon(Icons.shuffle), findsNothing);
++    choose(controller, 'pebbles');
++    controller.scatterBrush.isOn = false;
++    await tester.pump();
++    await tester.tap(find.text('Brush'));
++    await tester.pump();
++    expect(find.byIcon(Icons.shuffle), findsOneWidget);
++    expect(controller.scatterBrush.isInUse, isTrue);
++
++    controller.stateController
++      ..onPrimaryButtonPointerDown(
++        const PointerDownEvent(position: Offset(100, 100)),
++      )
++      ..onPrimaryButtonDragUpdate(
++        const PointerMoveEvent(position: Offset(200, 100)),
++      );
++    expect(controller.scatterBrush.points, isNotEmpty);
++    controller.stateController.onPrimaryButtonPointerCancel(
++      const PointerCancelEvent(),
++    );
++    expect(controller.scatterBrush.points, isEmpty);
++    expect(controller.th2File.getPoints(), isEmpty);
++
++    controller.stateController
++      ..onPrimaryButtonPointerDown(
++        const PointerDownEvent(position: Offset(100, 100)),
++      )
++      ..onPrimaryButtonClick(const PointerUpEvent(position: Offset(100, 100)));
++    expect(controller.th2File.getPoints(), isNotEmpty);
++
++    /// Taller than a finger.
++    expect(
++      tester.getSize(find.byKey(const ValueKey('MPScatterBrush|wide'))),
++      const Size.square(48),
++    );
++  });
++}
