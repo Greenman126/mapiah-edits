@@ -6,6 +6,8 @@ import 'package:file/memory.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/main_demo_features.dart';
+import 'package:mapiah/src/interface_styles/mp_guide.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/auxiliary/mp_widgets_binding.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
@@ -47,9 +49,26 @@ final class _MemoryIOOverrides extends IOOverrides {
   bool fsWatchIsSupported() => false;
 }
 
+/// The files of the demo, by their names, with where they come from.
+const Map<String, String> _files = <String, String>{
+  'rabbit.th': 'assets/demo/rabbit_th.txt',
+  'rabbit.th2': 'assets/demo/demo_th2.txt',
+
+  /// Another version, to compare with.
+  'rabbit-earlier.th2': 'assets/demo/rabbit_earlier_th2.txt',
+
+  /// Stations without walls, and their measurements.
+  'passage/passage.th': 'assets/demo/passage_th.txt',
+  'passage/passage.th2': 'assets/demo/passage_th2.txt',
+  'repeated-ids.th2': 'assets/demo/repeated_ids_th2.txt',
+
+  /// Two walls that cross and two that almost meet.
+  'walls-to-check.th2': 'assets/demo/walls_to_check_th2.txt',
+};
+
 /// Absolute as Mapiah makes it, which in a browser starts with the page's
 /// address.
-final String _demoPath = p.normalize(p.absolute('cave', 'rabbit.th2'));
+String _pathOf(String name) => p.normalize(p.absolute('cave', name));
 
 Future<void> main() async {
   final _MemoryIOOverrides overrides = _MemoryIOOverrides();
@@ -76,26 +95,45 @@ Future<void> main() async {
   /// So that the first line drawn with a finger already looks good.
   MPLineFinish.current = MPLineFinish.smooth;
 
-  /// `#workbench`, `#sketchbook`, `#radial` or `#classic` in the address.
-  final String styleName = Uri.base.fragment;
+  /// `#sketchbook-measure` in the address: a style, and the feature to show.
+  final List<String> asked = Uri.base.fragment.split('-');
 
   MPInterfaceStyles.current = MPInterfaceStyle.values.firstWhere(
-    (MPInterfaceStyle style) => style.name == styleName,
+    (MPInterfaceStyle style) => style.name == asked.first,
     orElse: () => MPInterfaceStyle.workbench,
   );
-  final String demo = await rootBundle.loadString('assets/demo/demo_th2.txt');
 
-  overrides.fs.directory(p.dirname(_demoPath)).createSync(recursive: true);
-  overrides.fs.file(_demoPath).writeAsStringSync(demo);
-  mpLocator.mpFileSystem.createDirectorySync(
-    p.dirname(_demoPath),
-    recursive: true,
-  );
-  mpLocator.mpFileSystem.writeAsStringSync(_demoPath, demo);
+  final String folder = p.dirname(_pathOf('rabbit.th'));
+
+  overrides.fs.directory(folder).createSync(recursive: true);
+  mpLocator.mpFileSystem.createDirectorySync(folder, recursive: true);
+  for (final MapEntry<String, String> file in _files.entries) {
+    final String path = _pathOf(file.key);
+    final String text = await rootBundle.loadString(file.value);
+
+    overrides.fs.directory(p.dirname(path)).createSync(recursive: true);
+    mpLocator.mpFileSystem.createDirectorySync(
+      p.dirname(path),
+      recursive: true,
+    );
+    overrides.fs.file(path).writeAsStringSync(text);
+    mpLocator.mpFileSystem.writeAsStringSync(path, text);
+  }
+
+  if (!MPInterfaceStyles.isClassic) {
+    MPGuides.start(
+      MPDemoFeatures.guide(pathOf: _pathOf),
+      index: MPDemoFeatures.indexOf((asked.length > 1) ? asked[1] : ''),
+    );
+  }
   runApp(
     MPMaterialAppWidget(
       navigatorKey: mpLocator.mpGeneralController.mainWindow.navigatorKey,
-      home: TH2FileTabsPage(th2FilePaths: <String>[_demoPath]),
+
+      /// The survey first, so that the drawing belongs to it.
+      home: TH2FileTabsPage(
+        th2FilePaths: <String>[_pathOf('rabbit.th'), _pathOf('rabbit.th2')],
+      ),
     ),
   );
 }

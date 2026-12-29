@@ -259,11 +259,11 @@ These pieces of it can be taken with little else:
 ### Browser demo
 
 - **What:** a web page that opens Mapiah with a sample drawing. Changes are lost when it closes.
-- **Where:** `web/`, `assets/demo/`, `lib/main_demo.dart` and `lib/src/multi_window/mp_multi_window_main_web.dart`, with the changes to `lib/main.dart`, `pubspec.yaml` and `pubspec.lock`.
+- **Where:** `web/`, `assets/demo/`, `lib/main_demo.dart`, `lib/main_demo_features.dart` (the card that leads through the new features) and `lib/src/multi_window/mp_multi_window_main_web.dart`, with the changes to `lib/main.dart`, `pubspec.yaml` and `pubspec.lock`.
 - **Leave it out:** after merging `interface-styles`, delete those files and restore the three changed ones from the original. The new interfaces work without it.
 
   ```bash
-  git rm -r web assets/demo lib/main_demo.dart lib/src/multi_window/mp_multi_window_main_web.dart
+  git rm -r --ignore-unmatch web assets/demo lib/main_demo.dart lib/main_demo_features.dart lib/src/multi_window/mp_multi_window_main_web.dart
   git checkout e85ca82 -- lib/main.dart pubspec.yaml pubspec.lock
   ```
 
@@ -278,6 +278,7 @@ These pieces of it can be taken with little else:
 - The new interfaces got a button for the wall warnings, in `09e0b7a`. The banner about repeated IDs needed no change in them.
 - Tidy lines, saved symbols and the brush were added to the new interfaces in `dca4319`, with `t4963`. Taken one after the other, in the order of their sections, they don't conflict.
 - The scrap totals and the choices of the drawing tools share the bottom of the page. On a phone the card covered the choices, so in the new interfaces they now sit one above the other (`ee829e5`, with a test in `t4900`).
+- The tutorial's card moves to the bottom while the measuring or the suggested walls have a card at the top (`mp_guide.dart`).
 - In Radial, which is not offered, the top bar can cover the banner about repeated IDs.
 - The original branches stay as they are, so each part can still be taken from them.
 

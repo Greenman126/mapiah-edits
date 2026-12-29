@@ -413,9 +413,14 @@ class _MPGuideCardState extends State<MPGuideCard> {
       final MPStyleScope scope = MPStyleScope.of(context);
       final MPStyleMetrics metrics = scope.metrics;
 
+      /// These tools have a card of their own at the top.
+      final bool isLow =
+          widget.controller.isMeasuring ||
+          widget.controller.suggestedWallsController.isShowing;
+
       if (!MPGuides.isOpen) {
         return Align(
-          alignment: Alignment.topLeft,
+          alignment: isLow ? Alignment.bottomLeft : Alignment.topLeft,
           child: MPStylePill(
             child: MPStyleButton(
               key: const ValueKey<String>('MPGuideOpenButton'),
@@ -432,9 +437,10 @@ class _MPGuideCardState extends State<MPGuideCard> {
       }
 
       return Align(
-        alignment: (metrics.isCompact || metrics.isShort)
-            ? Alignment.topCenter
-            : Alignment.topLeft,
+        alignment: Alignment(
+          (metrics.isCompact || metrics.isShort) ? 0 : -1,
+          isLow ? 1 : -1,
+        ),
         child: ConstrainedBox(
           constraints: BoxConstraints(
             maxWidth: 380 * metrics.scale,
