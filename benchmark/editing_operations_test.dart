@@ -92,6 +92,7 @@ void main() {
           th2FileEditController: c,
         );
 
+        // ignore: invalid_use_of_visible_for_testing_member
         List<CustomPainter> build() => paintersAux.painters(
           ideBridgeController: null,
           onImageLoading: (_, _) {},
@@ -234,6 +235,9 @@ void main() {
           timed('deselect all', selection.deselectAllElements);
         }
       }
+
+      /// Of the whole process, so only meaningful with a single file a run.
+      times['peak memory (MB)'] = <double>[ProcessInfo.maxRss / (1 << 20)];
 
       // ignore: avoid_print
       print('## $path');

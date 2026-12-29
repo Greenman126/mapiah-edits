@@ -1108,9 +1108,10 @@ class MPNumericAux {
       lineSegmentMPID,
     );
     final THLine line = th2File.lineByMPID(lineSegment.parentMPID);
-    final Map<int, int> lineSegmentsPositionMap = line
-        .getLineSegmentPositionsByLineSegmentMPID(th2File);
-    final int position = lineSegmentsPositionMap[lineSegmentMPID]!;
+    final int position = line.getLineSegmentIndexByMPID(
+      lineSegmentMPID,
+      th2File,
+    );
 
     Offset tangent;
 
@@ -1135,7 +1136,7 @@ class MPNumericAux {
         segment,
         MPExtremityType.start,
       );
-    } else if (position == (lineSegmentsPositionMap.length - 1)) {
+    } else if (position == (line.getLineSegmentMPIDs(th2File).length - 1)) {
       final THLineSegment previousLineSegment = line.getPreviousLineSegment(
         lineSegment,
         th2File,
