@@ -22,36 +22,42 @@ class MPScrapTotalsWidget extends StatelessWidget {
   /// Between the card and the bottom of the drawing.
   final double bottom;
 
+  /// In a column at the bottom of the drawing, instead of in its stack.
+  final bool isInColumn;
+
   const MPScrapTotalsWidget({
     required this.th2FileEditController,
     this.alignment = Alignment.bottomCenter,
     this.bottom = mpScrapTotalsBottomMargin,
+    this.isInColumn = false,
     super.key,
   });
 
   @override
-  Widget build(BuildContext context) => Positioned.fill(
-    child: Observer(
-      builder: (_) {
-        final MPScrapTotals? totals =
-            th2FileEditController.scrapTotalsController.totals;
+  Widget build(BuildContext context) =>
+      isInColumn ? _placedCard() : Positioned.fill(child: _placedCard());
 
-        return (totals == null)
-            ? const SizedBox.shrink()
-            : Align(
-                alignment: alignment,
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    mpScrapTotalsMargin,
-                    mpScrapTotalsMargin,
-                    mpScrapTotalsMargin,
-                    bottom,
-                  ),
-                  child: _card(context, totals),
+  Widget _placedCard() => Observer(
+    builder: (BuildContext context) {
+      final MPScrapTotals? totals =
+          th2FileEditController.scrapTotalsController.totals;
+
+      return (totals == null)
+          ? const SizedBox.shrink()
+          : Align(
+              alignment: alignment,
+              heightFactor: isInColumn ? 1 : null,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  mpScrapTotalsMargin,
+                  mpScrapTotalsMargin,
+                  mpScrapTotalsMargin,
+                  bottom,
                 ),
-              );
-      },
-    ),
+                child: _card(context, totals),
+              ),
+            );
+    },
   );
 
   Widget _card(BuildContext context, MPScrapTotals totals) {

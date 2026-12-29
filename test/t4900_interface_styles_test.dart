@@ -681,6 +681,74 @@ void main() {
     }
   }
 
+  for (final MPInterfaceStyle style in <MPInterfaceStyle>[
+    MPInterfaceStyle.sketchbook,
+    MPInterfaceStyle.workbench,
+  ]) {
+    for (final Size size in const <Size>[
+      Size(320, 568),
+      Size(390, 844),
+      Size(844, 390),
+      Size(768, 1024),
+      Size(1366, 768),
+    ]) {
+      testWidgets('${style.name}: the totals leave the choices of the tools '
+          'free at $size', (WidgetTester tester) async {
+        locator.mpSettingsController.setBool(
+          MPSettingID.TH2Edit_ShowScrapTotals,
+          true,
+        );
+        addTearDown(
+          () => locator.mpSettingsController.resetBool(
+            MPSettingID.TH2Edit_ShowScrapTotals,
+          ),
+        );
+
+        final TH2FileEditController controller = await open(
+          tester,
+          style: style,
+          size: size,
+          isTouch: true,
+        );
+        final Finder card = find.byKey(
+          const ValueKey<String>('MPScrapTotalsCard'),
+        );
+
+        void expectFree(String prefix, int count) {
+          final Finder choices = find.byWidgetPredicate((Widget widget) {
+            final Key? key = widget.key;
+
+            return (key is ValueKey<String>) && key.value.startsWith(prefix);
+          });
+
+          expect(choices, findsNWidgets(count));
+          expect(choices.hitTestable(), findsNWidgets(count));
+          for (int i = 0; i < count; i++) {
+            expect(
+              tester.getRect(choices.at(i)).overlaps(tester.getRect(card)),
+              isFalse,
+            );
+          }
+        }
+
+        controller.stateController.onButtonPressed(
+          MPButtonType.addFreehandLine,
+        );
+        await tester.pumpAndSettle();
+        expectFree('MPLineFinish|', 3);
+        controller.stateController.onButtonPressed(MPButtonType.addPoint);
+        await tester.pumpAndSettle();
+        expectFree('MPScatterBrush|', 1);
+        await tester.tap(
+          find.byKey(const ValueKey<String>('MPScatterBrush|on')),
+        );
+        await tester.pumpAndSettle();
+        expectFree('MPScatterBrush|', 8);
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
   testWidgets('walls are suggested from the view panel', (
     WidgetTester tester,
   ) async {

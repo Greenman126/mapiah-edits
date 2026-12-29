@@ -5,35 +5,47 @@ import 'package:material_ui/material_ui.dart';
 
 /// The small bar over the bottom of the drawing with the choices of the tool
 /// in use. Its buttons are large enough for a finger. Put it in the stack of
-/// the drawing.
+/// the drawing, or with [isInColumn] in a column at its bottom.
 class MPQuickDrawingBar extends StatelessWidget {
   static const double _margin = 12;
   static const double _padding = 4;
   static const double _elevation = 3;
 
   final List<Widget> children;
+  final bool isInColumn;
 
-  const MPQuickDrawingBar({required this.children, super.key});
+  const MPQuickDrawingBar({
+    required this.children,
+    this.isInColumn = false,
+    super.key,
+  });
 
   @override
-  Widget build(BuildContext context) => Positioned(
-    left: _margin,
-    right: _margin,
-    bottom: _margin,
-    child: Align(
-      heightFactor: 1,
-      child: Material(
-        color: Theme.of(context).colorScheme.surfaceContainerLow,
-        elevation: _elevation,
-        borderRadius: BorderRadius.circular(MPQuickDrawingChoice.size / 2),
-        clipBehavior: Clip.antiAlias,
-        child: Padding(
-          padding: const EdgeInsets.all(_padding),
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: children,
-          ),
+  Widget build(BuildContext context) => isInColumn
+      ? Padding(
+          padding: const EdgeInsets.fromLTRB(_margin, 0, _margin, _margin),
+          child: _bar(context),
+        )
+      : Positioned(
+          left: _margin,
+          right: _margin,
+          bottom: _margin,
+          child: _bar(context),
+        );
+
+  Widget _bar(BuildContext context) => Align(
+    heightFactor: 1,
+    child: Material(
+      color: Theme.of(context).colorScheme.surfaceContainerLow,
+      elevation: _elevation,
+      borderRadius: BorderRadius.circular(MPQuickDrawingChoice.size / 2),
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.all(_padding),
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: children,
         ),
       ),
     ),
