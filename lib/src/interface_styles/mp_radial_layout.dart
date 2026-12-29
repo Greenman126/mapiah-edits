@@ -13,6 +13,7 @@ import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
 import 'package:mapiah/src/interface_styles/mp_style_scope.dart';
 import 'package:mapiah/src/interface_styles/mp_style_theme.dart';
+import 'package:mapiah/src/interface_styles/mp_style_wall_warnings.dart';
 import 'package:mapiah/src/interface_styles/mp_style_widgets.dart';
 import 'package:mapiah/src/interface_styles/mp_styled_editor.dart';
 import 'package:mapiah/src/interface_styles/mp_symbol_catalog.dart';
@@ -293,8 +294,17 @@ class _MPRadialLayoutState extends State<MPRadialLayout> {
             widget.page,
             Positioned(
               left: metrics.gap,
+              right: metrics.gap,
               top: metrics.button + (metrics.gap * 2),
-              child: _corner(scope),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  _corner(scope),
+                  SizedBox(height: metrics.gap),
+                  MPStyleWallWarnings(controller: controller),
+                ],
+              ),
             ),
             Positioned(
               left: metrics.gap,

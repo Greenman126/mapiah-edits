@@ -573,6 +573,68 @@ void main() {
     });
   }
 
+  for (final MPInterfaceStyle style in _newStyles) {
+    for (final MapEntry<String, (Size, double)> screen in _screens.entries) {
+      testWidgets('${style.name}: wall warnings, one by one: ${screen.key}', (
+        WidgetTester tester,
+      ) async {
+        project.write(
+          'a.th2',
+          'encoding utf-8\n'
+              'scrap first -scale [1 0.01 m]\n'
+              'line wall\n  0 0\n  200 200\nendline\n'
+              'line wall\n  0 200\n  200 0\nendline\n'
+              'endscrap\n',
+        );
+        locator.mpSettingsController.resetBool(
+          MPSettingID.TH2Edit_ShowWallWarnings,
+        );
+        addTearDown(
+          () => locator.mpSettingsController.resetBool(
+            MPSettingID.TH2Edit_ShowWallWarnings,
+          ),
+        );
+
+        final TH2FileEditController controller = await open(
+          tester,
+          style: style,
+          size: screen.value.$1,
+          pixelRatio: screen.value.$2,
+          isTouch: true,
+        );
+        final Finder warnings = find.byKey(
+          const ValueKey<String>('MPStyleWallWarnings'),
+        );
+        final int count =
+            controller.wallCheckController.wallCheck.problems.length;
+
+        expect(count, greaterThan(0));
+        expect(
+          find.descendant(of: warnings, matching: find.text('$count')),
+          findsOneWidget,
+        );
+        expect(tester.getSize(warnings).height, greaterThanOrEqualTo(48));
+
+        // It takes the press itself: nothing lies over it.
+        await tester.tap(warnings, warnIfMissed: true);
+        await tester.pumpAndSettle();
+        expect(controller.statusBarMessage, contains('1 of $count'));
+        expect(
+          find.descendant(
+            of: warnings,
+            matching: find.text(controller.statusBarMessage),
+          ),
+          findsOneWidget,
+        );
+
+        MPStyleCommands(controller).wallWarnings.onTap!();
+        await tester.pumpAndSettle();
+        expect(warnings, findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
   testWidgets('the ring is set aside: it is not among the styles to choose', (
     WidgetTester tester,
   ) async {

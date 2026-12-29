@@ -140,6 +140,12 @@ class MPStyleOptionsPanel extends StatelessWidget {
                   MPStyleCommands(controller).clip.isOn,
                   (_) => controller.toggleClipAtScrapBorderSetting(),
                 ),
+              if (controller != null)
+                toggle(
+                  MPStyleCommands(controller).wallWarnings.label,
+                  MPStyleCommands(controller).wallWarnings.isOn,
+                  (_) => controller.wallCheckController.toggleSetting(),
+                ),
               toggle(
                 mpLocator.appLocalizations.interfaceStyleOptionMagnifier,
                 MPInterfaceStyles.isLoupeOn,

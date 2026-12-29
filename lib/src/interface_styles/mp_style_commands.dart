@@ -231,6 +231,25 @@ class MPStyleCommands {
     );
   }
 
+  /// Whether crossing and unclosed walls are marked.
+  MPStyleCommand get wallWarnings {
+    mpLocator.mpSettingsController.getTrigger(
+      MPSettingID.TH2Edit_ShowWallWarnings,
+    );
+
+    return MPStyleCommand(
+      id: 'wallWarnings',
+      label:
+          mpLocator.appLocalizations.mpSettingsSettingTH2EditShowWallWarnings,
+      icon: Icons.warning_amber_rounded,
+      shortcut: MPShortcut.toggleWallWarnings,
+      isOn: mpLocator.mpSettingsController.getBoolWithDefault(
+        MPSettingID.TH2Edit_ShowWallWarnings,
+      ),
+      onTap: controller.wallCheckController.toggleSetting,
+    );
+  }
+
   MPStyleCommand get loupe => MPStyleCommand(
     id: 'loupe',
     label: mpLocator.appLocalizations.interfaceStyleActionMagnifier,
@@ -414,6 +433,7 @@ class MPStyleCommands {
     snap,
     finishedLook,
     clip,
+    wallWarnings,
     loupe,
     _command(
       id: 'selectAll',

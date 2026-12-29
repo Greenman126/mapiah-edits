@@ -14,6 +14,7 @@ import 'package:mapiah/src/interface_styles/mp_radial_layout.dart';
 import 'package:mapiah/src/interface_styles/mp_sketchbook_layout.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
 import 'package:mapiah/src/interface_styles/mp_style_scope.dart';
+import 'package:mapiah/src/interface_styles/mp_style_wall_warnings.dart';
 import 'package:mapiah/src/interface_styles/mp_style_widgets.dart';
 import 'package:mapiah/src/interface_styles/mp_symbol_catalog.dart';
 import 'package:mapiah/src/interface_styles/mp_symbol_widgets.dart';
@@ -58,6 +59,8 @@ class MPStyledEditor extends StatelessWidget {
           },
           child: Builder(
             builder: (BuildContext context) {
+              final MPStyleScope scope = MPStyleScope.of(context);
+              final MPStyleMetrics metrics = scope.metrics;
               final Widget page = Stack(
                 fit: StackFit.expand,
                 children: <Widget>[
@@ -89,10 +92,25 @@ class MPStyledEditor extends StatelessWidget {
                         dimension: 1,
                       ),
                     ),
+                  if (scope.style != MPInterfaceStyle.radial)
+                    Positioned(
+                      left: metrics.gap,
+                      right: metrics.gap,
+
+                      /// Under what Sketchbook has in the corners.
+                      top: (scope.style == MPInterfaceStyle.workbench)
+                          ? metrics.gap
+                          : metrics.button + (metrics.gap * 2),
+                      child: Align(
+                        alignment: Alignment.topLeft,
+                        heightFactor: 1,
+                        child: MPStyleWallWarnings(controller: controller),
+                      ),
+                    ),
                 ],
               );
 
-              return switch (MPStyleScope.of(context).style) {
+              return switch (scope.style) {
                 MPInterfaceStyle.sketchbook => MPSketchbookLayout(
                   controller: controller,
                   page: page,
