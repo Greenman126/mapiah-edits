@@ -469,7 +469,7 @@ class MPStyleCommands {
         label: mpLocator.appLocalizations.quickDrawingFinishLabel(finish.label),
         icon: finish.icon,
         isOn: finish == MPLineFinish.current,
-        onTap: () => MPLineFinish.current = finish,
+        onTap: () => controller.freehandLineCreationController.finishAs(finish),
       ),
   ];
 

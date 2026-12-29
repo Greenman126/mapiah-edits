@@ -263,4 +263,103 @@ void main() {
     MPLineFinish.current = MPLineFinish.straight;
     expect(draw(), everyElement(isA<THStraightLineSegment>()));
   });
+
+  group('another choice right after a line', () {
+    late TH2FileEditController controller;
+
+    THLine line() => controller.th2File.getLines().single;
+    List<THLineSegment> segments() =>
+        line().getLineSegments(controller.th2File);
+    void draw(double y) {
+      final List<Offset> stroke = _shaky(
+        (double t) => Offset(100 + (300 * t), y + (60 * math.sin(t * 6))),
+        length: 500,
+      );
+
+      controller.freehandLineCreationController.startStroke(stroke.first);
+      stroke
+          .skip(1)
+          .forEach(
+            controller.freehandLineCreationController.appendStrokeSample,
+          );
+      controller.freehandLineCreationController.finishStroke(stroke.last);
+    }
+
+    setUp(() {
+      controller = mpLocator.mpGeneralController
+          .getTH2FileEditControllerForNewFile(
+            scrapTHID: 'scrap-1',
+            scrapOptions: const [],
+            encoding: 'utf-8',
+          );
+      controller.setCanvasScale(1);
+      MPLineFinish.current = MPLineFinish.smooth;
+    });
+
+    test('changes that line, which stays one undo step', () {
+      draw(200);
+
+      final Offset start = segments().first.endPoint.coordinates;
+
+      for (final MPLineFinish finish in <MPLineFinish>[
+        MPLineFinish.straight,
+        MPLineFinish.asDrawn,
+        MPLineFinish.smooth,
+        MPLineFinish.straight,
+      ]) {
+        controller.freehandLineCreationController.finishAs(finish);
+        expect(MPLineFinish.current, finish);
+        expect(
+          segments().skip(1),
+          everyElement(
+            (finish == MPLineFinish.smooth)
+                ? isA<THBezierCurveLineSegment>()
+                : isA<THStraightLineSegment>(),
+          ),
+        );
+        expect(segments().first.endPoint.coordinates, start);
+      }
+      expect(controller.undoRedoController.undoCount, 1);
+
+      controller.undo();
+      expect(controller.th2File.getLines(), isEmpty);
+      expect(controller.hasUndo, isFalse);
+
+      controller.redo();
+      expect(segments().skip(1), everyElement(isA<THStraightLineSegment>()));
+    });
+
+    test('leaves a line that was undone, and its redo, alone', () {
+      draw(200);
+      controller.undo();
+      controller.freehandLineCreationController.finishAs(MPLineFinish.straight);
+      expect(controller.th2File.getLines(), isEmpty);
+      expect(controller.hasRedo, isTrue);
+
+      controller.redo();
+      expect(segments().skip(1), everyElement(isA<THBezierCurveLineSegment>()));
+    });
+
+    test('changes only the last of two lines', () {
+      draw(200);
+
+      final int first = line().mpID;
+
+      draw(400);
+      controller.freehandLineCreationController.finishAs(MPLineFinish.straight);
+
+      final List<THLine> lines = controller.th2File.getLines().toList();
+
+      expect(lines, hasLength(2));
+      expect(lines.first.mpID, first);
+      expect(
+        lines.first.getLineSegments(controller.th2File).skip(1),
+        everyElement(isA<THBezierCurveLineSegment>()),
+      );
+      expect(
+        lines.last.getLineSegments(controller.th2File).skip(1),
+        everyElement(isA<THStraightLineSegment>()),
+      );
+    });
+  });
 }

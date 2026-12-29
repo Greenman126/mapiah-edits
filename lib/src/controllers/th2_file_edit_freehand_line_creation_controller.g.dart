@@ -158,6 +158,22 @@ mixin _$TH2FileEditFreehandLineCreationController
   }
 
   @override
+  void finishAs(MPLineFinish finish) {
+    final _$actionInfo =
+        _$TH2FileEditFreehandLineCreationControllerBaseActionController
+            .startAction(
+              name: 'TH2FileEditFreehandLineCreationControllerBase.finishAs',
+            );
+    try {
+      return super.finishAs(finish);
+    } finally {
+      _$TH2FileEditFreehandLineCreationControllerBaseActionController.endAction(
+        _$actionInfo,
+      );
+    }
+  }
+
+  @override
   void abandonStroke() {
     final _$actionInfo =
         _$TH2FileEditFreehandLineCreationControllerBaseActionController

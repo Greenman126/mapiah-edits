@@ -96,7 +96,8 @@ class MPLineFinishBar extends StatelessWidget {
               label: finish.label,
               tooltip: finish.tooltip,
               isOn: finish == current,
-              onTap: () => MPLineFinish.current = finish,
+              onTap: () =>
+                  controller.freehandLineCreationController.finishAs(finish),
             ),
         ],
       );
