@@ -789,7 +789,7 @@ Os outros botões da barra definem a largura do pincel, a distância entre os s�
 * Uma nova passada sobre outra só preenche os espaços entre símbolos do mesmo tipo.
 * Os símbolos mantêm o tamanho na tela, então aproxime o zoom para pôr mais deles no mesmo lugar.
 
-Os tipos que são de um só lugar ou precisam de um valor, como bases e rótulos, não têm pincel.
+Os tipos que são de um só lugar ou precisam de um valor, como bases e rótulos, não têm pincel. Com um deles escolhido, _Pincel_ muda o tipo para blocos.
 
 ## Selecionando elementos
 

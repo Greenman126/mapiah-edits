@@ -118,13 +118,33 @@ class MPScatterBrush {
     runInAction(() => _isOn.value = value);
   }
 
+  bool get isPointToolInUse =>
+      _controller.isAddElementMode &&
+      (_controller.activeAddElementButton == MPButtonType.addPoint);
+
   /// Whether the point tool is in use, with a symbol that comes in numbers.
   bool get isAvailable =>
-      _controller.isAddElementMode &&
-      (_controller.activeAddElementButton == MPButtonType.addPoint) &&
-      !_singleTypes.contains(_pointType);
+      isPointToolInUse && !_singleTypes.contains(_pointType);
 
   bool get isInUse => isOn && isAvailable;
+
+  /// Turns the brush of the point tool on or off. A symbol that doesn't come
+  /// in numbers, such as the station the tool starts with, gives way to
+  /// blocks.
+  void toggle() {
+    final bool isTurningOn = !isInUse;
+
+    if (isTurningOn && !isAvailable) {
+      _controller.elementEditController.activatePLATypeSubtypeForNewElement(
+        MPPLATypeSubtype(
+          pla: MPPLAType.point,
+          type: THPointType.blocks.name,
+          subtype: '',
+        ),
+      );
+    }
+    isOn = isTurningOn;
+  }
 
   THPointType get _pointType => THPointType.fromString(
     _controller.elementEditController.getPointTypeAndSubtypeForNewPoint().type,

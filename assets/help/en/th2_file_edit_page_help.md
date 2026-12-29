@@ -789,7 +789,7 @@ The other buttons of the bar set the width of the brush, how close the symbols a
 * A new stroke over an old one only fills the gaps between symbols of the same type.
 * Symbols keep their size on the screen, so zoom in to put more of them in the same place.
 
-Types that belong to one place or need a value, such as stations and labels, have no brush.
+Types that belong to one place or need a value, such as stations and labels, have no brush. With one of them chosen, _Brush_ changes the type to blocks.
 
 ## Selecting elements
 

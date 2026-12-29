@@ -225,6 +225,24 @@ void main() {
       ),
     );
     expect(find.byIcon(Icons.shuffle), findsNothing);
+
+    /// From a station, the brush turns to blocks.
+    choose(controller, 'station');
+    await tester.pump();
+    await tester.tap(find.text('Brush'));
+    await tester.pump();
+    expect(controller.scatterBrush.isInUse, isTrue);
+    expect(
+      controller.elementEditController.getPointTypeAndSubtypeForNewPoint().type,
+      'blocks',
+    );
+    choose(controller, 'station');
+    await tester.pump();
+    expect(controller.scatterBrush.isInUse, isFalse);
+    expect(find.byIcon(Icons.shuffle), findsNothing);
+    choose(controller, 'pebbles');
+    controller.scatterBrush.isOn = false;
+    await tester.pump();
     await tester.tap(find.text('Brush'));
     await tester.pump();
     expect(find.byIcon(Icons.shuffle), findsOneWidget);

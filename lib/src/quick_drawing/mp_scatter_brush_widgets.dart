@@ -26,7 +26,7 @@ class MPScatterBrushBar extends StatelessWidget {
     builder: (_) {
       final MPScatterBrush brush = controller.scatterBrush;
 
-      if (!brush.isAvailable) {
+      if (!brush.isPointToolInUse) {
         return const SizedBox.shrink();
       }
 
@@ -40,10 +40,10 @@ class MPScatterBrushBar extends StatelessWidget {
             icon: Icons.brush_outlined,
             label: texts.quickDrawingBrush,
             tooltip: texts.quickDrawingBrushTooltip,
-            isOn: brush.isOn,
-            onTap: () => brush.isOn = !brush.isOn,
+            isOn: brush.isInUse,
+            onTap: brush.toggle,
           ),
-          if (brush.isOn) ...<Widget>[
+          if (brush.isInUse) ...<Widget>[
             Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
