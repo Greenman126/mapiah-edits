@@ -2886,6 +2886,12 @@ abstract class AppLocalizations {
   /// **'Copyright'**
   String get mpCopyrightMessageLabel;
 
+  /// Switch of the dark theme. Used on: lib/src/interface_styles/mp_style_options_panel.dart, lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Dark theme'**
+  String get mpDarkTheme;
+
   /// The hint for the end date field in the date interval dialog. Used on: _MPDateIntervalInputWidgetState.build
   ///
   /// In en, this message translates to:
@@ -3047,6 +3053,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Length'**
   String get mpExploredLengthLabel;
+
+  /// Choice of what the picture shows: all the scraps. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Whole drawing'**
+  String get mpExportPictureAllScraps;
+
+  /// Switch of the caption of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Name and scale under the drawing'**
+  String get mpExportPictureCaption;
+
+  /// Shown in a browser after a download was asked for, since it doesn't say if it was blocked. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Look for {fileName} in your downloads. If it isn\'t there, hold your finger on the picture above to save it.'**
+  String mpExportPictureDownloaded(String fileName);
+
+  /// Shown instead of the picture when it can't be made. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to draw, or the drawing has problems to fix first.'**
+  String get mpExportPictureFailed;
+
+  /// Switch of the images, such as scanned sketches, in the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Images behind the drawing'**
+  String get mpExportPictureImages;
+
+  /// Menu entry and command that open the window that makes a picture of the drawing. Used on: lib/src/widgets/mp_workspace_window_widget.dart, lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Export as picture…'**
+  String get mpExportPictureMenu;
+
+  /// Shown when the sharing sheet was closed or refused. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'The picture was not shared. You can save it instead.'**
+  String get mpExportPictureNotShared;
+
+  /// Choice of what the picture shows: one scrap. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Only {scrapName}'**
+  String mpExportPictureOneScrap(String scrapName);
+
+  /// Button that saves the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get mpExportPictureSave;
+
+  /// Shown when saving the picture failed. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'The picture could not be saved there. Try another folder.'**
+  String get mpExportPictureSaveFailed;
+
+  /// Shown when the picture was saved. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Picture saved.'**
+  String get mpExportPictureSaved;
+
+  /// Button that opens the sharing sheet of the phone with the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get mpExportPictureShare;
+
+  /// Size of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get mpExportPictureSizeLarge;
+
+  /// Size of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get mpExportPictureSizeMedium;
+
+  /// Size of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get mpExportPictureSizeSmall;
+
+  /// Title of the window that makes a picture of the drawing. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Export as picture'**
+  String get mpExportPictureTitle;
 
   /// The label for the extend station type. Used on: lib/src/widgets/options/mp_station_type_option_widget.dart
   ///
@@ -3233,6 +3335,65 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark'**
   String get mpMarkTextLabel;
+
+  /// Button that clears the measurement. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the measurement'**
+  String get mpMeasureClear;
+
+  /// A measurement in an elevation or a cross section. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'{length}, slope {direction}\nAcross {across}, up or down {height}'**
+  String mpMeasureElevation(
+    String length,
+    String direction,
+    String across,
+    String height,
+  );
+
+  /// What to do with the measuring tool. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to measure, or mark one place after another.'**
+  String get mpMeasureHint;
+
+  /// Why a length isn't in metres. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'This scrap has no scale.'**
+  String get mpMeasureNoScale;
+
+  /// A measurement in a plan. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'{length}, bearing {direction}'**
+  String mpMeasurePlan(String length, String direction);
+
+  /// A length in a scrap without a scale. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'{length} points'**
+  String mpMeasurePoints(String length);
+
+  /// The tool that measures distances and directions on the canvas. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'Measure'**
+  String get mpMeasureTool;
+
+  /// The sum of the lengths of a measurement with several parts. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'All together: {length}'**
+  String mpMeasureTotal(String length);
+
+  /// What the bearing assumes when the scale of the scrap doesn't say how the drawing is turned. Used on: lib/src/measuring/
+  ///
+  /// In en, this message translates to:
+  /// **'{projection, select, plan {If north is up in this drawing.} other {}}'**
+  String mpMeasureUpIsNorth(String projection);
 
   /// Screen reader label of the area behind a modal window, which blocks clicks to the rest of the app. Used on: lib/src/widgets/mp_modal_overlay_widget.dart
   ///
@@ -3848,6 +4009,54 @@ abstract class AppLocalizations {
   /// **'Invalid scale ref'**
   String get mpScrapScaleInvalidValueError;
 
+  /// How many elements the scrap has. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'{points} points, {lines} lines, {areas} areas'**
+  String mpScrapTotalsElements(int points, int lines, int areas);
+
+  /// The area inside the walls of a plan. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Floor area'**
+  String get mpScrapTotalsFloorArea;
+
+  /// Button that closes the card with the totals. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the totals'**
+  String get mpScrapTotalsHide;
+
+  /// Why the totals aren't in metres. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'This scrap has no scale, so these are points of the drawing.'**
+  String get mpScrapTotalsNoScale;
+
+  /// Instead of the area, in a scrap without walls. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'no walls yet'**
+  String get mpScrapTotalsNoWalls;
+
+  /// The area inside the walls of an elevation or a cross section. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Area inside the walls'**
+  String get mpScrapTotalsSectionArea;
+
+  /// How many stations the scrap has. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Stations'**
+  String get mpScrapTotalsStations;
+
+  /// How long all the walls of the scrap are. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Wall length'**
+  String get mpScrapTotalsWallLength;
+
   /// The warning message for the scrap option. Used on: lib/src/widgets/options/mp_scrap_option_widget.dart
   ///
   /// In en, this message translates to:
@@ -3901,6 +4110,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Off'**
   String get mpSettingsEnumTextEditorAutocompleteOff;
+
+  /// Choice of the theme setting. Used on: lib/src/controllers/types/mp_setting_type.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get mpSettingsEnumThemeDark;
+
+  /// Choice of the theme setting: light or dark as the operating system. Used on: lib/src/controllers/types/mp_setting_type.dart
+  ///
+  /// In en, this message translates to:
+  /// **'As the device'**
+  String get mpSettingsEnumThemeDevice;
+
+  /// Choice of the theme setting. Used on: lib/src/controllers/types/mp_setting_type.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get mpSettingsEnumThemeLight;
 
   /// No description provided for @mpSettingsEnumVisualizationMethodMapiahPlaceholder.
   ///
@@ -4046,6 +4273,12 @@ abstract class AppLocalizations {
   /// **'Recent projects/files'**
   String get mpSettingsSettingMainRecentProjectsCount;
 
+  /// Label for the setting with the colors of the windows. Used on: lib/src/pages/mp_settings_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get mpSettingsSettingMainTheme;
+
   /// Label for Therion executable path setting. Used on: lib/src/pages/mp_settings_page.dart
   ///
   /// In en, this message translates to:
@@ -4081,6 +4314,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clip drawings at the scrap border'**
   String get mpSettingsSettingTH2EditClipAtScrapBorder;
+
+  /// Label for the setting that makes the drawing area dark too, in the dark theme. Used on: lib/src/pages/mp_settings_page.dart, lib/src/interface_styles/mp_style_options_panel.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Dark drawing in the dark theme'**
+  String get mpSettingsSettingTH2EditDarkDrawing;
 
   /// The label for the TH2 edit setting that enables scale, rotate and mirror actions for selected elements. Used on: lib/src/pages/mp_settings_page.dart
   ///
@@ -4208,6 +4447,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show neighboring scraps'**
   String get mpSettingsSettingTH2EditShowNeighboringScraps;
+
+  /// Label for the setting that shows the totals of the active scrap over the canvas. Used on: lib/src/pages/mp_settings_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Show scrap totals'**
+  String get mpSettingsSettingTH2EditShowScrapTotals;
 
   /// Label for the setting that marks crossing and unclosed walls on the canvas. Used on: lib/src/pages/mp_settings_page.dart
   ///
@@ -5741,6 +5986,132 @@ abstract class AppLocalizations {
   /// **'Undo \"{command}\"?'**
   String projectUndoRenameFileDialogTitle(String command);
 
+  /// The switch of the brush that scatters many copies of a symbol along a stroke. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Brush'**
+  String get quickDrawingBrush;
+
+  /// How close the symbols scattered by the brush are: close to each other. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Close together'**
+  String get quickDrawingBrushDense;
+
+  /// The middle width of the brush that scatters symbols. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Medium brush'**
+  String get quickDrawingBrushMedium;
+
+  /// The narrowest width of the brush that scatters symbols. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Narrow brush'**
+  String get quickDrawingBrushNarrow;
+
+  /// How close the symbols scattered by the brush are: neither far nor close. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Normal distance'**
+  String get quickDrawingBrushNormal;
+
+  /// How close the symbols scattered by the brush are: far from each other. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Far apart'**
+  String get quickDrawingBrushSparse;
+
+  /// The tooltip of quickDrawingBrush. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to scatter many symbols'**
+  String get quickDrawingBrushTooltip;
+
+  /// The switch that gives the symbols scattered by the brush different sizes and directions. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Vary sizes and directions'**
+  String get quickDrawingBrushVaried;
+
+  /// The largest width of the brush that scatters symbols. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Wide brush'**
+  String get quickDrawingBrushWide;
+
+  /// A choice of what is done to a freehand line when it is finished: nothing but simplifying it. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'As drawn'**
+  String get quickDrawingFinishAsDrawn;
+
+  /// The tooltip of quickDrawingFinishAsDrawn. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the line as drawn'**
+  String get quickDrawingFinishAsDrawnTooltip;
+
+  /// The command, found by the search, that chooses what is done to a freehand line when it is finished. finish is quickDrawingFinishAsDrawn, quickDrawingFinishSmooth or quickDrawingFinishStraight. Used on: MPStyleCommands
+  ///
+  /// In en, this message translates to:
+  /// **'Finished lines: {finish}'**
+  String quickDrawingFinishLabel(String finish);
+
+  /// A choice of what is done to a freehand line when it is finished: curves without the tremor of the hand. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Smooth'**
+  String get quickDrawingFinishSmooth;
+
+  /// The tooltip of quickDrawingFinishSmooth. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Smooth the line when it is finished'**
+  String get quickDrawingFinishSmoothTooltip;
+
+  /// A choice of what is done to a freehand line when it is finished: straight lines from corner to corner. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Straight'**
+  String get quickDrawingFinishStraight;
+
+  /// The tooltip of quickDrawingFinishStraight. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Straighten the line when it is finished'**
+  String get quickDrawingFinishStraightTooltip;
+
+  /// Shown for a moment after a symbol was saved. Used on: saveSelectedMPSymbol
+  ///
+  /// In en, this message translates to:
+  /// **'Symbol saved: {symbol}'**
+  String quickDrawingSavedSymbolDone(String symbol);
+
+  /// The tooltip of the button that forgets a saved symbol. Used on: MPSavedSymbolsDialog
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved symbols'**
+  String get quickDrawingSavedSymbolRemove;
+
+  /// The button that saves the symbol of the selected element with its options, to draw more like it. Used on: MPSavedSymbolsDialog
+  ///
+  /// In en, this message translates to:
+  /// **'Save symbol'**
+  String get quickDrawingSavedSymbolSave;
+
+  /// The title of the list of symbols saved with their options set, and the tooltip of the button that opens it. Used on: MPSavedSymbolsDialog
+  ///
+  /// In en, this message translates to:
+  /// **'Saved symbols'**
+  String get quickDrawingSavedSymbols;
+
+  /// Shown while there are no saved symbols. Used on: MPSavedSymbolsDialog
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a symbol, set its options, select it and choose Save symbol. Then you can draw more like it from here.'**
+  String get quickDrawingSavedSymbolsEmpty;
+
   /// Error of the rename file dialog. Used on: MPRenameFileDialogWidget
   ///
   /// In en, this message translates to:
@@ -6692,7 +7063,7 @@ abstract class AppLocalizations {
   /// The status bar message for the freehand line tool. Used on: lib/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state_add_freehand_line.dart
   ///
   /// In en, this message translates to:
-  /// **'Draw a freehand {type} line as a series of straight segments'**
+  /// **'Draw a freehand {type} line'**
   String th2FileEditPageAddFreehandLineStatusBarMessage(Object type);
 
   /// The label for the add image button. Used on: _MPAvailableImagesWidgetState.build, _TH2FileEditPageState._addElementButtons
@@ -7408,6 +7779,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Toggle neighboring scraps'**
   String get th2FileEditPageToggleNeighboringScraps;
+
+  /// Button and menu item that show or hide the totals of the active scrap. Used on: TH2FileEditStateActionButtonsWidget, MPMenuBarController
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle scrap totals'**
+  String get th2FileEditPageToggleScrapTotals;
 
   /// Tooltip for the scrap-row eye button. Used on: TH2ElementTreeRowWidget._buildScrapVisibilityButton
   ///

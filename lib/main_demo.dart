@@ -11,6 +11,7 @@ import 'package:mapiah/src/interface_styles/mp_guide.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/auxiliary/mp_widgets_binding.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
+import 'package:mapiah/src/quick_drawing/mp_line_finish.dart';
 import 'package:mapiah/src/widgets/mp_material_app_widget.dart';
 import 'package:mapiah/src/pages/th2_file_tabs_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -89,6 +90,9 @@ Future<void> main() async {
     MPSettingID.Internal_LastUpdateCheckMS.name,
     DateTime.now().millisecondsSinceEpoch,
   );
+
+  /// So that the first line drawn with a finger already looks good.
+  MPLineFinish.current = MPLineFinish.smooth;
 
   /// `#sketchbook-measure` in the address: a style, and the feature to show.
   final List<String> asked = Uri.base.fragment.split('-');

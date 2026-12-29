@@ -10,6 +10,7 @@ import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_overlay_window_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/controllers/types/mp_zoom_to_fit_type.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/elements/th2_file.dart';
 import 'package:mapiah/src/widgets/mp_ide_bridge_overlay_widget.dart';
 import 'package:mapiah/src/widgets/mp_listener_widget.dart';
@@ -127,12 +128,14 @@ class TH2FileWidget extends StatelessWidget {
                 MPSettingID.TH2Edit_VisualizationMethod,
               );
 
-              return Container(
-                color: MPPainterAux.canvasInteriorColor(
-                  Theme.of(context).brightness,
-                  mpLocator.mpSettingsController.tH2EditVisualizationMethod,
+              return MPDarkTheme.drawing(
+                child: Container(
+                  color: MPPainterAux.canvasInteriorColor(
+                    Brightness.light,
+                    mpLocator.mpSettingsController.tH2EditVisualizationMethod,
+                  ),
+                  child: canvasStack,
                 ),
-                child: canvasStack,
               );
             },
           ),

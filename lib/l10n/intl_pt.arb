@@ -524,6 +524,7 @@
   "mpContextInvalidValueErrorMessage": "Ambos os campos são obrigatórios",
   "mpCopyrightInvalidMessageErrorMessage": "Mensagem de direitos autorais inválida",
   "mpCopyrightMessageLabel": "Direitos autorais",
+  "mpDarkTheme": "Tema escuro",
   "mpDateIntervalEndDateHint": "AAAA[.MM[.DD[@HH[:MM[:SS[.SS]]]]]]",
   "mpDateIntervalEndDateLabel": "Data de término",
   "mpDateIntervalIntervalLabel": "Intervalo",
@@ -551,6 +552,22 @@
   "mpErrorDialogFullPathLabel": "Caminho completo",
   "mpErrorReadingXVIFile": "Erro ao ler arquivo XVI",
   "mpExploredLengthLabel": "Extensão",
+  "mpExportPictureAllScraps": "Desenho inteiro",
+  "mpExportPictureCaption": "Nome e escala embaixo do desenho",
+  "mpExportPictureDownloaded": "Procure {fileName} nos seus downloads. Se não estiver lá, mantenha o dedo sobre a imagem acima para salvá-la.",
+  "mpExportPictureFailed": "Não há nada para desenhar, ou o desenho tem problemas a corrigir antes.",
+  "mpExportPictureImages": "Imagens atrás do desenho",
+  "mpExportPictureMenu": "Exportar como imagem…",
+  "mpExportPictureNotShared": "A imagem não foi compartilhada. Você ainda pode salvá-la.",
+  "mpExportPictureOneScrap": "Só {scrapName}",
+  "mpExportPictureSave": "Salvar",
+  "mpExportPictureSaveFailed": "Não foi possível salvar a imagem ali. Tente outra pasta.",
+  "mpExportPictureSaved": "Imagem salva.",
+  "mpExportPictureShare": "Compartilhar",
+  "mpExportPictureSizeLarge": "Grande",
+  "mpExportPictureSizeMedium": "Média",
+  "mpExportPictureSizeSmall": "Pequena",
+  "mpExportPictureTitle": "Exportar como imagem",
   "mpExtendStationLabel": "Base",
   "mpIDIDLabel": "ID",
   "mpIDInvalidValueErrorMessage": "ID inválido: deve ser uma sequência de caracteres A-Z, a-z, 0-9 e _-/ (não começando com ‘-’).",
@@ -582,6 +599,15 @@
   "mpLineSegmentTypeTypesTitle": "Tipo de segmento de linha",
   "mpMainWindow": "Janela principal",
   "mpMarkTextLabel": "Identificador",
+  "mpMeasureClear": "Limpar a medida",
+  "mpMeasureElevation": "{length}, inclinação {direction}\nHorizontal {across}, vertical {height}",
+  "mpMeasureHint": "Arraste para medir, ou marque um lugar depois do outro.",
+  "mpMeasureNoScale": "Este croqui não tem escala.",
+  "mpMeasurePlan": "{length}, azimute {direction}",
+  "mpMeasurePoints": "{length} pontos",
+  "mpMeasureTool": "Medir",
+  "mpMeasureTotal": "Ao todo: {length}",
+  "mpMeasureUpIsNorth": "{projection, select, plan {Se o norte estiver para cima neste desenho.} other {}}",
   "mpModalBarrierSemanticsLabel": "Barreira modal",
   "mpMoreActionsTooltip": "Mais ações",
   "mpMoveToMainWindow": "Mover para a janela principal",
@@ -683,6 +709,14 @@
   "mpScrapScale8ValueObservation": "Coordenadas reais por coordenadas do desenho",
   "mpScrapScale8ValuesLabel": "Coordenadas reais por coordenadas do desenho",
   "mpScrapScaleInvalidValueError": "Referência de escala inválida",
+  "mpScrapTotalsElements": "{points} pontos, {lines} linhas, {areas} áreas",
+  "mpScrapTotalsFloorArea": "Área do piso",
+  "mpScrapTotalsHide": "Ocultar os totais",
+  "mpScrapTotalsNoScale": "Este croqui não tem escala, então são pontos do desenho.",
+  "mpScrapTotalsNoWalls": "ainda sem paredes",
+  "mpScrapTotalsSectionArea": "Área entre as paredes",
+  "mpScrapTotalsStations": "Estações",
+  "mpScrapTotalsWallLength": "Comprimento das paredes",
   "mpScrapWarning": "Croqui não definido",
   "mpSeconds": "s",
   "mpSettingsEnumNewLineCreationMethodMapiahQuadratic": "Quadrático do Mapiah",
@@ -692,6 +726,9 @@
   "mpSettingsEnumTextEditorAutocompleteAutomatic": "Automático",
   "mpSettingsEnumTextEditorAutocompleteManual": "Só com {shortcut}",
   "mpSettingsEnumTextEditorAutocompleteOff": "Desligado",
+  "mpSettingsEnumThemeDark": "Escuro",
+  "mpSettingsEnumThemeDevice": "Como no dispositivo",
+  "mpSettingsEnumThemeLight": "Claro",
   "mpSettingsEnumVisualizationMethodMapiahPlaceholder": "Marcador do Mapiah",
   "mpSettingsEnumVisualizationMethodTherionASF": "Therion ASF",
   "mpSettingsEnumVisualizationMethodTherionAUT": "Therion AUT",
@@ -716,12 +753,14 @@
   "mpSettingsSettingMainAutoSaveIntervalMinutes": "Intervalo do backup automático (minutos)",
   "mpSettingsSettingMainLocaleID": "Idioma",
   "mpSettingsSettingMainRecentProjectsCount": "Projetos/arquivos recentes",
+  "mpSettingsSettingMainTheme": "Tema",
   "mpSettingsSettingMainTherionExecutablePath": "Caminho do executável do Therion",
   "mpSettingsSettingMainTherionRunParameters": "Parâmetros de execução do Therion",
   "mpSettingsSettingProjectTreeSidebarWidth": "Largura da árvore do projeto",
   "mpSettingsSettingTH2EditAreaPatternOpacityPercent": "Opacidade do padrão de área (%)",
   "mpSettingsSettingTH2EditAreaSymbolUnit": "Unidade de símbolo de área",
   "mpSettingsSettingTH2EditClipAtScrapBorder": "Recortar o desenho na borda do croqui",
+  "mpSettingsSettingTH2EditDarkDrawing": "Desenho escuro no tema escuro",
   "mpSettingsSettingTH2EditEnableElementTransforms": "Ativar transformações de elementos",
   "mpSettingsSettingTH2EditEnableSnap": "Ativar ajuste",
   "mpSettingsSettingTH2EditEnableSpecialBorderForIDSet": "Ativar borda especial para ID definido",
@@ -743,6 +782,7 @@
   "mpSettingsSettingTH2EditShowLinePoints": "Mostrar pontos das linhas",
   "mpSettingsSettingTH2EditShowLoupe": "Mostrar lupa",
   "mpSettingsSettingTH2EditShowNeighboringScraps": "Mostrar croquis vizinhos",
+  "mpSettingsSettingTH2EditShowScrapTotals": "Mostrar totais do croqui",
   "mpSettingsSettingTH2EditShowWallWarnings": "Mostrar avisos sobre as paredes",
   "mpSettingsSettingTH2EditSnapAngle": "Ângulo preferencial",
   "mpSettingsSettingTH2EditTwoFingerDragSpeed": "Velocidade do arrasto com dois dedos",
@@ -995,6 +1035,123 @@
   "projectUndoNotNowMessage": "Nenhum arquivo foi alterado, porque um arquivo estava ocupado. Tente de novo.",
   "projectUndoOnlyHereMessage": "\"{command}\" foi desfeito só neste arquivo. Estes arquivos mudaram depois ou perderam o histórico de desfazer: {files}.",
   "projectUndoRenameFileDialogTitle": "Desfazer \"{command}\"?",
+  "quickDrawingBrush": "Pincel",
+  "@quickDrawingBrush": {
+    "description": "The switch of the brush that scatters many copies of a symbol along a stroke. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushDense": "Próximos",
+  "@quickDrawingBrushDense": {
+    "description": "How close the symbols scattered by the brush are: close to each other. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushMedium": "Pincel médio",
+  "@quickDrawingBrushMedium": {
+    "description": "The middle width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushNarrow": "Pincel estreito",
+  "@quickDrawingBrushNarrow": {
+    "description": "The narrowest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushNormal": "Distância normal",
+  "@quickDrawingBrushNormal": {
+    "description": "How close the symbols scattered by the brush are: neither far nor close. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushSparse": "Afastados",
+  "@quickDrawingBrushSparse": {
+    "description": "How close the symbols scattered by the brush are: far from each other. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushTooltip": "Arraste para espalhar muitos símbolos",
+  "@quickDrawingBrushTooltip": {
+    "description": "The tooltip of quickDrawingBrush. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushVaried": "Variar tamanhos e direções",
+  "@quickDrawingBrushVaried": {
+    "description": "The switch that gives the symbols scattered by the brush different sizes and directions. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushWide": "Pincel largo",
+  "@quickDrawingBrushWide": {
+    "description": "The largest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingFinishAsDrawn": "Como desenhada",
+  "@quickDrawingFinishAsDrawn": {
+    "description": "A choice of what is done to a freehand line when it is finished: nothing but simplifying it. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishAsDrawnTooltip": "Manter a linha como desenhada",
+  "@quickDrawingFinishAsDrawnTooltip": {
+    "description": "The tooltip of quickDrawingFinishAsDrawn. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishLabel": "Linhas terminadas: {finish}",
+  "@quickDrawingFinishLabel": {
+    "description": "The command, found by the search, that chooses what is done to a freehand line when it is finished. finish is quickDrawingFinishAsDrawn, quickDrawingFinishSmooth or quickDrawingFinishStraight. Used on: MPStyleCommands",
+    "type": "text",
+    "placeholders": {
+      "finish": {
+        "type": "String",
+        "example": "Smooth"
+      }
+    }
+  },
+  "quickDrawingFinishSmooth": "Suavizar",
+  "@quickDrawingFinishSmooth": {
+    "description": "A choice of what is done to a freehand line when it is finished: curves without the tremor of the hand. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishSmoothTooltip": "Suavizar a linha ao terminá-la",
+  "@quickDrawingFinishSmoothTooltip": {
+    "description": "The tooltip of quickDrawingFinishSmooth. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishStraight": "Reta",
+  "@quickDrawingFinishStraight": {
+    "description": "A choice of what is done to a freehand line when it is finished: straight lines from corner to corner. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishStraightTooltip": "Endireitar a linha ao terminá-la",
+  "@quickDrawingFinishStraightTooltip": {
+    "description": "The tooltip of quickDrawingFinishStraight. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbolDone": "Símbolo salvo: {symbol}",
+  "@quickDrawingSavedSymbolDone": {
+    "description": "Shown for a moment after a symbol was saved. Used on: saveSelectedMPSymbol",
+    "type": "text",
+    "placeholders": {
+      "symbol": {
+        "type": "String",
+        "example": "Blocks"
+      }
+    }
+  },
+  "quickDrawingSavedSymbolRemove": "Remover dos símbolos salvos",
+  "@quickDrawingSavedSymbolRemove": {
+    "description": "The tooltip of the button that forgets a saved symbol. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbolSave": "Salvar símbolo",
+  "@quickDrawingSavedSymbolSave": {
+    "description": "The button that saves the symbol of the selected element with its options, to draw more like it. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbols": "Símbolos salvos",
+  "@quickDrawingSavedSymbols": {
+    "description": "The title of the list of symbols saved with their options set, and the tooltip of the button that opens it. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbolsEmpty": "Desenhe um símbolo, defina as opções dele, selecione-o e escolha Salvar símbolo. Depois você pode desenhar outros iguais daqui.",
+  "@quickDrawingSavedSymbolsEmpty": {
+    "description": "Shown while there are no saved symbols. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
   "renameFileBusy": "O arquivo não foi renomeado, porque o Therion está em execução ou um arquivo está sendo lido ou salvo. Tente novamente depois.",
   "renameFileDialogTitle": "Renomear {fileName}",
   "renameFileEmptyName": "Digite um nome.",
@@ -1229,7 +1386,7 @@
   "th2FileEditPageAddAreaStatusBarMessage": "Selecione uma linha para ser incluída como borda da nova área do tipo {type}",
   "th2FileEditPageAddElementOptions": "Criar elemento",
   "th2FileEditPageAddFreehandLine": "Criar linha à mão livre",
-  "th2FileEditPageAddFreehandLineStatusBarMessage": "Desenhe uma linha {type} à mão livre como uma série de segmentos retos",
+  "th2FileEditPageAddFreehandLineStatusBarMessage": "Desenhe uma linha {type} à mão livre",
   "th2FileEditPageAddImageButton": "Adicionar imagem",
   "th2FileEditPageAddLine": "Criar linha",
   "th2FileEditPageAddLineSegments": "Criar segmentos de linha entre segmentos de linha selecionados",
@@ -1349,6 +1506,7 @@
   "th2FileEditPageToggleDirectionTicks": "Alternar marcas de direção em linhas não selecionadas",
   "th2FileEditPageToggleLoupe": "Alternar lupa",
   "th2FileEditPageToggleNeighboringScraps": "Alternar croquis vizinhos",
+  "th2FileEditPageToggleScrapTotals": "Alternar totais do croqui",
   "th2FileEditPageToggleScrapVisibilityTooltip": "Alternar visibilidade do croqui",
   "th2FileEditPageToggleSlopeBorderOption": "Alternar opção de borda nas linhas de declive selecionadas",
   "th2FileEditPageToggleSnap": "Alternar ajuste",

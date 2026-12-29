@@ -3432,6 +3432,7 @@ class TH2FileParser {
         final List<int> lineChildrenMPIDs = child.childrenMPIDs.toList();
 
         THLineSegment? previousLineSegment;
+        int? firstLineSegmentMPID;
 
         for (final int lineSegmentMPID in lineChildrenMPIDs) {
           final THElement lineSegment = _parsedTH2File.elementByMPID(
@@ -3444,6 +3445,7 @@ class TH2FileParser {
 
           if (previousLineSegment == null) {
             previousLineSegment = lineSegment;
+            firstLineSegmentMPID = lineSegmentMPID;
             continue;
           }
 
@@ -3468,7 +3470,11 @@ class TH2FileParser {
               );
               _parsedTH2File.removeElement(lineSegment);
             } else if (previousLineSegment.optionsMap.isEmpty &&
-                previousLineSegment.attrOptionsMap.isEmpty) {
+                previousLineSegment.attrOptionsMap.isEmpty &&
+                /// After the first point, a subtype is one of the whole line:
+                /// it would no longer be of this point once read again.
+                ((previousLineSegment.mpID != firstLineSegmentMPID) ||
+                    !lineSegment.hasOption(THCommandOptionType.subtype))) {
               _addRemovalNormalization(
                 TH2FileNormalizationKind.removedDuplicateLinePoint,
                 previousLineSegment,

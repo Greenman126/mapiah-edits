@@ -113,6 +113,15 @@ void main() {
     });
   });
 
+  test('a first point given twice, with a subtype on the second', () async {
+    final String written = await rewritten(
+      'line water-flow\n0 0\n0 0\nsubtype conjectural\n9 9\nendline\n',
+    );
+
+    expect(written, contains('subtype conjectural'));
+    expect(await rewritten(written), written);
+  });
+
   test('a number that does not fit in a double is a problem', () async {
     final (_, TH2FileParser parser, bool isSuccessful) = await read(
       'encoding utf-8\nscrap s\npoint 1 1e999 station\nendscrap\n',

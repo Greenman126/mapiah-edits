@@ -76,9 +76,11 @@ Na árvore do projeto, escolha uma linha com as setas e pressione Enter para abr
 | Alternar lupa                                                  | Z                         |
 | Alternar marcas de direção em linhas não selecionadas          | D                         |
 | Alternar recorte na borda do croqui                            | W                         |
+| Alternar totais do croqui                                      | Shift+T                   |
 | Aproximar                                                      | =, + ou Ctrl++            |
 | Aproximar ou afastar                                           | Roda do mouse             |
 | Desenhar um retângulo de zoom                                  | 5                         |
+| Medir distâncias e direções                                    | Shift+M                   |
 | Mover a vista na horizontal                                    | Shift+roda do mouse       |
 | Mover a vista na vertical                                      | Ctrl+roda do mouse        |
 | Mover a vista para a outra extremidade da linha selecionada    | E                         |

@@ -23,6 +23,7 @@ Files stay normal Therion files. A user who changes no setting still gets the or
 | [Neighboring scraps](#neighboring-scraps) | The scraps around the one being drawn show in place, joined to it as on the map | No: Shift+N, or a switch | Yes |
 | [Workbench and Sketchbook](#workbench-and-sketchbook) | Two new interfaces, for computers and for tablets and phones | No: chosen in the top bar | Yes, as a block |
 | [Symbols while drawing](#symbols-while-drawing) | A line shows its real symbol while it is being drawn | Only in the new interfaces | Yes: a patch of 3 files |
+| [First-run tutorial](#first-run-tutorial) | Six short steps, done on the real drawing, teach the new interfaces | Yes, once, in the new interfaces | No: it needs the new interfaces |
 | [Browser demo](#browser-demo) | Mapiah can be tried in a web page | Not part of the app | Goes with the new interfaces |
 
 Ten more features are being built, and each gets its row and section when it is added.
@@ -119,7 +120,7 @@ Each part was tried this way on `e85ca82`: the code analysis had no issues and t
 - **Needs:** nothing else.
 - **Take it alone:** `git cherry-pick 447e0a8 7f39093`.
 - **With the other parts:** where two parts add a setting, a text or a help section at the same place, keep both and run `flutter gen-l10n`. With the new interfaces, `mp_line_painting_mixin.dart` needs both conditions for the line points.
-- **With the new interfaces:** also take `2f6b221`, which adds the switch to them. It follows the commits for the clipping and the wall warnings.
+- **With the new interfaces:** the switch was added in the merge `2f6b221` itself, so it can't be cherry-picked. Copy the parts named `neighboringScraps` from `mp_style_commands.dart` and `mp_style_options_panel.dart`.
 - **Tests:** `t4950` and `t4951`, which compare with maps exported by Therion.
 - **Risk:** low while it is off. Extra points that give the width of a passage aren't used, and neither is the magnetic declination by date. Clipping doesn't cut the neighboring scraps.
 
@@ -150,6 +151,15 @@ These pieces of it can be taken with little else:
 - **Tests:** the existing tests for drawing lines pass (`t3000` and `t3771` to `t3776`). It has no test of its own.
 - **Risk:** low. It only changes how an unfinished line looks.
 
+### First-run tutorial
+
+- **What:** a card over the drawing teaches moving and zooming, drawing a line, placing a symbol, selecting, undoing and where the rest is. A step ends when the user does it. It starts the first time Workbench or Sketchbook opens, and again from the View panel.
+- **Where:** branch `claude/feature-tutorial`, commits `c9fa409` and `c0e347b`, mostly in `lib/src/interface_styles/mp_guide.dart`.
+- **Needs:** Workbench and Sketchbook. The original window doesn't show it.
+- **Take it alone:** after the new interfaces, cherry-pick both commits. They were written on top of this version, so conflicts with the switches for clipping, wall warnings and neighboring scraps are possible (not tried).
+- **Tests:** `t4902`.
+- **Risk:** low. It interrupts nobody in the original window.
+
 ### Browser demo
 
 - **What:** a web page that opens Mapiah with a sample drawing. Changes are lost when it closes.
@@ -175,12 +185,14 @@ These pieces of it can be taken with little else:
 
 ## Checks of the combined version
 
-2026-12-29, at `27a95a3`, with Flutter 3.50.4 on Linux:
+2026-12-29, with Flutter 3.50.4 on Linux:
 
-- `flutter analyze` found no issues.
-- All 6,389 tests pass. `t3980` fails when run as root, so it was run again without root's file privileges and passed.
-- The Linux release build was opened in a window. Changing the style, clipping, drawing a line, undoing it, going through the wall warnings and opening the dialog for repeated IDs worked, with all of them on at once.
+- At `2f6b221`, with everything up to the neighboring scraps, the whole suite of 6,402 tests found one new failure. A test that damages files at random (`t4269`) showed that a subtype could move when a line repeats its first point. `2f87424` fixes it, with a test in `t4272`.
+- `t3980` fails when run as root, so it was run again without root's file privileges and passed.
+- The Linux release build was opened in a window. Changing the style, clipping, drawing a line, undoing it, the wall warnings, the dialog for repeated IDs and the neighboring scraps worked.
+- Later parts were checked with `flutter analyze`, their own tests and those of the new interfaces.
 - It was not run on Windows, macOS or Android.
+- Known and not fixed: with another random seed, `t4269` finds that a station name with a quote that is never closed loses a space when it is saved twice.
 
 ## Keeping this document up to date
 

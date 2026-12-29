@@ -324,6 +324,9 @@ enum MPShortcut {
   lastSegmentToStraight(<MPShortcutKeys>[
     MPShortcutKeys(LogicalKeyboardKey.keyL, shift: true),
   ]),
+  measure(<MPShortcutKeys>[
+    MPShortcutKeys(LogicalKeyboardKey.keyM, shift: true),
+  ]),
   mergeAreas(<MPShortcutKeys>[
     MPShortcutKeys(LogicalKeyboardKey.keyA, main: true, shift: true),
   ]),
@@ -416,6 +419,9 @@ enum MPShortcut {
     MPShortcutKeys(LogicalKeyboardKey.keyN, shift: true),
   ]),
   toggleReverse(<MPShortcutKeys>[MPShortcutKeys(LogicalKeyboardKey.keyR)]),
+  toggleScrapTotals(<MPShortcutKeys>[
+    MPShortcutKeys(LogicalKeyboardKey.keyT, shift: true),
+  ]),
   toggleSmooth(<MPShortcutKeys>[MPShortcutKeys(LogicalKeyboardKey.keyS)]),
   toggleSnap(<MPShortcutKeys>[
     MPShortcutKeys(LogicalKeyboardKey.keyS, shift: true),

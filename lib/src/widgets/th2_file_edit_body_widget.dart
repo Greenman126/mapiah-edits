@@ -7,6 +7,10 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/th2_edit_mode.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/measuring/mp_measure_widget.dart';
+import 'package:mapiah/src/scrap_totals/mp_scrap_totals_widget.dart';
+import 'package:mapiah/src/quick_drawing/mp_line_finish.dart';
+import 'package:mapiah/src/quick_drawing/mp_scatter_brush_widgets.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_styled_editor.dart';
 import 'package:mapiah/src/widgets/th2_file_edit_action_buttons_widget.dart';
@@ -178,6 +182,8 @@ class _TH2FileEditBodyWidgetState extends State<TH2FileEditBodyWidget> {
           key: ValueKey('MPLoupeWidget|${th2FileEditController.th2FileMPID}'),
           th2FileEditController: th2FileEditController,
         ),
+        MPMeasureWidget(th2FileEditController: th2FileEditController),
+        MPScrapTotalsWidget(th2FileEditController: th2FileEditController),
         TH2FileEditStateActionButtonsWidget(
           heroPrefix: heroPrefix,
           th2FileEditController: th2FileEditController,
@@ -190,6 +196,8 @@ class _TH2FileEditBodyWidgetState extends State<TH2FileEditBodyWidget> {
           heroPrefix: heroPrefix,
           th2FileEditController: th2FileEditController,
         ),
+        MPLineFinishBar(controller: th2FileEditController),
+        MPScatterBrushBar(controller: th2FileEditController),
       ],
     );
 

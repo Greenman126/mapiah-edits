@@ -3,6 +3,7 @@
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mapiah/src/auxiliary/mp_locator.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_theme.dart';
@@ -20,6 +21,25 @@ class MPMaterialAppWidget extends StatelessWidget {
     required this.home,
   });
 
+  static ThemeData _themeData(Brightness brightness) => MPStyleTheme.appTheme(
+    ThemeData(
+      useMaterial3: true,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: Color.fromARGB(255, 0xe2, 0x5b, 0x30),
+        brightness: brightness,
+        dynamicSchemeVariant: DynamicSchemeVariant.content,
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: ButtonStyle(
+          padding: WidgetStateProperty.all<EdgeInsets>(
+            EdgeInsets.symmetric(horizontal: 0),
+          ),
+        ),
+      ),
+    ),
+    MPInterfaceStyles.current,
+  );
+
   @override
   Widget build(BuildContext context) {
     return Observer(
@@ -29,27 +49,9 @@ class MPMaterialAppWidget extends StatelessWidget {
         return MaterialApp(
           navigatorKey: navigatorKey,
           debugShowCheckedModeBanner: false,
-          theme: MPStyleTheme.appTheme(
-            ThemeData(
-              useMaterial3: true,
-              colorScheme: ColorScheme.fromSeed(
-                seedColor: Color.fromARGB(255, 0xe2, 0x5b, 0x30),
-                dynamicSchemeVariant: DynamicSchemeVariant.content,
-              ),
-              iconButtonTheme: IconButtonThemeData(
-                style: ButtonStyle(
-                  padding: WidgetStateProperty.all<EdgeInsets>(
-                    EdgeInsets.symmetric(horizontal: 0),
-                  ),
-                ),
-              ),
-            ),
-            MPInterfaceStyles.current,
-          ),
-          // darkTheme: ThemeData(
-          //   useMaterial3: true,
-          //   colorScheme: MaterialTheme.darkScheme().toColorScheme(),
-          // ),
+          theme: _themeData(Brightness.light),
+          darkTheme: _themeData(Brightness.dark),
+          themeMode: MPDarkTheme.choice.mode,
           onGenerateTitle: (BuildContext context) =>
               AppLocalizations.of(context).appTitle,
           localizationsDelegates: <LocalizationsDelegate<dynamic>>[

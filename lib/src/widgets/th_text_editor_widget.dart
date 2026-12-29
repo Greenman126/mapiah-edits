@@ -41,6 +41,7 @@ import 'package:mapiah/src/widgets/th_text_editor_line_number_gutter_widget.dart
 import 'package:mapiah/src/widgets/th_text_editor_line_window.dart';
 import 'package:mapiah/src/widgets/th_text_editor_overview_ruler_widget.dart';
 import 'package:mapiah/src/controllers/th_project_controller.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
@@ -62,6 +63,21 @@ const Map<THTextEditorTokenType, Color> _thTextEditorTokenColors =
       THTextEditorTokenType.punctuation: Color(0xFF444444),
       THTextEditorTokenType.setting: Color(0xFF8A6D00),
       THTextEditorTokenType.plain: Color(0xFF000000),
+    };
+
+/// The colors of [_thTextEditorTokenColors] for the dark theme.
+const Map<THTextEditorTokenType, Color> _thTextEditorDarkTokenColors =
+    <THTextEditorTokenType, Color>{
+      THTextEditorTokenType.keyword: Color(0xFFE79AD0),
+      THTextEditorTokenType.directive: Color(0xFFE79AD0),
+      THTextEditorTokenType.option: Color(0xFF9CB8FF),
+      THTextEditorTokenType.comment: Color(0xFF9AA0A6),
+      THTextEditorTokenType.string: Color(0xFF8FD68F),
+      THTextEditorTokenType.number: Color(0xFFF2B27A),
+      THTextEditorTokenType.stationReference: Color(0xFF7FCDEE),
+      THTextEditorTokenType.punctuation: Color(0xFFBDC1C6),
+      THTextEditorTokenType.setting: Color(0xFFE0C65C),
+      THTextEditorTokenType.plain: Color(0xFFE8EAED),
     };
 
 /// The text style of the main field and of the syntax overlay drawn over
@@ -106,6 +122,7 @@ void _keepFocusOnTapOutside(PointerDownEvent event) {}
 /// and `editor.findMatchBackground`.
 const Color _thTextEditorFindMatchColor = Color(0x55EA5C00);
 const Color _thTextEditorActiveFindMatchColor = Color(0xFFA8AC94);
+const Color _thTextEditorDarkActiveFindMatchColor = Color(0xFF515C6A);
 
 /// Editor surface for one text buffer: a line-number gutter, an editable
 /// text area with a lexical syntax-highlighting overlay, and diagnostic
@@ -2881,19 +2898,28 @@ class _THTextEditorWidgetState extends State<THTextEditorWidget> {
     List<TextRange> findMatches,
     int? activeMatchIndex,
   ) {
+    final bool isDark = MPDarkTheme.isOn(context);
+    final Map<THTextEditorTokenType, Color> tokenColors = isDark
+        ? _thTextEditorDarkTokenColors
+        : _thTextEditorTokenColors;
+
     return RichText(
       strutStyle: _thTextEditorStrutStyle,
       textScaler: _textScaler,
       text: TextSpan(
-        style: _thTextEditorTextStyle.copyWith(color: Colors.black),
+        style: _thTextEditorTextStyle.copyWith(
+          color: tokenColors[THTextEditorTokenType.plain],
+        ),
         children: buildTHTextEditorOverlaySpans(
           content: content,
           tokens: tokens,
-          tokenColors: _thTextEditorTokenColors,
+          tokenColors: tokenColors,
           findMatches: findMatches,
           activeMatchIndex: activeMatchIndex,
           findMatchColor: _thTextEditorFindMatchColor,
-          activeFindMatchColor: _thTextEditorActiveFindMatchColor,
+          activeFindMatchColor: isDark
+              ? _thTextEditorDarkActiveFindMatchColor
+              : _thTextEditorActiveFindMatchColor,
         ),
       ),
     );

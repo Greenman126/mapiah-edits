@@ -2467,6 +2467,11 @@
     "description": "The label for the copyright message. Used on: lib/src/widgets/options/mp_copyright_option_widget.dart",
     "type": "text"
   },
+  "mpDarkTheme": "Dark theme",
+  "@mpDarkTheme": {
+    "description": "Switch of the dark theme. Used on: lib/src/interface_styles/mp_style_options_panel.dart, lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
   "mpDateIntervalEndDateHint": "YYYY[.MM[.DD[@HH[:MM[:SS[.SS]]]]]]",
   "@mpDateIntervalEndDateHint": {
     "description": "The hint for the end date field in the date interval dialog. Used on: _MPDateIntervalInputWidgetState.build",
@@ -2600,6 +2605,96 @@
   "mpExploredLengthLabel": "Length",
   "@mpExploredLengthLabel": {
     "description": "The label for the explored length type. Used on: lib/src/widgets/options/mp_distance_type_option_widget.dart",
+    "type": "text"
+  },
+  "mpExportPictureAllScraps": "Whole drawing",
+  "@mpExportPictureAllScraps": {
+    "description": "Choice of what the picture shows: all the scraps. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureCaption": "Name and scale under the drawing",
+  "@mpExportPictureCaption": {
+    "description": "Switch of the caption of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureDownloaded": "Look for {fileName} in your downloads. If it isn't there, hold your finger on the picture above to save it.",
+  "@mpExportPictureDownloaded": {
+    "description": "Shown in a browser after a download was asked for, since it doesn't say if it was blocked. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "mpExportPictureFailed": "There is nothing to draw, or the drawing has problems to fix first.",
+  "@mpExportPictureFailed": {
+    "description": "Shown instead of the picture when it can't be made. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureImages": "Images behind the drawing",
+  "@mpExportPictureImages": {
+    "description": "Switch of the images, such as scanned sketches, in the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureMenu": "Export as picture…",
+  "@mpExportPictureMenu": {
+    "description": "Menu entry and command that open the window that makes a picture of the drawing. Used on: lib/src/widgets/mp_workspace_window_widget.dart, lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "mpExportPictureNotShared": "The picture was not shared. You can save it instead.",
+  "@mpExportPictureNotShared": {
+    "description": "Shown when the sharing sheet was closed or refused. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureOneScrap": "Only {scrapName}",
+  "@mpExportPictureOneScrap": {
+    "description": "Choice of what the picture shows: one scrap. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text",
+    "placeholders": {
+      "scrapName": {
+        "type": "String"
+      }
+    }
+  },
+  "mpExportPictureSave": "Save",
+  "@mpExportPictureSave": {
+    "description": "Button that saves the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureSaveFailed": "The picture could not be saved there. Try another folder.",
+  "@mpExportPictureSaveFailed": {
+    "description": "Shown when saving the picture failed. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureSaved": "Picture saved.",
+  "@mpExportPictureSaved": {
+    "description": "Shown when the picture was saved. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureShare": "Share",
+  "@mpExportPictureShare": {
+    "description": "Button that opens the sharing sheet of the phone with the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureSizeLarge": "Large",
+  "@mpExportPictureSizeLarge": {
+    "description": "Size of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureSizeMedium": "Medium",
+  "@mpExportPictureSizeMedium": {
+    "description": "Size of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureSizeSmall": "Small",
+  "@mpExportPictureSizeSmall": {
+    "description": "Size of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureTitle": "Export as picture",
+  "@mpExportPictureTitle": {
+    "description": "Title of the window that makes a picture of the drawing. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
     "type": "text"
   },
   "mpExtendStationLabel": "Station",
@@ -2754,6 +2849,88 @@
   "@mpMarkTextLabel": {
     "description": "The label for the mark text type. Used on: lib/src/widgets/options/mp_text_type_option_widget.dart",
     "type": "text"
+  },
+  "mpMeasureClear": "Clear the measurement",
+  "@mpMeasureClear": {
+    "description": "Button that clears the measurement. Used on: lib/src/measuring/",
+    "type": "text"
+  },
+  "mpMeasureElevation": "{length}, slope {direction}\nAcross {across}, up or down {height}",
+  "@mpMeasureElevation": {
+    "description": "A measurement in an elevation or a cross section. Used on: lib/src/measuring/",
+    "type": "text",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      },
+      "across": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "mpMeasureHint": "Drag to measure, or mark one place after another.",
+  "@mpMeasureHint": {
+    "description": "What to do with the measuring tool. Used on: lib/src/measuring/",
+    "type": "text"
+  },
+  "mpMeasureNoScale": "This scrap has no scale.",
+  "@mpMeasureNoScale": {
+    "description": "Why a length isn't in metres. Used on: lib/src/measuring/",
+    "type": "text"
+  },
+  "mpMeasurePlan": "{length}, bearing {direction}",
+  "@mpMeasurePlan": {
+    "description": "A measurement in a plan. Used on: lib/src/measuring/",
+    "type": "text",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "mpMeasurePoints": "{length} points",
+  "@mpMeasurePoints": {
+    "description": "A length in a scrap without a scale. Used on: lib/src/measuring/",
+    "type": "text",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "mpMeasureTool": "Measure",
+  "@mpMeasureTool": {
+    "description": "The tool that measures distances and directions on the canvas. Used on: lib/src/measuring/",
+    "type": "text"
+  },
+  "mpMeasureTotal": "All together: {length}",
+  "@mpMeasureTotal": {
+    "description": "The sum of the lengths of a measurement with several parts. Used on: lib/src/measuring/",
+    "type": "text",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "mpMeasureUpIsNorth": "{projection, select, plan {If north is up in this drawing.} other {}}",
+  "@mpMeasureUpIsNorth": {
+    "description": "What the bearing assumes when the scale of the scrap doesn't say how the drawing is turned. Used on: lib/src/measuring/",
+    "type": "text",
+    "placeholders": {
+      "projection": {
+        "type": "String"
+      }
+    }
   },
   "mpModalBarrierSemanticsLabel": "Modal barrier",
   "@mpModalBarrierSemanticsLabel": {
@@ -3271,6 +3448,57 @@
     "description": "The error message for invalid scale reference. Used on: MPScrapScaleOptionWidgetState._updateIsValid",
     "type": "text"
   },
+  "mpScrapTotalsElements": "{points} points, {lines} lines, {areas} areas",
+  "@mpScrapTotalsElements": {
+    "description": "How many elements the scrap has. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "lines": {
+        "type": "int"
+      },
+      "areas": {
+        "type": "int"
+      }
+    }
+  },
+  "mpScrapTotalsFloorArea": "Floor area",
+  "@mpScrapTotalsFloorArea": {
+    "description": "The area inside the walls of a plan. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
+  "mpScrapTotalsHide": "Hide the totals",
+  "@mpScrapTotalsHide": {
+    "description": "Button that closes the card with the totals. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
+  "mpScrapTotalsNoScale": "This scrap has no scale, so these are points of the drawing.",
+  "@mpScrapTotalsNoScale": {
+    "description": "Why the totals aren't in metres. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
+  "mpScrapTotalsNoWalls": "no walls yet",
+  "@mpScrapTotalsNoWalls": {
+    "description": "Instead of the area, in a scrap without walls. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
+  "mpScrapTotalsSectionArea": "Area inside the walls",
+  "@mpScrapTotalsSectionArea": {
+    "description": "The area inside the walls of an elevation or a cross section. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
+  "mpScrapTotalsStations": "Stations",
+  "@mpScrapTotalsStations": {
+    "description": "How many stations the scrap has. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
+  "mpScrapTotalsWallLength": "Wall length",
+  "@mpScrapTotalsWallLength": {
+    "description": "How long all the walls of the scrap are. Used on: lib/src/scrap_totals/mp_scrap_totals_widget.dart",
+    "type": "text"
+  },
   "mpScrapWarning": "Scrap not set",
   "@mpScrapWarning": {
     "description": "The warning message for the scrap option. Used on: lib/src/widgets/options/mp_scrap_option_widget.dart",
@@ -3320,6 +3548,21 @@
   "mpSettingsEnumTextEditorAutocompleteOff": "Off",
   "@mpSettingsEnumTextEditorAutocompleteOff": {
     "description": "Value of the text editor autocomplete setting: the list never opens. Used on: enum-backed settings UI",
+    "type": "text"
+  },
+  "mpSettingsEnumThemeDark": "Dark",
+  "@mpSettingsEnumThemeDark": {
+    "description": "Choice of the theme setting. Used on: lib/src/controllers/types/mp_setting_type.dart",
+    "type": "text"
+  },
+  "mpSettingsEnumThemeDevice": "As the device",
+  "@mpSettingsEnumThemeDevice": {
+    "description": "Choice of the theme setting: light or dark as the operating system. Used on: lib/src/controllers/types/mp_setting_type.dart",
+    "type": "text"
+  },
+  "mpSettingsEnumThemeLight": "Light",
+  "@mpSettingsEnumThemeLight": {
+    "description": "Choice of the theme setting. Used on: lib/src/controllers/types/mp_setting_type.dart",
     "type": "text"
   },
   "mpSettingsEnumVisualizationMethodMapiahPlaceholder": "Mapiah placeholder",
@@ -3406,6 +3649,11 @@
     "description": "Label for the setting of how many projects and files the recent projects/files list keeps. Used on: lib/src/pages/mp_settings_page.dart",
     "type": "text"
   },
+  "mpSettingsSettingMainTheme": "Theme",
+  "@mpSettingsSettingMainTheme": {
+    "description": "Label for the setting with the colors of the windows. Used on: lib/src/pages/mp_settings_page.dart",
+    "type": "text"
+  },
   "mpSettingsSettingMainTherionExecutablePath": "Therion executable path",
   "@mpSettingsSettingMainTherionExecutablePath": {
     "description": "Label for Therion executable path setting. Used on: lib/src/pages/mp_settings_page.dart",
@@ -3434,6 +3682,11 @@
   "mpSettingsSettingTH2EditClipAtScrapBorder": "Clip drawings at the scrap border",
   "@mpSettingsSettingTH2EditClipAtScrapBorder": {
     "description": "Label for the setting that clips each drawing at the border of its scrap, as Therion does. Used on: lib/src/pages/mp_settings_page.dart",
+    "type": "text"
+  },
+  "mpSettingsSettingTH2EditDarkDrawing": "Dark drawing in the dark theme",
+  "@mpSettingsSettingTH2EditDarkDrawing": {
+    "description": "Label for the setting that makes the drawing area dark too, in the dark theme. Used on: lib/src/pages/mp_settings_page.dart, lib/src/interface_styles/mp_style_options_panel.dart",
     "type": "text"
   },
   "mpSettingsSettingTH2EditEnableElementTransforms": "Enable element transforms",
@@ -3536,6 +3789,11 @@
   "mpSettingsSettingTH2EditShowNeighboringScraps": "Show neighboring scraps",
   "@mpSettingsSettingTH2EditShowNeighboringScraps": {
     "description": "Label for the setting that shows the scraps around the active one, joined as in the finished map. Used on: lib/src/pages/mp_settings_page.dart",
+    "type": "text"
+  },
+  "mpSettingsSettingTH2EditShowScrapTotals": "Show scrap totals",
+  "@mpSettingsSettingTH2EditShowScrapTotals": {
+    "description": "Label for the setting that shows the totals of the active scrap over the canvas. Used on: lib/src/pages/mp_settings_page.dart",
     "type": "text"
   },
   "mpSettingsSettingTH2EditShowWallWarnings": "Show wall warnings",
@@ -5130,6 +5388,123 @@
       }
     }
   },
+  "quickDrawingBrush": "Brush",
+  "@quickDrawingBrush": {
+    "description": "The switch of the brush that scatters many copies of a symbol along a stroke. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushDense": "Close together",
+  "@quickDrawingBrushDense": {
+    "description": "How close the symbols scattered by the brush are: close to each other. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushMedium": "Medium brush",
+  "@quickDrawingBrushMedium": {
+    "description": "The middle width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushNarrow": "Narrow brush",
+  "@quickDrawingBrushNarrow": {
+    "description": "The narrowest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushNormal": "Normal distance",
+  "@quickDrawingBrushNormal": {
+    "description": "How close the symbols scattered by the brush are: neither far nor close. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushSparse": "Far apart",
+  "@quickDrawingBrushSparse": {
+    "description": "How close the symbols scattered by the brush are: far from each other. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushTooltip": "Drag to scatter many symbols",
+  "@quickDrawingBrushTooltip": {
+    "description": "The tooltip of quickDrawingBrush. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushVaried": "Vary sizes and directions",
+  "@quickDrawingBrushVaried": {
+    "description": "The switch that gives the symbols scattered by the brush different sizes and directions. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushWide": "Wide brush",
+  "@quickDrawingBrushWide": {
+    "description": "The largest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingFinishAsDrawn": "As drawn",
+  "@quickDrawingFinishAsDrawn": {
+    "description": "A choice of what is done to a freehand line when it is finished: nothing but simplifying it. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishAsDrawnTooltip": "Keep the line as drawn",
+  "@quickDrawingFinishAsDrawnTooltip": {
+    "description": "The tooltip of quickDrawingFinishAsDrawn. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishLabel": "Finished lines: {finish}",
+  "@quickDrawingFinishLabel": {
+    "description": "The command, found by the search, that chooses what is done to a freehand line when it is finished. finish is quickDrawingFinishAsDrawn, quickDrawingFinishSmooth or quickDrawingFinishStraight. Used on: MPStyleCommands",
+    "type": "text",
+    "placeholders": {
+      "finish": {
+        "type": "String",
+        "example": "Smooth"
+      }
+    }
+  },
+  "quickDrawingFinishSmooth": "Smooth",
+  "@quickDrawingFinishSmooth": {
+    "description": "A choice of what is done to a freehand line when it is finished: curves without the tremor of the hand. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishSmoothTooltip": "Smooth the line when it is finished",
+  "@quickDrawingFinishSmoothTooltip": {
+    "description": "The tooltip of quickDrawingFinishSmooth. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishStraight": "Straight",
+  "@quickDrawingFinishStraight": {
+    "description": "A choice of what is done to a freehand line when it is finished: straight lines from corner to corner. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishStraightTooltip": "Straighten the line when it is finished",
+  "@quickDrawingFinishStraightTooltip": {
+    "description": "The tooltip of quickDrawingFinishStraight. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbolDone": "Symbol saved: {symbol}",
+  "@quickDrawingSavedSymbolDone": {
+    "description": "Shown for a moment after a symbol was saved. Used on: saveSelectedMPSymbol",
+    "type": "text",
+    "placeholders": {
+      "symbol": {
+        "type": "String",
+        "example": "Blocks"
+      }
+    }
+  },
+  "quickDrawingSavedSymbolRemove": "Remove from saved symbols",
+  "@quickDrawingSavedSymbolRemove": {
+    "description": "The tooltip of the button that forgets a saved symbol. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbolSave": "Save symbol",
+  "@quickDrawingSavedSymbolSave": {
+    "description": "The button that saves the symbol of the selected element with its options, to draw more like it. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbols": "Saved symbols",
+  "@quickDrawingSavedSymbols": {
+    "description": "The title of the list of symbols saved with their options set, and the tooltip of the button that opens it. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbolsEmpty": "Draw a symbol, set its options, select it and choose Save symbol. Then you can draw more like it from here.",
+  "@quickDrawingSavedSymbolsEmpty": {
+    "description": "Shown while there are no saved symbols. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
   "renameFileBusy": "The file wasn't renamed, because Therion is running or a file is being read or saved. Try again afterwards.",
   "@renameFileBusy": {
     "description": "Error of the rename file dialog. Used on: MPRenameFileDialogWidget",
@@ -6025,7 +6400,7 @@
     "description": "The label for the add freehand line button. Used on: lib/src/pages/th2_file_edit_page.dart",
     "type": "text"
   },
-  "th2FileEditPageAddFreehandLineStatusBarMessage": "Draw a freehand {type} line as a series of straight segments",
+  "th2FileEditPageAddFreehandLineStatusBarMessage": "Draw a freehand {type} line",
   "@th2FileEditPageAddFreehandLineStatusBarMessage": {
     "description": "The status bar message for the freehand line tool. Used on: lib/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state_add_freehand_line.dart",
     "type": "text",
@@ -6642,6 +7017,11 @@
   "th2FileEditPageToggleNeighboringScraps": "Toggle neighboring scraps",
   "@th2FileEditPageToggleNeighboringScraps": {
     "description": "Tooltip of the toolbar button, and menu item, that shows or hides the scraps around the active one, joined as in the finished map. Used on: lib/src/widgets/th2_file_edit_state_action_buttons_widget.dart, lib/src/controllers/mp_menu_bar_controller.dart",
+    "type": "text"
+  },
+  "th2FileEditPageToggleScrapTotals": "Toggle scrap totals",
+  "@th2FileEditPageToggleScrapTotals": {
+    "description": "Button and menu item that show or hide the totals of the active scrap. Used on: TH2FileEditStateActionButtonsWidget, MPMenuBarController",
     "type": "text"
   },
   "th2FileEditPageToggleScrapVisibilityTooltip": "Toggle scrap visibility",

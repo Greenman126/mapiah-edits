@@ -1637,6 +1637,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mpCopyrightMessageLabel => 'Copyright';
 
   @override
+  String get mpDarkTheme => 'Thème sombre';
+
+  @override
   String get mpDateIntervalEndDateHint => 'AAAA[.MM[.JJ[@HH[:MM[:SS[.SS]]]]]]';
 
   @override
@@ -1722,6 +1725,61 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mpExploredLengthLabel => 'Longueur';
+
+  @override
+  String get mpExportPictureAllScraps => 'Dessin entier';
+
+  @override
+  String get mpExportPictureCaption => 'Nom et échelle sous le dessin';
+
+  @override
+  String mpExportPictureDownloaded(String fileName) {
+    return 'Cherchez $fileName dans vos téléchargements. S\'il n\'y est pas, gardez le doigt sur l\'image ci-dessus pour l\'enregistrer.';
+  }
+
+  @override
+  String get mpExportPictureFailed =>
+      'Il n\'y a rien à dessiner, ou le dessin a des problèmes à corriger d\'abord.';
+
+  @override
+  String get mpExportPictureImages => 'Images derrière le dessin';
+
+  @override
+  String get mpExportPictureMenu => 'Exporter en image…';
+
+  @override
+  String get mpExportPictureNotShared =>
+      'L\'image n\'a pas été partagée. Vous pouvez l\'enregistrer.';
+
+  @override
+  String mpExportPictureOneScrap(String scrapName) {
+    return 'Seulement $scrapName';
+  }
+
+  @override
+  String get mpExportPictureSave => 'Enregistrer';
+
+  @override
+  String get mpExportPictureSaveFailed =>
+      'L\'image n\'a pas pu être enregistrée à cet endroit. Essayez un autre dossier.';
+
+  @override
+  String get mpExportPictureSaved => 'Image enregistrée.';
+
+  @override
+  String get mpExportPictureShare => 'Partager';
+
+  @override
+  String get mpExportPictureSizeLarge => 'Grande';
+
+  @override
+  String get mpExportPictureSizeMedium => 'Moyenne';
+
+  @override
+  String get mpExportPictureSizeSmall => 'Petite';
+
+  @override
+  String get mpExportPictureTitle => 'Exporter en image';
 
   @override
   String get mpExtendStationLabel => 'Station';
@@ -1819,6 +1877,53 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mpMarkTextLabel => 'Repère';
+
+  @override
+  String get mpMeasureClear => 'Effacer la mesure';
+
+  @override
+  String mpMeasureElevation(
+    String length,
+    String direction,
+    String across,
+    String height,
+  ) {
+    return '$length, pente $direction\nHorizontal $across, vertical $height';
+  }
+
+  @override
+  String get mpMeasureHint =>
+      'Faites glisser pour mesurer, ou marquez un endroit après l\'autre.';
+
+  @override
+  String get mpMeasureNoScale => 'Ce scrap n\'a pas d\'échelle.';
+
+  @override
+  String mpMeasurePlan(String length, String direction) {
+    return '$length, azimut $direction';
+  }
+
+  @override
+  String mpMeasurePoints(String length) {
+    return '$length points';
+  }
+
+  @override
+  String get mpMeasureTool => 'Mesurer';
+
+  @override
+  String mpMeasureTotal(String length) {
+    return 'En tout : $length';
+  }
+
+  @override
+  String mpMeasureUpIsNorth(String projection) {
+    String _temp0 = intl.Intl.selectLogic(projection, {
+      'plan': 'Si le nord est en haut de ce dessin.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get mpModalBarrierSemanticsLabel => 'Arrière-plan de la fenêtre';
@@ -2154,6 +2259,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mpScrapScaleInvalidValueError => 'Référence d\'échelle non valide';
 
   @override
+  String mpScrapTotalsElements(int points, int lines, int areas) {
+    return '$points points, $lines lignes, $areas aires';
+  }
+
+  @override
+  String get mpScrapTotalsFloorArea => 'Surface au sol';
+
+  @override
+  String get mpScrapTotalsHide => 'Masquer les totaux';
+
+  @override
+  String get mpScrapTotalsNoScale =>
+      'Ce scrap n\'a pas d\'échelle : ce sont des points du dessin.';
+
+  @override
+  String get mpScrapTotalsNoWalls => 'pas encore de parois';
+
+  @override
+  String get mpScrapTotalsSectionArea => 'Surface entre les parois';
+
+  @override
+  String get mpScrapTotalsStations => 'Stations';
+
+  @override
+  String get mpScrapTotalsWallLength => 'Longueur des parois';
+
+  @override
   String get mpScrapWarning => 'Scrap non défini';
 
   @override
@@ -2183,6 +2315,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mpSettingsEnumTextEditorAutocompleteOff => 'Désactivée';
+
+  @override
+  String get mpSettingsEnumThemeDark => 'Sombre';
+
+  @override
+  String get mpSettingsEnumThemeDevice => 'Comme l\'appareil';
+
+  @override
+  String get mpSettingsEnumThemeLight => 'Clair';
 
   @override
   String get mpSettingsEnumVisualizationMethodMapiahPlaceholder =>
@@ -2263,6 +2404,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Projets/fichiers récents';
 
   @override
+  String get mpSettingsSettingMainTheme => 'Thème';
+
+  @override
   String get mpSettingsSettingMainTherionExecutablePath =>
       'Chemin du programme Therion';
 
@@ -2285,6 +2429,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mpSettingsSettingTH2EditClipAtScrapBorder =>
       'Découper le dessin au bord du scrap';
+
+  @override
+  String get mpSettingsSettingTH2EditDarkDrawing =>
+      'Dessin sombre dans le thème sombre';
 
   @override
   String get mpSettingsSettingTH2EditEnableElementTransforms =>
@@ -2366,6 +2514,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mpSettingsSettingTH2EditShowNeighboringScraps =>
       'Afficher les scraps voisins';
+
+  @override
+  String get mpSettingsSettingTH2EditShowScrapTotals =>
+      'Afficher les totaux du scrap';
 
   @override
   String get mpSettingsSettingTH2EditShowWallWarnings =>
@@ -3453,6 +3605,78 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quickDrawingBrush => 'Pinceau';
+
+  @override
+  String get quickDrawingBrushDense => 'Serrés';
+
+  @override
+  String get quickDrawingBrushMedium => 'Pinceau moyen';
+
+  @override
+  String get quickDrawingBrushNarrow => 'Pinceau étroit';
+
+  @override
+  String get quickDrawingBrushNormal => 'Distance normale';
+
+  @override
+  String get quickDrawingBrushSparse => 'Espacés';
+
+  @override
+  String get quickDrawingBrushTooltip =>
+      'Faites glisser pour disperser des symboles';
+
+  @override
+  String get quickDrawingBrushVaried => 'Varier tailles et directions';
+
+  @override
+  String get quickDrawingBrushWide => 'Pinceau large';
+
+  @override
+  String get quickDrawingFinishAsDrawn => 'Tel quel';
+
+  @override
+  String get quickDrawingFinishAsDrawnTooltip => 'Garder la ligne telle quelle';
+
+  @override
+  String quickDrawingFinishLabel(String finish) {
+    return 'Lignes terminées : $finish';
+  }
+
+  @override
+  String get quickDrawingFinishSmooth => 'Lisser';
+
+  @override
+  String get quickDrawingFinishSmoothTooltip =>
+      'Lisser la ligne une fois terminée';
+
+  @override
+  String get quickDrawingFinishStraight => 'Droite';
+
+  @override
+  String get quickDrawingFinishStraightTooltip =>
+      'Redresser la ligne une fois terminée';
+
+  @override
+  String quickDrawingSavedSymbolDone(String symbol) {
+    return 'Symbole enregistré : $symbol';
+  }
+
+  @override
+  String get quickDrawingSavedSymbolRemove =>
+      'Retirer des symboles enregistrés';
+
+  @override
+  String get quickDrawingSavedSymbolSave => 'Enregistrer le symbole';
+
+  @override
+  String get quickDrawingSavedSymbols => 'Symboles enregistrés';
+
+  @override
+  String get quickDrawingSavedSymbolsEmpty =>
+      'Dessinez un symbole, réglez ses options, sélectionnez-le et choisissez Enregistrer le symbole. Vous pourrez ensuite en dessiner d\'autres d\'ici.';
+
+  @override
   String get renameFileBusy =>
       'The file wasn\'t renamed, because Therion is running or a file is being read or saved. Try again afterwards.';
 
@@ -4074,7 +4298,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String th2FileEditPageAddFreehandLineStatusBarMessage(Object type) {
-    return 'Tracez à main levée une ligne $type, faite de segments droits';
+    return 'Tracez à main levée une ligne $type';
   }
 
   @override
@@ -4504,6 +4728,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get th2FileEditPageToggleNeighboringScraps =>
       'Afficher ou masquer les scraps voisins';
+
+  @override
+  String get th2FileEditPageToggleScrapTotals =>
+      'Afficher ou masquer les totaux du scrap';
 
   @override
   String get th2FileEditPageToggleScrapVisibilityTooltip =>

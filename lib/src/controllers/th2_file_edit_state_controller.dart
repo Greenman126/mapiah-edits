@@ -98,6 +98,10 @@ abstract class TH2FileEditStateControllerBase
       }
     }
 
+    if (!MPTH2FileEditState.isAddElementType(type)) {
+      _th2FileEditController.defaultOptionsController.savedSymbolInUse = null;
+    }
+
     final MPTH2FileEditState previousState = _state;
 
     _imageOperationImageMPID = isImageOperationType ? imageMPID : null;

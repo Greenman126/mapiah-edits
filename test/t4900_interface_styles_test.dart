@@ -17,6 +17,7 @@ import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations_en.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations_fr.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations_pt.dart';
+import 'package:mapiah/src/interface_styles/mp_guide.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_radial_layout.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
@@ -88,6 +89,7 @@ void main() {
     project.write('a.th2', _drawing);
     addTearDown(project.delete);
     addTearDown(() {
+      MPGuides.reset();
       MPInterfaceStyles.current = MPInterfaceStyle.classic;
       MPInterfaceStyles.userScale = 1;
       MPInterfaceStyles.isTouch = false;
@@ -679,9 +681,51 @@ void main() {
     }
   }
 
+  for (final MPInterfaceStyle style in <MPInterfaceStyle>[
+    MPInterfaceStyle.sketchbook,
+    MPInterfaceStyle.workbench,
+  ]) {
+    testWidgets('${style.name}: a finger measures on a phone', (
+      WidgetTester tester,
+    ) async {
+      final TH2FileEditController controller = await open(
+        tester,
+        style: style,
+        size: const Size(390, 844),
+        isTouch: true,
+      );
+      final Finder button = find.text('Measure');
+
+      /// On the screen without scrolling the tools.
+      expect(tester.getRect(button).right, lessThan(390));
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(controller.isMeasuring, isTrue);
+
+      final TestGesture finger = await tester.startGesture(
+        const Offset(120, 380),
+      );
+
+      await finger.moveTo(const Offset(180, 380));
+      await finger.moveTo(const Offset(260, 380));
+      await finger.up();
+      await tester.pumpAndSettle();
+      expect(controller.measureController.measurements, hasLength(1));
+      expect(
+        find.byKey(const ValueKey<String>('MPMeasureClear')).hitTestable(),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Select'));
+      await tester.pumpAndSettle();
+      expect(controller.isMeasuring, isFalse);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final (MPSettingID setting, String id) in <(MPSettingID, String)>[
     (MPSettingID.TH2Edit_ShowWallWarnings, 'wallWarnings'),
     (MPSettingID.TH2Edit_ShowNeighboringScraps, 'neighboringScraps'),
+    (MPSettingID.TH2Edit_ShowScrapTotals, 'scrapTotals'),
   ]) {
     testWidgets('$id has a switch in the options', (WidgetTester tester) async {
       bool isOn() => locator.mpSettingsController.getBoolWithDefault(setting);

@@ -48,11 +48,15 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
   - [Canto inferior direito](#canto-inferior-direito)
   - [Edição de linha](#edição-de-linha)
   - [Lupa](#lupa)
+  - [Medir](#medir)
+  - [Totais do croqui](#totais-do-croqui)
   - [Avisos sobre as paredes](#avisos-sobre-as-paredes)
   - [Croquis vizinhos](#croquis-vizinhos)
 - [Desenhando linhas](#desenhando-linhas)
   - [Como arrastar faz uma curva](#como-arrastar-faz-uma-curva)
   - [Conexão de mapa](#conexão-de-mapa)
+  - [Linhas à mão livre](#linhas-à-mão-livre)
+- [Espalhar símbolos com o pincel](#espalhar-símbolos-com-o-pincel)
 - [Selecionando elementos](#selecionando-elementos)
   - [Áreas e as suas linhas de borda](#áreas-e-as-suas-linhas-de-borda)
 - [Operações com elementos](#operações-com-elementos)
@@ -65,8 +69,10 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
   - [Esboços de um croqui](#esboços-de-um-croqui)
   - [Opções em uma janela própria](#opções-em-uma-janela-própria)
 - [Opções padrão](#opções-padrão)
+- [Símbolos salvos](#símbolos-salvos)
 - [Salvar](#salvar)
   - [Formato original do arquivo](#formato-original-do-arquivo)
+  - [Exportar como imagem](#exportar-como-imagem)
 - [Imagens](#imagens)
   - [A lista de imagens](#a-lista-de-imagens)
   - [Visibilidade da imagem](#visibilidade-da-imagem)
@@ -625,7 +631,7 @@ Durante a edição de uma linha, a edição continua se só essa linha foi alter
 * ![Botão adicionar elemento](assets/help/images/buttonAddElement.png "Adicionar elemento") _Criar elemento_: deixe o ponteiro sobre ele para ver os botões abaixo.
   * ![Botão adicionar ponto](assets/help/images/buttonAddPoint.png "Adicionar ponto") _Criar ponto_ (P).
   * ![Botão adicionar linha](assets/help/images/buttonAddLine.png "Adicionar linha") _Criar linha_ (L): veja [Desenhando linhas](#desenhando-linhas).
-  * ![Botão adicionar linha à mão livre](assets/help/images/buttonAddFreehandLine.png "Adicionar linha à mão livre") _Criar linha à mão livre_ (F): arraste o ponteiro para desenhar. A linha é simplificada e feita de segmentos de linha retos.
+  * ![Botão adicionar linha à mão livre](assets/help/images/buttonAddFreehandLine.png "Adicionar linha à mão livre") _Criar linha à mão livre_ (F): arraste o ponteiro para desenhar. A barra na parte de baixo diz o que é feito com a linha quando você a termina (veja [Linhas à mão livre](#linhas-à-mão-livre)).
   * ![Botão adicionar área](assets/help/images/buttonAddArea.png "Adicionar área") _Criar área_ (A): clique nas linhas que são a borda da área.
   * _Adicionar imagem_ (I) e _Adicionar croqui_ (K).
 * ![Botão opções de zoom](assets/help/images/buttonZoomOptions.png "Opções de zoom") _Opções de zoom_: deixe o ponteiro sobre ele para ver os botões de zoom (veja [Zoom e pan](#zoom-e-pan)).
@@ -664,6 +670,38 @@ A lupa mostra o desenho ampliado em volta do ponteiro, enquanto ele está sobre 
 Cliques e arrastos sobre a lupa agem no desenho embaixo dela.
 
 Duas configurações também a controlam: _Mostrar lupa_ e _Ampliação da lupa_.
+
+### Medir
+
+A ferramenta de medir dá distâncias e direções no desenho. Ela nunca muda o desenho.
+
+1. Pressione Shift+M, ou clique em _Medir_ no canto superior direito.
+2. Arraste de um lugar até outro.
+
+Você também pode clicar em um lugar depois do outro. Um arrasto que começa no último lugar também continua dali, e o cartão no alto dá então também o comprimento de todas as partes juntas.
+
+Para limpar a medida, clique no _×_ do cartão ou pressione Esc. Pressione Esc de novo para sair da ferramenta.
+
+* **Em uma planta baixa**, a direção é o azimute: 0° é o norte e 90° é o leste.
+* **Em um perfil ou em uma seção transversal**, ela é a inclinação: positiva quando sobe. O cartão dá também as distâncias na horizontal e na vertical.
+
+Os comprimentos vêm da escala do croqui. Sem uma escala, eles são em pontos do desenho.
+
+Uma escala dada por dois lugares também diz como o desenho está girado. Com qualquer outra escala, o Mapiah supõe que o norte está para cima, e o cartão avisa.
+
+### Totais do croqui
+
+Um cartão sobre o desenho mostra o tamanho do croqui ativo, e acompanha o que você desenha:
+
+* **Área do piso**: a área dentro das paredes, sem as colunas. Em um perfil ou em uma seção transversal, ela se chama _Área entre as paredes_.
+* **Comprimento das paredes**: o comprimento de todas as paredes, sem as invisíveis.
+* **Estações**, e quantos pontos, linhas e áreas o croqui tem.
+
+Para mostrá-lo ou ocultá-lo, pressione Shift+T, ou clique no botão dele no canto superior direito.
+
+O Therion fecha as aberturas entre as paredes com linhas retas, e o Mapiah mede a área do mesmo jeito. Por isso, a área só está certa quando todas as paredes estão desenhadas. Se as paredes se cruzam, a área não é exata.
+
+Os totais usam a escala do croqui. Sem uma escala, eles são em pontos do desenho.
 
 ### Avisos sobre as paredes
 
@@ -760,6 +798,33 @@ Uma conexão de mapa é uma linha que liga um corte à sua base. O Mapiah pode d
 2. Pressione M, ou clique em _Criar linhas de conexão de mapa_.
 
 A opção `-scrap` de cada ponto precisa terminar com `-xs-` e o nome da base, como em `caverna-xs-12`. O croqui ativo precisa ter um ponto `station` com esse nome. Se os dois existem, o Mapiah desenha uma linha do tipo _Conexão de mapa_ entre os dois pontos.
+
+### Linhas à mão livre
+
+Com _Criar linha à mão livre_ (F), uma barra na parte de baixo do desenho diz o que é feito com cada linha quando você a termina:
+
+* _Como desenhada_: a linha segue a sua mão, em segmentos de linha retos.
+* _Suavizar_: a linha vira curvas suaves, sem o tremor da mão. Os cantos vivos continuam vivos, e uma linha quase reta fica reta.
+* _Reta_: a linha vira linhas retas de canto a canto.
+
+A linha sempre começa e termina onde você a começou e terminou. Aproxime o zoom para manter detalhes menores. O Mapiah lembra a escolha.
+
+## Espalhar símbolos com o pincel
+
+O pincel desenha muitos blocos, seixos ou outros símbolos de uma vez.
+
+1. Escolha um tipo de ponto, como _Blocos_, com _Criar ponto_ (P).
+2. Clique em _Pincel_ na barra na parte de baixo do desenho.
+3. Arraste sobre o desenho. Um clique preenche só o lugar sob o pincel.
+
+Os outros botões da barra definem a largura do pincel, a distância entre os símbolos e se os tamanhos e direções deles variam. O que fica no chão, como blocos, recebe qualquer direção. Os símbolos que pendem ou ficam em pé, como estalactites, mantêm a deles. O Mapiah lembra essas escolhas.
+
+* Cada passada do pincel é um só passo de desfazer.
+* Pressione Esc antes de soltar o botão do mouse para desistir da passada.
+* Uma nova passada sobre outra só preenche os espaços entre símbolos do mesmo tipo.
+* Os símbolos mantêm o tamanho na tela, então aproxime o zoom para pôr mais deles no mesmo lugar.
+
+Os tipos que são de um só lugar ou precisam de um valor, como bases e rótulos, não têm pincel. Com um deles escolhido, _Pincel_ muda o tipo para blocos.
 
 ## Selecionando elementos
 
@@ -915,6 +980,24 @@ Elas são usadas até que você as altere. Para remover uma, deixe-a como não d
 
 Um novo elemento só recebe as opções que o tipo dele aceita. Por exemplo, um `clip` padrão para linhas só é usado nos tipos de linha que têm essa opção.
 
+## Símbolos salvos
+
+Um símbolo salvo guarda o tipo de um ponto, linha ou área junto com as opções dele, como o tamanho, para você desenhar outros iguais.
+
+Para salvar um:
+
+1. Selecione o elemento.
+2. Clique em _Salvar símbolo_ no canto superior esquerdo.
+
+Para desenhar com um:
+
+1. Clique em _Símbolos salvos_ no canto superior esquerdo, sem nada selecionado.
+2. Clique no símbolo.
+
+Os novos elementos recebem as opções dele até você escolher outro símbolo ou outra ferramenta. As opções que são de um só elemento, como o ID, o nome de uma base ou o croqui de um corte, não são salvas. As do tipo `-attr` também não.
+
+O Mapiah lembra os últimos 24. Para remover um, clique na lixeira ao lado dele.
+
 ## Salvar
 
 Pressione Ctrl+S para salvar o arquivo, ou Shift+Ctrl+S para salvá-lo com outro nome.
@@ -934,6 +1017,20 @@ Mesmo assim, algumas coisas são corrigidas quando o arquivo é lido, e as corre
 * **Configurações encontradas mais abaixo** sobem para junto das que estão no início do arquivo.
 
 As configurações do início vão da linha `encoding` até o primeiro elemento que não é uma configuração, um comentário ou uma linha vazia. Comentários e linhas vazias entre configurações são mantidos. As configurações que sobem ficam antes das últimas linhas vazias dessa parte. Nada mais é movido.
+
+### Exportar como imagem
+
+_Exportar como imagem…_, no menu _Mais ações_, faz uma imagem do desenho para enviar a alguém ou colocar em um relatório. Nos estilos Workbench e Sketchbook, também está na janela _Visualização_.
+
+1. Escolha o desenho inteiro ou só um croqui.
+2. Escolha o tamanho: pequena, média ou grande.
+3. Clique em _Salvar_ para guardar a imagem, ou em _Compartilhar_ para enviá-la a outro aplicativo. _Compartilhar_ só aparece onde o navegador pode compartilhar imagens.
+
+A janela mostra a imagem pronta. É uma imagem PNG sobre branco, também com o tema escuro, e tem o que você vê no desenho, sem os pontos de linha e a seleção.
+
+_Nome e escala embaixo do desenho_ acrescenta o nome do arquivo e uma barra de escala. A barra precisa de um croqui com escala. _Imagens atrás do desenho_ acrescenta as imagens visíveis.
+
+Os croquis são desenhados como estão no arquivo. O Therion os deforma e junta ao fazer o mapa, por isso o mapa pode ficar um pouco diferente.
 
 ## Imagens
 

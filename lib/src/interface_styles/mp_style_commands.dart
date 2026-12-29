@@ -1,12 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
+import 'dart:async';
+
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/auxiliary/mp_shortcut.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/controllers/types/mp_zoom_to_fit_type.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/neighboring_scraps/mp_neighboring_scraps_controller.dart';
+import 'package:mapiah/src/scrap_totals/mp_scrap_totals_controller.dart';
+import 'package:mapiah/src/quick_drawing/mp_line_finish.dart';
+import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
+import 'package:mapiah/src/quick_drawing/mp_saved_symbols_dialog.dart';
+import 'package:mapiah/src/picture_export/mp_picture_export_dialog.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobx/mobx.dart';
@@ -120,7 +128,17 @@ class MPStyleCommands {
     point,
     area,
     editPoints,
+    measure,
   ];
+
+  MPStyleCommand get measure => MPStyleCommand(
+    id: 'measure',
+    label: mpLocator.appLocalizations.mpMeasureTool,
+    icon: Icons.straighten,
+    shortcut: MPShortcut.measure,
+    isOn: controller.isMeasuring,
+    onTap: controller.toggleMeasuring,
+  );
 
   MPStyleCommand get undo => MPStyleCommand(
     id: 'undo',
@@ -214,6 +232,44 @@ class MPStyleCommands {
         MPInterfaceStyles.isFinishedLook = !MPInterfaceStyles.isFinishedLook,
   );
 
+  MPStyleCommand get exportPicture => MPStyleCommand(
+    id: 'exportPicture',
+    label: mpLocator.appLocalizations.mpExportPictureMenu,
+    icon: Icons.ios_share,
+    onTap: () => _inWindow(
+      (BuildContext context) => showMPPictureExport(context, controller),
+    ),
+  );
+
+  /// Opens a dialog, after the search or the sheet with this command closed.
+  static void _inWindow(Future<void> Function(BuildContext context) show) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final BuildContext? context = mpLocator
+          .mpGeneralController
+          .activeWindow
+          .navigatorKey
+          .currentContext;
+
+      if (context != null) {
+        unawaited(show(context));
+      }
+    });
+    WidgetsBinding.instance.scheduleFrame();
+  }
+
+  MPStyleCommand get darkTheme {
+    final bool isOn = MPDarkTheme.isChosen;
+
+    return MPStyleCommand(
+      id: 'darkTheme',
+      label: mpLocator.appLocalizations.mpDarkTheme,
+      icon: Icons.dark_mode_outlined,
+      isOn: isOn,
+      onTap: () =>
+          MPDarkTheme.choice = isOn ? MPAppTheme.light : MPAppTheme.dark,
+    );
+  }
+
   /// Whether what crosses the walls is cut off, as in Therion's map.
   MPStyleCommand get clip {
     mpLocator.mpSettingsController.getTrigger(
@@ -261,6 +317,16 @@ class MPStyleCommands {
     shortcut: MPShortcut.toggleNeighboringScraps,
     isOn: MPNeighboringScrapsController.isEnabled,
     onTap: MPNeighboringScrapsController.toggleSetting,
+  );
+
+  /// Whether the area, the wall length and so on of the active scrap show.
+  MPStyleCommand get scrapTotals => MPStyleCommand(
+    id: 'scrapTotals',
+    label: mpLocator.appLocalizations.mpSettingsSettingTH2EditShowScrapTotals,
+    icon: Icons.functions,
+    shortcut: MPShortcut.toggleScrapTotals,
+    isOn: MPScrapTotalsController.isEnabled,
+    onTap: MPScrapTotalsController.toggleSetting,
   );
 
   MPStyleCommand get loupe => MPStyleCommand(
@@ -330,6 +396,65 @@ class MPStyleCommands {
         : null,
   );
 
+  /// Keeps the selected symbol with its options, to draw more like it.
+  MPStyleCommand get saveSymbol {
+    final BuildContext? context = _context;
+
+    return MPStyleCommand(
+      id: 'saveSymbol',
+      label: mpLocator.appLocalizations.quickDrawingSavedSymbolSave,
+      icon: Icons.bookmark_add_outlined,
+      onTap:
+          ((context == null) ||
+              (MPSavedSymbols.ofSelection(controller) == null))
+          ? null
+          : () => saveSelectedMPSymbol(context, controller),
+    );
+  }
+
+  MPStyleCommand get savedSymbols {
+    final BuildContext? context = _context;
+
+    return MPStyleCommand(
+      id: 'savedSymbols',
+      label: mpLocator.appLocalizations.quickDrawingSavedSymbols,
+      icon: Icons.bookmarks_outlined,
+      isOn: controller.defaultOptionsController.savedSymbolInUse != null,
+      onTap: (context == null)
+          ? null
+          : () => showMPSavedSymbols(context, controller),
+    );
+  }
+
+  /// The brush that scatters the symbol of the point tool, or blocks when
+  /// that one doesn't come in numbers.
+  MPStyleCommand get brush => MPStyleCommand(
+    id: 'brush',
+    label: mpLocator.appLocalizations.quickDrawingBrush,
+    icon: Icons.brush_outlined,
+    isOn: controller.scatterBrush.isInUse,
+    onTap: () {
+      if (!controller.scatterBrush.isPointToolInUse) {
+        _press(MPButtonType.addPoint);
+      }
+      controller.scatterBrush.toggle();
+    },
+  );
+
+  /// What is done to the lines drawn by hand when they are finished.
+  List<MPStyleCommand> get lineFinishes => <MPStyleCommand>[
+    for (final MPLineFinish finish in MPLineFinish.values)
+      MPStyleCommand(
+        id: 'lineFinish${finish.name}',
+        label: mpLocator.appLocalizations.quickDrawingFinishLabel(finish.label),
+        icon: finish.icon,
+        isOn: finish == MPLineFinish.current,
+        onTap: () => MPLineFinish.current = finish,
+      ),
+  ];
+
+  BuildContext? get _context => controller.th2FileFocusNode.context;
+
   bool get hasSelection =>
       controller.selectionController.mpSelectedElementsLogical.isNotEmpty;
 
@@ -339,6 +464,7 @@ class MPStyleCommands {
     options,
     delete,
     duplicate,
+    saveSymbol,
     if (controller.enableNodeEditButton && !controller.isEditLineMode)
       editPoints,
     _command(
@@ -428,6 +554,9 @@ class MPStyleCommands {
   /// Everything the search finds by name.
   List<MPStyleCommand> get all => <MPStyleCommand>[
     ...tools,
+    brush,
+    savedSymbols,
+    ...lineFinishes,
     undo,
     redo,
     addScrap,
@@ -448,6 +577,9 @@ class MPStyleCommands {
     clip,
     wallWarnings,
     neighboringScraps,
+    scrapTotals,
+    darkTheme,
+    exportPicture,
     loupe,
     _command(
       id: 'selectAll',

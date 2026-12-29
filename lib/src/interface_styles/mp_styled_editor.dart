@@ -20,6 +20,11 @@ import 'package:mapiah/src/interface_styles/mp_style_widgets.dart';
 import 'package:mapiah/src/interface_styles/mp_symbol_catalog.dart';
 import 'package:mapiah/src/interface_styles/mp_symbol_widgets.dart';
 import 'package:mapiah/src/interface_styles/mp_workbench_layout.dart';
+import 'package:mapiah/src/measuring/mp_measure_widget.dart';
+import 'package:mapiah/src/scrap_totals/mp_scrap_totals_widget.dart';
+import 'package:mapiah/src/quick_drawing/mp_line_finish.dart';
+import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
+import 'package:mapiah/src/quick_drawing/mp_scatter_brush_widgets.dart';
 import 'package:mapiah/src/widgets/mp_loupe_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -76,6 +81,15 @@ class MPStyledEditor extends StatelessWidget {
                     ),
                   ),
 
+                  Theme(
+                    data: pageTheme,
+                    child: MPLineFinishBar(controller: controller),
+                  ),
+                  Theme(
+                    data: pageTheme,
+                    child: MPScatterBrushBar(controller: controller),
+                  ),
+
                   /// Where the windows of the snap targets and of the images
                   /// open beside.
                   for (final MPGlobalKeyWidgetType type
@@ -93,6 +107,7 @@ class MPStyledEditor extends StatelessWidget {
                         dimension: 1,
                       ),
                     ),
+                  Theme(data: pageTheme, child: _cards(scope)),
                 ],
               );
 
@@ -160,6 +175,34 @@ class MPStyledEditor extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  /// What the measuring tool and the totals say. The measurements go under
+  /// what the corners and the wall warnings have, and the totals beside the
+  /// button that finishes a line.
+  Widget _cards(MPStyleScope scope) {
+    final MPStyleMetrics metrics = scope.metrics;
+    final double row = metrics.button + metrics.gap;
+
+    return Stack(
+      children: <Widget>[
+        MPMeasureWidget(
+          th2FileEditController: controller,
+          top:
+              metrics.gap +
+              ((scope.style == MPInterfaceStyle.sketchbook) ? row * 2 : row),
+        ),
+        Observer(
+          builder: (_) => MPScrapTotalsWidget(
+            th2FileEditController: controller,
+            alignment: MPInterfaceStyles.isLeftHanded
+                ? Alignment.bottomRight
+                : Alignment.bottomLeft,
+            bottom: metrics.gap,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -412,7 +455,9 @@ class MPFavoritesStrip extends StatelessWidget {
           children: <Widget>[
             /// One picked elsewhere shows in the place of the button for all
             /// of them, so that the favorites never move.
-            if ((inUse != null) && !favorites.contains(inUse))
+            if ((inUse != null) &&
+                !favorites.contains(inUse) &&
+                (controller.defaultOptionsController.savedSymbolInUse == null))
               _tile(
                 metrics,
                 inUse,
@@ -429,6 +474,10 @@ class MPFavoritesStrip extends StatelessWidget {
                 shape: MPStyleButtonShape.tool,
                 width: 72 * metrics.scale,
               ),
+
+            /// Those with their options first: the user chose each one.
+            for (final MPSavedSymbol saved in MPSavedSymbols.all)
+              _tile(metrics, saved.symbol, saved: saved),
             for (final MPPLATypeSubtype symbol in favorites)
               _tile(metrics, symbol),
           ],
@@ -440,9 +489,11 @@ class MPFavoritesStrip extends StatelessWidget {
   Widget _tile(
     MPStyleMetrics metrics,
     MPPLATypeSubtype symbol, {
+    MPSavedSymbol? saved,
     VoidCallback? onTap,
   }) => MPSymbolTile(
     symbol: symbol,
+    saved: saved,
     onTap: onTap,
     controller: controller,
     width: 72 * metrics.scale,

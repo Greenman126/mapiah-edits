@@ -9,6 +9,7 @@ import 'package:mapiah/src/elements/types/mp_pla_type_subtype.dart';
 import 'package:mapiah/src/elements/types/th_area_type.dart';
 import 'package:mapiah/src/elements/types/th_line_type.dart';
 import 'package:mapiah/src/elements/types/th_point_type.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
 import 'package:mapiah/src/interface_styles/mp_style_scope.dart';
@@ -16,6 +17,7 @@ import 'package:mapiah/src/interface_styles/mp_style_theme.dart';
 import 'package:mapiah/src/interface_styles/mp_style_widgets.dart';
 import 'package:mapiah/src/interface_styles/mp_symbol_catalog.dart';
 import 'package:mapiah/src/painters/th2_element_type_icon_painter.dart';
+import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The symbol as the map draws it, on white.
@@ -89,6 +91,9 @@ class MPSymbolTile extends StatelessWidget {
   final double pictureSize;
   final VoidCallback? onTap;
 
+  /// The options that [symbol] was saved with, if it was.
+  final MPSavedSymbol? saved;
+
   /// While the favorites are being chosen, whether this is one.
   final bool? isStarred;
 
@@ -98,6 +103,7 @@ class MPSymbolTile extends StatelessWidget {
     required this.width,
     required this.pictureSize,
     this.onTap,
+    this.saved,
     this.isStarred,
     super.key,
   });
@@ -108,20 +114,31 @@ class MPSymbolTile extends StatelessWidget {
     final MPStyleTheme theme = scope.theme;
     final MPStyleMetrics metrics = scope.metrics;
 
+    final MPSavedSymbol? saved = this.saved;
+
     return Observer(
       builder: (_) {
         final bool isInUse =
-            (isStarred == null) &&
-            (MPSymbolCatalog.inUse(controller) == symbol);
+            (MPSymbolCatalog.inUse(controller) == symbol) &&
+            (controller.defaultOptionsController.savedSymbolInUse == saved) &&
+            (isStarred == null);
         final Color color = isInUse ? theme.onAccent : theme.onBar;
-        final String name = MPSymbolCatalog.nameOf(symbol);
+        final String options = saved?.shortOptions ?? '';
+        final String name = options.isEmpty
+            ? MPSymbolCatalog.nameOf(symbol)
+            : '${MPSymbolCatalog.nameOf(symbol)} ($options)';
+        final VoidCallback onTap =
+            this.onTap ??
+            () => (saved == null)
+                ? MPSymbolCatalog.use(controller, symbol)
+                : MPSymbolCatalog.useSaved(controller, saved);
 
         return Semantics(
           button: true,
           selected: isInUse,
           label: name,
           excludeSemantics: true,
-          onTap: onTap ?? () => MPSymbolCatalog.use(controller, symbol),
+          onTap: onTap,
           child: Tooltip(
             message: name,
             waitDuration: const Duration(milliseconds: 500),
@@ -130,7 +147,7 @@ class MPSymbolTile extends StatelessWidget {
               borderRadius: BorderRadius.circular(8 * metrics.scale),
               clipBehavior: Clip.antiAlias,
               child: InkWell(
-                onTap: onTap ?? () => MPSymbolCatalog.use(controller, symbol),
+                onTap: onTap,
                 child: SizedBox(
                   width: width,
                   child: Padding(
@@ -146,12 +163,24 @@ class MPSymbolTile extends StatelessWidget {
                               borderRadius: BorderRadius.circular(
                                 5 * metrics.scale,
                               ),
-                              child: MPSymbolPicture(
-                                symbol: symbol,
-                                controller: controller,
-                                size: pictureSize,
+                              child: MPDarkTheme.drawing(
+                                child: MPSymbolPicture(
+                                  symbol: symbol,
+                                  controller: controller,
+                                  size: pictureSize,
+                                ),
                               ),
                             ),
+                            if ((isStarred == null) && (saved != null))
+                              Positioned(
+                                right: -8 * metrics.scale,
+                                top: -4 * metrics.scale,
+                                child: Icon(
+                                  Icons.bookmark,
+                                  size: 16 * metrics.scale,
+                                  color: const Color(0xFFB36B00),
+                                ),
+                              ),
                             if (isStarred != null)
                               Positioned(
                                 right: -8 * metrics.scale,
@@ -398,6 +427,10 @@ class _MPSymbolBrowserState extends State<MPSymbolBrowser> {
       _title(scope, mpLocator.appLocalizations.interfaceStyleFavorites),
       _grid(scope, width, MPSymbolCatalog.favorites),
     ],
+    if (MPSavedSymbols.all.isNotEmpty) ...<Widget>[
+      _title(scope, mpLocator.appLocalizations.quickDrawingSavedSymbols),
+      _savedGrid(scope, width),
+    ],
     for (final MPSymbolGroup group in MPSymbolCatalog.of(_kind)) ...<Widget>[
       _title(scope, group.title),
       _grid(scope, width, group.symbols),
@@ -481,7 +514,67 @@ class _MPSymbolBrowserState extends State<MPSymbolBrowser> {
     MPStyleScope scope,
     double width,
     List<MPPLATypeSubtype> symbols,
-  ) {
+  ) => _tilesGrid(
+    scope,
+    width,
+    count: symbols.length,
+    tile: (int index, double tileWidth, double pictureSize) {
+      final MPPLATypeSubtype symbol = symbols[index];
+
+      return MPSymbolTile(
+        key: ValueKey<String>(MPSymbolCatalog.idOf(symbol)),
+        symbol: symbol,
+        controller: widget.controller,
+        width: tileWidth,
+        pictureSize: pictureSize,
+        isStarred: _isChoosingFavorites
+            ? MPSymbolCatalog.isFavorite(symbol)
+            : null,
+        onTap: _isChoosingFavorites
+            ? () => setState(() => MPSymbolCatalog.toggleFavorite(symbol))
+            : () => _use(symbol),
+      );
+    },
+  );
+
+  /// The ones saved with their options. While the favorites are being
+  /// chosen, a tap takes one out.
+  Widget _savedGrid(MPStyleScope scope, double width) {
+    final List<MPSavedSymbol> symbols = MPSavedSymbols.all;
+
+    return _tilesGrid(
+      scope,
+      width,
+      count: symbols.length,
+      tile: (int index, double tileWidth, double pictureSize) {
+        final MPSavedSymbol saved = symbols[index];
+
+        return MPSymbolTile(
+          key: ValueKey<String>(saved.key),
+          symbol: saved.symbol,
+          saved: saved,
+          controller: widget.controller,
+          width: tileWidth,
+          pictureSize: pictureSize,
+          isStarred: _isChoosingFavorites ? true : null,
+          onTap: _isChoosingFavorites
+              ? () => MPSavedSymbols.remove(saved)
+              : () {
+                  MPSymbolCatalog.useSaved(widget.controller, saved);
+                  widget.onPicked?.call();
+                },
+        );
+      },
+    );
+  }
+
+  Widget _tilesGrid(
+    MPStyleScope scope,
+    double width, {
+    required int count,
+    required Widget Function(int index, double tileWidth, double pictureSize)
+    tile,
+  }) {
     final MPStyleMetrics metrics = scope.metrics;
     final double inner = width - (metrics.gap * 2);
     final int columns = (inner / (78 * metrics.scale)).floor().clamp(2, 12);
@@ -498,24 +591,9 @@ class _MPSymbolBrowserState extends State<MPSymbolBrowser> {
           crossAxisCount: columns,
           mainAxisExtent: pictureSize + textHeight + (12 * metrics.scale),
         ),
-        itemCount: symbols.length,
-        itemBuilder: (_, int index) {
-          final MPPLATypeSubtype symbol = symbols[index];
-
-          return MPSymbolTile(
-            key: ValueKey<String>(MPSymbolCatalog.idOf(symbol)),
-            symbol: symbol,
-            controller: widget.controller,
-            width: inner / columns,
-            pictureSize: pictureSize,
-            isStarred: _isChoosingFavorites
-                ? MPSymbolCatalog.isFavorite(symbol)
-                : null,
-            onTap: _isChoosingFavorites
-                ? () => setState(() => MPSymbolCatalog.toggleFavorite(symbol))
-                : () => _use(symbol),
-          );
-        },
+        itemCount: count,
+        itemBuilder: (_, int index) =>
+            tile(index, inner / columns, pictureSize),
       ),
     );
   }

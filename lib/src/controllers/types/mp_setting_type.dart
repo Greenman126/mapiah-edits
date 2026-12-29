@@ -8,11 +8,13 @@ import 'package:mapiah/src/controllers/types/mp_pan_mouse_button.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_enum_definition.dart';
 import 'package:mapiah/src/controllers/types/mp_text_editor_autocomplete.dart';
 import 'package:mapiah/src/controllers/types/mp_th2_edit_visualization_method.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 
 enum MPSettingID {
   Internal_DefaultAreaOptions,
   Internal_DefaultLineOptions,
   Internal_DefaultPointOptions,
+  Internal_FreehandLineFinish,
   Internal_FavoriteSymbols,
   Internal_InterfaceScale,
   Internal_InterfaceStyle,
@@ -23,6 +25,8 @@ enum MPSettingID {
   Internal_LeftHanded,
   Internal_LoupePosition,
   Internal_RecentProjects,
+  Internal_SavedSymbols,
+  Internal_ScatterBrush,
   Internal_TelemetryCurrentDate,
   Internal_TelemetryCurrentDayTH2Files,
   Internal_TelemetryCurrentDayTH2OpenCount,
@@ -37,10 +41,12 @@ enum MPSettingID {
   Main_LocaleID,
   Main_RecentProjectsCount,
   Main_TelemetryConsent,
+  Main_Theme,
   ProjectTree_SidebarWidth,
   TH2Edit_AreaPatternOpacityPercent,
   TH2Edit_AreaSymbolUnit,
   TH2Edit_ClipAtScrapBorder,
+  TH2Edit_DarkDrawing,
   TH2Edit_EnableElementTransforms,
   TH2Edit_EnableSnap,
   TH2Edit_EnableSpecialBorderForIDSet,
@@ -61,6 +67,7 @@ enum MPSettingID {
   TH2Edit_ShowLastUsedPLATypeButtons,
   TH2Edit_ShowLinePoints,
   TH2Edit_ShowLoupe,
+  TH2Edit_ShowScrapTotals,
   TH2Edit_ShowWallWarnings,
   TH2Edit_ShowNeighboringScraps,
   TH2Edit_SnapAngle,
@@ -79,6 +86,7 @@ enum MPSettingID {
     MPSettingID.Internal_DefaultAreaOptions: MPSettingType.stringList,
     MPSettingID.Internal_DefaultLineOptions: MPSettingType.stringList,
     MPSettingID.Internal_DefaultPointOptions: MPSettingType.stringList,
+    MPSettingID.Internal_FreehandLineFinish: MPSettingType.string,
     MPSettingID.Internal_FavoriteSymbols: MPSettingType.stringList,
     MPSettingID.Internal_InterfaceScale: MPSettingType.double,
     MPSettingID.Internal_InterfaceStyle: MPSettingType.string,
@@ -89,6 +97,8 @@ enum MPSettingID {
     MPSettingID.Internal_LeftHanded: MPSettingType.bool,
     MPSettingID.Internal_LoupePosition: MPSettingType.string,
     MPSettingID.Internal_RecentProjects: MPSettingType.stringList,
+    MPSettingID.Internal_SavedSymbols: MPSettingType.stringList,
+    MPSettingID.Internal_ScatterBrush: MPSettingType.stringList,
     MPSettingID.Internal_TelemetryCurrentDate: MPSettingType.string,
     MPSettingID.Internal_TelemetryCurrentDayTH2Files: MPSettingType.stringList,
     MPSettingID.Internal_TelemetryCurrentDayTH2OpenCount: MPSettingType.int,
@@ -104,10 +114,12 @@ enum MPSettingID {
     MPSettingID.Main_LocaleID: MPSettingType.string,
     MPSettingID.Main_RecentProjectsCount: MPSettingType.int,
     MPSettingID.Main_TelemetryConsent: MPSettingType.bool,
+    MPSettingID.Main_Theme: MPSettingType.enumeration,
     MPSettingID.ProjectTree_SidebarWidth: MPSettingType.double,
     MPSettingID.TH2Edit_AreaPatternOpacityPercent: MPSettingType.int,
     MPSettingID.TH2Edit_AreaSymbolUnit: MPSettingType.double,
     MPSettingID.TH2Edit_ClipAtScrapBorder: MPSettingType.bool,
+    MPSettingID.TH2Edit_DarkDrawing: MPSettingType.bool,
     MPSettingID.TH2Edit_EnableElementTransforms: MPSettingType.bool,
     MPSettingID.TH2Edit_EnableSnap: MPSettingType.bool,
     MPSettingID.TH2Edit_EnableSpecialBorderForIDSet: MPSettingType.bool,
@@ -130,6 +142,7 @@ enum MPSettingID {
     MPSettingID.TH2Edit_ShowLastUsedPLATypeButtons: MPSettingType.bool,
     MPSettingID.TH2Edit_ShowLinePoints: MPSettingType.bool,
     MPSettingID.TH2Edit_ShowLoupe: MPSettingType.bool,
+    MPSettingID.TH2Edit_ShowScrapTotals: MPSettingType.bool,
     MPSettingID.TH2Edit_ShowWallWarnings: MPSettingType.bool,
     MPSettingID.TH2Edit_ShowNeighboringScraps: MPSettingType.bool,
     MPSettingID.TH2Edit_SnapAngle: MPSettingType.double,
@@ -169,6 +182,18 @@ enum MPSettingID {
 
   static final Map<MPSettingID, MPSettingEnumDefinition>
   enumDefinitions = <MPSettingID, MPSettingEnumDefinition>{
+    MPSettingID.Main_Theme: MPSettingEnumDefinitionImpl<MPAppTheme>(
+      enumValues: MPAppTheme.values,
+      explicitDefaultValue: MPAppTheme.light,
+      parser: (String storedValue) =>
+          MPAppTheme.values.asNameMap()[storedValue],
+      localizedLabelBuilder: (appLocalizations, MPAppTheme value) =>
+          switch (value) {
+            MPAppTheme.light => appLocalizations.mpSettingsEnumThemeLight,
+            MPAppTheme.dark => appLocalizations.mpSettingsEnumThemeDark,
+            MPAppTheme.device => appLocalizations.mpSettingsEnumThemeDevice,
+          },
+    ),
     MPSettingID.TH2Edit_NewLineCreationMethod:
         MPSettingEnumDefinitionImpl<MPNewLineCreationMethod>(
           enumValues: MPNewLineCreationMethod.values,

@@ -1909,6 +1909,27 @@ const Duration mpMenuBarRefreshDelay = Duration(milliseconds: 100);
 
 const double mpProjectUndoDialogWidth = 480;
 
+/// The measuring tool, in pixels of the screen.
+const Color mpMeasureColor = Color(0xFF6A1B9A);
+const Color mpMeasureHaloColor = Color(0xE6FFFFFF);
+const Color mpMeasureLabelTextColor = Color(0xFFFFFFFF);
+const double mpMeasureLineWidth = 2;
+const double mpMeasureHaloWidth = 5;
+const double mpMeasurePointRadius = 5;
+const double mpMeasureLabelFontSize = 13;
+const double mpMeasureLabelPadding = 8;
+const double mpMeasureShortestLabeledPart = 70;
+const double mpMeasureCardMargin = 16;
+const double mpMeasureCardPadding = 12;
+const double mpMeasureCardRadius = 12;
+const double mpMeasureCardElevation = 4;
+const double mpMeasureCardMaxWidth = 420;
+
+/// How near its last place a drag goes on with a measurement.
+const double mpMeasureContinueDistanceOnScreen = 24;
+
+/// Lengths from this one on have one decimal.
+const double mpMeasureTwoDecimalsBelow = 10;
 const double mpMetersPerCentimeter = 0.01;
 const double mpMetersPerFoot = 0.3048;
 const double mpMetersPerInch = 0.0254;
@@ -1949,3 +1970,20 @@ const double mpWallOpeningDashStep = 10;
 const double mpWallOpeningDashPart = 0.55;
 const int mpWallOpeningMaximumDashes = 500;
 const double mpWallWarningsIconSize = 18;
+
+/// The card with the totals of a scrap, in pixels of the screen. The scale bar
+/// is under it.
+const double mpScrapTotalsMargin = 12;
+const double mpScrapTotalsBottomMargin = 56;
+const double mpScrapTotalsPadding = 12;
+const double mpScrapTotalsRadius = 12;
+const double mpScrapTotalsElevation = 4;
+
+/// Totals from this one on have no decimals.
+const double mpScrapTotalsDecimalsBelow = 100;
+
+/// In how many straight parts each curve of a wall is measured.
+const int mpScrapTotalsCurveSteps = 32;
+
+/// All the tools of the styles fit side by side on an upright phone.
+const double mpStylePhoneToolWidth = 54;

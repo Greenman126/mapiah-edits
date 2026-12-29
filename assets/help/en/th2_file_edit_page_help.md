@@ -48,11 +48,15 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
   - [Bottom right corner](#bottom-right-corner)
   - [Line edit](#line-edit)
   - [Loupe](#loupe)
+  - [Measuring](#measuring)
+  - [Scrap totals](#scrap-totals)
   - [Wall warnings](#wall-warnings)
   - [Neighboring scraps](#neighboring-scraps)
 - [Drawing lines](#drawing-lines)
   - [How dragging makes a curve](#how-dragging-makes-a-curve)
   - [Map connection](#map-connection)
+  - [Freehand lines](#freehand-lines)
+- [Scatter symbols with the brush](#scatter-symbols-with-the-brush)
 - [Selecting elements](#selecting-elements)
   - [Areas and their border lines](#areas-and-their-border-lines)
 - [Element operations](#element-operations)
@@ -65,8 +69,10 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
   - [Sketches of a scrap](#sketches-of-a-scrap)
   - [Options in a window of their own](#options-in-a-window-of-their-own)
 - [Default options](#default-options)
+- [Saved symbols](#saved-symbols)
 - [Save](#save)
   - [Original file format](#original-file-format)
+  - [Export as picture](#export-as-picture)
 - [Images](#images)
   - [The list of images](#the-list-of-images)
   - [Image visibility](#image-visibility)
@@ -625,7 +631,7 @@ While you edit a line, you go on editing it if only that line changed. The line 
 * ![Add element button](assets/help/images/buttonAddElement.png "Add element") _Add element_: rest the pointer on it to see the buttons below.
   * ![Add point button](assets/help/images/buttonAddPoint.png "Add point") _Add point_ (P).
   * ![Add line button](assets/help/images/buttonAddLine.png "Add line") _Add line_ (L): see [Drawing lines](#drawing-lines).
-  * ![Add freehand line button](assets/help/images/buttonAddFreehandLine.png "Add freehand line") _Add freehand line_ (F): drag the pointer to draw. The line is simplified and made of straight line segments.
+  * ![Add freehand line button](assets/help/images/buttonAddFreehandLine.png "Add freehand line") _Add freehand line_ (F): drag the pointer to draw. The bar at the bottom says what is done to the line when you finish it (see [Freehand lines](#freehand-lines)).
   * ![Add area button](assets/help/images/buttonAddArea.png "Add area") _Add area_ (A): click the lines that are the border of the area.
   * _Add image_ (I) and _Add scrap_ (K).
 * ![Zoom options button](assets/help/images/buttonZoomOptions.png "Zoom options") _Zoom options_: rest the pointer on it to see the zoom buttons (see [Zoom and panning](#zoom-and-panning)).
@@ -664,6 +670,38 @@ The loupe shows the drawing enlarged around the pointer, while the pointer is ov
 Clicks and drags on the loupe act on the drawing under it.
 
 Two settings also control it: _Show loupe_ and _Loupe magnification_.
+
+### Measuring
+
+The measuring tool gives distances and directions on the drawing. It never changes the drawing.
+
+1. Press Shift+M, or click _Measure_ in the top right corner.
+2. Drag from one place to another.
+
+You can also click one place after another. A drag that starts at the last place goes on from there too, and the card at the top then also gives the length of all the parts together.
+
+To clear the measurement, click the _×_ of the card or press Esc. Press Esc again to leave the tool.
+
+* **In a plan**, the direction is the bearing: 0° is north and 90° is east.
+* **In an elevation or a cross section**, it is the slope: positive when it goes up. The card also gives the distances across and up or down.
+
+The lengths come from the scale of the scrap. Without a scale they are in points of the drawing.
+
+A scale given by two places also tells how the drawing is turned. With any other scale, Mapiah takes north to be up, and the card says so.
+
+### Scrap totals
+
+A card over the drawing shows the size of the active scrap, and follows what you draw:
+
+* **Floor area**: the area inside the walls, without the pillars. In an elevation or a cross section, it is called _Area inside the walls_.
+* **Wall length**: the length of all the walls, without the invisible ones.
+* **Stations**, and how many points, lines and areas the scrap has.
+
+To show or hide it, press Shift+T, or click its button in the top right corner.
+
+Therion closes the openings between walls with straight lines, and Mapiah measures the area the same way. So the area is only right once all the walls are drawn. If walls cross, the area isn't exact.
+
+The totals use the scale of the scrap. Without a scale they are in points of the drawing.
 
 ### Wall warnings
 
@@ -760,6 +798,33 @@ A map connection is a line that links a cross-section to its station. Mapiah can
 2. Press M, or click _Create map connection lines_.
 
 The `-scrap` option of each point must end with `-xs-` and the name of the station, as in `cave-xs-12`. The active scrap must have a `station` point with that name. If both exist, Mapiah draws a line of the type _Map connection_ between the two points.
+
+### Freehand lines
+
+With _Add freehand line_ (F), a bar at the bottom of the drawing says what is done to each line when you finish it:
+
+* _As drawn_: the line follows your hand, in straight line segments.
+* _Smooth_: the line becomes smooth curves, without the tremor of your hand. Sharp corners stay sharp, and a line that is almost straight becomes straight.
+* _Straight_: the line becomes straight lines from corner to corner.
+
+The line always starts and ends where you started and ended it. Zoom in to keep smaller details. Mapiah remembers the choice.
+
+## Scatter symbols with the brush
+
+The brush draws many blocks, pebbles or other symbols in one stroke.
+
+1. Choose a type of point, such as _Blocks_, with _Add point_ (P).
+2. Click _Brush_ in the bar at the bottom of the drawing.
+3. Drag over the drawing. A click fills only the place under the brush.
+
+The other buttons of the bar set the width of the brush, how close the symbols are, and whether their sizes and directions vary. What lies on the floor, such as blocks, gets any direction. Symbols that hang or stand, such as stalactites, keep theirs. Mapiah remembers these choices.
+
+* A stroke is one undo step.
+* Press Esc before you release the mouse button to give up the stroke.
+* A new stroke over an old one only fills the gaps between symbols of the same type.
+* Symbols keep their size on the screen, so zoom in to put more of them in the same place.
+
+Types that belong to one place or need a value, such as stations and labels, have no brush. With one of them chosen, _Brush_ changes the type to blocks.
 
 ## Selecting elements
 
@@ -915,6 +980,24 @@ They are used until you change them. To remove one, unset it. To remove all thos
 
 A new element only gets the options that its type accepts. For example, a default `clip` for lines is only used for the types of line that have this option.
 
+## Saved symbols
+
+A saved symbol keeps the type of a point, line or area together with its options, such as its size, so you can draw more like it.
+
+To save one:
+
+1. Select the element.
+2. Click _Save symbol_ in the top left corner.
+
+To draw with one:
+
+1. Click _Saved symbols_ in the top left corner, with nothing selected.
+2. Click the symbol.
+
+New elements get its options until you choose another symbol or another tool. The options that belong to one element, such as its ID, the name of a station or the scrap of a cross-section, are not saved. Nor are the ones of the `-attr` type.
+
+Mapiah remembers the last 24. To remove one, click the bin beside it.
+
 ## Save
 
 Press Ctrl+S to save the file, or Shift+Ctrl+S to save it under another name.
@@ -934,6 +1017,20 @@ Even so, some things are corrected when the file is read, and the corrections ar
 * **Settings found further down** move up to the settings at the top of the file.
 
 The settings at the top go from the `encoding` line to the first element that isn't a setting, a comment or an empty line. Comments and empty lines between settings are kept. The settings that move up go before the last empty lines of this part. Nothing else moves.
+
+### Export as picture
+
+_Export as picture…_, in the _More actions_ menu, makes a picture of the drawing to send to someone or put in a report. In the Workbench and Sketchbook styles it is also in the _View_ window.
+
+1. Choose the whole drawing or only one scrap.
+2. Choose the size: small, medium or large.
+3. Click _Save_ to keep the picture, or _Share_ to send it to another app. _Share_ only shows where the browser can share pictures.
+
+The window shows the finished picture. It is a PNG image on white, also with the dark theme, and has what you see in the drawing, without the line points and the selection.
+
+_Name and scale under the drawing_ adds the name of the file and a scale bar. The bar needs a scrap with a scale. _Images behind the drawing_ adds the images that are visible.
+
+The scraps are drawn as they are in the file. Therion bends and joins them when it makes the map, so the map can look a little different.
 
 ## Images
 

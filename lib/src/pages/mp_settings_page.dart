@@ -968,6 +968,8 @@ class _MPSettingsPageState extends State<MPSettingsPage> {
         return appLocalizations.mpSettingsSettingMainRecentProjectsCount;
       case MPSettingID.Main_TelemetryConsent:
         return appLocalizations.telemetrySettingsToggleLabel;
+      case MPSettingID.Main_Theme:
+        return appLocalizations.mpSettingsSettingMainTheme;
       case MPSettingID.ProjectTree_SidebarWidth:
         return appLocalizations.mpSettingsSettingProjectTreeSidebarWidth;
       case MPSettingID.Therion_DebugLog1:
@@ -983,6 +985,8 @@ class _MPSettingsPageState extends State<MPSettingsPage> {
         return appLocalizations.mpSettingsSettingTH2EditAreaSymbolUnit;
       case MPSettingID.TH2Edit_ClipAtScrapBorder:
         return appLocalizations.mpSettingsSettingTH2EditClipAtScrapBorder;
+      case MPSettingID.TH2Edit_DarkDrawing:
+        return appLocalizations.mpSettingsSettingTH2EditDarkDrawing;
       case MPSettingID.TH2Edit_EnableElementTransforms:
         return appLocalizations.mpSettingsSettingTH2EditEnableElementTransforms;
       case MPSettingID.TH2Edit_EnableSnap:
@@ -1028,6 +1032,8 @@ class _MPSettingsPageState extends State<MPSettingsPage> {
         return appLocalizations.mpSettingsSettingTH2EditShowLinePoints;
       case MPSettingID.TH2Edit_ShowLoupe:
         return appLocalizations.mpSettingsSettingTH2EditShowLoupe;
+      case MPSettingID.TH2Edit_ShowScrapTotals:
+        return appLocalizations.mpSettingsSettingTH2EditShowScrapTotals;
       case MPSettingID.TH2Edit_ShowWallWarnings:
         return appLocalizations.mpSettingsSettingTH2EditShowWallWarnings;
       case MPSettingID.TH2Edit_ShowNeighboringScraps:

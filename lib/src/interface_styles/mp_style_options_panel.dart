@@ -4,11 +4,13 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/interface_styles/mp_guide.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
 import 'package:mapiah/src/interface_styles/mp_style_scope.dart';
 import 'package:mapiah/src/interface_styles/mp_style_widgets.dart';
 import 'package:mapiah/src/neighboring_scraps/mp_neighboring_scraps_controller.dart';
+import 'package:mapiah/src/scrap_totals/mp_scrap_totals_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How the window looks: the style, the size of the buttons and what the
@@ -133,6 +135,21 @@ class MPStyleOptionsPanel extends StatelessWidget {
                     MPInterfaceStyles.userScale = value,
               ),
               toggle(
+                mpLocator.appLocalizations.mpDarkTheme,
+                MPDarkTheme.isOn(context),
+                (bool value) => MPDarkTheme.choice = value
+                    ? MPAppTheme.dark
+                    : MPAppTheme.light,
+              ),
+              if (MPDarkTheme.isOn(context))
+                toggle(
+                  mpLocator
+                      .appLocalizations
+                      .mpSettingsSettingTH2EditDarkDrawing,
+                  MPDarkTheme.isDrawingDark,
+                  (bool value) => MPDarkTheme.isDrawingDark = value,
+                ),
+              toggle(
                 mpLocator.appLocalizations.interfaceStyleOptionFinishedLook,
                 MPInterfaceStyles.isFinishedLook,
                 (bool value) => MPInterfaceStyles.isFinishedLook = value,
@@ -156,6 +173,12 @@ class MPStyleOptionsPanel extends StatelessWidget {
                   MPStyleCommands(controller).neighboringScraps.label,
                   MPStyleCommands(controller).neighboringScraps.isOn,
                   (_) => MPNeighboringScrapsController.toggleSetting(),
+                ),
+              if (controller != null)
+                toggle(
+                  MPStyleCommands(controller).scrapTotals.label,
+                  MPStyleCommands(controller).scrapTotals.isOn,
+                  (_) => MPScrapTotalsController.toggleSetting(),
                 ),
               toggle(
                 mpLocator.appLocalizations.interfaceStyleOptionMagnifier,
@@ -199,6 +222,28 @@ class MPStyleOptionsPanel extends StatelessWidget {
                     ),
                   ),
                 ),
+              if (controller != null)
+                for (final MPStyleCommand command in <MPStyleCommand>[
+                  MPStyleCommands(controller).exportPicture,
+                ])
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: metrics.gap),
+                      child: MPStyleButton(
+                        MPStyleCommand(
+                          id: command.id,
+                          label: command.label,
+                          icon: command.icon,
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            command.onTap!();
+                          },
+                        ),
+                        shape: MPStyleButtonShape.chip,
+                      ),
+                    ),
+                  ),
               if (onShowProject != null)
                 Align(
                   alignment: Alignment.centerLeft,

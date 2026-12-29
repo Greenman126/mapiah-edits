@@ -28,11 +28,55 @@ class MPTH2FileEditStateAddPoint extends MPTH2FileEditState
 
   @override
   void onStateExit(MPTH2FileEditState nextState) {
+    th2FileEditController.scatterBrush.abandonStroke();
     th2FileEditController.setStatusBarMessage('');
+  }
+
+  /// Alt+click keeps choosing a scrap with the brush on.
+  @override
+  void onPrimaryButtonPointerDown(PointerDownEvent event) {
+    if (th2FileEditController.scatterBrush.isInUse &&
+        !MPInteractionAux.isAltPressed()) {
+      th2FileEditController.scatterBrush.startStroke(event.localPosition);
+    }
+  }
+
+  @override
+  void onPrimaryButtonDragUpdate(PointerMoveEvent event) {
+    th2FileEditController.scatterBrush.continueStroke(event.localPosition);
+  }
+
+  @override
+  void onPrimaryButtonDragEnd(PointerUpEvent event) {
+    th2FileEditController.scatterBrush.finishStroke(event.localPosition);
+  }
+
+  @override
+  void onPrimaryButtonPointerCancel(PointerCancelEvent event) {
+    th2FileEditController.scatterBrush.abandonStroke();
+  }
+
+  @override
+  bool onKeyDownEvent(KeyDownEvent event) {
+    if ((event.logicalKey == LogicalKeyboardKey.escape) &&
+        !MPInteractionAux.isAnyModifierPressed() &&
+        th2FileEditController.scatterBrush.isPainting) {
+      th2FileEditController.scatterBrush.abandonStroke();
+
+      return true;
+    }
+
+    return performCommandOfKeys(event);
   }
 
   @override
   Future<void> onPrimaryButtonClick(PointerUpEvent event) async {
+    if (th2FileEditController.scatterBrush.isPainting) {
+      th2FileEditController.scatterBrush.finishStroke(event.localPosition);
+
+      return Future.value();
+    }
+
     if (onAltPrimaryButtonClick(event)) {
       return Future.value();
     }

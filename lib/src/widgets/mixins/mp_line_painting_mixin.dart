@@ -108,6 +108,7 @@ mixin MPLinePaintingMixin {
         th2FileEditController.visualController;
     final bool showLinePoints =
         (foreign == null) &&
+        !th2FileEditController.isDrawingCopy &&
         MPInterfaceStyles.showLinePoints(
           mpLocator.mpSettingsController.getBoolWithDefault(
             MPSettingID.TH2Edit_ShowLinePoints,

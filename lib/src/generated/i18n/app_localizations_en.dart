@@ -1606,6 +1606,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpCopyrightMessageLabel => 'Copyright';
 
   @override
+  String get mpDarkTheme => 'Dark theme';
+
+  @override
   String get mpDateIntervalEndDateHint => 'YYYY[.MM[.DD[@HH[:MM[:SS[.SS]]]]]]';
 
   @override
@@ -1688,6 +1691,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mpExploredLengthLabel => 'Length';
+
+  @override
+  String get mpExportPictureAllScraps => 'Whole drawing';
+
+  @override
+  String get mpExportPictureCaption => 'Name and scale under the drawing';
+
+  @override
+  String mpExportPictureDownloaded(String fileName) {
+    return 'Look for $fileName in your downloads. If it isn\'t there, hold your finger on the picture above to save it.';
+  }
+
+  @override
+  String get mpExportPictureFailed =>
+      'There is nothing to draw, or the drawing has problems to fix first.';
+
+  @override
+  String get mpExportPictureImages => 'Images behind the drawing';
+
+  @override
+  String get mpExportPictureMenu => 'Export as picture…';
+
+  @override
+  String get mpExportPictureNotShared =>
+      'The picture was not shared. You can save it instead.';
+
+  @override
+  String mpExportPictureOneScrap(String scrapName) {
+    return 'Only $scrapName';
+  }
+
+  @override
+  String get mpExportPictureSave => 'Save';
+
+  @override
+  String get mpExportPictureSaveFailed =>
+      'The picture could not be saved there. Try another folder.';
+
+  @override
+  String get mpExportPictureSaved => 'Picture saved.';
+
+  @override
+  String get mpExportPictureShare => 'Share';
+
+  @override
+  String get mpExportPictureSizeLarge => 'Large';
+
+  @override
+  String get mpExportPictureSizeMedium => 'Medium';
+
+  @override
+  String get mpExportPictureSizeSmall => 'Small';
+
+  @override
+  String get mpExportPictureTitle => 'Export as picture';
 
   @override
   String get mpExtendStationLabel => 'Station';
@@ -1784,6 +1842,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mpMarkTextLabel => 'Mark';
+
+  @override
+  String get mpMeasureClear => 'Clear the measurement';
+
+  @override
+  String mpMeasureElevation(
+    String length,
+    String direction,
+    String across,
+    String height,
+  ) {
+    return '$length, slope $direction\nAcross $across, up or down $height';
+  }
+
+  @override
+  String get mpMeasureHint =>
+      'Drag to measure, or mark one place after another.';
+
+  @override
+  String get mpMeasureNoScale => 'This scrap has no scale.';
+
+  @override
+  String mpMeasurePlan(String length, String direction) {
+    return '$length, bearing $direction';
+  }
+
+  @override
+  String mpMeasurePoints(String length) {
+    return '$length points';
+  }
+
+  @override
+  String get mpMeasureTool => 'Measure';
+
+  @override
+  String mpMeasureTotal(String length) {
+    return 'All together: $length';
+  }
+
+  @override
+  String mpMeasureUpIsNorth(String projection) {
+    String _temp0 = intl.Intl.selectLogic(projection, {
+      'plan': 'If north is up in this drawing.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get mpModalBarrierSemanticsLabel => 'Modal barrier';
@@ -2114,6 +2219,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpScrapScaleInvalidValueError => 'Invalid scale ref';
 
   @override
+  String mpScrapTotalsElements(int points, int lines, int areas) {
+    return '$points points, $lines lines, $areas areas';
+  }
+
+  @override
+  String get mpScrapTotalsFloorArea => 'Floor area';
+
+  @override
+  String get mpScrapTotalsHide => 'Hide the totals';
+
+  @override
+  String get mpScrapTotalsNoScale =>
+      'This scrap has no scale, so these are points of the drawing.';
+
+  @override
+  String get mpScrapTotalsNoWalls => 'no walls yet';
+
+  @override
+  String get mpScrapTotalsSectionArea => 'Area inside the walls';
+
+  @override
+  String get mpScrapTotalsStations => 'Stations';
+
+  @override
+  String get mpScrapTotalsWallLength => 'Wall length';
+
+  @override
   String get mpScrapWarning => 'Scrap not set';
 
   @override
@@ -2143,6 +2275,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mpSettingsEnumTextEditorAutocompleteOff => 'Off';
+
+  @override
+  String get mpSettingsEnumThemeDark => 'Dark';
+
+  @override
+  String get mpSettingsEnumThemeDevice => 'As the device';
+
+  @override
+  String get mpSettingsEnumThemeLight => 'Light';
 
   @override
   String get mpSettingsEnumVisualizationMethodMapiahPlaceholder =>
@@ -2223,6 +2364,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Recent projects/files';
 
   @override
+  String get mpSettingsSettingMainTheme => 'Theme';
+
+  @override
   String get mpSettingsSettingMainTherionExecutablePath =>
       'Therion executable path';
 
@@ -2243,6 +2387,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mpSettingsSettingTH2EditClipAtScrapBorder =>
       'Clip drawings at the scrap border';
+
+  @override
+  String get mpSettingsSettingTH2EditDarkDrawing =>
+      'Dark drawing in the dark theme';
 
   @override
   String get mpSettingsSettingTH2EditEnableElementTransforms =>
@@ -2320,6 +2468,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mpSettingsSettingTH2EditShowNeighboringScraps =>
       'Show neighboring scraps';
+
+  @override
+  String get mpSettingsSettingTH2EditShowScrapTotals => 'Show scrap totals';
 
   @override
   String get mpSettingsSettingTH2EditShowWallWarnings => 'Show wall warnings';
@@ -3390,6 +3541,76 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quickDrawingBrush => 'Brush';
+
+  @override
+  String get quickDrawingBrushDense => 'Close together';
+
+  @override
+  String get quickDrawingBrushMedium => 'Medium brush';
+
+  @override
+  String get quickDrawingBrushNarrow => 'Narrow brush';
+
+  @override
+  String get quickDrawingBrushNormal => 'Normal distance';
+
+  @override
+  String get quickDrawingBrushSparse => 'Far apart';
+
+  @override
+  String get quickDrawingBrushTooltip => 'Drag to scatter many symbols';
+
+  @override
+  String get quickDrawingBrushVaried => 'Vary sizes and directions';
+
+  @override
+  String get quickDrawingBrushWide => 'Wide brush';
+
+  @override
+  String get quickDrawingFinishAsDrawn => 'As drawn';
+
+  @override
+  String get quickDrawingFinishAsDrawnTooltip => 'Keep the line as drawn';
+
+  @override
+  String quickDrawingFinishLabel(String finish) {
+    return 'Finished lines: $finish';
+  }
+
+  @override
+  String get quickDrawingFinishSmooth => 'Smooth';
+
+  @override
+  String get quickDrawingFinishSmoothTooltip =>
+      'Smooth the line when it is finished';
+
+  @override
+  String get quickDrawingFinishStraight => 'Straight';
+
+  @override
+  String get quickDrawingFinishStraightTooltip =>
+      'Straighten the line when it is finished';
+
+  @override
+  String quickDrawingSavedSymbolDone(String symbol) {
+    return 'Symbol saved: $symbol';
+  }
+
+  @override
+  String get quickDrawingSavedSymbolRemove => 'Remove from saved symbols';
+
+  @override
+  String get quickDrawingSavedSymbolSave => 'Save symbol';
+
+  @override
+  String get quickDrawingSavedSymbols => 'Saved symbols';
+
+  @override
+  String get quickDrawingSavedSymbolsEmpty =>
+      'Draw a symbol, set its options, select it and choose Save symbol. Then you can draw more like it from here.';
+
+  @override
   String get renameFileBusy =>
       'The file wasn\'t renamed, because Therion is running or a file is being read or saved. Try again afterwards.';
 
@@ -4005,7 +4226,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String th2FileEditPageAddFreehandLineStatusBarMessage(Object type) {
-    return 'Draw a freehand $type line as a series of straight segments';
+    return 'Draw a freehand $type line';
   }
 
   @override
@@ -4417,6 +4638,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get th2FileEditPageToggleNeighboringScraps =>
       'Toggle neighboring scraps';
+
+  @override
+  String get th2FileEditPageToggleScrapTotals => 'Toggle scrap totals';
 
   @override
   String get th2FileEditPageToggleScrapVisibilityTooltip =>
