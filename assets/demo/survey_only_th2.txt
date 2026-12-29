@@ -1,0 +1,18 @@
+encoding  utf-8
+
+scrap ps3 -scale [295.0 203.0 995.0 207.5 0.0 0.0 0 -36 m]
+
+point 251.5 245.5 station -name 11
+point 310.0 271.5 station -name 10
+point 324.0 396.0 station -name 9
+point 460.0 436.5 station -name 8
+point 429.5 478.5 station -name 7
+point 536.5 563.5 station -name 6
+point 600.5 734.0 station -name 5
+point 693.0 702.0 station -name 4
+point 702.5 631.5 station -name 3
+point 733.0 610.0 station -name 2
+point 773.5 517.0 station -name 1
+point 646.0 517.0 station -name 0
+
+endscrap

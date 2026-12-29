@@ -61,6 +61,11 @@ flutter:
   generate: true
   assets:
     - assets/demo/demo_th2.txt
+    - assets/demo/rabbit_earlier_th2.txt
+    - assets/demo/rabbit_th.txt
+    - assets/demo/repeated_ids_th2.txt
+    - assets/demo/survey_only_th2.txt
+    - assets/demo/walls_to_check_th2.txt
     - assets/help/en/keyboard_shortcuts_edit.md
     - assets/help/en/keyboard_shortcuts_main.md
     - assets/help/en/mapiah_home_help.md
