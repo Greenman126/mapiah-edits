@@ -21,6 +21,7 @@ _Note: on macOS, use Command (⌘) wherever "Ctrl" is shown below. A few shortcu
   - [Language](#language)
   - [Recent projects/files](#recent-projectsfiles)
   - [Share anonymous usage data](#share-anonymous-usage-data)
+  - [Theme](#theme)
 - [Project tree section](#project-tree-section)
   - [Project tree width](#project-tree-width)
 - [Text editor section](#text-editor-section)
@@ -32,6 +33,7 @@ _Note: on macOS, use Command (⌘) wherever "Ctrl" is shown below. A few shortcu
   - [Area pattern opacity (%)](#area-pattern-opacity-)
   - [Area symbol unit](#area-symbol-unit)
   - [Clip drawings at the scrap border](#clip-drawings-at-the-scrap-border)
+  - [Dark drawing in the dark theme](#dark-drawing-in-the-dark-theme)
   - [Enable element transforms](#enable-element-transforms)
   - [Enable snap](#enable-snap)
   - [Enable special border for ID set](#enable-special-border-for-id-set)
@@ -135,6 +137,12 @@ Turn it on to send anonymous data about how you use Mapiah, to help improve it. 
 
 To see what is collected, click _Review telemetry details and consent_, below the setting.
 
+### Theme
+
+The colors of the windows: _Light_, _Dark_, or _As the device_, which follows the choice of the operating system. The default is _Light_.
+
+In the Workbench and Sketchbook styles, you can also use the _Dark theme_ switch of the _View and style_ button.
+
 ## Project tree section
 
 ### Project tree width
@@ -206,6 +214,12 @@ Points and lines have units of their own: _Point symbol unit_ and _Line symbol u
 Cuts the drawing off at the border of its scrap, as Therion does in the map. It is off by default. The border is made of the walls and of the other lines with the _outline_ option. Where they leave a gap, it is closed with a straight line, so parts of the drawing may be hidden while the walls aren't finished.
 
 Areas, most lines and the points that fill the floor, such as debris and sand, are cut off. Labels, stations, arrows and the other points are not. The _clip_ option of an element changes this. Selected elements are always shown in full.
+
+### Dark drawing in the dark theme
+
+In the dark theme, also shows the drawing with light lines on a dark background. It is on by default.
+
+It changes only what you see, also of the images. The files and Therion's maps stay the same. Turn it off to draw on white in the dark theme.
 
 ### Enable element transforms
 

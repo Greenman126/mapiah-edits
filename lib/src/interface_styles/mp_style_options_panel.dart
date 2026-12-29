@@ -3,6 +3,7 @@
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
 import 'package:mapiah/src/interface_styles/mp_style_scope.dart';
@@ -127,6 +128,21 @@ class MPStyleOptionsPanel extends StatelessWidget {
                 onChanged: (double value) =>
                     MPInterfaceStyles.userScale = value,
               ),
+              toggle(
+                mpLocator.appLocalizations.mpDarkTheme,
+                MPDarkTheme.isOn(context),
+                (bool value) => MPDarkTheme.choice = value
+                    ? MPAppTheme.dark
+                    : MPAppTheme.light,
+              ),
+              if (MPDarkTheme.isOn(context))
+                toggle(
+                  mpLocator
+                      .appLocalizations
+                      .mpSettingsSettingTH2EditDarkDrawing,
+                  MPDarkTheme.isDrawingDark,
+                  (bool value) => MPDarkTheme.isDrawingDark = value,
+                ),
               toggle(
                 mpLocator.appLocalizations.interfaceStyleOptionFinishedLook,
                 MPInterfaceStyles.isFinishedLook,

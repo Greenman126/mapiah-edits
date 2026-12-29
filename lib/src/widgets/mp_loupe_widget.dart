@@ -9,6 +9,7 @@ import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/mp_settings_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/painters/mp_loupe_crosshair_painter.dart';
 import 'package:mapiah/src/painters/types/mp_magnified_area.dart';
 import 'package:mapiah/src/widgets/th2_file_canvas_layers_widget.dart';
@@ -172,7 +173,7 @@ class _MPLoupeWidgetState extends State<MPLoupeWidget> {
     final ThemeData theme = Theme.of(context);
     final ColorScheme colorScheme = theme.colorScheme;
     final Color backgroundColor = MPPainterAux.canvasInteriorColor(
-      theme.brightness,
+      Brightness.light,
       settingsController.tH2EditVisualizationMethod,
     );
     const BorderRadius borderRadius = BorderRadius.all(
@@ -205,19 +206,24 @@ class _MPLoupeWidgetState extends State<MPLoupeWidget> {
             borderRadius: borderRadius,
             child: Stack(
               children: <Widget>[
-                OverflowBox(
-                  alignment: Alignment.topLeft,
-                  minWidth: 0,
-                  minHeight: 0,
-                  maxWidth: screenSize.width,
-                  maxHeight: screenSize.height,
-                  child: Transform(
-                    key: ValueKey('MPLoupeTransform|$thFileMPID'),
-                    transform: MPLoupeAux.contentTransform(
-                      focus: focus,
-                      magnification: magnification,
+                MPDarkTheme.drawing(
+                  child: ColoredBox(
+                    color: backgroundColor,
+                    child: OverflowBox(
+                      alignment: Alignment.topLeft,
+                      minWidth: 0,
+                      minHeight: 0,
+                      maxWidth: screenSize.width,
+                      maxHeight: screenSize.height,
+                      child: Transform(
+                        key: ValueKey('MPLoupeTransform|$thFileMPID'),
+                        transform: MPLoupeAux.contentTransform(
+                          focus: focus,
+                          magnification: magnification,
+                        ),
+                        child: _layers,
+                      ),
                     ),
-                    child: _layers,
                   ),
                 ),
                 Positioned.fill(

@@ -1570,6 +1570,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mpCopyrightMessageLabel => 'Copyright';
 
   @override
+  String get mpDarkTheme => 'Thème sombre';
+
+  @override
   String get mpDateIntervalEndDateHint => 'AAAA[.MM[.JJ[@HH[:MM[:SS[.SS]]]]]]';
 
   @override
@@ -2118,6 +2121,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mpSettingsEnumTextEditorAutocompleteOff => 'Désactivée';
 
   @override
+  String get mpSettingsEnumThemeDark => 'Sombre';
+
+  @override
+  String get mpSettingsEnumThemeDevice => 'Comme l\'appareil';
+
+  @override
+  String get mpSettingsEnumThemeLight => 'Clair';
+
+  @override
   String get mpSettingsEnumVisualizationMethodMapiahPlaceholder =>
       'Symboles simplifiés de Mapiah';
 
@@ -2196,6 +2208,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Projets/fichiers récents';
 
   @override
+  String get mpSettingsSettingMainTheme => 'Thème';
+
+  @override
   String get mpSettingsSettingMainTherionExecutablePath =>
       'Chemin du programme Therion';
 
@@ -2218,6 +2233,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mpSettingsSettingTH2EditClipAtScrapBorder =>
       'Découper le dessin au bord du scrap';
+
+  @override
+  String get mpSettingsSettingTH2EditDarkDrawing =>
+      'Dessin sombre dans le thème sombre';
 
   @override
   String get mpSettingsSettingTH2EditEnableElementTransforms =>

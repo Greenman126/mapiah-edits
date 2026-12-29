@@ -1539,6 +1539,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpCopyrightMessageLabel => 'Copyright';
 
   @override
+  String get mpDarkTheme => 'Dark theme';
+
+  @override
   String get mpDateIntervalEndDateHint => 'YYYY[.MM[.DD[@HH[:MM[:SS[.SS]]]]]]';
 
   @override
@@ -2078,6 +2081,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpSettingsEnumTextEditorAutocompleteOff => 'Off';
 
   @override
+  String get mpSettingsEnumThemeDark => 'Dark';
+
+  @override
+  String get mpSettingsEnumThemeDevice => 'As the device';
+
+  @override
+  String get mpSettingsEnumThemeLight => 'Light';
+
+  @override
   String get mpSettingsEnumVisualizationMethodMapiahPlaceholder =>
       'Mapiah placeholder';
 
@@ -2156,6 +2168,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Recent projects/files';
 
   @override
+  String get mpSettingsSettingMainTheme => 'Theme';
+
+  @override
   String get mpSettingsSettingMainTherionExecutablePath =>
       'Therion executable path';
 
@@ -2176,6 +2191,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mpSettingsSettingTH2EditClipAtScrapBorder =>
       'Clip drawings at the scrap border';
+
+  @override
+  String get mpSettingsSettingTH2EditDarkDrawing =>
+      'Dark drawing in the dark theme';
 
   @override
   String get mpSettingsSettingTH2EditEnableElementTransforms =>

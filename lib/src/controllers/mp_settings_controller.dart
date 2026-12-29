@@ -76,6 +76,7 @@ abstract class MPSettingsControllerBase with Store {
   /// The default default value for bools is mpDefaultDefaultBoolSetting. Only
   /// settings that differ from that should be included here.
   static const Map<MPSettingID, bool> _boolDefaultSettings = {
+    MPSettingID.TH2Edit_DarkDrawing: true,
     MPSettingID.TH2Edit_EnableSnap: true,
     MPSettingID.TH2Edit_EnableSpecialBorderForIDSet: true,
     MPSettingID.TH2Edit_EnableSpecialBorderForSlopeLineWithoutLSize: true,

@@ -25,6 +25,7 @@ import 'package:mapiah/src/controllers/th_project_tree_ui_controller.dart';
 import 'package:mapiah/src/controllers/th_text_editor_controller.dart';
 import 'package:mapiah/src/controllers/types/th2_edit_mode.dart';
 import 'package:mapiah/src/elements/th_station_index/th_written_join.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
@@ -603,7 +604,10 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
     final MPStyleMetrics metrics = MPStyleMetrics.forSize(
       MediaQuery.sizeOf(context),
     );
-    final MPStyleTheme theme = MPStyleTheme.of(MPInterfaceStyles.current);
+    final MPStyleTheme theme = MPStyleTheme.of(
+      MPInterfaceStyles.current,
+      isDark: MPDarkTheme.isOn(context),
+    );
     final TH2FileEditController? controller = _getActiveController();
     final TH2FileEditController? drawing =
         ((controller != null) &&

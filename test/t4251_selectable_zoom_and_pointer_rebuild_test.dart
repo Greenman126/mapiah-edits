@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/auxiliary/mp_locator.dart';
 import 'package:mapiah/src/auxiliary/mp_painter_aux.dart';
 import 'package:mapiah/src/controllers/mp_settings_controller.dart';
@@ -139,8 +140,7 @@ void main() {
   });
 
   testWidgets(
-    'in the dark theme, the background follows the visualization method at '
-    'once',
+    'in the dark theme, the drawing is on paper that the filter makes dark',
     (WidgetTester tester) async {
       await tester.runAsync(loadDrawing);
       await tester.pumpWidget(
@@ -185,7 +185,22 @@ void main() {
 
         expect(
           background.color,
-          MPPainterAux.canvasInteriorColor(Brightness.dark, method),
+          MPPainterAux.canvasInteriorColor(Brightness.light, method),
+        );
+
+        /// The filter makes the paper dark, under any method.
+        expect(
+          tester
+              .widget<ColorFiltered>(
+                find
+                    .ancestor(
+                      of: find.byWidget(background),
+                      matching: find.byType(ColorFiltered),
+                    )
+                    .first,
+              )
+              .colorFilter,
+          MPDarkTheme.drawingFilter,
         );
       }
     },

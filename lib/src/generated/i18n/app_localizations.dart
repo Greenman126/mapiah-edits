@@ -2772,6 +2772,12 @@ abstract class AppLocalizations {
   /// **'Copyright'**
   String get mpCopyrightMessageLabel;
 
+  /// Switch of the dark theme. Used on: lib/src/interface_styles/mp_style_options_panel.dart, lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Dark theme'**
+  String get mpDarkTheme;
+
   /// The hint for the end date field in the date interval dialog. Used on: _MPDateIntervalInputWidgetState.build
   ///
   /// In en, this message translates to:
@@ -3788,6 +3794,24 @@ abstract class AppLocalizations {
   /// **'Off'**
   String get mpSettingsEnumTextEditorAutocompleteOff;
 
+  /// Choice of the theme setting. Used on: lib/src/controllers/types/mp_setting_type.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get mpSettingsEnumThemeDark;
+
+  /// Choice of the theme setting: light or dark as the operating system. Used on: lib/src/controllers/types/mp_setting_type.dart
+  ///
+  /// In en, this message translates to:
+  /// **'As the device'**
+  String get mpSettingsEnumThemeDevice;
+
+  /// Choice of the theme setting. Used on: lib/src/controllers/types/mp_setting_type.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get mpSettingsEnumThemeLight;
+
   /// No description provided for @mpSettingsEnumVisualizationMethodMapiahPlaceholder.
   ///
   /// In en, this message translates to:
@@ -3932,6 +3956,12 @@ abstract class AppLocalizations {
   /// **'Recent projects/files'**
   String get mpSettingsSettingMainRecentProjectsCount;
 
+  /// Label for the setting with the colors of the windows. Used on: lib/src/pages/mp_settings_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get mpSettingsSettingMainTheme;
+
   /// Label for Therion executable path setting. Used on: lib/src/pages/mp_settings_page.dart
   ///
   /// In en, this message translates to:
@@ -3967,6 +3997,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clip drawings at the scrap border'**
   String get mpSettingsSettingTH2EditClipAtScrapBorder;
+
+  /// Label for the setting that makes the drawing area dark too, in the dark theme. Used on: lib/src/pages/mp_settings_page.dart, lib/src/interface_styles/mp_style_options_panel.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Dark drawing in the dark theme'**
+  String get mpSettingsSettingTH2EditDarkDrawing;
 
   /// The label for the TH2 edit setting that enables scale, rotate and mirror actions for selected elements. Used on: lib/src/pages/mp_settings_page.dart
   ///

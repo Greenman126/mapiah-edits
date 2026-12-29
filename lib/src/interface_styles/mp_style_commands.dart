@@ -5,6 +5,7 @@ import 'package:mapiah/src/auxiliary/mp_shortcut.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/controllers/types/mp_zoom_to_fit_type.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
 import 'package:material_ui/material_ui.dart';
@@ -212,6 +213,19 @@ class MPStyleCommands {
     onTap: () =>
         MPInterfaceStyles.isFinishedLook = !MPInterfaceStyles.isFinishedLook,
   );
+
+  MPStyleCommand get darkTheme {
+    final bool isOn = MPDarkTheme.isChosen;
+
+    return MPStyleCommand(
+      id: 'darkTheme',
+      label: mpLocator.appLocalizations.mpDarkTheme,
+      icon: Icons.dark_mode_outlined,
+      isOn: isOn,
+      onTap: () =>
+          MPDarkTheme.choice = isOn ? MPAppTheme.light : MPAppTheme.dark,
+    );
+  }
 
   /// Whether what crosses the walls is cut off, as in Therion's map.
   MPStyleCommand get clip {
@@ -434,6 +448,7 @@ class MPStyleCommands {
     finishedLook,
     clip,
     wallWarnings,
+    darkTheme,
     loupe,
     _command(
       id: 'selectAll',
