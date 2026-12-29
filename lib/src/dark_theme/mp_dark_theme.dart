@@ -71,6 +71,24 @@ abstract final class MPDarkTheme {
   static bool isOn(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark;
 
+  /// The windows over the drawing use the "fixed" colors, which are as light
+  /// in a dark scheme as in a light one: in the dark they get the colors of
+  /// its panels.
+  static ColorScheme windowColors(ColorScheme colors) =>
+      (colors.brightness == Brightness.light)
+      ? colors
+      : colors.copyWith(
+          primaryFixed: colors.surfaceContainerHigh,
+          onPrimaryFixed: colors.onSurface,
+          secondaryFixed: colors.secondaryContainer,
+          onSecondaryFixed: colors.onSurface,
+          onSecondaryFixedVariant: colors.onSecondaryContainer,
+          secondaryFixedDim: colors.surfaceContainerHighest,
+          tertiaryFixed: colors.surfaceContainerHighest,
+          onTertiaryFixed: colors.onSurface,
+          tertiaryFixedDim: colors.tertiaryContainer,
+        );
+
   /// [child], part of a drawing with its white background, in the colors of
   /// the theme.
   static Widget drawing({required Widget child, Key? key}) => Observer(

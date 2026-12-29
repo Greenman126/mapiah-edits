@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mapiah/src/auxiliary/mp_locator.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
@@ -73,6 +75,39 @@ void main() {
         expect(_contrast(theme.onBarSoft, background), greaterThan(4.5));
       }
       expect(_contrast(theme.onAccent, theme.accent), greaterThan(4.5));
+    }
+  });
+
+  test('the windows over the drawing are dark in the dark theme', () {
+    for (final MPInterfaceStyle style in MPInterfaceStyle.values) {
+      for (final Brightness brightness in Brightness.values) {
+        final ColorScheme colors = MPStyleTheme.appTheme(
+          ThemeData(
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFFE25B30),
+              brightness: brightness,
+            ),
+          ),
+          style,
+        ).colorScheme;
+
+        for (final (Color back, Color text) in <(Color, Color)>[
+          (colors.primaryFixed, colors.onPrimaryFixed),
+          (colors.secondaryFixed, colors.onSecondaryFixedVariant),
+          (colors.secondaryFixedDim, colors.onSecondaryFixed),
+          (colors.tertiaryFixed, colors.onTertiaryFixed),
+        ]) {
+          final double a = back.computeLuminance();
+          final double b = text.computeLuminance();
+
+          expect(a < b, brightness == Brightness.dark, reason: style.name);
+          expect(
+            (math.max(a, b) + 0.05) / (math.min(a, b) + 0.05),
+            greaterThan(4.5),
+            reason: '${style.name} ${brightness.name}',
+          );
+        }
+      }
     }
   });
 

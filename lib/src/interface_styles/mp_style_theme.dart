@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -92,18 +93,22 @@ class MPStyleTheme {
   /// styles share, in the colors of [style], light or dark as [base].
   static ThemeData appTheme(ThemeData base, MPInterfaceStyle style) {
     if (style.isClassic) {
-      return base;
+      return base.copyWith(
+        colorScheme: MPDarkTheme.windowColors(base.colorScheme),
+      );
     }
 
     return base.copyWith(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: switch (style) {
-          MPInterfaceStyle.sketchbook => const Color(0xFF7A5C00),
-          MPInterfaceStyle.radial => const Color(0xFF006A61),
-          _ => workbench.accent,
-        },
-        brightness: base.brightness,
-        dynamicSchemeVariant: DynamicSchemeVariant.content,
+      colorScheme: MPDarkTheme.windowColors(
+        ColorScheme.fromSeed(
+          seedColor: switch (style) {
+            MPInterfaceStyle.sketchbook => const Color(0xFF7A5C00),
+            MPInterfaceStyle.radial => const Color(0xFF006A61),
+            _ => workbench.accent,
+          },
+          brightness: base.brightness,
+          dynamicSchemeVariant: DynamicSchemeVariant.content,
+        ),
       ),
     );
   }

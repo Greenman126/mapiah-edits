@@ -46,9 +46,15 @@ class MPOverlayWindowBlockWidget extends StatelessWidget {
         elevation = mpOverlayWindowBlockElevation;
         elevation = mpOverlayWindowBlockElevation;
       case MPOverlayWindowBlockType.main:
-        iconColor = colorScheme.onPrimary;
-        textColor = colorScheme.onPrimary;
-        tileColor = colorScheme.primary;
+
+        /// In a dark scheme [ColorScheme.primary] is light.
+        final bool isDark = colorScheme.brightness == Brightness.dark;
+
+        iconColor = isDark ? colorScheme.onSurface : colorScheme.onPrimary;
+        textColor = iconColor;
+        tileColor = isDark
+            ? colorScheme.surfaceContainerLow
+            : colorScheme.primary;
         elevation = mpOverlayWindowBlockElevation;
       case MPOverlayWindowBlockType.secondary:
         iconColor = colorScheme.onSecondaryContainer;
