@@ -37,6 +37,10 @@ class MPTHElementPasteAux {
   /// conflict resolution. Used to update THAreaBorderTHID references.
   final Map<String, String> _oldTHIDToNewTHIDMap = {};
 
+  /// The THIDs already given to the elements being pasted, which the file only
+  /// has once they are added.
+  final Set<String> _givenTHIDs = <String>{};
+
   /// New MPID → new THID of each pasted scrap.
   final Map<int, String> _scrapTHIDByNewMPID = {};
 
@@ -128,8 +132,8 @@ class MPTHElementPasteAux {
       String newTHID = originalTHID;
 
       if (originalTHID.isNotEmpty) {
-        if (th2File.hasElementByTHID(originalTHID)) {
-          newTHID = th2File.getNewTHID(prefix: '$originalTHID-');
+        newTHID = _freeTHID(originalTHID);
+        if (newTHID != originalTHID) {
           _oldTHIDToNewTHIDMap[originalTHID] = newTHID;
         }
         _oldToNewTHIDMap[template.originalMPID ?? 0] = newTHID;
@@ -164,20 +168,18 @@ class MPTHElementPasteAux {
         final String? originalTHID = MPCommandOptionAux.getID(element);
 
         if ((originalTHID != null) && originalTHID.isNotEmpty) {
-          String resolvedTHID = originalTHID;
-
-          /// Check if THID already exists in th2File
-          if (th2File.hasElementByTHID(originalTHID)) {
-            /// Generate new THID with prefix
-            resolvedTHID = th2File.getNewTHID(prefix: '$originalTHID-');
-          }
+          final String resolvedTHID = _freeTHID(originalTHID);
 
           /// Register the original MPID → resolved THID mapping.
           _oldToNewTHIDMap[template.originalMPID ?? 0] = resolvedTHID;
 
           /// If THID needed to be changed, also record old THID → new THID
           /// so that THAreaBorderTHID references can be updated in step 6.
-          if (resolvedTHID != originalTHID) {
+          /// Areas name only lines, so when the copied elements repeat a THID
+          /// a line goes before the others.
+          if ((element is THLine) ||
+              ((resolvedTHID != originalTHID) &&
+                  !_oldTHIDToNewTHIDMap.containsKey(originalTHID))) {
             _oldTHIDToNewTHIDMap[originalTHID] = resolvedTHID;
           }
 
@@ -290,5 +292,22 @@ class MPTHElementPasteAux {
     }
 
     return cmd;
+  }
+
+  /// [originalTHID], or an ID made from it when another element has it.
+  String _freeTHID(String originalTHID) {
+    final bool isTaken =
+        th2File.hasElementByTHID(originalTHID) ||
+        _givenTHIDs.contains(originalTHID);
+    final String freeTHID = isTaken
+        ? th2File.getNewTHID(
+            prefix: '$originalTHID-',
+            reservedTHIDs: _givenTHIDs,
+          )
+        : originalTHID;
+
+    _givenTHIDs.add(freeTHID);
+
+    return freeTHID;
   }
 }

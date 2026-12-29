@@ -33,6 +33,7 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
   - [Corrigir o arquivo em outro programa](#corrigir-o-arquivo-em-outro-programa)
   - [Arquivos com problemas e o Therion](#arquivos-com-problemas-e-o-therion)
   - [Arquivos com avisos](#arquivos-com-avisos)
+  - [IDs repetidos](#ids-repetidos)
 - [Modo texto](#modo-texto)
   - [Se o texto tem problemas](#se-o-texto-tem-problemas)
   - [Marcadores](#marcadores)
@@ -450,6 +451,23 @@ Estas linhas recebem um aviso:
 * **Aspas duplas no nome de uma base ou de um croqui**, como em `-name "c""d"`. O Therion as recusa.
 * **Um ID no `endscrap` que não é o do seu croqui**, ou que tem outros caracteres além de letras sem acentos, dígitos, `_`, `/` e `-`, como em `endscrap x.s`. O Therion o recusa, mesmo quando `scrap x.s` está certo. O ID pode ser omitido: `endscrap`.
 * **Um comando ou uma opção que não está em minúsculas**, como em `POINT 1 2 station`, `-Text` ou `Smooth off`. O mesmo vale para os valores de opções como `-align`, `-clip` ou `smooth`, como em `-align TOP`.
+* **Um ID usado mais de uma vez** no arquivo, por croquis, pontos, linhas ou áreas. O Therion o recusa. Veja [IDs repetidos](#ids-repetidos).
+
+### IDs repetidos
+
+Cada croqui, ponto, linha e área precisa de um ID próprio, ou de nenhum. O Mapiah abre um desenho que repete IDs, e mostra um aviso acima dele até que sejam corrigidos.
+
+1. Clique em _Corrigir IDs repetidos…_ no aviso. O diálogo lista o que tem cada ID repetido.
+2. Mude os IDs sugeridos, se quiser.
+3. Clique em _Corrigir_.
+
+O primeiro no arquivo fica com o ID, e os outros o recebem com um número, como em `wall-1`. Para que outro fique com ele, troque os IDs no diálogo.
+
+_Mostrar no desenho_, ao lado de cada ID, fecha o diálogo e mostra o que o tem. Os IDs que você mudou no diálogo são perdidos.
+
+As áreas acompanham suas linhas de borda quando elas recebem um novo ID. Nada mais que cita um ID repetido muda, como um `join` ou um `map`: ele indica o que ficar com o ID.
+
+A correção é um só passo ao desfazer. _Ocultar_ remove o aviso até você abrir o arquivo de novo.
 
 ## Modo texto
 

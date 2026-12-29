@@ -140,14 +140,10 @@ class _MPIDOptionWidgetState extends State<MPIDOptionWidget>
         _updateOkButtonEnabled();
       });
     } else if (MPInteractionAux.isValidID(_thIDController.text)) {
-      if ((widget.th2FileEditController.th2File.hasElementByTHID(
-            _thIDController.text,
-          )) &&
-          ((widget.optionInfo.option == null) ||
-              (widget.th2FileEditController.th2File.mpIDByTHID(
-                    _thIDController.text,
-                  ) !=
-                  widget.optionInfo.option!.parentMPID))) {
+      if (widget.th2FileEditController.th2File.isTHIDOfAnotherElement(
+        _thIDController.text,
+        widget.optionInfo.option?.parentMPID,
+      )) {
         setState(() {
           _warningMessage = appLocalizations.mpIDNonUniqueValueErrorMessage;
           _isValid = false;

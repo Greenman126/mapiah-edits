@@ -22,6 +22,8 @@ class TH2FileWarningTextAux {
       TH2FileWarningKind.valueCase => appLocalizations.th2FileWarningValueCase,
       TH2FileWarningKind.quoteInName =>
         appLocalizations.th2FileWarningQuoteInName,
+      TH2FileWarningKind.repeatedID =>
+        appLocalizations.th2FileWarningRepeatedID,
     };
   }
 }

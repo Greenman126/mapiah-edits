@@ -21,6 +21,7 @@ import 'package:mapiah/src/mp_file_read_write/th2_file_writer.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'th2_element_tree_test_aux.dart';
+import 'th2_throwing_line_test_aux.dart';
 import 'th_test_aux.dart';
 
 const String _joinInScrap = '  JOIN  w1:end "w2" -smooth off   # inside';
@@ -72,6 +73,7 @@ void main() {
   late TH2TreeTestProject project;
 
   setUp(() async {
+    throwOnTH2ThrowingLine();
     locator.appLocalizations = AppLocalizationsEn();
     await locator.mpSettingsController.initialized;
     MPTextToUser.initialize();

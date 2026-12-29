@@ -94,10 +94,10 @@ abstract class TH2FileEditCopyPasteControllerBase with Store {
       final THElement child = _th2File.elementByMPID(childMPID);
 
       if (child is THAreaBorderTHID) {
-        final String borderTHID = child.thID;
+        final int? borderLineMPID = _th2File.mpIDByAreaBorder(child);
 
-        if (_th2File.hasElementByTHID(borderTHID)) {
-          borderLineMPIDs.add(_th2File.elementByTHID(borderTHID).mpID);
+        if (borderLineMPID != null) {
+          borderLineMPIDs.add(borderLineMPID);
         }
       }
     }

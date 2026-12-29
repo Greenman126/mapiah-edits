@@ -1854,6 +1854,12 @@ abstract class AppLocalizations {
   /// **'Edit multiple points type'**
   String get mpCommandDescriptionEditPointsType;
 
+  /// The description for the command that gives elements with a repeated ID one of their own. Used on: MPTextToUser._initializeCommandDescriptionTypeAsString
+  ///
+  /// In en, this message translates to:
+  /// **'Fix repeated IDs'**
+  String get mpCommandDescriptionFixRepeatedTHIDs;
+
   /// The description for the move area command. Used on: MPTextToUser._initializeCommandDescriptionTypeAsString
   ///
   /// In en, this message translates to:
@@ -5285,6 +5291,66 @@ abstract class AppLocalizations {
   /// **'No survey of the project has this name.'**
   String get renameSurveyUnknownSurvey;
 
+  /// Banner over a drawing that repeats IDs. Used on: MPRepeatedTHIDsBannerWidget
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This drawing uses an ID more than once. Therion doesn\'t accept that.} other{This drawing uses {count} IDs more than once. Therion doesn\'t accept that.}}'**
+  String repeatedIDsBanner(int count);
+
+  /// Text at the top of the Fix repeated IDs dialog. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Give each one an ID of its own. Whatever names a repeated ID elsewhere, such as a join or a map, will mean the one that keeps it.'**
+  String get repeatedIDsDialogHelp;
+
+  /// Title of the Fix repeated IDs dialog. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Fix repeated IDs'**
+  String get repeatedIDsDialogTitle;
+
+  /// Label of the ID field of an element. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'{element}, in the scrap {scrap}'**
+  String repeatedIDsElementInScrap(String element, String scrap);
+
+  /// Main button of the Fix repeated IDs dialog. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get repeatedIDsFixAction;
+
+  /// Button of the banner that opens the Fix repeated IDs dialog. Used on: MPRepeatedTHIDsBannerWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Fix repeated IDs…'**
+  String get repeatedIDsFixButton;
+
+  /// Heading of the elements that have the same ID. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'{id}: used {count} times'**
+  String repeatedIDsGroup(String id, int count);
+
+  /// Button that hides the banner about repeated IDs. Used on: MPRepeatedTHIDsBannerWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get repeatedIDsHideButton;
+
+  /// Tooltip of the button that closes the dialog and shows an element. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Show in the drawing'**
+  String get repeatedIDsShow;
+
+  /// Error under an ID that isn't unique. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'This ID is already in use.'**
+  String get repeatedIDsTaken;
+
   /// Accept button label in the telemetry consent dialog. Used on: lib/src/widgets/mp_telemetry_consent_dialog.dart
   ///
   /// In en, this message translates to:
@@ -6808,6 +6874,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Therion doesn\'t accept a double quote in a station name or scrap reference.'**
   String get th2FileWarningQuoteInName;
+
+  /// Warning on a .th2 line whose element has an ID that another element of the file has. Used on: TH2FileWarningTextAux.userMessage
+  ///
+  /// In en, this message translates to:
+  /// **'This file uses this ID more than once. Therion doesn\'t accept repeated IDs.'**
+  String get th2FileWarningRepeatedID;
 
   /// Warning on a .th2 line whose multiple-choice option value is not in lowercase, as in '-align TOP' or 'smooth OFF'. Used on: TH2FileWarningTextAux.userMessage
   ///

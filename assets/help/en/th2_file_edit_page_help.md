@@ -33,6 +33,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
   - [Fix the file in another program](#fix-the-file-in-another-program)
   - [Broken files and Therion](#broken-files-and-therion)
   - [Files with warnings](#files-with-warnings)
+  - [Repeated IDs](#repeated-ids)
 - [Text mode](#text-mode)
   - [If the text has problems](#if-the-text-has-problems)
   - [Markers](#markers)
@@ -450,6 +451,23 @@ These lines get a warning:
 * **A double quote in the name of a station or scrap**, as in `-name "c""d"`. Therion refuses it.
 * **An ID on `endscrap` that isn't its scrap's**, or that has other characters than letters without accents, digits, `_`, `/` and `-`, as in `endscrap x.s`. Therion refuses it, even when `scrap x.s` is right. The ID can be left out: `endscrap`.
 * **A command or an option that isn't in lowercase**, as in `POINT 1 2 station`, `-Text` or `Smooth off`. The same goes for the values of options such as `-align`, `-clip` or `smooth`, as in `-align TOP`.
+* **An ID used more than once** in the file, by scraps, points, lines or areas. Therion refuses it. See [Repeated IDs](#repeated-ids).
+
+### Repeated IDs
+
+Each scrap, point, line and area needs an ID of its own, or none. Mapiah opens a drawing that repeats IDs, and shows a banner over it until they are fixed.
+
+1. Click _Fix repeated IDs…_ in the banner. The dialog lists what has each repeated ID.
+2. Change the suggested IDs, if you want to.
+3. Click _Fix_.
+
+The first one in the file keeps the ID, and the others get it with a number, as in `wall-1`. To let another one keep it, exchange their IDs in the dialog.
+
+_Show in the drawing_, beside each ID, closes the dialog and shows what has it. IDs you changed in the dialog are lost.
+
+The areas follow their border lines when these get a new ID. Nothing else that names a repeated ID changes, such as a `join` or a `map`: it means the one that keeps the ID.
+
+The fix is a single undo step. _Hide_ removes the banner until you open the file again.
 
 ## Text mode
 

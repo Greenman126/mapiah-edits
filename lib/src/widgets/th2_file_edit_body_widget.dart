@@ -13,6 +13,7 @@ import 'package:mapiah/src/widgets/th2_file_edit_last_used_pla_buttons_widget.da
 import 'package:mapiah/src/widgets/th2_file_edit_state_action_buttons_widget.dart';
 import 'package:mapiah/src/widgets/th2_file_edit_state_context_fabs_widget.dart';
 import 'package:mapiah/src/widgets/mp_loupe_widget.dart';
+import 'package:mapiah/src/widgets/mp_repeated_thids_banner_widget.dart';
 import 'package:mapiah/src/widgets/th2_file_widget.dart';
 import 'package:mapiah/src/widgets/th2_broken_file_body_widget.dart';
 import 'package:mapiah/src/widgets/th2_text_edit_body_widget.dart';
@@ -65,6 +66,9 @@ class _TH2FileEditBodyWidgetState extends State<TH2FileEditBodyWidget> {
 
     return Column(
       children: [
+        MPRepeatedTHIDsBannerWidget(
+          th2FileEditController: th2FileEditController,
+        ),
         Expanded(
           child: FutureBuilder<TH2FileEditControllerCreateResult>(
             future: widget.loadFuture,

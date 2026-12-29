@@ -369,6 +369,8 @@ class MPTextToUser {
         localizations.mpCommandDescriptionDuplicateElements;
     _commandDescriptionTypeAsString[MPCommandDescriptionType.createTHIDs] =
         localizations.mpCommandDescriptionCreateTHIDs;
+    _commandDescriptionTypeAsString[MPCommandDescriptionType.fixRepeatedTHIDs] =
+        localizations.mpCommandDescriptionFixRepeatedTHIDs;
     _commandDescriptionTypeAsString[MPCommandDescriptionType.cutElements] =
         localizations.mpCommandDescriptionCutElements;
     _commandDescriptionTypeAsString[MPCommandDescriptionType.editAreasType] =

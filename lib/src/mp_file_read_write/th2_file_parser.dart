@@ -90,6 +90,10 @@ class TH2FileParser {
   /// What the clean-up passes changed or removed, for the text mode markers.
   final List<TH2FileNormalization> normalizations = <TH2FileNormalization>[];
 
+  /// Called by [parse] with each line, just before it reads it.
+  @visibleForTesting
+  static void Function(String line)? beforeLineForTesting;
+
   /// Called by [parse] just before the clean-up passes.
   @visibleForTesting
   static void Function()? beforeCleanUpForTesting;
@@ -260,6 +264,7 @@ class TH2FileParser {
       _lineNumberInProgress = _currentLineNumber;
       _currentOriginalLine = currentMPParseableLine.originalContent;
       _currentParseableLine = currentMPParseableLine.toParse;
+      beforeLineForTesting?.call(_currentParseableLine);
 
       if (GrammarUtils.trimTherion(_currentParseableLine).isEmpty) {
         /// Blank lines before the file's first command are discarded, so the
@@ -3585,8 +3590,9 @@ class TH2FileParser {
   }
 
   bool _isLineTHID(String thID) {
-    return _parsedTH2File.hasElementByTHID(thID) &&
-        (_parsedTH2File.elementByTHID(thID) is THLine);
+    return _parsedTH2File
+        .mpIDsByTHID(thID)
+        .any((int mpID) => _parsedTH2File.elementByMPID(mpID) is THLine);
   }
 
   void _areasCleanUp(THIsParentMixin parent) {
@@ -3610,16 +3616,16 @@ class TH2FileParser {
           final THAreaBorderTHID resolvedBorder =
               _parsedTH2File.elementByMPID(border.mpID) as THAreaBorderTHID;
 
-          if (!_parsedTH2File.hasElementByTHID(resolvedBorder.thID)) {
+          final int? lineMPID = _parsedTH2File.mpIDByAreaBorder(resolvedBorder);
+
+          if (lineMPID == null) {
             _reportUnresolvedBorder(resolvedBorder, isMissing: true);
             _parsedTH2File.removeElement(resolvedBorder);
 
             continue;
           }
 
-          final THElement line = _parsedTH2File.elementByTHID(
-            resolvedBorder.thID,
-          );
+          final THElement line = _parsedTH2File.elementByMPID(lineMPID);
 
           if (line is! THLine) {
             _reportUnresolvedBorder(resolvedBorder, isMissing: false);
