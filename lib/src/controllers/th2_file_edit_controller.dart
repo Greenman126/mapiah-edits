@@ -4959,6 +4959,8 @@ abstract class TH2FileEditControllerBase
   ) {
     stateController.setState(MPTH2FileEditStateType.editSingleLine);
 
+    final List<THLineSegment> selectedEndPoints = <THLineSegment>[];
+
     for (final THLineSegment lineSegment
         in selectionController.getSelectedLine().getLineSegments(_th2File)) {
       final MPEndControlPointType? type =
@@ -4971,7 +4973,7 @@ abstract class TH2FileEditControllerBase
       /// An end point stays selected when its line segment changes between
       /// straight and Bézier curve.
       if (MPElementEditAux.isEndPoint(type)) {
-        selectionController.addSelectedEndPoints(<THLineSegment>[lineSegment]);
+        selectedEndPoints.add(lineSegment);
       } else if (lineSegment is THBezierCurveLineSegment) {
         selectionController.addSelectedEndControlPoint(
           MPSelectableEndControlPoint(
@@ -4984,6 +4986,10 @@ abstract class TH2FileEditControllerBase
           ),
         );
       }
+    }
+
+    if (selectedEndPoints.isNotEmpty) {
+      selectionController.addSelectedEndPoints(selectedEndPoints);
     }
 
     selectionController.updateSelectableEndAndControlPoints();

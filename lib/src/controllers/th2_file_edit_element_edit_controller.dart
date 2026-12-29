@@ -45,11 +45,13 @@ class TH2FileEditElementEditController = TH2FileEditElementEditControllerBase
     with _$TH2FileEditElementEditController;
 
 abstract class TH2FileEditElementEditControllerBase with Store {
-  @readonly
-  TH2File _th2File;
+  final TH2File _th2File;
 
-  @readonly
-  TH2FileEditController _th2FileEditController;
+  TH2File get th2File => _th2File;
+
+  final TH2FileEditController _th2FileEditController;
+
+  TH2FileEditController get th2FileEditController => _th2FileEditController;
 
   TH2FileEditElementEditControllerBase(this._th2FileEditController)
     : _th2File = _th2FileEditController.th2File;
@@ -550,7 +552,7 @@ abstract class TH2FileEditElementEditControllerBase with Store {
         modifiedElement.parentMPID,
       );
       selectionController.updateSelectedLineSegment(modifiedElement);
-      parentLine.resetLineSegmentsLists();
+      parentLine.resetLineSegmentsKeepingOrder();
     } else {
       selectionController.updateSelectedElementLogicalClone(
         modifiedElement.mpID,
@@ -593,7 +595,7 @@ abstract class TH2FileEditElementEditControllerBase with Store {
       modifiedLineSegmentsMap.values.first.parentMPID,
     );
 
-    line.resetLineSegmentsLists();
+    line.resetLineSegmentsKeepingOrder();
   }
 
   @action
@@ -753,7 +755,14 @@ abstract class TH2FileEditElementEditControllerBase with Store {
     }
   }
 
-  void _removeElement(THElement element, {bool setState = false}) {
+  /// [isParentBeingRemoved]: the parent is removed next, so it isn't kept up
+  /// to date without [element]. Copying a selected line again after removing
+  /// each of its line segments took seconds for a long line.
+  void _removeElement(
+    THElement element, {
+    bool setState = false,
+    bool isParentBeingRemoved = false,
+  }) {
     final TH2FileEditSelectionController selectionController =
         _th2FileEditController.selectionController;
     final int elementMPID = element.mpID;
@@ -766,7 +775,7 @@ abstract class TH2FileEditElementEditControllerBase with Store {
       for (final int childMPID in childrenMPIDList) {
         final THElement child = _th2File.elementByMPID(childMPID);
 
-        _removeElement(child);
+        _removeElement(child, isParentBeingRemoved: true);
       }
     }
 
@@ -795,7 +804,7 @@ abstract class TH2FileEditElementEditControllerBase with Store {
 
     final int parentMPID = element.parentMPID;
 
-    if (parentMPID > 0) {
+    if ((parentMPID > 0) && !isParentBeingRemoved) {
       final THIsParentMixin parent = _th2File.parentByMPID(parentMPID);
 
       if (parent is THElement) {
@@ -1172,12 +1181,15 @@ abstract class TH2FileEditElementEditControllerBase with Store {
       }
     }
 
+    final List<int> removedLineSegmentMPIDs = <int>[];
+    final List<THLineSegment> updatedLineSegments = <THLineSegment>[];
+
     for (final int lineSegmentMPID in mpIDsOutdatedLineSegmentClones) {
       final THElement? lineSegment = _th2File.tryElementByMPID(lineSegmentMPID);
 
       if (lineSegment == null) {
         selectionController.removeElementFromSelectable(lineSegmentMPID);
-        selectionController.removeSelectedLineSegment(lineSegmentMPID);
+        removedLineSegmentMPIDs.add(lineSegmentMPID);
       } else {
         if (lineSegment is! THLineSegment) {
           throw Exception(
@@ -1189,9 +1201,14 @@ abstract class TH2FileEditElementEditControllerBase with Store {
 
         selectionController.addUpdateSelectableElement(lineSegment);
         selectionController.updateSelectedElementLogicalClone(lineSegmentMPID);
-        selectionController.updateSelectedLineSegment(lineSegment);
+        updatedLineSegments.add(lineSegment);
       }
     }
+
+    selectionController.removeSelectedEndControlPointsByMPID(
+      removedLineSegmentMPIDs,
+    );
+    selectionController.updateSelectedLineSegments(updatedLineSegments);
 
     clearMPIDsOutdatedClones();
   }

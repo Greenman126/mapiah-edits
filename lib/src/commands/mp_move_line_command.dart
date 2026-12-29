@@ -86,32 +86,24 @@ class MPMoveLineCommand extends MPCommand {
   MPUndoRedoCommand _createUndoRedoCommand(
     TH2FileEditController th2FileEditController,
   ) {
-    final MPCommand oppositeLineSegmentsMoveCommand = lineSegmentsMoveCommand
-        .getUndoRedoCommand(th2FileEditController)
-        .undoCommand;
-    final MPCommand oppositeCommand = MPMoveLineCommand.forCWJM(
-      lineMPID: lineMPID,
-      lineSegmentsMoveCommand: oppositeLineSegmentsMoveCommand,
-      descriptionType: descriptionType,
-    );
+    final MPUndoRedoCommand segmentsUndoRedo = lineSegmentsMoveCommand
+        .getUndoRedoCommand(th2FileEditController);
 
     return MPUndoRedoCommand(
-      mapRedo: toMap(),
-      mapUndo: oppositeCommand.toMap(),
+      mapRedo: _toMapWith(segmentsUndoRedo.mapRedo),
+      mapUndo: _toMapWith(segmentsUndoRedo.mapUndo),
     );
   }
 
   @override
-  Map<String, dynamic> toMap() {
-    Map<String, dynamic> map = super.toMap();
+  Map<String, dynamic> toMap() => _toMapWith(lineSegmentsMoveCommand.toMap());
 
-    map.addAll({
-      'lineMPID': lineMPID,
-      'lineSegmentsMoveCommand': lineSegmentsMoveCommand.toMap(),
-    });
-
-    return map;
-  }
+  /// See `MPMultipleElementsCommand._toMapWith`.
+  Map<String, dynamic> _toMapWith(Map<String, dynamic> lineSegmentsMoveMap) =>
+      super.toMap()..addAll(<String, dynamic>{
+        'lineMPID': lineMPID,
+        'lineSegmentsMoveCommand': lineSegmentsMoveMap,
+      });
 
   factory MPMoveLineCommand.fromMap(Map<String, dynamic> map) {
     return MPMoveLineCommand.forCWJM(

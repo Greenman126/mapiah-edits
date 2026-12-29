@@ -26,8 +26,9 @@ class TH2FileEditFreehandLineCreationController = TH2FileEditFreehandLineCreatio
 /// (which edits the file model incrementally for the click-based line tool)
 /// because freehand capture must stay transient until pointer-up.
 abstract class TH2FileEditFreehandLineCreationControllerBase with Store {
-  @readonly
-  TH2FileEditController _th2FileEditController;
+  final TH2FileEditController _th2FileEditController;
+
+  TH2FileEditController get th2FileEditController => _th2FileEditController;
 
   TH2FileEditFreehandLineCreationControllerBase(this._th2FileEditController);
 

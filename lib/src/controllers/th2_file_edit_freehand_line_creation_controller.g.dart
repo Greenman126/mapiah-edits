@@ -10,31 +10,6 @@ part of 'th2_file_edit_freehand_line_creation_controller.dart';
 
 mixin _$TH2FileEditFreehandLineCreationController
     on TH2FileEditFreehandLineCreationControllerBase, Store {
-  late final _$_th2FileEditControllerAtom = Atom(
-    name:
-        'TH2FileEditFreehandLineCreationControllerBase._th2FileEditController',
-    context: context,
-  );
-
-  TH2FileEditController get th2FileEditController {
-    _$_th2FileEditControllerAtom.reportRead();
-    return super._th2FileEditController;
-  }
-
-  @override
-  TH2FileEditController get _th2FileEditController => th2FileEditController;
-
-  @override
-  set _th2FileEditController(TH2FileEditController value) {
-    _$_th2FileEditControllerAtom.reportWrite(
-      value,
-      super._th2FileEditController,
-      () {
-        super._th2FileEditController = value;
-      },
-    );
-  }
-
   late final _$_isCapturingAtom = Atom(
     name: 'TH2FileEditFreehandLineCreationControllerBase._isCapturing',
     context: context,

@@ -73,34 +73,26 @@ class MPMoveAreaCommand extends MPCommand {
   MPUndoRedoCommand _createUndoRedoCommand(
     TH2FileEditController th2FileEditController,
   ) {
-    final MPCommand oppositeLinesMoveCommand = linesMoveCommand
-        .getUndoRedoCommand(th2FileEditController)
-        .undoCommand;
-    final MPCommand oppositeCommand = MPMoveAreaCommand.forCWJM(
-      areaMPID: areaMPID,
-      linesMoveCommand: oppositeLinesMoveCommand,
-      descriptionType: descriptionType,
-      originalLineInTH2File: originalLineInTH2File,
+    final MPUndoRedoCommand linesUndoRedo = linesMoveCommand.getUndoRedoCommand(
+      th2FileEditController,
     );
 
     return MPUndoRedoCommand(
-      mapRedo: toMap(),
-      mapUndo: oppositeCommand.toMap(),
+      mapRedo: _toMapWith(linesUndoRedo.mapRedo),
+      mapUndo: _toMapWith(linesUndoRedo.mapUndo),
     );
   }
 
   @override
-  Map<String, dynamic> toMap() {
-    Map<String, dynamic> map = super.toMap();
+  Map<String, dynamic> toMap() => _toMapWith(linesMoveCommand.toMap());
 
-    map.addAll({
-      'areaMPID': areaMPID,
-      'linesMoveCommand': linesMoveCommand.toMap(),
-      'originalLineInTH2File': originalLineInTH2File,
-    });
-
-    return map;
-  }
+  /// See `MPMultipleElementsCommand._toMapWith`.
+  Map<String, dynamic> _toMapWith(Map<String, dynamic> linesMoveMap) =>
+      super.toMap()..addAll(<String, dynamic>{
+        'areaMPID': areaMPID,
+        'linesMoveCommand': linesMoveMap,
+        'originalLineInTH2File': originalLineInTH2File,
+      });
 
   factory MPMoveAreaCommand.fromMap(Map<String, dynamic> map) {
     return MPMoveAreaCommand.forCWJM(

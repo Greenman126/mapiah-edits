@@ -3,6 +3,7 @@
 import 'dart:convert';
 
 import 'package:mapiah/src/commands/mp_command.dart';
+import 'package:mapiah/src/commands/types/mp_command_description_type.dart';
 
 class MPUndoRedoCommand {
   final Map<String, dynamic> mapUndo;
@@ -43,6 +44,12 @@ class MPUndoRedoCommand {
 
   @override
   int get hashCode => Object.hash(mapUndo, mapRedo);
+
+  /// The description type of [undoCommand], without building the command: for
+  /// a change of many elements, it takes as long as the change itself.
+  MPCommandDescriptionType get undoDescriptionType => MPCommandDescriptionType
+      .values
+      .byName(mapUndo['descriptionType'] as String);
 
   MPCommand get undoCommand {
     return MPCommand.fromMap(mapUndo);

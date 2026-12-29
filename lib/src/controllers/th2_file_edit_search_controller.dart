@@ -15,11 +15,13 @@ class TH2FileEditSearchController = TH2FileEditSearchControllerBase
     with _$TH2FileEditSearchController;
 
 abstract class TH2FileEditSearchControllerBase with Store {
-  @readonly
-  TH2File _th2File;
+  final TH2File _th2File;
 
-  @readonly
-  TH2FileEditController _th2FileEditController;
+  TH2File get th2File => _th2File;
+
+  final TH2FileEditController _th2FileEditController;
+
+  TH2FileEditController get th2FileEditController => _th2FileEditController;
 
   TH2FileEditSearchControllerBase(this._th2FileEditController)
     : _th2File = _th2FileEditController.th2File;

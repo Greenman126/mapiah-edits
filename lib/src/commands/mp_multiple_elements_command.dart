@@ -40,25 +40,24 @@ class MPMultipleElementsCommand extends MPCommand {
   MPUndoRedoCommand _createUndoRedoCommand(
     TH2FileEditController th2FileEditController,
   ) {
-    final List<MPCommand> undoCommandList = [];
-
-    for (final MPCommand command in commandsList) {
-      final MPUndoRedoCommand undoRedoCommand = command.getUndoRedoCommand(
-        th2FileEditController,
-      );
-
-      undoCommandList.add(undoRedoCommand.undoCommand);
-    }
-
-    final MPCommand multipleUndoCommand = MPMultipleElementsCommand.forCWJM(
-      commandsList: undoCommandList.reversed.toList(),
-      completionType: completionType,
-      descriptionType: descriptionType,
-    );
+    final List<MPUndoRedoCommand> undoRedoCommands = commandsList
+        .map(
+          (MPCommand command) =>
+              command.getUndoRedoCommand(th2FileEditController),
+        )
+        .toList();
 
     return MPUndoRedoCommand(
-      mapRedo: toMap(),
-      mapUndo: multipleUndoCommand.toMap(),
+      mapRedo: _toMapWith(
+        undoRedoCommands
+            .map((MPUndoRedoCommand command) => command.mapRedo)
+            .toList(),
+      ),
+      mapUndo: _toMapWith(
+        undoRedoCommands.reversed
+            .map((MPUndoRedoCommand command) => command.mapUndo)
+            .toList(),
+      ),
     );
   }
 
@@ -102,16 +101,18 @@ class MPMultipleElementsCommand extends MPCommand {
   }
 
   @override
-  Map<String, dynamic> toMap() {
-    Map<String, dynamic> map = super.toMap();
+  Map<String, dynamic> toMap() => _toMapWith(
+    commandsList.map((MPCommand command) => command.toMap()).toList(),
+  );
 
-    map.addAll({
-      'commandsList': commandsList.map((option) => option.toMap()).toList(),
-      'completionType': completionType.name,
-    });
-
-    return map;
-  }
+  /// The map of this command with the maps of its subcommands, which the undo
+  /// and redo reuse: writing them again at each level of nested commands took
+  /// most of the time of a change of many elements.
+  Map<String, dynamic> _toMapWith(List<Map<String, dynamic>> commandMaps) =>
+      super.toMap()..addAll(<String, dynamic>{
+        'commandsList': commandMaps,
+        'completionType': completionType.name,
+      });
 
   @override
   bool operator ==(Object other) {

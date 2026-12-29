@@ -28,11 +28,13 @@ class MPUndoRedoController = MPUndoRedoControllerBase
     with _$MPUndoRedoController;
 
 abstract class MPUndoRedoControllerBase with Store {
-  @readonly
-  TH2File _th2File;
+  final TH2File _th2File;
 
-  @readonly
-  TH2FileEditController _th2FileEditController;
+  TH2File get th2File => _th2File;
+
+  final TH2FileEditController _th2FileEditController;
+
+  TH2FileEditController get th2FileEditController => _th2FileEditController;
 
   MPUndoRedoControllerBase(TH2FileEditController th2FileEditController)
     : _th2FileEditController = th2FileEditController,
@@ -572,9 +574,7 @@ abstract class MPUndoRedoControllerBase with Store {
   }
 
   String _undoRedoDescription(MPUndoStep step) {
-    return MPTextToUser.getCommandDescription(
-      step.command.undoCommand.descriptionType,
-    );
+    return MPTextToUser.getCommandDescription(step.command.undoDescriptionType);
   }
 
   String get undoDescription {
