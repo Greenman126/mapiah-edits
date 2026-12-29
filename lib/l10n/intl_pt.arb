@@ -1031,6 +1031,17 @@
     "description": "The tooltip of quickDrawingFinishAsDrawn. Used on: MPLineFinishBar",
     "type": "text"
   },
+  "quickDrawingFinishLabel": "Linhas terminadas: {finish}",
+  "@quickDrawingFinishLabel": {
+    "description": "The command, found by the search, that chooses what is done to a freehand line when it is finished. finish is quickDrawingFinishAsDrawn, quickDrawingFinishSmooth or quickDrawingFinishStraight. Used on: MPStyleCommands",
+    "type": "text",
+    "placeholders": {
+      "finish": {
+        "type": "String",
+        "example": "Smooth"
+      }
+    }
+  },
   "quickDrawingFinishSmooth": "Suavizar",
   "@quickDrawingFinishSmooth": {
     "description": "A choice of what is done to a freehand line when it is finished: curves without the tremor of the hand. Used on: MPLineFinishBar",

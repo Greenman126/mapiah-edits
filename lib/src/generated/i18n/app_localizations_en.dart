@@ -3356,6 +3356,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickDrawingFinishAsDrawnTooltip => 'Keep the line as drawn';
 
   @override
+  String quickDrawingFinishLabel(String finish) {
+    return 'Finished lines: $finish';
+  }
+
+  @override
   String get quickDrawingFinishSmooth => 'Smooth';
 
   @override

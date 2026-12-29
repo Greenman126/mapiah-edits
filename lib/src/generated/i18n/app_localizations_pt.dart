@@ -3397,6 +3397,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Manter a linha como desenhada';
 
   @override
+  String quickDrawingFinishLabel(String finish) {
+    return 'Linhas terminadas: $finish';
+  }
+
+  @override
   String get quickDrawingFinishSmooth => 'Suavizar';
 
   @override

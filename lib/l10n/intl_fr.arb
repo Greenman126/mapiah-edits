@@ -860,6 +860,7 @@
   "quickDrawingBrushWide": "Pinceau large",
   "quickDrawingFinishAsDrawn": "Tel quel",
   "quickDrawingFinishAsDrawnTooltip": "Garder la ligne telle quelle",
+  "quickDrawingFinishLabel": "Lignes terminées : {finish}",
   "quickDrawingFinishSmooth": "Lisser",
   "quickDrawingFinishSmoothTooltip": "Lisser la ligne une fois terminée",
   "quickDrawingFinishStraight": "Droite",

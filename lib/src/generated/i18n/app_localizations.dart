@@ -5693,6 +5693,12 @@ abstract class AppLocalizations {
   /// **'Keep the line as drawn'**
   String get quickDrawingFinishAsDrawnTooltip;
 
+  /// The command, found by the search, that chooses what is done to a freehand line when it is finished. finish is quickDrawingFinishAsDrawn, quickDrawingFinishSmooth or quickDrawingFinishStraight. Used on: MPStyleCommands
+  ///
+  /// In en, this message translates to:
+  /// **'Finished lines: {finish}'**
+  String quickDrawingFinishLabel(String finish);
+
   /// A choice of what is done to a freehand line when it is finished: curves without the tremor of the hand. Used on: MPLineFinishBar
   ///
   /// In en, this message translates to:

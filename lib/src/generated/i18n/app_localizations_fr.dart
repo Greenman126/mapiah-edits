@@ -3420,6 +3420,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quickDrawingFinishAsDrawnTooltip => 'Garder la ligne telle quelle';
 
   @override
+  String quickDrawingFinishLabel(String finish) {
+    return 'Lignes terminées : $finish';
+  }
+
+  @override
   String get quickDrawingFinishSmooth => 'Lisser';
 
   @override

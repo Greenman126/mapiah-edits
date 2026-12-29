@@ -10,6 +10,7 @@ import 'package:mapiah/src/elements/types/th_line_type.dart';
 import 'package:mapiah/src/elements/types/th_point_type.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
+import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
 
 enum MPSymbolGroupName {
@@ -481,6 +482,14 @@ class MPSymbolCatalog {
       controller.stateController.onButtonPressed(MPButtonType.addFreehandLine);
     }
     controller.activeFocusNode.requestFocus();
+  }
+
+  /// Gets the tool that draws [saved], with its options.
+  static void useSaved(TH2FileEditController controller, MPSavedSymbol saved) {
+    MPSavedSymbols.use(controller, saved);
+    if ((saved.symbol.pla == MPPLAType.line) && MPStyleCommands.isFreehand) {
+      controller.stateController.onButtonPressed(MPButtonType.addFreehandLine);
+    }
   }
 
   static MPPLATypeSubtype _known(MPPLATypeSubtype symbol) {
