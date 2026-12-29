@@ -8,6 +8,7 @@ import 'package:mapiah/src/controllers/mp_workspace_window_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/interface_styles/mp_guide.dart';
+import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_th2_file_edit_state_type.dart';
 
 /// Something new to try in the demo. Only the demo shows these texts, so they
 /// are in English alone.
@@ -52,8 +53,8 @@ class MPDemoFeatures {
       title: 'Tidy lines',
       text:
           'Tap Draw, then draw a shaky line with one finger. It turns smooth '
-          'when you lift the finger. The bar at the bottom changes that to '
-          'As drawn or Straight.',
+          'when you lift the finger. Tap As drawn or Straight below to see the '
+          'same line that way.',
       button: 'draw',
     ),
     _Feature(
@@ -208,6 +209,14 @@ class MPDemoFeatures {
       return;
     }
 
+    /// Without what the feature before left open.
+    if (controller.suggestedWallsController.isShowing) {
+      controller.suggestedWallsController.toggle();
+    }
+    controller.stateController.setState(
+      MPTH2FileEditStateType.selectEmptySelection,
+    );
+
     if (feature.file == 'rabbit.th2') {
       final int? scrapID = controller.th2File.mpIDByTHID(feature.scrap);
 
@@ -220,6 +229,10 @@ class MPDemoFeatures {
     mpLocator.mpSettingsController.setBool(
       MPSettingID.TH2Edit_ShowNeighboringScraps,
       feature.id == 'neighbors',
+    );
+    mpLocator.mpSettingsController.setBool(
+      MPSettingID.TH2Edit_ShowWallWarnings,
+      feature.id == 'warnings',
     );
     mpLocator.mpSettingsController.setBool(
       MPSettingID.TH2Edit_ShowScrapTotals,
