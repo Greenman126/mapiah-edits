@@ -1,0 +1,98 @@
+encoding utf-8
+##XTHERION## xth_me_area_adjust -2607 -1108 28698 12209
+
+
+scrap up1.upper.cave
+
+  point 671.97 9313.59 station -name 1
+
+  point 4829.45 10270.28 station -name 2
+
+  point 3400.32 6955.32 station -name 4
+
+  line wall -id wa.upper.cave
+    6300.97 8108.14
+    5280.12 11099.61
+    536.61 10040.01
+    2.00 9115.07
+    1657.87 6760.03
+    3268.79 6320.49
+  endline
+
+  line wall -id wb.upper.cave
+    2798.78 7234.97
+    2454.33 7800.01 1989.35 8416.35 1565.55 8911.52
+    2493.50 8911.11 3515.77 9168.94 4405.68 9455.78
+    4978.64 9404.65 5465.10 9554.77 5961.52 9528.86
+  endline
+
+  point 1821.60 9144.39 stalactite
+
+endscrap
+
+scrap up2.upper.cave
+
+  point 7427.88 8565.56 station -name 3
+
+  point 11357.01 7097.05 station -name 5
+
+  line wall -id wu1.upper.cave
+    5961.52 9528.86
+    6714.35 9489.55 7454.81 9631.01 8114.85 9381.45
+    9492.76 8860.46 10788.21 8294.84 12082.70 7531.98
+  endline
+
+  line wall -id wu2.upper.cave
+    12141.30 6321.89
+    7687.25 7678.52
+    6300.97 8108.14
+  endline
+
+endscrap
+
+scrap low.lower.cave
+
+  point 11357.01 7097.05 station -name a
+
+  point 14526.30 7817.53 station -name b
+
+  point 16813.71 6321.46 station -name c
+
+  point 14593.23 10691.54 station -name e
+
+  line wall -id wl1.lower.cave
+    12082.70 7531.98
+    15096.01 10913.89
+    14066.78 10787.31
+    15979.02 5584.03
+  endline
+
+  line wall -id wl2.lower.cave
+    11213.64 7818.21
+    14930.92 8378.09
+    subtype invisible
+    17097.30 5508.50
+  endline
+
+endscrap
+
+scrap low2.lower.cave
+
+  point 21384.57 6163.98 station -name w1
+
+  point 25223.15 404.14 station -name w3
+
+  line wall
+    17695.42 6826.11
+    22123.29 6674.52
+    26089.69 470.42
+  endline
+
+  line wall
+    24910.91 2.00
+    20611.97 4982.08
+    17362.72 5601.99
+  endline
+
+endscrap
+

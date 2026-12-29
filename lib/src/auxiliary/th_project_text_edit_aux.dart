@@ -91,6 +91,12 @@ class THProjectTextEditAux {
     final List<THLineEdit> ordered = List<THLineEdit>.of(edits)
       ..sort(_bottomUp);
 
+    // The last line gets the line ending it is missing: another one may come
+    // after it.
+    if (lines.isNotEmpty && !content.endsWith('\n')) {
+      lines.last = '${lines.last}$carriageReturn';
+    }
+
     for (final THLineEdit edit in ordered) {
       final int index = edit.lineNumber - 1;
 

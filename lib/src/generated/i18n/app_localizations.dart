@@ -756,6 +756,630 @@ abstract class AppLocalizations {
   /// **'Mapiah: a user-friendly graphical interface for cave mapping with Therion.'**
   String get initialPagePresentation;
 
+  /// Text of the interface styles other than the classic one: Actions. Used on: lib/src/interface_styles/mp_workbench_layout.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get interfaceStyleActionActions;
+
+  /// Text of the interface styles other than the classic one: Add image. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Add image'**
+  String get interfaceStyleActionAddImage;
+
+  /// Text of the interface styles other than the classic one: Add points. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Add points'**
+  String get interfaceStyleActionAddPoints;
+
+  /// Text of the interface styles other than the classic one: Backward. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Backward'**
+  String get interfaceStyleActionBackward;
+
+  /// Text of the interface styles other than the classic one: Clip at border, which cuts off what crosses the border of the scrap. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Clip at border'**
+  String get interfaceStyleActionClip;
+
+  /// Text of the interface styles other than the classic one: Close line. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Close line'**
+  String get interfaceStyleActionCloseLine;
+
+  /// Text of the interface styles other than the classic one: Copy. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get interfaceStyleActionCopy;
+
+  /// Text of the interface styles other than the classic one: Cut. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Cut'**
+  String get interfaceStyleActionCut;
+
+  /// Text of the interface styles other than the classic one: Delete. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get interfaceStyleActionDelete;
+
+  /// Text of the interface styles other than the classic one: Deselect. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect'**
+  String get interfaceStyleActionDeselect;
+
+  /// Text of the interface styles other than the classic one: Duplicate. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get interfaceStyleActionDuplicate;
+
+  /// Text of the interface styles other than the classic one: Edit as text. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Edit as text'**
+  String get interfaceStyleActionEditAsText;
+
+  /// Text of the interface styles other than the classic one: Finish. Used on: lib/src/interface_styles/mp_styled_editor.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get interfaceStyleActionFinish;
+
+  /// Text of the interface styles other than the classic one: Finished look. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Finished look'**
+  String get interfaceStyleActionFinishedLook;
+
+  /// Text of the interface styles other than the classic one: Fit whole file. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Fit whole file'**
+  String get interfaceStyleActionFitFile;
+
+  /// Text of the interface styles other than the classic one: Fit scrap. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Fit scrap'**
+  String get interfaceStyleActionFitScrap;
+
+  /// Text of the interface styles other than the classic one: Flip side. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Flip side'**
+  String get interfaceStyleActionFlipSide;
+
+  /// Text of the interface styles other than the classic one: Forward. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Forward'**
+  String get interfaceStyleActionForward;
+
+  /// Text of the interface styles other than the classic one: Hide. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get interfaceStyleActionHide;
+
+  /// Text of the interface styles other than the classic one: Images. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get interfaceStyleActionImages;
+
+  /// Text of the interface styles other than the classic one: Join lines. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Join lines'**
+  String get interfaceStyleActionJoinLines;
+
+  /// Text of the interface styles other than the classic one: Magnifier. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Magnifier'**
+  String get interfaceStyleActionMagnifier;
+
+  /// Text of the interface styles other than the classic one: Merge areas. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Merge areas'**
+  String get interfaceStyleActionMergeAreas;
+
+  /// Text of the interface styles other than the classic one: Mirror left-right. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Mirror left-right'**
+  String get interfaceStyleActionMirrorLeftRight;
+
+  /// Text of the interface styles other than the classic one: Mirror up-down. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Mirror up-down'**
+  String get interfaceStyleActionMirrorUpDown;
+
+  /// Text of the interface styles other than the classic one: New scrap. Used on: lib/src/interface_styles/mp_style_commands.dart, lib/src/interface_styles/mp_styled_editor.dart
+  ///
+  /// In en, this message translates to:
+  /// **'New scrap'**
+  String get interfaceStyleActionNewScrap;
+
+  /// Text of the interface styles other than the classic one: Options. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get interfaceStyleActionOptions;
+
+  /// Text of the interface styles other than the classic one: Paste. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get interfaceStyleActionPaste;
+
+  /// Text of the interface styles other than the classic one: Redo. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get interfaceStyleActionRedo;
+
+  /// Text of the interface styles other than the classic one: Save. Used on: lib/src/widgets/mp_workspace_window_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get interfaceStyleActionSave;
+
+  /// Text of the interface styles other than the classic one: Select all. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get interfaceStyleActionSelectAll;
+
+  /// Text of the interface styles other than the classic one: Simplify. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Simplify'**
+  String get interfaceStyleActionSimplify;
+
+  /// Text of the interface styles other than the classic one: Smooth. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Smooth'**
+  String get interfaceStyleActionSmooth;
+
+  /// Text of the interface styles other than the classic one: Snap. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Snap'**
+  String get interfaceStyleActionSnap;
+
+  /// Text of the interface styles other than the classic one: Split at crossings. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Split at crossings'**
+  String get interfaceStyleActionSplitAtCrossings;
+
+  /// Text of the interface styles other than the classic one: Split here. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Split here'**
+  String get interfaceStyleActionSplitHere;
+
+  /// Text of the interface styles other than the classic one: To curves. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'To curves'**
+  String get interfaceStyleActionToCurves;
+
+  /// Text of the interface styles other than the classic one: To straight. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'To straight'**
+  String get interfaceStyleActionToStraight;
+
+  /// Text of the interface styles other than the classic one: Undo. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get interfaceStyleActionUndo;
+
+  /// Text of the interface styles other than the classic one: Zoom in. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get interfaceStyleActionZoomIn;
+
+  /// Text of the interface styles other than the classic one: Zoom out. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get interfaceStyleActionZoomOut;
+
+  /// Text of the interface styles other than the classic one: Back. Used on: lib/src/interface_styles/mp_radial_layout.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get interfaceStyleBack;
+
+  /// Text of the interface styles other than the classic one: Close. Used on: lib/src/interface_styles/mp_style_widgets.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get interfaceStyleClose;
+
+  /// Text of the interface styles other than the classic one: Close {name}. Used on: lib/src/interface_styles/mp_style_top_bar.dart, lib/src/interface_styles/mp_style_widgets.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Close {name}'**
+  String interfaceStyleCloseNamed(Object name);
+
+  /// Text of the interface styles other than the classic one: Commands. Used on: lib/src/interface_styles/mp_symbol_widgets.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Commands'**
+  String get interfaceStyleCommands;
+
+  /// Text of the interface styles other than the classic one: Mapiah as it was. Used on: lib/src/interface_styles/mp_interface_styles.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Mapiah as it was'**
+  String get interfaceStyleDescriptionClassic;
+
+  /// Text of the interface styles other than the classic one: An empty page, with a ring of tools under the pointer. Used on: lib/src/interface_styles/mp_interface_styles.dart
+  ///
+  /// In en, this message translates to:
+  /// **'An empty page, with a ring of tools under the pointer'**
+  String get interfaceStyleDescriptionRadial;
+
+  /// Text of the interface styles other than the classic one: Big buttons at the edge, for a finger or a pen. Used on: lib/src/interface_styles/mp_interface_styles.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Big buttons at the edge, for a finger or a pen'**
+  String get interfaceStyleDescriptionSketchbook;
+
+  /// Text of the interface styles other than the classic one: Everything in a fixed place around the drawing. Used on: lib/src/interface_styles/mp_interface_styles.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in a fixed place around the drawing'**
+  String get interfaceStyleDescriptionWorkbench;
+
+  /// Text of the interface styles other than the classic one: Favorites. Used on: lib/src/interface_styles/mp_symbol_widgets.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get interfaceStyleFavorites;
+
+  /// Text of the interface styles other than the classic one: Choose favorites. Used on: lib/src/interface_styles/mp_symbol_widgets.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Choose favorites'**
+  String get interfaceStyleFavoritesChoose;
+
+  /// Text of the interface styles other than the classic one: Tap symbols to add or remove them. {count} of {max} chosen.. Used on: lib/src/interface_styles/mp_symbol_widgets.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Tap symbols to add or remove them. {count} of {max} chosen.'**
+  String interfaceStyleFavoritesCount(Object count, Object max);
+
+  /// Text of the interface styles other than the classic one: Done choosing favorites. Used on: lib/src/interface_styles/mp_symbol_widgets.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Done choosing favorites'**
+  String get interfaceStyleFavoritesDone;
+
+  /// Text of the interface styles other than the classic one: Find a symbol or command. Used on: lib/src/interface_styles/mp_symbol_widgets.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Find a symbol or command'**
+  String get interfaceStyleFindHint;
+
+  /// Text of the interface styles other than the classic one: Nothing has that name. Used on: lib/src/interface_styles/mp_symbol_widgets.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has that name'**
+  String get interfaceStyleFindNothing;
+
+  /// Text of the interface styles other than the classic one: Borders and water. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Borders and water'**
+  String get interfaceStyleGroupBordersAndWater;
+
+  /// Text of the interface styles other than the classic one: Dripstone. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Dripstone'**
+  String get interfaceStyleGroupDripstone;
+
+  /// Text of the interface styles other than the classic one: Equipment. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get interfaceStyleGroupEquipment;
+
+  /// Text of the interface styles other than the classic one: Floor. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Floor'**
+  String get interfaceStyleGroupFloor;
+
+  /// Text of the interface styles other than the classic one: Floor and ceiling. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Floor and ceiling'**
+  String get interfaceStyleGroupFloorAndCeiling;
+
+  /// Text of the interface styles other than the classic one: Formations. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Formations'**
+  String get interfaceStyleGroupFormations;
+
+  /// Text of the interface styles other than the classic one: Formations and rock. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Formations and rock'**
+  String get interfaceStyleGroupFormationsAndRock;
+
+  /// Text of the interface styles other than the classic one: Labels and survey. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Labels and survey'**
+  String get interfaceStyleGroupLabelsAndSurvey;
+
+  /// Text of the interface styles other than the classic one: Life and history. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Life and history'**
+  String get interfaceStyleGroupLifeAndHistory;
+
+  /// Text of the interface styles other than the classic one: Minerals and ice. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Minerals and ice'**
+  String get interfaceStyleGroupMineralsAndIce;
+
+  /// Text of the interface styles other than the classic one: Other. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get interfaceStyleGroupOther;
+
+  /// Text of the interface styles other than the classic one: Passage walls. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Passage walls'**
+  String get interfaceStyleGroupPassageWalls;
+
+  /// Text of the interface styles other than the classic one: Rock and sediment. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Rock and sediment'**
+  String get interfaceStyleGroupRockAndSediment;
+
+  /// Text of the interface styles other than the classic one: Rock shapes. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Rock shapes'**
+  String get interfaceStyleGroupRockShapes;
+
+  /// Text of the interface styles other than the classic one: Survey and labels. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Survey and labels'**
+  String get interfaceStyleGroupSurveyAndLabels;
+
+  /// Text of the interface styles other than the classic one: Water and air. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Water and air'**
+  String get interfaceStyleGroupWaterAndAir;
+
+  /// Text of the interface styles other than the classic one: Water and ice. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Water and ice'**
+  String get interfaceStyleGroupWaterAndIce;
+
+  /// Text of the interface styles other than the classic one: Areas. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Areas'**
+  String get interfaceStyleKindAreas;
+
+  /// Text of the interface styles other than the classic one: Lines. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get interfaceStyleKindLines;
+
+  /// Text of the interface styles other than the classic one: Points. Used on: lib/src/interface_styles/mp_symbol_catalog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get interfaceStyleKindPoints;
+
+  /// Text of the interface styles other than the classic one: Classic. Used on: lib/src/interface_styles/mp_interface_styles.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get interfaceStyleNameClassic;
+
+  /// Text of the interface styles other than the classic one: Radial. Used on: lib/src/interface_styles/mp_interface_styles.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Radial'**
+  String get interfaceStyleNameRadial;
+
+  /// Text of the interface styles other than the classic one: Sketchbook. Used on: lib/src/interface_styles/mp_interface_styles.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Sketchbook'**
+  String get interfaceStyleNameSketchbook;
+
+  /// Text of the interface styles other than the classic one: Workbench. Used on: lib/src/interface_styles/mp_interface_styles.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Workbench'**
+  String get interfaceStyleNameWorkbench;
+
+  /// Text of the interface styles other than the classic one: Fingers draw (off: they move the page). Used on: lib/src/interface_styles/mp_style_options_panel.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Fingers draw (off: they move the page)'**
+  String get interfaceStyleOptionFingersDraw;
+
+  /// Text of the interface styles other than the classic one: Finished look (hide line points). Used on: lib/src/interface_styles/mp_style_options_panel.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Finished look (hide line points)'**
+  String get interfaceStyleOptionFinishedLook;
+
+  /// Text of the interface styles other than the classic one: Left-handed. Used on: lib/src/interface_styles/mp_style_options_panel.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Left-handed'**
+  String get interfaceStyleOptionLeftHanded;
+
+  /// Text of the interface styles other than the classic one: Magnifier near the pointer. Used on: lib/src/interface_styles/mp_style_options_panel.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Magnifier near the pointer'**
+  String get interfaceStyleOptionMagnifier;
+
+  /// Text of the interface styles other than the classic one: Snap to points. Used on: lib/src/interface_styles/mp_style_options_panel.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Snap to points'**
+  String get interfaceStyleOptionSnap;
+
+  /// Text of the interface styles other than the classic one: Project files. Used on: lib/src/interface_styles/mp_style_options_panel.dart, lib/src/interface_styles/mp_style_top_bar.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Project files'**
+  String get interfaceStyleProjectFiles;
+
+  /// Text of the interface styles other than the classic one: Right button: tools. Q: find. Used on: lib/src/interface_styles/mp_radial_layout.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Right button: tools. Q: find'**
+  String get interfaceStyleRadialHintMouse;
+
+  /// Text of the interface styles other than the classic one: Round button: tools. Used on: lib/src/interface_styles/mp_radial_layout.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Round button: tools'**
+  String get interfaceStyleRadialHintTouch;
+
+  /// Text of the interface styles other than the classic one: Scrap being drawn. Used on: lib/src/interface_styles/mp_styled_editor.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Scrap being drawn'**
+  String get interfaceStyleScrapInUse;
+
+  /// Text of the interface styles other than the classic one: No scrap. Used on: lib/src/interface_styles/mp_styled_editor.dart
+  ///
+  /// In en, this message translates to:
+  /// **'No scrap'**
+  String get interfaceStyleScrapNone;
+
+  /// Text of the interface styles other than the classic one: Selection. Used on: lib/src/interface_styles/mp_workbench_layout.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Selection'**
+  String get interfaceStyleSelection;
+
+  /// Text of the interface styles other than the classic one: Size of buttons and text: {percent}%. Used on: lib/src/interface_styles/mp_style_options_panel.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Size of buttons and text: {percent}%'**
+  String interfaceStyleSize(Object percent);
+
+  /// Text of the interface styles other than the classic one: Symbols. Used on: lib/src/interface_styles/mp_symbol_widgets.dart, lib/src/interface_styles/mp_workbench_layout.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Symbols'**
+  String get interfaceStyleSymbols;
+
+  /// Text of the interface styles other than the classic one: All symbols. Used on: lib/src/interface_styles/mp_radial_layout.dart, lib/src/interface_styles/mp_styled_editor.dart
+  ///
+  /// In en, this message translates to:
+  /// **'All symbols'**
+  String get interfaceStyleSymbolsAll;
+
+  /// Text of the interface styles other than the classic one: Interface style. Used on: lib/src/widgets/mp_workspace_window_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Interface style'**
+  String get interfaceStyleTitle;
+
+  /// Text of the interface styles other than the classic one: Area. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get interfaceStyleToolArea;
+
+  /// Text of the interface styles other than the classic one: Draw. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get interfaceStyleToolDraw;
+
+  /// Text of the interface styles other than the classic one: Edit points. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Edit points'**
+  String get interfaceStyleToolEditPoints;
+
+  /// Text of the interface styles other than the classic one: Line. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get interfaceStyleToolLine;
+
+  /// Text of the interface styles other than the classic one: Point. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Point'**
+  String get interfaceStyleToolPoint;
+
+  /// Text of the interface styles other than the classic one: Select. Used on: lib/src/interface_styles/mp_radial_layout.dart, lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get interfaceStyleToolSelect;
+
+  /// Text of the interface styles other than the classic one: Tools. Used on: lib/src/interface_styles/mp_radial_layout.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get interfaceStyleTools;
+
+  /// Text of the interface styles other than the classic one: Unsaved changes. Used on: lib/src/interface_styles/mp_style_top_bar.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get interfaceStyleUnsavedChanges;
+
+  /// Text of the interface styles other than the classic one: View. Used on: lib/src/interface_styles/mp_style_options_panel.dart
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get interfaceStyleView;
+
+  /// Text of the interface styles other than the classic one: View and interface style. Used on: lib/src/interface_styles/mp_style_top_bar.dart
+  ///
+  /// In en, this message translates to:
+  /// **'View and interface style'**
+  String get interfaceStyleViewAndStyle;
+
   /// Button that adds an item field. Used on: MPJoinDialogWidget
   ///
   /// In en, this message translates to:
@@ -1854,6 +2478,12 @@ abstract class AppLocalizations {
   /// **'Edit multiple points type'**
   String get mpCommandDescriptionEditPointsType;
 
+  /// The description for the command that gives elements with a repeated ID one of their own. Used on: MPTextToUser._initializeCommandDescriptionTypeAsString
+  ///
+  /// In en, this message translates to:
+  /// **'Fix repeated IDs'**
+  String get mpCommandDescriptionFixRepeatedTHIDs;
+
   /// The description for the move area command. Used on: MPTextToUser._initializeCommandDescriptionTypeAsString
   ///
   /// In en, this message translates to:
@@ -2328,6 +2958,12 @@ abstract class AppLocalizations {
   /// **'ID is required'**
   String get mpIDMissingErrorMessage;
 
+  /// The error message when the ID of a border of an area would be removed. Used on: lib/src/widgets/options/mp_id_option_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'An area has this line as a border, so it needs an ID.'**
+  String get mpIDNeededByAreaErrorMessage;
+
   /// The error message for non-unique ID value. Used on: _MPAddScrapDialogWidgetState._computeScrapIDError, lib/src/widgets/options/mp_id_option_widget.dart
   ///
   /// In en, this message translates to:
@@ -2345,6 +2981,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Increase'**
   String get mpIntSpinBoxIncrease;
+
+  /// Warning under a field for a mark or a subtype that has a character Therion does not accept. Used on: lib/src/widgets/options/mp_text_type_option_widget.dart, lib/src/widgets/options/mp_subtype_option_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Use only letters without accents, digits, _ and -, and don\'t start with -.'**
+  String get mpInvalidKeywordWarning;
 
   /// The Alt key, as keyboards and shortcuts name it. Used on: MPShortcutAux.label
   ///
@@ -3427,6 +4069,12 @@ abstract class AppLocalizations {
   /// **'Area symbol unit'**
   String get mpSettingsSettingTH2EditAreaSymbolUnit;
 
+  /// Label for the setting that clips each drawing at the border of its scrap, as Therion does. Used on: lib/src/pages/mp_settings_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Clip drawings at the scrap border'**
+  String get mpSettingsSettingTH2EditClipAtScrapBorder;
+
   /// The label for the TH2 edit setting that enables scale, rotate and mirror actions for selected elements. Used on: lib/src/pages/mp_settings_page.dart
   ///
   /// In en, this message translates to:
@@ -3547,6 +4195,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show loupe'**
   String get mpSettingsSettingTH2EditShowLoupe;
+
+  /// Label for the setting that shows the scraps around the active one, joined as in the finished map. Used on: lib/src/pages/mp_settings_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Show neighboring scraps'**
+  String get mpSettingsSettingTH2EditShowNeighboringScraps;
 
   /// Label for the setting that shows the totals of the active scrap over the canvas. Used on: lib/src/pages/mp_settings_page.dart
   ///
@@ -5404,6 +6058,66 @@ abstract class AppLocalizations {
   /// **'No survey of the project has this name.'**
   String get renameSurveyUnknownSurvey;
 
+  /// Banner over a drawing that repeats IDs. Used on: MPRepeatedTHIDsBannerWidget
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This drawing uses an ID more than once. Therion doesn\'t accept that.} other{This drawing uses {count} IDs more than once. Therion doesn\'t accept that.}}'**
+  String repeatedIDsBanner(int count);
+
+  /// Text at the top of the Fix repeated IDs dialog. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Give each one an ID of its own. Whatever names a repeated ID elsewhere, such as a join or a map, will mean the one that keeps it.'**
+  String get repeatedIDsDialogHelp;
+
+  /// Title of the Fix repeated IDs dialog. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Fix repeated IDs'**
+  String get repeatedIDsDialogTitle;
+
+  /// Label of the ID field of an element. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'{element}, in the scrap {scrap}'**
+  String repeatedIDsElementInScrap(String element, String scrap);
+
+  /// Main button of the Fix repeated IDs dialog. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get repeatedIDsFixAction;
+
+  /// Button of the banner that opens the Fix repeated IDs dialog. Used on: MPRepeatedTHIDsBannerWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Fix repeated IDs…'**
+  String get repeatedIDsFixButton;
+
+  /// Heading of the elements that have the same ID. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'{id}: used {count} times'**
+  String repeatedIDsGroup(String id, int count);
+
+  /// Button that hides the banner about repeated IDs. Used on: MPRepeatedTHIDsBannerWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get repeatedIDsHideButton;
+
+  /// Tooltip of the button that closes the dialog and shows an element. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Show in the drawing'**
+  String get repeatedIDsShow;
+
+  /// Error under an ID that isn't unique. Used on: MPRepeatedTHIDsDialogWidget
+  ///
+  /// In en, this message translates to:
+  /// **'This ID is already in use.'**
+  String get repeatedIDsTaken;
+
   /// Accept button label in the telemetry consent dialog. Used on: lib/src/widgets/mp_telemetry_consent_dialog.dart
   ///
   /// In en, this message translates to:
@@ -6664,6 +7378,12 @@ abstract class AppLocalizations {
   /// **'Show all scraps'**
   String get th2FileEditPageToggleAllScrapsVisibilityShowAllTooltip;
 
+  /// Tooltip for the toolbar FAB and menu item that clip each drawing at the border of its scrap, or stop it. Used on: lib/src/controllers/mp_menu_bar_controller.dart, lib/src/widgets/th2_file_edit_state_action_buttons_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle clipping at the scrap border'**
+  String get th2FileEditPageToggleClipAtScrapBorder;
+
   /// Tooltip of the button that toggles the close option of the selected lines, and its item in the menu bar of macOS. Used on: TH2FileEditStateContextFABs, MPMenuBarController
   ///
   /// In en, this message translates to:
@@ -6681,6 +7401,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Toggle loupe'**
   String get th2FileEditPageToggleLoupe;
+
+  /// Tooltip of the toolbar button, and menu item, that shows or hides the scraps around the active one, joined as in the finished map. Used on: lib/src/widgets/th2_file_edit_state_action_buttons_widget.dart, lib/src/controllers/mp_menu_bar_controller.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle neighboring scraps'**
+  String get th2FileEditPageToggleNeighboringScraps;
 
   /// Button and menu item that show or hide the totals of the active scrap. Used on: TH2FileEditStateActionButtonsWidget, MPMenuBarController
   ///
@@ -6973,6 +7699,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Therion doesn\'t accept a double quote in a station name or scrap reference.'**
   String get th2FileWarningQuoteInName;
+
+  /// Warning on a .th2 line whose element has an ID that another element of the file has. Used on: TH2FileWarningTextAux.userMessage
+  ///
+  /// In en, this message translates to:
+  /// **'This file uses this ID more than once. Therion doesn\'t accept repeated IDs.'**
+  String get th2FileWarningRepeatedID;
 
   /// Warning on a .th2 line whose multiple-choice option value is not in lowercase, as in '-align TOP' or 'smooth OFF'. Used on: TH2FileWarningTextAux.userMessage
   ///

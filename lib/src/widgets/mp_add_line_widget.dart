@@ -4,9 +4,9 @@ import 'dart:collection';
 
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mapiah/src/auxiliary/mp_command_option_aux.dart';
-import 'package:mapiah/src/controllers/auxiliary/th_line_paint.dart';
 import 'package:mapiah/src/controllers/auxiliary/th_point_paint.dart';
 import 'package:mapiah/src/controllers/mp_visual_controller.dart';
+import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_area_line_creation_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/elements/th_element.dart';
@@ -40,7 +40,7 @@ class MPAddLineWidget extends StatelessWidget with MPLinePaintingMixin {
             .getUnselectedStraightEndPointPaint();
         final THPointPaint bezierPointPaint = visualController
             .getUnselectedBezierCurveEndPointPaint();
-        final THLinePaint linePaint = visualController.getNewLinePaint();
+        final bool isLive = !MPInterfaceStyles.isClassic;
         final THPointPaint unselectedControlPointPaint = visualController
             .getUnselectedControlPointPaint();
         final THPointPaint selectedControlPointPaint = visualController
@@ -81,10 +81,31 @@ class MPAddLineWidget extends StatelessWidget with MPLinePaintingMixin {
             showSizeOrientationOnLineSegments: false,
             th2FileEditController: th2FileEditController,
           );
+          final String? subtype = MPCommandOptionAux.getSubtype(newLine);
           final CustomPainter painter = THLinePainter(
             lineInfo: lineInfo,
             lineSegmentsMap: segmentsMap,
-            linePaint: linePaint,
+
+            /// The line looks as it will once finished.
+            linePaint: isLive
+                ? visualController.getUnselectedLinePaint(
+                    lineType: newLine.lineType,
+                    subtype: subtype,
+                    isFromActiveScrap: true,
+                  )
+                : visualController.getNewLinePaint(),
+            lineDecorator: isLive
+                ? visualController.getLineDecorator(
+                    newLine.lineType,
+                    subtype: subtype,
+                  )
+                : null,
+            lineDecoratorColor: isLive
+                ? visualController.getLineDecoratorColor(
+                    newLine.lineType,
+                    subtype: subtype,
+                  )
+                : null,
             th2FileEditController: th2FileEditController,
           );
 

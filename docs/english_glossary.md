@@ -41,6 +41,7 @@ The translations start from the English texts, so each term here is one concept 
 | measurement | a distance and a direction the _measuring tool_ gives on the canvas; a _shot_ is one made in the cave | |
 | opening | a place where the walls of a scrap are open, which Therion closes with a straight line; a _gap_ is one too small to be a passage | |
 | option | a setting of an element, such as `-clip`; a _setting_ is Mapiah's | |
+| repeated ID | an ID that more than one scrap, point, line or area of a file has | duplicate ID |
 | root file | the file a project is opened from: a configuration file or a `.th` file | root configuration |
 | scrap | a piece of the drawing; `scrap` when it means the Therion command | |
 | scrap totals | the floor area, the wall length and the other totals of a scrap | statistics |
@@ -65,6 +66,7 @@ The translations start from the English texts, so each term here is one concept 
 | image | a picture shown under the drawing, including `.xvi` files | background |
 | loupe | the magnified view of the canvas around the pointer | magnifier |
 | menu bar | on macOS, the menus at the top of the screen | |
+| neighboring scrap | a scrap beside the active one on the finished map, shown joined to it | adjacent scrap |
 | pan | to move the view of the canvas | scroll, for the canvas |
 | pointer | the mouse pointer | mouse cursor |
 | project tree | the tree of files, surveys, scraps and elements at the side of the window | sidebar, element tree |

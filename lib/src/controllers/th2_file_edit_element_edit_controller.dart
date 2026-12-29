@@ -5,6 +5,7 @@ import 'dart:collection';
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/auxiliary/mp_command_option_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_create_thids_aux.dart';
+import 'package:mapiah/src/auxiliary/mp_repeated_thids_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_dialog_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_element_edit_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
@@ -45,11 +46,13 @@ class TH2FileEditElementEditController = TH2FileEditElementEditControllerBase
     with _$TH2FileEditElementEditController;
 
 abstract class TH2FileEditElementEditControllerBase with Store {
-  @readonly
-  TH2File _th2File;
+  final TH2File _th2File;
 
-  @readonly
-  TH2FileEditController _th2FileEditController;
+  TH2File get th2File => _th2File;
+
+  final TH2FileEditController _th2FileEditController;
+
+  TH2FileEditController get th2FileEditController => _th2FileEditController;
 
   TH2FileEditElementEditControllerBase(this._th2FileEditController)
     : _th2File = _th2FileEditController.th2File;
@@ -550,7 +553,7 @@ abstract class TH2FileEditElementEditControllerBase with Store {
         modifiedElement.parentMPID,
       );
       selectionController.updateSelectedLineSegment(modifiedElement);
-      parentLine.resetLineSegmentsLists();
+      parentLine.resetLineSegmentsKeepingOrder();
     } else {
       selectionController.updateSelectedElementLogicalClone(
         modifiedElement.mpID,
@@ -593,7 +596,7 @@ abstract class TH2FileEditElementEditControllerBase with Store {
       modifiedLineSegmentsMap.values.first.parentMPID,
     );
 
-    line.resetLineSegmentsLists();
+    line.resetLineSegmentsKeepingOrder();
   }
 
   @action
@@ -753,7 +756,14 @@ abstract class TH2FileEditElementEditControllerBase with Store {
     }
   }
 
-  void _removeElement(THElement element, {bool setState = false}) {
+  /// [isParentBeingRemoved]: the parent is removed next, so it isn't kept up
+  /// to date without [element]. Copying a selected line again after removing
+  /// each of its line segments took seconds for a long line.
+  void _removeElement(
+    THElement element, {
+    bool setState = false,
+    bool isParentBeingRemoved = false,
+  }) {
     final TH2FileEditSelectionController selectionController =
         _th2FileEditController.selectionController;
     final int elementMPID = element.mpID;
@@ -766,7 +776,7 @@ abstract class TH2FileEditElementEditControllerBase with Store {
       for (final int childMPID in childrenMPIDList) {
         final THElement child = _th2File.elementByMPID(childMPID);
 
-        _removeElement(child);
+        _removeElement(child, isParentBeingRemoved: true);
       }
     }
 
@@ -795,7 +805,7 @@ abstract class TH2FileEditElementEditControllerBase with Store {
 
     final int parentMPID = element.parentMPID;
 
-    if (parentMPID > 0) {
+    if ((parentMPID > 0) && !isParentBeingRemoved) {
       final THIsParentMixin parent = _th2File.parentByMPID(parentMPID);
 
       if (parent is THElement) {
@@ -1041,8 +1051,6 @@ abstract class TH2FileEditElementEditControllerBase with Store {
         .parentMPID;
     final List<MPCommand> removeLineSegmentCommands = [];
 
-    bool lineRemoved = false;
-
     for (final int lineSegmentMPID in selectedLineSegmentMPIDs) {
       addOutdatedLineSegmentCloneMPID(lineSegmentMPID);
 
@@ -1055,8 +1063,10 @@ abstract class TH2FileEditElementEditControllerBase with Store {
       removeLineSegmentCommand.execute(_th2FileEditController);
       removeLineSegmentCommands.add(removeLineSegmentCommand);
 
+      /// Too few points were left, so the line is gone with the points that
+      /// were still to be removed.
       if (!_th2File.hasElementByMPID(parentLineMPID)) {
-        lineRemoved = true;
+        break;
       }
     }
 
@@ -1082,7 +1092,7 @@ abstract class TH2FileEditElementEditControllerBase with Store {
     updateControllersAfterElementEditPartial();
     updateControllersAfterElementEditFinal();
     _th2FileEditController.updateUndoRedoStatus();
-    if (lineRemoved) {
+    if (!_th2File.hasElementByMPID(parentLineMPID)) {
       _th2FileEditController.stateController.setState(
         MPTH2FileEditStateType.selectEmptySelection,
       );
@@ -1172,12 +1182,15 @@ abstract class TH2FileEditElementEditControllerBase with Store {
       }
     }
 
+    final List<int> removedLineSegmentMPIDs = <int>[];
+    final List<THLineSegment> updatedLineSegments = <THLineSegment>[];
+
     for (final int lineSegmentMPID in mpIDsOutdatedLineSegmentClones) {
       final THElement? lineSegment = _th2File.tryElementByMPID(lineSegmentMPID);
 
       if (lineSegment == null) {
         selectionController.removeElementFromSelectable(lineSegmentMPID);
-        selectionController.removeSelectedLineSegment(lineSegmentMPID);
+        removedLineSegmentMPIDs.add(lineSegmentMPID);
       } else {
         if (lineSegment is! THLineSegment) {
           throw Exception(
@@ -1189,9 +1202,14 @@ abstract class TH2FileEditElementEditControllerBase with Store {
 
         selectionController.addUpdateSelectableElement(lineSegment);
         selectionController.updateSelectedElementLogicalClone(lineSegmentMPID);
-        selectionController.updateSelectedLineSegment(lineSegment);
+        updatedLineSegments.add(lineSegment);
       }
     }
+
+    selectionController.removeSelectedEndControlPointsByMPID(
+      removedLineSegmentMPIDs,
+    );
+    selectionController.updateSelectedLineSegments(updatedLineSegments);
 
     clearMPIDsOutdatedClones();
   }
@@ -1400,6 +1418,30 @@ abstract class TH2FileEditElementEditControllerBase with Store {
     _th2FileEditController.showUserMessage(
       mpLocator.appLocalizations.th2CreateTHIDsDoneMessage(planned.length),
     );
+  }
+
+  /// Gives the elements with a repeated id the ones in [thIDs], by MPID, as
+  /// one undo step. Does nothing when one of them can't be given.
+  void prepareFixRepeatedTHIDs(Map<int, String> thIDs) {
+    if (!_th2FileEditController.isFileLoaded ||
+        _th2FileEditController.isBroken ||
+        (_th2FileEditController.editMode != TH2EditMode.canvas) ||
+        !thIDs.keys.every(_th2File.hasTHIDByMPID) ||
+        MPRepeatedTHIDsAux.problems(_th2File, thIDs).isNotEmpty) {
+      return;
+    }
+
+    final MPCommand? command = MPRepeatedTHIDsAux.changeTHIDs(
+      th2File: _th2File,
+      planned: <MPPlannedTHID>[
+        for (final MapEntry<int, String> entry in thIDs.entries)
+          (element: _th2File.elementByMPID(entry.key), thID: entry.value),
+      ],
+    );
+
+    if (command != null) {
+      _th2FileEditController.execute(command);
+    }
   }
 
   void addScrap({VoidCallback? onScrapCreated}) {

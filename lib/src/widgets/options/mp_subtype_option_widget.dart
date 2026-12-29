@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/auxiliary/mp_command_option_aux.dart';
+import 'package:mapiah/src/auxiliary/mp_element_edit_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_text_to_user.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
@@ -133,10 +134,14 @@ class _MPSubtypeOptionWidgetState extends State<MPSubtypeOptionWidget>
       case mpUnsetOptionID:
         _isValid = true;
       case mpNonMultipleChoiceSetID:
-        _isValid = _subtypeController.text.trim().isNotEmpty;
+        final String subtype = _subtypeController.text.trim();
+
+        _isValid = MPElementEditAux.isKeyword(subtype);
         _subtypeWarningMessage = _isValid
             ? null
-            : appLocalizations.thSubtypeEmpty;
+            : subtype.isEmpty
+            ? appLocalizations.thSubtypeEmpty
+            : appLocalizations.mpInvalidKeywordWarning;
 
       default:
         _isValid = false;

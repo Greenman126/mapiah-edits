@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter/services.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_text_to_user.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
@@ -91,7 +92,8 @@ class _MPPLScaleOptionWidgetState extends State<MPPLScaleOptionWidget>
             (_sizeAsNamed.isNotEmpty &&
             THScaleMultipleChoicePart.isChoice(_sizeAsNamed));
       case 'numeric':
-        _isValid = (double.tryParse(_numericController.text) != null);
+        _isValid =
+            (MPNumericAux.tryParseNumber(_numericController.text) != null);
       default:
         _isValid = false;
     }

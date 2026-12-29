@@ -129,8 +129,13 @@ abstract class MPCommand {
         'Command of type ${type.name} needs to prepare undo/redo info but did not.',
       );
     }
+
     _execPreCreateUndoRedoCommand(th2FileEditController);
-    _undoRedoCommand ??= _createUndoRedoCommand(th2FileEditController);
+
+    /// The step that is undone or redone already holds both of its commands.
+    if (!th2FileEditController.undoRedoController.isUndoingOrRedoing) {
+      _undoRedoCommand ??= _createUndoRedoCommand(th2FileEditController);
+    }
   }
 
   void _execPrePrepareUndoRedoInfo(

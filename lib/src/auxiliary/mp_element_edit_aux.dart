@@ -590,6 +590,29 @@ class MPElementEditAux {
     return re.hasMatch(input);
   }
 
+  static final RegExp _surveyPathRegExp = RegExp(
+    r'^[A-Za-z0-9_\/][A-Za-z0-9_\/-]*(\.[A-Za-z0-9_\/][A-Za-z0-9_\/-]*)*$',
+  );
+
+  /// Whether [input] is a survey, or the path to one, as `side.main`.
+  static bool isSurveyPath(String input) => _surveyPathRegExp.hasMatch(input);
+
+  /// Whether [input] is a station, a scrap or another object, of another
+  /// survey or not, as `1` and `1@side.main`. One that starts with `-` would
+  /// be read as an option.
+  static bool isReference(String input) {
+    if (input.startsWith('-')) {
+      return false;
+    }
+
+    final int separator = input.indexOf('@');
+
+    return (separator == -1)
+        ? isExtKeyword(input)
+        : isExtKeyword(input.substring(0, separator)) &&
+              isSurveyPath(input.substring(separator + 1));
+  }
+
   static List<int> getEmptyLinesAfter({
     required TH2File th2File,
     required THIsParentMixin parent,

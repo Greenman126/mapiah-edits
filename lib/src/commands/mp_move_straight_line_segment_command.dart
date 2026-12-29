@@ -71,7 +71,7 @@ class MPMoveStraightLineSegmentCommand extends MPCommand {
   MPUndoRedoCommand _createUndoRedoCommand(
     TH2FileEditController th2FileEditController,
   ) {
-    final MPCommand oppositeCommand = MPMoveStraightLineSegmentCommand.forCWJM(
+    MPCommand oppositeCommand() => MPMoveStraightLineSegmentCommand.forCWJM(
       lineSegmentMPID: lineSegmentMPID,
       fromEndPointPosition: toEndPointPosition,
       toEndPointPosition: fromEndPointPosition,
@@ -80,9 +80,11 @@ class MPMoveStraightLineSegmentCommand extends MPCommand {
       descriptionType: descriptionType,
     );
 
-    return MPUndoRedoCommand(
-      mapRedo: toMap(),
-      mapUndo: oppositeCommand.toMap(),
+    return MPUndoRedoCommand.fromCommands(
+      undo: oppositeCommand,
+      redo: copyWith,
+      type: type,
+      descriptionType: descriptionType,
     );
   }
 

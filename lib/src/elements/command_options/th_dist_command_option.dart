@@ -45,7 +45,11 @@ class THDistCommandOption extends THCommandOption with THHasLengthMixin {
   Map<String, dynamic> toMap() {
     Map<String, dynamic> map = super.toMap();
 
-    map.addAll({'length': length.toMap(), 'unit': unit});
+    map.addAll({
+      'length': length.toMap(),
+      'unit': unit.toMap(),
+      'unitSet': unitSet,
+    });
 
     return map;
   }

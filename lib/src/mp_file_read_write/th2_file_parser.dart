@@ -90,6 +90,10 @@ class TH2FileParser {
   /// What the clean-up passes changed or removed, for the text mode markers.
   final List<TH2FileNormalization> normalizations = <TH2FileNormalization>[];
 
+  /// Called by [parse] with each line, just before it reads it.
+  @visibleForTesting
+  static void Function(String line)? beforeLineForTesting;
+
   /// Called by [parse] just before the clean-up passes.
   @visibleForTesting
   static void Function()? beforeCleanUpForTesting;
@@ -260,6 +264,7 @@ class TH2FileParser {
       _lineNumberInProgress = _currentLineNumber;
       _currentOriginalLine = currentMPParseableLine.originalContent;
       _currentParseableLine = currentMPParseableLine.toParse;
+      beforeLineForTesting?.call(_currentParseableLine);
 
       if (GrammarUtils.trimTherion(_currentParseableLine).isEmpty) {
         /// Blank lines before the file's first command are discarded, so the
@@ -839,9 +844,7 @@ class TH2FileParser {
       return '';
     }
 
-    _xTherionContent = _xTherionContent
-        .substring(firstElement.length + 1)
-        .trim();
+    _xTherionContent = _xTherionContent.substring(firstElement.length).trim();
 
     return firstElement;
   }
@@ -2160,16 +2163,18 @@ class TH2FileParser {
       _addToMPIDsToCleanOriginalLine(_currentHasOptions.mpID);
     }
 
+    // First, since it throws when the id is taken: an element must not keep an
+    // id that isn't registered as its own.
+    _th2FileElementEditController.registerElementWithTHID(
+      _currentHasOptions,
+      thID,
+    );
     MPElementEditAux.addOptionToElement(
       option: THIDCommandOption(
         parentMPID: _currentHasOptions.mpID,
         thID: thID,
       ),
       element: _currentHasOptions,
-    );
-    _th2FileElementEditController.registerElementWithTHID(
-      _currentHasOptions,
-      thID,
     );
   }
 
@@ -3585,8 +3590,9 @@ class TH2FileParser {
   }
 
   bool _isLineTHID(String thID) {
-    return _parsedTH2File.hasElementByTHID(thID) &&
-        (_parsedTH2File.elementByTHID(thID) is THLine);
+    return _parsedTH2File
+        .mpIDsByTHID(thID)
+        .any((int mpID) => _parsedTH2File.elementByMPID(mpID) is THLine);
   }
 
   void _areasCleanUp(THIsParentMixin parent) {
@@ -3610,16 +3616,16 @@ class TH2FileParser {
           final THAreaBorderTHID resolvedBorder =
               _parsedTH2File.elementByMPID(border.mpID) as THAreaBorderTHID;
 
-          if (!_parsedTH2File.hasElementByTHID(resolvedBorder.thID)) {
+          final int? lineMPID = _parsedTH2File.mpIDByAreaBorder(resolvedBorder);
+
+          if (lineMPID == null) {
             _reportUnresolvedBorder(resolvedBorder, isMissing: true);
             _parsedTH2File.removeElement(resolvedBorder);
 
             continue;
           }
 
-          final THElement line = _parsedTH2File.elementByTHID(
-            resolvedBorder.thID,
-          );
+          final THElement line = _parsedTH2File.elementByMPID(lineMPID);
 
           if (line is! THLine) {
             _reportUnresolvedBorder(resolvedBorder, isMissing: false);
@@ -3673,16 +3679,20 @@ class TH2FileParser {
           contents.substring(offset, lineEnd),
         );
 
+        final String continuation = _isBrokenComment(toParse, physicalLine)
+            ? physicalLine.trimLeft()
+            : physicalLine;
+
         original += contents.substring(offset, nextOffset);
         offset = nextOffset;
 
         if (physicalLine.endsWith('\\')) {
-          toParse += physicalLine.substring(0, physicalLine.length - 1);
+          toParse += continuation.substring(0, continuation.length - 1);
 
           continue;
         }
 
-        toParse += physicalLine;
+        toParse += continuation;
 
         break;
       }
@@ -3696,6 +3706,19 @@ class TH2FileParser {
       );
       lineNumber += '\n'.allMatches(original).length;
     }
+  }
+
+  /// Whether [start], the lines read so far of a logical line that goes on
+  /// with [next], is a long comment that [TH2FileWriter] broke: after a space,
+  /// with [next] two levels deeper. That indentation isn't a part of the
+  /// comment, which would otherwise grow each time it is read and written.
+  static bool _isBrokenComment(String start, String next) {
+    final int indentation = start.length - start.trimLeft().length;
+
+    return start.endsWith(' ') &&
+        start.startsWith(mpCommentChar, indentation) &&
+        ((next.length - next.trimLeft().length) ==
+            (indentation + (2 * mpIndentation.length)));
   }
 }
 

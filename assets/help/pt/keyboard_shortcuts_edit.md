@@ -71,9 +71,11 @@ Na árvore do projeto, escolha uma linha com as setas e pressione Enter para abr
 | -------------------------------------------------------------- | ------------------------- |
 | Afastar                                                        | -, _ ou Ctrl+-            |
 | Alternar ajuste                                                | Shift+S                   |
+| Alternar avisos sobre as paredes                               | Shift+W                   |
+| Alternar croquis vizinhos                                      | Shift+N                   |
 | Alternar lupa                                                  | Z                         |
 | Alternar marcas de direção em linhas não selecionadas          | D                         |
-| Alternar avisos sobre as paredes                               | Shift+W                   |
+| Alternar recorte na borda do croqui                            | W                         |
 | Alternar totais do croqui                                      | Shift+T                   |
 | Aproximar                                                      | =, + ou Ctrl++            |
 | Aproximar ou afastar                                           | Roda do mouse             |

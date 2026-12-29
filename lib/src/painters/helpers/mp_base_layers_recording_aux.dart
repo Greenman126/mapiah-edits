@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/auxiliary/mp_locator.dart';
+import 'package:mapiah/src/auxiliary/mp_scrap_outline_aux.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/elements/th_element.dart';
@@ -110,7 +111,9 @@ class MPBaseLayersRecordingAux {
         ) ||
         ((kept != null) &&
             (kept.scrapBackgroundPadding !=
-                _paintersAux.scrapBackgroundPadding()))) {
+                _paintersAux.scrapBackgroundPadding())) ||
+        (MPBaseLayersPaintersAux.isClippingAtScrapBorder &&
+            movedMPIDs.any(_isScrapBorder))) {
       return false;
     }
 
@@ -129,6 +132,13 @@ class MPBaseLayersRecordingAux {
     }
 
     return true;
+  }
+
+  /// Moving the border of the scrap changes how all its elements are clipped.
+  bool _isScrapBorder(int mpID) {
+    final THElement element = th2FileEditController.th2File.elementByMPID(mpID);
+
+    return (element is THLine) && MPScrapOutlineAux.isBorder(element);
   }
 
   /// The triggers of the changes that build all the painters again. A pan
@@ -155,6 +165,9 @@ class MPBaseLayersRecordingAux {
             ),
           ),
           scrapBackgroundPadding: paintersAux.scrapBackgroundPadding(),
+          activeScrapOutline: paintersAux.clippingOutlineOf(
+            th2FileEditController.activeScrapID,
+          ),
         );
 
         /// Without depending on the selection.

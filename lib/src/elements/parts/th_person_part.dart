@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'dart:convert';
 
+import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/elements/parts/th_part.dart';
 import 'package:mapiah/src/exceptions/th_custom_exception.dart';
 
@@ -81,10 +82,14 @@ class THPersonPart extends THPart {
 
   @override
   String toString() {
-    if (firstname.contains(' ') || surname.contains(' ')) {
-      return '"$firstname/$surname"';
-    } else {
-      return '"$firstname $surname"';
-    }
+    final String separator = (firstname.contains(' ') || surname.contains(' '))
+        ? '/'
+        : ' ';
+    final String name = '$firstname$separator$surname'.replaceAll(
+      mpDoubleQuote,
+      mpDoubleQuotePair,
+    );
+
+    return '"$name"';
   }
 }

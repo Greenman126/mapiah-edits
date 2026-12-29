@@ -341,6 +341,10 @@ class MPMenuBarController {
               : _texts.th2FileEditPageToggleAllGridsVisibilityShowAllTooltip,
         ),
         _windowItem(
+          MPShortcut.toggleClipAtScrapBorder,
+          _texts.th2FileEditPageToggleClipAtScrapBorder,
+        ),
+        _windowItem(
           MPShortcut.toggleDirectionTicks,
           _texts.th2FileEditPageToggleDirectionTicks,
         ),
@@ -348,6 +352,10 @@ class MPMenuBarController {
         _windowItem(
           MPShortcut.toggleScrapTotals,
           _texts.th2FileEditPageToggleScrapTotals,
+        ),
+        _windowItem(
+          MPShortcut.toggleNeighboringScraps,
+          _texts.th2FileEditPageToggleNeighboringScraps,
         ),
         _windowItem(MPShortcut.toggleSnap, _texts.th2FileEditPageToggleSnap),
         _windowItem(

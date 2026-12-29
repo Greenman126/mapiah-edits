@@ -24,6 +24,7 @@ import 'package:mapiah/src/generated/i18n/app_localizations_pt.dart';
 import 'package:path/path.dart' as p;
 
 import 'th2_element_tree_test_aux.dart';
+import 'th2_throwing_line_test_aux.dart';
 import 'th_test_aux.dart';
 
 const String _validContents =
@@ -71,6 +72,7 @@ void main() {
   late Directory tempDir;
 
   setUp(() async {
+    throwOnTH2ThrowingLine();
     mpLocator.appLocalizations = AppLocalizationsEn();
     await mpLocator.mpSettingsController.initialized;
     MPTextToUser.initialize();
@@ -401,7 +403,7 @@ void main() {
             filename: pathOf('throws.th2'),
             fileBytes: Uint8List.fromList(
               utf8.encode(
-                'encoding utf-8\nscrap a\nendscrap\nscrap a\nendscrap\n',
+                'encoding utf-8\nscrap a\nendscrap\n$th2ThrowingLine\n',
               ),
             ),
           );

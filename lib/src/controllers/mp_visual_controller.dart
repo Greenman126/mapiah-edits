@@ -44,11 +44,13 @@ class MPVisualController = MPVisualControllerBase with _$MPVisualController;
 abstract class MPVisualControllerBase with Store {
   final MPPatternCache patternCache = MPPatternCache();
 
-  @readonly
-  TH2File _th2File;
+  final TH2File _th2File;
 
-  @readonly
-  TH2FileEditController _th2FileEditController;
+  TH2File get th2File => _th2File;
+
+  final TH2FileEditController _th2FileEditController;
+
+  TH2FileEditController get th2FileEditController => _th2FileEditController;
 
   MPVisualControllerBase(TH2FileEditController th2FileEditController)
     : _th2FileEditController = th2FileEditController,

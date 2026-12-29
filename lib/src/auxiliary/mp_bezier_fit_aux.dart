@@ -205,35 +205,45 @@ class MPCubicBez {
     return 0.5 * sum;
   }
 
-  double invArclen(double s, double eps) {
-    // Invert arclength numerically via bisection (monotone).
-    double lo = 0, hi = 1;
-
-    const maxIter = 40;
-
-    final double total = arclen(eps);
+  /// The parameter at which the arc length from the start of the curve is [s].
+  ///
+  /// Newton's method, guarded by a shrinking bracket: it takes 2 to 5 steps
+  /// where a plain bisection takes about 30, and each step integrates the
+  /// speed along the curve. [total] avoids integrating it once more, when the
+  /// caller has it.
+  double invArclen(double s, double eps, {double? total}) {
+    final double totalLength = total ?? arclen(eps);
 
     if (s <= 0) {
       return 0;
     }
-    if (s >= total) {
+    if (s >= totalLength) {
       return 1;
     }
-    for (int i = 0; i < maxIter; i++) {
-      final double mid = 0.5 * (lo + hi);
-      final double mlen = _partialArclen(mid);
 
-      if (mlen < s) {
-        lo = mid;
-      } else {
-        hi = mid;
-      }
-      if ((hi - lo) < 1e-9) {
+    double lo = 0;
+    double hi = 1;
+    double t = s / totalLength;
+
+    for (int i = 0; i < mpBezierFitInvArclenMaxIterations; i++) {
+      final double error = _partialArclen(t) - s;
+
+      if (error.abs() <= (mpBezierFitInvArclenRelativeError * totalLength)) {
         break;
       }
+      if (error < 0) {
+        lo = t;
+      } else {
+        hi = t;
+      }
+
+      final double speed = deriv(t).hypot();
+      final double newtonT = (speed > 0) ? (t - (error / speed)) : lo;
+
+      t = ((newtonT > lo) && (newtonT < hi)) ? newtonT : (0.5 * (lo + hi));
     }
 
-    return 0.5 * (lo + hi);
+    return t;
   }
 
   double _partialArclen(double tEnd) {
@@ -246,9 +256,8 @@ class MPCubicBez {
     for (final (double, double) wxi in mpGaussLegendre16) {
       final double w = wxi.$1;
       final double xi = wxi.$2;
-      final double t = t0 + xi * dt * 0.5; // careful mapping
 
-      sum += w * deriv(math.max(0.0, math.min(1.0, t))).hypot();
+      sum += w * deriv(t0 + xi * dt).hypot();
     }
 
     return dt * sum;
@@ -344,6 +353,15 @@ abstract class MPParamCurveFit {
   (MPFitPoint, MPVec2) samplePtDeriv(double t);
   double? breakCusp(MPFitRange range);
 
+  /// How many points of [range] a fit must be compared with, besides the
+  /// [nSample] ones of the first check, so that no detail of the source falls
+  /// between two of them. 0 when the first check is enough.
+  int extraSampleCount(MPFitRange range) => 0;
+
+  /// The length of the source along [range], which a fit must not exceed by
+  /// more than the accuracy, or null not to check it.
+  double? arcLength(MPFitRange range) => null;
+
   // Default moment integrals via quadrature and Green's theorem
   (double, double, double) momentIntegrals(MPFitRange range) {
     final double t0 = 0.5 * (range.start + range.end);
@@ -377,6 +395,7 @@ class MPCurveDist {
   final List<double> arcparams;
   final MPFitRange range;
   final bool spicy;
+  List<MPCurveFitSample>? _extraSamples;
 
   MPCurveDist._(this.samples, this.arcparams, this.range, this.spicy);
 
@@ -440,7 +459,14 @@ class MPCurveDist {
     }
   }
 
-  double? evalRay(MPCubicBez c, double acc2) {
+  double? evalRay(MPCubicBez c, double acc2) =>
+      _evalRaySamples(samples, c, acc2);
+
+  double? _evalRaySamples(
+    List<MPCurveFitSample> samples,
+    MPCubicBez c,
+    double acc2,
+  ) {
     double maxErr2 = 0.0;
 
     for (final MPCurveFitSample s in samples) {
@@ -473,7 +499,7 @@ class MPCurveDist {
 
     for (int i = 0; i < samples.length; i++) {
       final MPCurveFitSample s = samples[i];
-      final double t = c.invArclen(cLen * arcparams[i], eps);
+      final double t = c.invArclen(cLen * arcparams[i], eps, total: cLen);
       final double err = s.p.distanceSquared(c.eval(t));
 
       if (err > maxErr2) {
@@ -493,14 +519,47 @@ class MPCurveDist {
     if (ray == null) {
       return null;
     }
-    if (!spicy) {
-      return ray;
-    }
-    if (arcparams.isEmpty) {
-      computeArcParams(source);
+
+    double error = ray;
+
+    if (spicy) {
+      if (arcparams.isEmpty) {
+        computeArcParams(source);
+      }
+
+      final double? arc = evalArc(source, c, acc2);
+
+      if (arc == null) {
+        return null;
+      }
+      error = arc;
     }
 
-    return evalArc(source, c, acc2);
+    final double? extra = _evalExtraRay(source, c, acc2);
+
+    return (extra == null) ? null : math.max(error, extra);
+  }
+
+  /// [evalRay] on the [MPParamCurveFit.extraSampleCount] points, which only a
+  /// curve that passed the first check needs.
+  double? _evalExtraRay(MPParamCurveFit source, MPCubicBez c, double acc2) {
+    final int count = source.extraSampleCount(range);
+
+    if (count == 0) {
+      return 0;
+    }
+
+    final double step = (range.end - range.start) / count;
+
+    return _evalRaySamples(
+      _extraSamples ??= List<MPCurveFitSample>.generate(
+        count,
+        (int i) =>
+            source.samplePtTangent(range.start + ((i + 0.5) * step), 1.0),
+      ),
+      c,
+      acc2,
+    );
   }
 }
 
@@ -675,6 +734,8 @@ void _fitToBezPathRec(
       .then(MPAffine.scale(chord));
   final MPCurveDist curveDist = MPCurveDist.fromCurve(source, range.copy());
 
+  final double? sourceLength = source.arcLength(range);
+
   MPCubicBez? bestC;
   double? bestErr2;
 
@@ -684,10 +745,24 @@ void _fitToBezPathRec(
     unitArea,
     mx,
   )) {
+    /// A curve with a control point on its end point leaves it in another
+    /// direction than the source, which puts a corner in a smooth line, and
+    /// has a control point that can't be grabbed.
+    if (math.min(d0, d1) < mpBezierFitMinimumHandleLength) {
+      continue;
+    }
+
     final MPCubicBez c = cand.transform(aff);
     final double? err2 = curveDist.evalDist(source, c, acc2);
 
     if (err2 == null) {
+      continue;
+    }
+
+    /// A curve that goes back and forth along the source is near it at every
+    /// point, but it is longer.
+    if ((sourceLength != null) &&
+        (c.arclen(accuracy) > (sourceLength + accuracy))) {
       continue;
     }
 
@@ -756,7 +831,14 @@ Iterable<(MPCubicBez, double, double)> _mpCubicFit(
   List<double> roots = [];
 
   if (a4.abs() > eps) {
-    roots = solveQuartic(a0, a1, a2, a3, a4);
+    /// The best fit is often at a double root, which rounding turns into a
+    /// pair of complex roots that [solveQuartic] doesn't find. The roots of
+    /// the derivative stand for it; wrong candidates are discarded by their
+    /// distance to the source.
+    roots = <double>[
+      ...solveQuartic(a0, a1, a2, a3, a4),
+      ...solveCubic(a1, 2 * a2, 3 * a3, 4 * a4),
+    ];
   } else if (a3.abs() > eps) {
     roots = solveCubic(a0, a1, a2, a3);
   } else if (a2.abs() > eps || a1.abs() > eps || a0.abs() > eps) {
@@ -1121,27 +1203,25 @@ _ErrDelta _mpFitOptErrDelta(
 // Numeric utils (quadrature, solvers)
 // -----------------------------
 
-// 16-point Gauss-Legendre on [-1, 1]
+// 16-point Gauss-Legendre on [-1, 1], as (weight, node): exact for polynomials
+// up to degree 31. The weights add up to 2, the length of the interval.
 const List<(double, double)> mpGaussLegendre16 = [
-  (0.1894506104550685, -0.9815606342467191),
-  (0.1894506104550685, 0.9815606342467191),
-  (0.1826034150449236, -0.9041172563704749),
-  (0.1826034150449236, 0.9041172563704749),
-  (0.1691565193950025, -0.7699026741943047),
-  (0.1691565193950025, 0.7699026741943047),
-  (0.1495959888165767, -0.5873179542866175),
-  (0.1495959888165767, 0.5873179542866175),
-  (0.1246289712555339, -0.3678314989981802),
-  (0.1246289712555339, 0.3678314989981802),
-  (0.0951585116824928, -0.1252334085114689),
-  (0.0951585116824928, 0.1252334085114689),
-  (0.0622535239386479, -0.0 + 0.0 + 0.0),
-  (0.0622535239386479, 0.0),
-  (
-    0.0951585116824928,
-    -0.1252334085114689,
-  ), // redundant lines included for symmetry
-  (0.0951585116824928, 0.1252334085114689),
+  (0.0271524594117542, -0.9894009349916499),
+  (0.0622535239386475, -0.9445750230732326),
+  (0.0951585116824926, -0.8656312023878318),
+  (0.1246289712555341, -0.7554044083550030),
+  (0.1495959888165767, -0.6178762444026438),
+  (0.1691565193950026, -0.4580167776572274),
+  (0.1826034150449236, -0.2816035507792589),
+  (0.1894506104550686, -0.0950125098376374),
+  (0.1894506104550686, 0.0950125098376374),
+  (0.1826034150449236, 0.2816035507792589),
+  (0.1691565193950026, 0.4580167776572274),
+  (0.1495959888165767, 0.6178762444026438),
+  (0.1246289712555341, 0.7554044083550030),
+  (0.0951585116824926, 0.8656312023878318),
+  (0.0622535239386475, 0.9445750230732326),
+  (0.0271524594117542, 0.9894009349916499),
 ];
 
 List<double> solveQuadratic(double c0, double c1, double c2) {

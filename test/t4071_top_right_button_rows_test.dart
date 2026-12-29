@@ -34,7 +34,9 @@ void main() {
   const List<String> secondRowHeroTagEnds = <String>[
     '_text_mode',
     '_toggle_loupe',
+    '_toggle_clip_at_scrap_border',
     '_toggle_direction_ticks',
+    '_toggle_neighboring_scraps',
     '_snap',
     '_default_options',
   ];
@@ -78,7 +80,7 @@ void main() {
     });
 
     testWidgets(
-      'text, loupe, direction ticks, snap and default options are on a second row',
+      'text, loupe, direction ticks, neighboring scraps, snap and default options are on a second row',
       (WidgetTester tester) async {
         tester.view.physicalSize = const Size(1280, 720);
         tester.view.devicePixelRatio = 1.0;

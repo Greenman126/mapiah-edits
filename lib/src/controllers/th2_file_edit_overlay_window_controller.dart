@@ -23,11 +23,13 @@ class TH2FileEditOverlayWindowController = TH2FileEditOverlayWindowControllerBas
     with _$TH2FileEditOverlayWindowController;
 
 abstract class TH2FileEditOverlayWindowControllerBase with Store {
-  @readonly
-  TH2File _th2File;
+  final TH2File _th2File;
 
-  @readonly
-  TH2FileEditController _th2FileEditController;
+  TH2File get th2File => _th2File;
+
+  final TH2FileEditController _th2FileEditController;
+
+  TH2FileEditController get th2FileEditController => _th2FileEditController;
 
   TH2FileEditOverlayWindowControllerBase(this._th2FileEditController)
     : _th2File = _th2FileEditController.th2File {

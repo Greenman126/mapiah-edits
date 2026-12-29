@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter/services.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_text_to_user.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
@@ -9,6 +10,7 @@ import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart
 import 'package:mapiah/src/controllers/types/mp_window_type.dart';
 import 'package:mapiah/src/elements/command_options/th_command_option.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/interface_styles/mp_styled_option_window.dart';
 import 'package:mapiah/src/widgets/inputs/mp_decimal_separator_formatter.dart';
 import 'package:mapiah/src/widgets/inputs/mp_text_field_input_widget.dart';
 import 'package:mapiah/src/widgets/mp_dialog_buttons_widget.dart';
@@ -127,8 +129,8 @@ class _MPDimensionsOptionWidgetState extends State<MPDimensionsOptionWidget>
     THCommandOption? newOption;
 
     if (_selectedChoice == mpNonMultipleChoiceSetID) {
-      final double? above = double.tryParse(_aboveController.text);
-      final double? below = double.tryParse(_belowController.text);
+      final double? above = MPNumericAux.tryParseNumber(_aboveController.text);
+      final double? below = MPNumericAux.tryParseNumber(_belowController.text);
 
       if ((above != null) && (below != null)) {
         newOption = THDimensionsValueCommandOption.fromStringWithParentMPID(
@@ -162,11 +164,19 @@ class _MPDimensionsOptionWidgetState extends State<MPDimensionsOptionWidget>
     );
   }
 
+  /// Therion refuses negative dimensions.
+  static bool _isDimension(String text) {
+    final double? value = MPNumericAux.tryParseNumber(text);
+
+    return (value != null) && (value >= 0);
+  }
+
   void _updateOkButtonEnabled() {
     final String aboveText = _aboveController.text.trim();
     final String belowText = _belowController.text.trim();
-    final bool isValidAbove = (double.tryParse(aboveText) != null);
-    final bool isValidBelow = (double.tryParse(belowText) != null);
+    final bool isUnset = (_selectedChoice == mpUnsetOptionID);
+    final bool isValidAbove = isUnset || _isDimension(aboveText);
+    final bool isValidBelow = isUnset || _isDimension(belowText);
     final bool isChanged =
         ((_selectedChoice != _initialSelectedChoice) ||
         ((_selectedChoice == mpNonMultipleChoiceSetID) &&
@@ -234,7 +244,7 @@ class _MPDimensionsOptionWidgetState extends State<MPDimensionsOptionWidget>
 
             // Additional Inputs for "Set" Option
             if (_selectedChoice == mpNonMultipleChoiceSetID) ...[
-              Row(
+              MPOptionFieldsRow(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.max,
                 mainAxisAlignment: MainAxisAlignment.start,

@@ -73,34 +73,33 @@ class MPMoveAreaCommand extends MPCommand {
   MPUndoRedoCommand _createUndoRedoCommand(
     TH2FileEditController th2FileEditController,
   ) {
-    final MPCommand oppositeLinesMoveCommand = linesMoveCommand
-        .getUndoRedoCommand(th2FileEditController)
-        .undoCommand;
-    final MPCommand oppositeCommand = MPMoveAreaCommand.forCWJM(
-      areaMPID: areaMPID,
-      linesMoveCommand: oppositeLinesMoveCommand,
-      descriptionType: descriptionType,
-      originalLineInTH2File: originalLineInTH2File,
+    final MPUndoRedoCommand linesUndoRedo = linesMoveCommand.getUndoRedoCommand(
+      th2FileEditController,
     );
 
-    return MPUndoRedoCommand(
-      mapRedo: toMap(),
-      mapUndo: oppositeCommand.toMap(),
+    MPCommand commandOf(MPCommand linesMoveCommand) =>
+        MPMoveAreaCommand.forCWJM(
+          areaMPID: areaMPID,
+          linesMoveCommand: linesMoveCommand,
+          originalLineInTH2File: originalLineInTH2File,
+          descriptionType: descriptionType,
+        );
+
+    return MPUndoRedoCommand.fromCommands(
+      undo: () => commandOf(linesUndoRedo.undoCommand),
+      redo: () => commandOf(linesUndoRedo.redoCommand),
+      type: type,
+      descriptionType: descriptionType,
     );
   }
 
   @override
-  Map<String, dynamic> toMap() {
-    Map<String, dynamic> map = super.toMap();
-
-    map.addAll({
+  Map<String, dynamic> toMap() => super.toMap()
+    ..addAll(<String, dynamic>{
       'areaMPID': areaMPID,
       'linesMoveCommand': linesMoveCommand.toMap(),
       'originalLineInTH2File': originalLineInTH2File,
     });
-
-    return map;
-  }
 
   factory MPMoveAreaCommand.fromMap(Map<String, dynamic> map) {
     return MPMoveAreaCommand.forCWJM(

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_type_aux.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart';
@@ -85,7 +86,7 @@ class _MPContextOptionWidgetState extends State<MPContextOptionWidget>
         newOption = THContextCommandOption.fromStringWithParentMPID(
           parentMPID: mpParentMPIDPlaceholder,
           elementType: _elementType,
-          symbolType: _plaType,
+          symbolType: _symbolTypeOf(_plaType),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -102,6 +103,14 @@ class _MPContextOptionWidgetState extends State<MPContextOptionWidget>
       optionType: widget.optionInfo.type,
     );
   }
+
+  /// The name that a file has for [plaType], a choice of the list of types,
+  /// which come with the separator before their subtype, as
+  /// `archeoExcavation:`.
+  static String _symbolTypeOf(String plaType) =>
+      MPTypeAux.convertCamelCaseToHyphenated(
+        plaType.split(mpPLATypeSubtypeSeparator).first,
+      );
 
   void _cancelButtonPressed() {
     widget.th2FileEditController.overlayWindowController.setShowOverlayWindow(
@@ -143,7 +152,11 @@ class _MPContextOptionWidgetState extends State<MPContextOptionWidget>
             ((_elementType != _initialElementType) ||
                 (_plaType != _initialPLAType))));
 
-    _isOkButtonEnabled = _isElementTypeValid && _isPLATypeValid && isChanged;
+    final bool isValid =
+        (_selectedChoice == mpUnsetOptionID) ||
+        (_isElementTypeValid && _isPLATypeValid);
+
+    _isOkButtonEnabled = isValid && isChanged;
   }
 
   @override
@@ -165,6 +178,7 @@ class _MPContextOptionWidgetState extends State<MPContextOptionWidget>
               onChanged: (String? value) {
                 setState(() {
                   _selectedChoice = value!;
+                  _updateIsOkButtonEnabled();
                 });
               },
               child: Column(

@@ -8,6 +8,7 @@ import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart
 import 'package:mapiah/src/controllers/types/mp_window_type.dart';
 import 'package:mapiah/src/elements/command_options/th_command_option.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/interface_styles/mp_styled_option_window.dart';
 import 'package:mapiah/src/widgets/inputs/mp_text_field_input_widget.dart';
 import 'package:mapiah/src/widgets/mp_dialog_buttons_widget.dart';
 import 'package:mapiah/src/widgets/mp_overlay_window_block_widget.dart';
@@ -134,20 +135,20 @@ class _MPIDOptionWidgetState extends State<MPIDOptionWidget>
 
   void _updateIsValid() {
     if (_selectedChoice == mpUnsetOptionID) {
+      final bool isNeeded = _isBorderOfAnArea();
+
       setState(() {
-        _warningMessage = null;
-        _isValid = true;
+        _warningMessage = isNeeded
+            ? appLocalizations.mpIDNeededByAreaErrorMessage
+            : null;
+        _isValid = !isNeeded;
         _updateOkButtonEnabled();
       });
     } else if (MPInteractionAux.isValidID(_thIDController.text)) {
-      if ((widget.th2FileEditController.th2File.hasElementByTHID(
-            _thIDController.text,
-          )) &&
-          ((widget.optionInfo.option == null) ||
-              (widget.th2FileEditController.th2File.mpIDByTHID(
-                    _thIDController.text,
-                  ) !=
-                  widget.optionInfo.option!.parentMPID))) {
+      if (widget.th2FileEditController.th2File.isTHIDOfAnotherElement(
+        _thIDController.text,
+        widget.optionInfo.option?.parentMPID,
+      )) {
         setState(() {
           _warningMessage = appLocalizations.mpIDNonUniqueValueErrorMessage;
           _isValid = false;
@@ -167,6 +168,15 @@ class _MPIDOptionWidgetState extends State<MPIDOptionWidget>
         _updateOkButtonEnabled();
       });
     }
+  }
+
+  /// An area names the lines around it by their ids.
+  bool _isBorderOfAnArea() {
+    final int? mpID = widget.optionInfo.option?.parentMPID;
+
+    return (mpID != null) &&
+        (widget.th2FileEditController.th2File.getAreaMPIDByLineMPID(mpID) !=
+            null);
   }
 
   void _updateOkButtonEnabled() {
@@ -225,9 +235,16 @@ class _MPIDOptionWidgetState extends State<MPIDOptionWidget>
               ),
             ),
 
+            if ((_selectedChoice == mpUnsetOptionID) &&
+                (_warningMessage != null))
+              Text(
+                _warningMessage!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+
             // Additional Inputs for "Set" Option
             if (_selectedChoice == mpNonMultipleChoiceSetID) ...[
-              Row(
+              MPOptionFieldsRow(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisSize: MainAxisSize.max,
                 mainAxisAlignment: MainAxisAlignment.start,

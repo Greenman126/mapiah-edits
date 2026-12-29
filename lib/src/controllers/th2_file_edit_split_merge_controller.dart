@@ -51,15 +51,25 @@ typedef _OrientedLine = ({THLine line, bool reversed});
 
 typedef _OrientedSeg = ({int idx, bool reversed});
 
+/// The segments of several closed lines, one after the other: where each one
+/// starts, and whether the inside of its line is on its left.
+typedef _FlattenedLines = ({
+  List<THLineSegment> segs,
+  List<Offset> starts,
+  List<bool> interiorSides,
+});
+
 class TH2FileEditSplitMergeController = TH2FileEditSplitMergeControllerBase
     with _$TH2FileEditSplitMergeController;
 
 abstract class TH2FileEditSplitMergeControllerBase with Store {
-  @readonly
-  TH2File _th2File;
+  final TH2File _th2File;
 
-  @readonly
-  TH2FileEditController _th2FileEditController;
+  TH2File get th2File => _th2File;
+
+  final TH2FileEditController _th2FileEditController;
+
+  TH2FileEditController get th2FileEditController => _th2FileEditController;
 
   TH2FileEditSplitMergeControllerBase(this._th2FileEditController)
     : _th2File = _th2FileEditController.th2File;
@@ -878,19 +888,13 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
     final List<Offset> points = [];
 
     for (int i = 0; i <= sampleCount; i++) {
-      final double t = i / sampleCount;
-      final double mt = 1.0 - t;
-
       points.add(
-        Offset(
-          mt * mt * mt * startA.dx +
-              3.0 * mt * mt * t * segA.controlPoint1.coordinates.dx +
-              3.0 * mt * t * t * segA.controlPoint2.coordinates.dx +
-              t * t * t * segA.endPoint.coordinates.dx,
-          mt * mt * mt * startA.dy +
-              3.0 * mt * mt * t * segA.controlPoint1.coordinates.dy +
-              3.0 * mt * t * t * segA.controlPoint2.coordinates.dy +
-              t * t * t * segA.endPoint.coordinates.dy,
+        MPGeometryAux.bezierPoint(
+          startA,
+          segA.controlPoint1.coordinates,
+          segA.controlPoint2.coordinates,
+          segA.endPoint.coordinates,
+          i / sampleCount,
         ),
       );
     }
@@ -962,6 +966,7 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
     required int adjustedLinePosition,
     required List<MPCommand> outerCommands,
     required List<int> newSubLineMPIDs,
+    required Set<String> reservedTHIDs,
   }) {
     final List<int> lineSegMPIDs = originalLine.getLineSegmentMPIDs(_th2File);
     final List<THLineSegment> lineSegs = originalLine.getLineSegments(_th2File);
@@ -1047,9 +1052,9 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
       final SplayTreeMap<THCommandOptionType, THCommandOption> newOptionsMap =
           _buildOptionsForSubLine(
             originalLine: originalLine,
-            subLineIndex: subLineI,
             newLineMPID: newLineMPID,
             originalID: originalID,
+            reservedTHIDs: reservedTHIDs,
           );
       final THLine newSubLine = originalLine.copyWith(
         mpID: newLineMPID,
@@ -1186,8 +1191,6 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
       return;
     }
 
-    final int lastSegmentMPID = lineSegmentMPIDs.last;
-
     endPoints.sort((a, b) {
       final int posA = lineSegmentMPIDs.indexOf(
         a.originalLineSegmentClone.mpID,
@@ -1199,9 +1202,14 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
       return posA.compareTo(posB);
     });
 
+    /// Splitting at an extremity would leave a line with a single point.
     final List<int> splitPointMPIDs = endPoints
         .map((ep) => ep.originalLineSegmentClone.mpID)
-        .where((mpID) => mpID != lastSegmentMPID)
+        .where(
+          (mpID) =>
+              (mpID != lineSegmentMPIDs.first) &&
+              (mpID != lineSegmentMPIDs.last),
+        )
         .toList();
 
     if (splitPointMPIDs.isEmpty) {
@@ -1216,6 +1224,7 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
         : null;
     final List<MPCommand> outerCommands = [];
     final List<int> newSubLineMPIDs = [];
+    final Set<String> reservedTHIDs = <String>{};
 
     int segStart = 0;
 
@@ -1229,9 +1238,9 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
       final SplayTreeMap<THCommandOptionType, THCommandOption> newOptionsMap =
           _buildOptionsForSubLine(
             originalLine: originalLine,
-            subLineIndex: i,
             newLineMPID: newLineMPID,
             originalID: originalID,
+            reservedTHIDs: reservedTHIDs,
           );
       final THLine newSubLine = originalLine.copyWith(
         mpID: newLineMPID,
@@ -1372,6 +1381,7 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
 
     final List<MPCommand> outerCommands = [];
     final List<int> newSubLineMPIDs = [];
+    final Set<String> reservedTHIDs = <String>{};
     int cumulativeOffset = 0;
 
     for (final int lineMPID in sortedLineMPIDs) {
@@ -1387,6 +1397,7 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
         adjustedLinePosition: originalLinePosition + cumulativeOffset,
         outerCommands: outerCommands,
         newSubLineMPIDs: newSubLineMPIDs,
+        reservedTHIDs: reservedTHIDs,
       );
 
       cumulativeOffset += crossings.length;
@@ -1416,11 +1427,14 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
     );
   }
 
+  /// The options of one of the lines that [originalLine] is split into. Its ID,
+  /// if any, is added to [reservedTHIDs], which has those of the lines before
+  /// it.
   SplayTreeMap<THCommandOptionType, THCommandOption> _buildOptionsForSubLine({
     required THLine originalLine,
-    required int subLineIndex,
     required int newLineMPID,
     required String? originalID,
+    required Set<String> reservedTHIDs,
   }) {
     final SplayTreeMap<THCommandOptionType, THCommandOption> newOptionsMap =
         SplayTreeMap<THCommandOptionType, THCommandOption>.from(
@@ -1430,9 +1444,15 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
     newOptionsMap.remove(THCommandOptionType.id);
 
     if (originalID != null) {
+      final String newTHID = _th2File.getNewTHID(
+        prefix: '$originalID-',
+        reservedTHIDs: reservedTHIDs,
+      );
+
+      reservedTHIDs.add(newTHID);
       newOptionsMap[THCommandOptionType.id] = THIDCommandOption(
         parentMPID: newLineMPID,
-        thID: '$originalID-${subLineIndex + 1}',
+        thID: newTHID,
       );
     }
 
@@ -2057,18 +2077,10 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
       lineTHIDForGroup = groupCanonicalLineTHID;
     } else {
       // Generate a unique ID not already used in the file or in this pass.
-      final String prefix = '$effectiveAreaTHID-$mpLineTHIDPrefix';
-
-      int counter = 1;
-      String candidate = '$prefix$counter';
-
-      while (_th2File.hasElementByTHID(candidate) ||
-          reservedTHIDs.contains(candidate)) {
-        counter++;
-        candidate = '$prefix$counter';
-      }
-
-      lineTHIDForGroup = candidate;
+      lineTHIDForGroup = _th2File.getNewTHID(
+        prefix: '$effectiveAreaTHID-$mpLineTHIDPrefix',
+        reservedTHIDs: reservedTHIDs,
+      );
     }
 
     reservedTHIDs.add(lineTHIDForGroup);
@@ -2211,26 +2223,21 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
 
     // 1. Flatten all segments from all lines into a single list, splitting at
     //    crossing points when lines intersect geometrically.
-    final ({List<THLineSegment> segs, List<Offset> starts}) flat =
-        crossings.isNotEmpty
+    final _FlattenedLines flat = crossings.isNotEmpty
         ? _flattenAndSplitAtCrossings(
             lines: lines,
             crossings: crossings,
             newLineMPID: newLineMPID,
           )
         : _flattenClosedSegments(lines: lines, newLineMPID: newLineMPID);
-    final List<THLineSegment> allSegs = flat.segs;
-    final List<Offset> segStarts = flat.starts;
-
-    if (allSegs.isEmpty) {
-      return [];
-    }
 
     // 2. Remove shared inner edges (e.g., coincident borders of adjacent areas).
-    _removeSharedEdges(allSegs: allSegs, segStarts: segStarts);
+    final _FlattenedLines outer = _withoutSharedEdges(flat);
+    final List<THLineSegment> allSegs = outer.segs;
+    final List<Offset> segStarts = outer.starts;
 
     if (allSegs.isEmpty) {
-      return [];
+      throw StateError('mergeAreasLineSegmentsOutsideBoundary');
     }
 
     // 3. Build adjacency map (supports both forward and reversed traversal).
@@ -2272,14 +2279,14 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
   }
 
   /// Copies and closes each line's segments, then flattens them into a single
-  /// list ready for boundary tracing. Returns parallel [segs] and [starts]
-  /// lists where [starts[i]] is the start point of [segs[i]].
-  ({List<THLineSegment> segs, List<Offset> starts}) _flattenClosedSegments({
+  /// list ready for boundary tracing.
+  _FlattenedLines _flattenClosedSegments({
     required List<THLine> lines,
     required int newLineMPID,
   }) {
     final List<THLineSegment> segs = [];
     final List<Offset> starts = [];
+    final List<bool> interiorSides = [];
 
     for (final THLine line in lines) {
       final List<THLineSegment> rawSegs = line.getLineSegments(_th2File);
@@ -2299,9 +2306,10 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
         segs.add(closed[i]);
         prev = closed[i].endPoint.coordinates;
       }
+      interiorSides.addAll(_interiorSides(segs, starts, interiorSides.length));
     }
 
-    return (segs: segs, starts: starts);
+    return (segs: segs, starts: starts, interiorSides: interiorSides);
   }
 
   /// Flattens all [lines] into a single segment list, splitting each segment
@@ -2315,14 +2323,14 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
   /// crossing with geoSegIdx = k refers to the segment that runs from
   /// `getLineSegments()[k].endPoint` to `getLineSegments()[k+1].endPoint`
   /// (i.e., the segment at position k+1 in the closed list).
-  ({List<THLineSegment> segs, List<Offset> starts})
-  _flattenAndSplitAtCrossings({
+  _FlattenedLines _flattenAndSplitAtCrossings({
     required List<THLine> lines,
     required Map<int, List<_CrossingData>> crossings,
     required int newLineMPID,
   }) {
     final List<THLineSegment> resultSegs = [];
     final List<Offset> resultStarts = [];
+    final List<bool> interiorSides = [];
 
     for (final THLine line in lines) {
       final List<THLineSegment> rawSegs = line.getLineSegments(_th2File);
@@ -2422,9 +2430,42 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
           );
         }
       }
+      interiorSides.addAll(
+        _interiorSides(resultSegs, resultStarts, interiorSides.length),
+      );
     }
 
-    return (segs: resultSegs, starts: resultStarts);
+    return (
+      segs: resultSegs,
+      starts: resultStarts,
+      interiorSides: interiorSides,
+    );
+  }
+
+  /// For each segment of a closed line, those from [firstIndex] on, whether the
+  /// inside of the line is on its left.
+  List<bool> _interiorSides(
+    List<THLineSegment> segs,
+    List<Offset> starts,
+    int firstIndex,
+  ) {
+    double doubleArea = 0.0;
+
+    for (int i = firstIndex; i < segs.length; i++) {
+      final THLineSegment seg = segs[i];
+      final Offset end = seg.endPoint.coordinates;
+
+      doubleArea += (seg is THBezierCurveLineSegment)
+          ? MPGeometryAux.bezierDoubleAreaToOrigin(
+              starts[i],
+              seg.controlPoint1.coordinates,
+              seg.controlPoint2.coordinates,
+              end,
+            )
+          : _cross2D(starts[i], end);
+    }
+
+    return List<bool>.filled(segs.length - firstIndex, doubleArea > 0.0);
   }
 
   /// Returns true if a horizontal ray cast rightward from [point] crosses the
@@ -2472,17 +2513,12 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
         Offset prev = p0;
 
         for (int s = 1; s <= kSamples; s++) {
-          final double t = s / kSamples;
-          final double mt = 1.0 - t;
-          final Offset curr = Offset(
-            mt * mt * mt * p0.dx +
-                3 * mt * mt * t * cp1.dx +
-                3 * mt * t * t * cp2.dx +
-                t * t * t * p1.dx,
-            mt * mt * mt * p0.dy +
-                3 * mt * mt * t * cp1.dy +
-                3 * mt * t * t * cp2.dy +
-                t * t * t * p1.dy,
+          final Offset curr = MPGeometryAux.bezierPoint(
+            p0,
+            cp1,
+            cp2,
+            p1,
+            s / kSamples,
           );
 
           if (_rayCrossesSegment(point, prev, curr)) {
@@ -2551,18 +2587,12 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
   }) {
     switch (seg) {
       case THBezierCurveLineSegment _:
-        const double t = 0.5;
-        const double mt = 1.0 - t;
-
-        return Offset(
-          mt * mt * mt * start.dx +
-              3.0 * mt * mt * t * seg.controlPoint1.coordinates.dx +
-              3.0 * mt * t * t * seg.controlPoint2.coordinates.dx +
-              t * t * t * seg.endPoint.coordinates.dx,
-          mt * mt * mt * start.dy +
-              3.0 * mt * mt * t * seg.controlPoint1.coordinates.dy +
-              3.0 * mt * t * t * seg.controlPoint2.coordinates.dy +
-              t * t * t * seg.endPoint.coordinates.dy,
+        return MPGeometryAux.bezierPoint(
+          start,
+          seg.controlPoint1.coordinates,
+          seg.controlPoint2.coordinates,
+          seg.endPoint.coordinates,
+          0.5,
         );
       default:
         return Offset(
@@ -2598,58 +2628,63 @@ abstract class TH2FileEditSplitMergeControllerBase with Store {
     }
   }
 
-  /// Removes shared inner edges in place from [allSegs] and [segStarts].
-  /// Any segment that appears geometrically more than once (in either
-  /// direction) is an interior boundary shared by two borders and must be
-  /// dropped entirely.
-  void _removeSharedEdges({
-    required List<THLineSegment> allSegs,
-    required List<Offset> segStarts,
-  }) {
-    final Set<int> sharedIndices = {};
+  /// Removes the edges that several borders share.
+  ///
+  /// Such an edge is inside the merged area when it has one of the original
+  /// areas on each side. When all of them are on the same side, as with two
+  /// equal borders, it is still an edge of the merged area and is kept once.
+  _FlattenedLines _withoutSharedEdges(_FlattenedLines lines) {
+    final int count = lines.segs.length;
+    final Set<int> dropped = <int>{};
+    final Set<int> checked = <int>{};
 
-    for (int i = 0; i < allSegs.length; i++) {
-      if (sharedIndices.contains(i)) {
+    for (int i = 0; i < count; i++) {
+      if (!checked.add(i)) {
         continue;
       }
 
-      for (int j = i + 1; j < allSegs.length; j++) {
-        if (sharedIndices.contains(j)) {
+      bool isInside = false;
+      final List<int> copies = <int>[];
+
+      for (int j = i + 1; j < count; j++) {
+        if (checked.contains(j) ||
+            !_segmentsAreGeometricDuplicates(
+              segI: lines.segs[i],
+              startI: lines.starts[i],
+              segJ: lines.segs[j],
+              startJ: lines.starts[j],
+            )) {
           continue;
         }
 
-        if (_segmentsAreGeometricDuplicates(
-          segI: allSegs[i],
-          startI: segStarts[i],
-          segJ: allSegs[j],
-          startJ: segStarts[j],
-        )) {
-          sharedIndices.add(i);
-          sharedIndices.add(j);
-        }
+        final bool hasSameDirection =
+            (lines.starts[i] - lines.starts[j]).distanceSquared <=
+            mpDoubleComparisonEpsilonSquared;
+        final bool hasSameSide =
+            (lines.interiorSides[i] == lines.interiorSides[j]) ==
+            hasSameDirection;
+
+        isInside = isInside || !hasSameSide;
+        copies.add(j);
+      }
+
+      checked.addAll(copies);
+      dropped.addAll(copies);
+      if (isInside) {
+        dropped.add(i);
       }
     }
 
-    if (sharedIndices.isEmpty) {
-      return;
-    }
+    List<T> kept<T>(List<T> all) => <T>[
+      for (int i = 0; i < count; i++)
+        if (!dropped.contains(i)) all[i],
+    ];
 
-    final List<THLineSegment> filteredSegs = [];
-    final List<Offset> filteredStarts = [];
-
-    for (int i = 0; i < allSegs.length; i++) {
-      if (!sharedIndices.contains(i)) {
-        filteredSegs.add(allSegs[i]);
-        filteredStarts.add(segStarts[i]);
-      }
-    }
-
-    allSegs
-      ..clear()
-      ..addAll(filteredSegs);
-    segStarts
-      ..clear()
-      ..addAll(filteredStarts);
+    return (
+      segs: kept(lines.segs),
+      starts: kept(lines.starts),
+      interiorSides: kept(lines.interiorSides),
+    );
   }
 
   /// Builds an adjacency map for oriented segments. Each [_OrientedSeg]

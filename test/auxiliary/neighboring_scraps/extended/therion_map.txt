@@ -1,0 +1,48 @@
+encoding utf-8
+##XTHERION## xth_me_area_adjust -608 -378 6707 4181
+
+
+scrap xa.cave
+
+  point 5623.06 3001.10 station -name a
+
+  point 366.24 2316.06 station -name b
+
+  point 3325.90 934.17 station -name c
+
+  line wall -id sw1.cave
+    6097.05 2335.04
+    2514.69 1767.17 1305.50 2274.85 530.56 2730.14
+    3408.82 1583.56
+  endline
+
+  line wall
+    5510.40 3801.25
+    260.46 3801.25
+    3339.37 282.21
+  endline
+
+endscrap
+
+scrap xb.cave
+
+  point 3325.90 934.17 station -name c
+
+  point 4466.75 221.57 station -name d
+
+  point 152.53 599.52 station -name f
+
+  line wall -id sw2.cave
+    2.00 140.90
+    4244.03 2.00
+    3408.82 1583.56
+  endline
+
+  line rock-border
+    3305.58 316.35
+    4408.12 154.25
+    4408.12 342.85
+  endline
+
+endscrap
+

@@ -357,5 +357,26 @@ void main() {
         ticksBefore,
       );
     });
+
+    testWidgets('the button to clip at the scrap border toggles its setting', (
+      WidgetTester tester,
+    ) async {
+      await pumpEditor(tester, pointLineAreaFile);
+
+      final Finder button = find.byTooltip(
+        MPShortcut.toggleClipAtScrapBorder.tooltip(
+          loc.th2FileEditPageToggleClipAtScrapBorder,
+        ),
+      );
+
+      for (final bool expected in <bool>[true, false]) {
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(
+          settings().getBoolWithDefault(MPSettingID.TH2Edit_ClipAtScrapBorder),
+          expected,
+        );
+      }
+    });
   });
 }

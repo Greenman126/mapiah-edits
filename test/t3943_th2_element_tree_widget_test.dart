@@ -30,6 +30,7 @@ import 'package:mapiah/src/widgets/th2_element_type_icon_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'th2_element_tree_test_aux.dart';
+import 'th2_throwing_line_test_aux.dart';
 import 'th_test_aux.dart';
 
 void main() {
@@ -111,6 +112,7 @@ void main() {
   }
 
   setUp(() async {
+    throwOnTH2ThrowingLine();
     mpLocator.appLocalizations = AppLocalizationsEn();
     await mpLocator.mpSettingsController.initialized;
     MPTextToUser.initialize();

@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import 'package:mapiah/src/neighboring_scraps/mp_neighboring_scraps_controller.dart';
 import 'package:mapiah/src/painters/helpers/mp_base_layers_recording_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_command_changed_elements_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_desktop_aux.dart';
@@ -75,6 +76,7 @@ import 'package:mapiah/src/elements/types/mp_end_control_point_type.dart';
 import 'package:mapiah/src/exceptions/th2_unsupported_line_ending_exception.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:mapiah/src/measuring/mp_measure_controller.dart';
+import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/mp_file_read_write/th2_file_parser.dart';
 import 'package:mapiah/src/mp_file_read_write/th2_file_problem.dart';
 import 'package:mapiah/src/mp_file_read_write/th2_file_writer.dart';
@@ -97,8 +99,10 @@ part 'th2_file_edit_controller.g.dart';
 
 /// What an undo or a redo changes, and the line being edited before it, if
 /// any, with copies of its line segments and the types of its selected end and
-/// control points by the MPID of their line segments.
+/// control points by the MPID of their line segments. [command] is the one to
+/// execute.
 typedef _TH2HistoryChange = ({
+  MPCommand command,
   Set<int> changedMPIDs,
   int? editedLineMPID,
   List<THLineSegment> lineSegments,
@@ -441,6 +445,12 @@ abstract class TH2FileEditControllerBase
   /// share.
   late final MPBaseLayersRecordingAux baseLayersRecordingAux =
       MPBaseLayersRecordingAux(
+        th2FileEditController: this as TH2FileEditController,
+      );
+
+  /// The scraps around the active one, where the map will have them.
+  late final MPNeighboringScrapsController neighboringScrapsController =
+      MPNeighboringScrapsController(
         th2FileEditController: this as TH2FileEditController,
       );
 
@@ -958,7 +968,11 @@ abstract class TH2FileEditControllerBase
 
     settingsController.getTrigger(MPSettingID.TH2Edit_ShowLoupe);
 
-    return settingsController.showLoupe &&
+    final bool isTurnedOn = MPInterfaceStyles.isClassic
+        ? settingsController.showLoupe
+        : MPInterfaceStyles.isLoupeOn;
+
+    return isTurnedOn &&
         (_editMode == TH2EditMode.canvas) &&
         !_isBroken &&
         MPLoupeAux.isScreenBigEnough(_screenSize);
@@ -966,6 +980,12 @@ abstract class TH2FileEditControllerBase
 
   /// Turns the zoom loupe setting on or off.
   void toggleShowLoupeSetting() {
+    if (!MPInterfaceStyles.isClassic) {
+      MPInterfaceStyles.isLoupeOn = !MPInterfaceStyles.isLoupeOn;
+
+      return;
+    }
+
     final MPSettingsController settingsController =
         mpLocator.mpSettingsController;
 
@@ -989,16 +1009,23 @@ abstract class TH2FileEditControllerBase
 
   /// Turns on or off the setting that shows direction ticks on non-selected
   /// lines, and redraws every open drawing, as the setting is app-wide.
-  void toggleShowDirectionTicksOnNonSelectedLinesSetting() {
+  void toggleShowDirectionTicksOnNonSelectedLinesSetting() =>
+      _toggleDrawingSetting(
+        MPSettingID.TH2Edit_ShowDirectionTicksOnNonSelectedLines,
+      );
+
+  /// Turns on or off the setting that clips the drawing at the border of its
+  /// scrap, as Therion does, and redraws every open drawing.
+  void toggleClipAtScrapBorderSetting() =>
+      _toggleDrawingSetting(MPSettingID.TH2Edit_ClipAtScrapBorder);
+
+  void _toggleDrawingSetting(MPSettingID settingID) {
     final MPSettingsController settingsController =
         mpLocator.mpSettingsController;
-    final bool current = settingsController.getBoolWithDefault(
-      MPSettingID.TH2Edit_ShowDirectionTicksOnNonSelectedLines,
-    );
 
     settingsController.setBool(
-      MPSettingID.TH2Edit_ShowDirectionTicksOnNonSelectedLines,
-      !current,
+      settingID,
+      !settingsController.getBoolWithDefault(settingID),
     );
     mpLocator.mpGeneralController.triggerAllOpenTH2FilesRedraw();
   }
@@ -4884,9 +4911,12 @@ abstract class TH2FileEditControllerBase
         (stateType == MPTH2FileEditStateType.editSingleLine) &&
         selectionController.isSingleLineSelected();
 
+    final MPCommand command = step.command.undoCommand;
+
     return (
+      command: command,
       changedMPIDs: MPCommandChangedElementsAux.changedElementMPIDs(
-        step.command.undoCommand,
+        command,
         th2File: _th2File,
       ),
       editedLineMPID: isEditingLine
@@ -4986,6 +5016,8 @@ abstract class TH2FileEditControllerBase
   ) {
     stateController.setState(MPTH2FileEditStateType.editSingleLine);
 
+    final List<THLineSegment> selectedEndPoints = <THLineSegment>[];
+
     for (final THLineSegment lineSegment
         in selectionController.getSelectedLine().getLineSegments(_th2File)) {
       final MPEndControlPointType? type =
@@ -4998,7 +5030,7 @@ abstract class TH2FileEditControllerBase
       /// An end point stays selected when its line segment changes between
       /// straight and Bézier curve.
       if (MPElementEditAux.isEndPoint(type)) {
-        selectionController.addSelectedEndPoints(<THLineSegment>[lineSegment]);
+        selectedEndPoints.add(lineSegment);
       } else if (lineSegment is THBezierCurveLineSegment) {
         selectionController.addSelectedEndControlPoint(
           MPSelectableEndControlPoint(
@@ -5011,6 +5043,10 @@ abstract class TH2FileEditControllerBase
           ),
         );
       }
+    }
+
+    if (selectedEndPoints.isNotEmpty) {
+      selectionController.addSelectedEndPoints(selectedEndPoints);
     }
 
     selectionController.updateSelectableEndAndControlPoints();
@@ -5027,7 +5063,7 @@ abstract class TH2FileEditControllerBase
       undoRedoController.nextUndo,
     );
 
-    undoRedoController.undo();
+    undoRedoController.undo(undoCommand: change?.command);
     _undoRedoDone();
     _selectChange(change);
   }
@@ -5042,7 +5078,7 @@ abstract class TH2FileEditControllerBase
       undoRedoController.nextRedo,
     );
 
-    undoRedoController.redo();
+    undoRedoController.redo(redoCommand: change?.command);
     _undoRedoDone();
     _selectChange(change);
   }

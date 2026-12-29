@@ -9,12 +9,15 @@ import 'package:mapiah/src/controllers/types/th2_edit_mode.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:mapiah/src/measuring/mp_measure_widget.dart';
 import 'package:mapiah/src/scrap_totals/mp_scrap_totals_widget.dart';
+import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
+import 'package:mapiah/src/interface_styles/mp_styled_editor.dart';
 import 'package:mapiah/src/widgets/th2_file_edit_action_buttons_widget.dart';
 import 'package:mapiah/src/widgets/th2_file_edit_bottom_status_bar_widget.dart';
 import 'package:mapiah/src/widgets/th2_file_edit_last_used_pla_buttons_widget.dart';
 import 'package:mapiah/src/widgets/th2_file_edit_state_action_buttons_widget.dart';
 import 'package:mapiah/src/widgets/th2_file_edit_state_context_fabs_widget.dart';
 import 'package:mapiah/src/widgets/mp_loupe_widget.dart';
+import 'package:mapiah/src/widgets/mp_repeated_thids_banner_widget.dart';
 import 'package:mapiah/src/widgets/th2_file_widget.dart';
 import 'package:mapiah/src/widgets/th2_broken_file_body_widget.dart';
 import 'package:mapiah/src/widgets/th2_text_edit_body_widget.dart';
@@ -67,6 +70,9 @@ class _TH2FileEditBodyWidgetState extends State<TH2FileEditBodyWidget> {
 
     return Column(
       children: [
+        MPRepeatedTHIDsBannerWidget(
+          th2FileEditController: th2FileEditController,
+        ),
         Expanded(
           child: FutureBuilder<TH2FileEditControllerCreateResult>(
             future: widget.loadFuture,
@@ -121,7 +127,8 @@ class _TH2FileEditBodyWidgetState extends State<TH2FileEditBodyWidget> {
         ),
         Observer(
           builder: (_) {
-            if (th2FileEditController.isBroken ||
+            if (!MPInterfaceStyles.isClassic ||
+                th2FileEditController.isBroken ||
                 (th2FileEditController.editMode != TH2EditMode.canvas)) {
               return const SizedBox.shrink();
             }
@@ -144,6 +151,18 @@ class _TH2FileEditBodyWidgetState extends State<TH2FileEditBodyWidget> {
   }
 
   Widget _buildEditor(String heroPrefix) {
+    if (!MPInterfaceStyles.isClassic) {
+      return MPStyledEditor(
+        controller: th2FileEditController,
+        drawing: ClipRect(
+          child: TH2FileWidget(
+            key: th2FileEditController.getTH2FileWidgetGlobalKey(),
+            th2FileEditController: th2FileEditController,
+          ),
+        ),
+      );
+    }
+
     final Widget editorStack = Stack(
       children: [
         // Canvas painters draw pan/zoom-transformed content without

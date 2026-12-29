@@ -11,7 +11,15 @@ mixin THHasOptionsMixin on THElement, MPTH2FileReferenceMixin {
   /// The return value is true if:
   /// 1. the were no option with the same name and it was added; or
   /// 2. there was an option with the same name but with a different value.
+  ///
+  /// An option names the element it belongs to, and undo changes the element
+  /// the option names. So an option of another element, as when duplicating or
+  /// splitting it, is added as a copy that names this one.
   bool addUpdateOption(THCommandOption option) {
+    if (option.parentMPID != mpID) {
+      option = option.copyWith(parentMPID: mpID);
+    }
+
     if (th2File != null) {
       option.setTH2File(th2File!);
     }

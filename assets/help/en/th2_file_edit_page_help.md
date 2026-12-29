@@ -33,6 +33,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
   - [Fix the file in another program](#fix-the-file-in-another-program)
   - [Broken files and Therion](#broken-files-and-therion)
   - [Files with warnings](#files-with-warnings)
+  - [Repeated IDs](#repeated-ids)
 - [Text mode](#text-mode)
   - [If the text has problems](#if-the-text-has-problems)
   - [Markers](#markers)
@@ -50,6 +51,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
   - [Measuring](#measuring)
   - [Scrap totals](#scrap-totals)
   - [Wall warnings](#wall-warnings)
+  - [Neighboring scraps](#neighboring-scraps)
 - [Drawing lines](#drawing-lines)
   - [How dragging makes a curve](#how-dragging-makes-a-curve)
   - [Map connection](#map-connection)
@@ -453,6 +455,23 @@ These lines get a warning:
 * **A double quote in the name of a station or scrap**, as in `-name "c""d"`. Therion refuses it.
 * **An ID on `endscrap` that isn't its scrap's**, or that has other characters than letters without accents, digits, `_`, `/` and `-`, as in `endscrap x.s`. Therion refuses it, even when `scrap x.s` is right. The ID can be left out: `endscrap`.
 * **A command or an option that isn't in lowercase**, as in `POINT 1 2 station`, `-Text` or `Smooth off`. The same goes for the values of options such as `-align`, `-clip` or `smooth`, as in `-align TOP`.
+* **An ID used more than once** in the file, by scraps, points, lines or areas. Therion refuses it. See [Repeated IDs](#repeated-ids).
+
+### Repeated IDs
+
+Each scrap, point, line and area needs an ID of its own, or none. Mapiah opens a drawing that repeats IDs, and shows a banner over it until they are fixed.
+
+1. Click _Fix repeated IDs…_ in the banner. The dialog lists what has each repeated ID.
+2. Change the suggested IDs, if you want to.
+3. Click _Fix_.
+
+The first one in the file keeps the ID, and the others get it with a number, as in `wall-1`. To let another one keep it, exchange their IDs in the dialog.
+
+_Show in the drawing_, beside each ID, closes the dialog and shows what has it. IDs you changed in the dialog are lost.
+
+The areas follow their border lines when these get a new ID. Nothing else that names a repeated ID changes, such as a `join` or a `map`: it means the one that keeps the ID.
+
+The fix is a single undo step. _Hide_ removes the banner until you open the file again.
 
 ## Text mode
 
@@ -580,7 +599,9 @@ The second row has the view and the editing aids:
 
 * _Text_ (F2): shows the file as text (see [Text mode](#text-mode)).
 * ![Loupe button](assets/help/images/buttonLoupe.png "Loupe") _Toggle loupe_ (Z): shows or hides the loupe (see [Loupe](#loupe)).
+* _Toggle clipping at the scrap border_ (W): cuts the drawing off at the walls of its scrap, as Therion does, or shows it in full. It is the same as the _Clip drawings at the scrap border_ setting.
 * _Toggle direction ticks on non-selected lines_ (D): shows or hides the direction ticks of the lines that aren't selected. It is the same as the _Show direction ticks on non-selected lines_ setting.
+* _Toggle neighboring scraps_ (Shift+N): shows or hides the scraps around the active one (see [Neighboring scraps](#neighboring-scraps)).
 * ![Snap button](assets/help/images/buttonSnap.png "Snap") _Snap_: opens the snap options (see [Snap](#snap)).
 * _Default options_ (O, with nothing selected): sets the options that new elements get (see [Default options](#default-options)).
 
@@ -697,6 +718,39 @@ While you draw a line, only crossings are marked, since the walls aren't finishe
 The other lines with the _outline_ option are checked too, as Therion uses them. Walls with this option set to _none_ aren't.
 
 To turn the warnings on or off, press Shift+W, or use the _Show wall warnings_ setting.
+
+### Neighboring scraps
+
+Shows the scraps around the active one, joined to it as they will be on the finished map. So you can see if the walls meet while you draw.
+
+**To show or hide them**, press Shift+N, or click the button with a puzzle piece in the top right corner. They are hidden at first.
+
+The neighboring scraps are:
+
+* those joined to the active scrap by a `join`;
+* those with a line that ends at the same point as one of the active scrap, in the same file;
+* those with a station of the active scrap, or one a single shot away from it.
+
+They can be in other files of the project, also in files that aren't open. They are drawn faded, with their own symbols, and you can't edit them there.
+
+**The active scrap stays as you draw it.** Therion moves and bends each scrap to fit the survey and the others. Here, the neighboring scraps take all of that change instead. So a joint that Therion would split between two scraps shows only in the neighboring one.
+
+When you change the active scrap, the neighboring ones follow it.
+
+**Without the survey**, as when no project is open, only the scraps of the same file with common stations or common line ends are shown. They are placed by these alone.
+
+Some details may differ a little from Therion's map:
+
+* Curves aren't smoothed again after they are joined.
+* The `-dist` of extra points isn't used.
+* Magnetic declination is only taken from the values written in the files, not calculated from the date.
+* Coordinates in degrees aren't used.
+
+A neighboring scrap of the same file isn't shown at its place in the file while it is shown next to the active one. To make it the active scrap, use its row in the project tree.
+
+Snapping to inactive scraps uses their place in the file, not the place shown.
+
+It is the same as the _Show neighboring scraps_ setting.
 
 ## Drawing lines
 

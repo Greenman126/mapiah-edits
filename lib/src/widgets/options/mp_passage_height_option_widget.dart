@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter/services.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_text_to_user.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
@@ -9,6 +10,7 @@ import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart
 import 'package:mapiah/src/controllers/types/mp_window_type.dart';
 import 'package:mapiah/src/elements/command_options/th_command_option.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/interface_styles/mp_styled_option_window.dart';
 import 'package:mapiah/src/widgets/inputs/mp_decimal_separator_formatter.dart';
 import 'package:mapiah/src/widgets/inputs/mp_text_field_input_widget.dart';
 import 'package:mapiah/src/widgets/mp_dialog_buttons_widget.dart';
@@ -118,29 +120,39 @@ class _MPPassageHeightOptionWidgetState
       case '':
         _isValid = false;
       case 'height':
-        final double? height = double.tryParse(_heightController.text);
+        final double? height = MPNumericAux.tryParseNumber(
+          _heightController.text,
+        );
 
         _isValid = (height != null) && (_selectedUnit.isNotEmpty);
         _heigthWarningMessage = _isValid
             ? null
             : appLocalizations.mpPassageHeightHeightWarning;
       case 'depth':
-        final double? depth = double.tryParse(_depthController.text);
+        final double? depth = MPNumericAux.tryParseNumber(
+          _depthController.text,
+        );
 
         _isValid = (depth != null) && (_selectedUnit.isNotEmpty);
         _depthWarningMessage = _isValid
             ? null
             : appLocalizations.mpPassageHeightDepthWarning;
       case 'distanceBetweenFloorAndCeiling':
-        final double? height = double.tryParse(_heightController.text);
+        final double? height = MPNumericAux.tryParseNumber(
+          _heightController.text,
+        );
 
         _isValid = (height != null) && (_selectedUnit.isNotEmpty);
         _heigthWarningMessage = _isValid
             ? null
             : appLocalizations.mpPassageHeightHeightWarning;
       case 'distanceToCeilingAndDistanceToFloor':
-        final double? height = double.tryParse(_heightController.text);
-        final double? depth = double.tryParse(_depthController.text);
+        final double? height = MPNumericAux.tryParseNumber(
+          _heightController.text,
+        );
+        final double? depth = MPNumericAux.tryParseNumber(
+          _depthController.text,
+        );
 
         _isValid =
             (height != null) && (depth != null) && (_selectedUnit.isNotEmpty);
@@ -200,7 +212,7 @@ class _MPPassageHeightOptionWidgetState
 
     switch (option) {
       case 'height':
-        return Row(
+        return MPOptionFieldsRow(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -222,7 +234,7 @@ class _MPPassageHeightOptionWidgetState
           ],
         );
       case 'depth':
-        return Row(
+        return MPOptionFieldsRow(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -244,7 +256,7 @@ class _MPPassageHeightOptionWidgetState
           ],
         );
       case 'distanceBetweenFloorAndCeiling':
-        return Row(
+        return MPOptionFieldsRow(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -267,7 +279,7 @@ class _MPPassageHeightOptionWidgetState
           ],
         );
       case 'distanceToCeilingAndDistanceToFloor':
-        return Row(
+        return MPOptionFieldsRow(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -309,6 +321,8 @@ class _MPPassageHeightOptionWidgetState
     THCommandOption? newOption;
 
     switch (_selectedChoice) {
+      case mpUnsetOptionID:
+        newOption = null;
       case 'height':
         newOption = THPassageHeightValueCommandOption.withParentMPID(
           parentMPID: mpParentMPIDPlaceholder,

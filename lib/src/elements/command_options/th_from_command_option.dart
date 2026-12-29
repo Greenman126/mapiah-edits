@@ -90,6 +90,7 @@ class THFromCommandOption extends THCommandOption {
 
   @override
   String specToFile() {
-    return station;
+    /// Without quotes, it would be read as an option.
+    return station.startsWith('-') ? '"$station"' : station;
   }
 }

@@ -10,50 +10,6 @@ part of 'th2_file_edit_selection_controller.dart';
 
 mixin _$TH2FileEditSelectionController
     on TH2FileEditSelectionControllerBase, Store {
-  late final _$_th2FileAtom = Atom(
-    name: 'TH2FileEditSelectionControllerBase._th2File',
-    context: context,
-  );
-
-  TH2File get th2File {
-    _$_th2FileAtom.reportRead();
-    return super._th2File;
-  }
-
-  @override
-  TH2File get _th2File => th2File;
-
-  @override
-  set _th2File(TH2File value) {
-    _$_th2FileAtom.reportWrite(value, super._th2File, () {
-      super._th2File = value;
-    });
-  }
-
-  late final _$_th2FileEditControllerAtom = Atom(
-    name: 'TH2FileEditSelectionControllerBase._th2FileEditController',
-    context: context,
-  );
-
-  TH2FileEditController get th2FileEditController {
-    _$_th2FileEditControllerAtom.reportRead();
-    return super._th2FileEditController;
-  }
-
-  @override
-  TH2FileEditController get _th2FileEditController => th2FileEditController;
-
-  @override
-  set _th2FileEditController(TH2FileEditController value) {
-    _$_th2FileEditControllerAtom.reportWrite(
-      value,
-      super._th2FileEditController,
-      () {
-        super._th2FileEditController = value;
-      },
-    );
-  }
-
   late final _$_isSelectedAtom = Atom(
     name: 'TH2FileEditSelectionControllerBase._isSelected',
     context: context,

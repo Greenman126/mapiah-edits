@@ -309,12 +309,27 @@ const double mpCubicBezierDegree = 3.0;
 /// command is still open at the end of a parsed TH2 file.
 const int mpMaxParseNestingDepth = 64;
 
-/// Maximum recursion depth for the Bézier-Bézier AABB subdivision algorithm.
-const int mpBezierBezierMaxDepth = 50;
+/// From here on, 2^52, doubles are whole numbers.
+const double mpSmallestDoubleWithoutDecimals = 4503599627370496;
 
-/// AABB size threshold below which the Bézier-Bézier subdivision is considered
-/// converged and an intersection point is reported.
-const double mpBezierBezierConvergenceThreshold = 1e-6;
+/// How far from straight, relative to the size of the curves, a piece of a
+/// Bézier curve may be when its crossings are looked for as those of a straight
+/// line.
+const double mpBezierBezierRelativeFlatness = 1e-6;
+
+/// Two cubic curves have at most this number of crossings. More of them means
+/// that the curves lie on top of each other.
+const int mpBezierBezierMaxCrossings = 9;
+
+/// Steps of Newton's method that refine a crossing of two Bézier curves.
+const int mpBezierBezierNewtonIterations = 4;
+
+/// How far past the ends of the chord of a piece of a Bézier curve, relative to
+/// its length, a crossing is still taken. The curve is not exactly on it.
+const double mpBezierBezierChordTolerance = 1e-2;
+
+/// Two directions are parallel when the sine of their angle is below this.
+const double mpBezierBezierParallelSine = 1e-9;
 
 /// t-parameter tolerance used to deduplicate intersection results that converged
 /// to the same point via different subdivision paths.
@@ -354,6 +369,28 @@ const double mp1OverPi = 1 / math.pi;
 const double mpDegreesInCircle = 360.0;
 
 const double mpLineSimplifyEpsilonOnScreen = 1.0;
+
+/// How many longer spans of a line are tried after the first one that a single
+/// Bézier curve doesn't fit, before taking the longest span that it fits.
+const int mpLineSimplifyLookAheadSegments = 16;
+
+/// How the parameter at a given arc length of a Bézier curve is found: more
+/// iterations are never needed in practice, and the error is relative to the
+/// length of the curve.
+const int mpBezierFitInvArclenMaxIterations = 40;
+const double mpBezierFitInvArclenRelativeError = 1e-9;
+
+/// How many points of each original segment a merged Bézier curve is compared
+/// with.
+const int mpBezierFitSamplesPerMergedSegment = 6;
+
+/// The shortest distance from a control point to its end point in a fitted
+/// Bézier curve, as a fraction of the distance between the end points.
+const double mpBezierFitMinimumHandleLength = 0.02;
+
+/// Rounding margin to tell that a parameter of a chain of Bézier curves is at
+/// the join between two of them.
+const double mpBezierFitJoinTolerance = 1e-9;
 const int mpInteractiveLineSimplificationInitialIntensity = 1;
 const int mpInteractiveLineSimplificationMaxIntensity = 40;
 const double mpInteractiveLineSimplificationDialogWidth = 720;
@@ -908,6 +945,10 @@ const int mpCanvasTilesMaxCount = 512;
 /// As [mpCanvasTilesMaxCount], for the zoom loupe's magnified tiles, of
 /// which it shows from 1 to 4 at a device pixel ratio up to 2.5.
 const int mpLoupeTilesMaxCount = 24;
+
+/// How opaque the neighboring scraps are, so that they can't be taken for the
+/// scrap being drawn.
+const double mpNeighboringScrapsOpacity = 0.4;
 
 /// The size, in bytes (`Picture.approximateBytesUsed`), from which a reused
 /// recording of the canvas is drawn into tiles (see `THElementsPainter`'s

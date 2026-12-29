@@ -76,12 +76,11 @@ class _MPDateIntervalInputWidgetState extends State<MPDateIntervalInputWidget> {
   }
 
   void _validateStartDate() {
-    // Allow a single '-' or a valid date format
-    final RegExp startDatePattern = RegExp(
-      r'^-$|^(\d{4}(\.\d{2}(\.\d{2}(@\d{2}(:\d{2}(:\d{2}(\.\d{1,3})?)?)?)?)?)?)$',
-    );
+    // Allow a single '-' or a valid date.
+    final String startDate = _startDateController.text;
 
-    _isStartDateValid = startDatePattern.hasMatch(_startDateController.text);
+    _isStartDateValid =
+        (startDate == '-') || mpDatetimeRegex.hasMatch(startDate);
     setState(() {
       _startDateWarningMessage = _isStartDateValid
           ? null
@@ -92,12 +91,8 @@ class _MPDateIntervalInputWidgetState extends State<MPDateIntervalInputWidget> {
   }
 
   void _validateEndDate() {
-    // Only allow a valid date format (no '-')
-    final RegExp endDatePattern = RegExp(
-      r'^(\d{4}(\.\d{2}(\.\d{2}(@\d{2}(:\d{2}(:\d{2}(\.\d{1,3})?)?)?)?)?)?)$',
-    );
-
-    _isEndDateValid = endDatePattern.hasMatch(_endDateController.text);
+    // Only allow a valid date (no '-').
+    _isEndDateValid = mpDatetimeRegex.hasMatch(_endDateController.text);
     setState(() {
       _endDateWarningMessage = _isEndDateValid
           ? null

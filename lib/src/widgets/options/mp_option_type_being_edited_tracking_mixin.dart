@@ -6,15 +6,10 @@ import 'package:material_ui/material_ui.dart';
 
 mixin MPOptionTypeBeingEditedTrackingMixin<T extends StatefulWidget>
     on State<T> {
-  TH2FileEditController? get _th2FileEditController {
-    final dynamic currentWidget = widget;
-
-    try {
-      return currentWidget.th2FileEditController as TH2FileEditController?;
-    } catch (_) {
-      return null;
-    }
-  }
+  /// The widgets that use this mixin all have these two fields, but no common
+  /// type that declares them.
+  TH2FileEditController get _th2FileEditController =>
+      (widget as dynamic).th2FileEditController as TH2FileEditController;
 
   MPOptionInfo get _optionInfo =>
       (widget as dynamic).optionInfo as MPOptionInfo;
@@ -24,14 +19,14 @@ mixin MPOptionTypeBeingEditedTrackingMixin<T extends StatefulWidget>
   void initState() {
     super.initState();
 
-    _th2FileEditController?.elementEditController
+    _th2FileEditController.elementEditController
         .setCommandOptionTypeBeingEdited(_optionInfo.type);
   }
 
   @override
   @mustCallSuper
   void dispose() {
-    _th2FileEditController?.elementEditController
+    _th2FileEditController.elementEditController
         .setCommandOptionTypeBeingEdited(null);
 
     super.dispose();

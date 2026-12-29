@@ -136,7 +136,7 @@ class MPMoveBezierLineSegmentCommand extends MPCommand {
   MPUndoRedoCommand _createUndoRedoCommand(
     TH2FileEditController th2FileEditController,
   ) {
-    final MPCommand oppositeCommand = MPMoveBezierLineSegmentCommand.forCWJM(
+    MPCommand oppositeCommand() => MPMoveBezierLineSegmentCommand.forCWJM(
       lineSegmentMPID: lineSegmentMPID,
       fromEndPointPosition: toEndPointPosition,
       toEndPointPosition: fromEndPointPosition,
@@ -149,9 +149,11 @@ class MPMoveBezierLineSegmentCommand extends MPCommand {
       descriptionType: descriptionType,
     );
 
-    return MPUndoRedoCommand(
-      mapRedo: toMap(),
-      mapUndo: oppositeCommand.toMap(),
+    return MPUndoRedoCommand.fromCommands(
+      undo: oppositeCommand,
+      redo: copyWith,
+      type: type,
+      descriptionType: descriptionType,
     );
   }
 
