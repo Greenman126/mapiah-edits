@@ -47,6 +47,7 @@ _Observação: no macOS, use Command (⌘) onde aparece "Ctrl" abaixo. Alguns at
   - [Mostrar pontos das linhas](#mostrar-pontos-das-linhas)
   - [Opacidade do padrão de área (%)](#opacidade-do-padrão-de-área-)
   - [Raio do ponto](#raio-do-ponto)
+  - [Recortar o desenho na borda do croqui](#recortar-o-desenho-na-borda-do-croqui)
   - [Tolerância de seleção](#tolerância-de-seleção)
   - [Unidade de símbolo de área](#unidade-de-símbolo-de-área)
   - [Unidade de símbolo de linha](#unidade-de-símbolo-de-linha)
@@ -303,6 +304,12 @@ Quanto o preenchimento das áreas esconde o que está embaixo dele. Com 0 o pree
 ### Raio do ponto
 
 Com que tamanho os pontos são desenhados, em pixels. O padrão é 7.
+
+### Recortar o desenho na borda do croqui
+
+Recorta o desenho na borda do croqui, como o Therion faz no mapa. Vem desativado. A borda é formada pelas paredes e pelas outras linhas com a opção _outline_. Onde elas deixam uma abertura, ela é fechada com uma linha reta, então partes do desenho podem ficar ocultas enquanto as paredes não estão prontas.
+
+As áreas, a maioria das linhas e os pontos que preenchem o piso, como blocos e areia, são recortados. Rótulos, estações, setas e os outros pontos, não. A opção _clip_ de um elemento muda isso. Os elementos selecionados são sempre mostrados por inteiro.
 
 ### Tolerância de seleção
 

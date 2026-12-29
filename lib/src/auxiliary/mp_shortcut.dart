@@ -387,6 +387,9 @@ enum MPShortcut {
     MPShortcutKeys(LogicalKeyboardKey.keyK, alt: true, shift: true),
   ]),
   toggleBorder(<MPShortcutKeys>[MPShortcutKeys(LogicalKeyboardKey.keyB)]),
+  toggleClipAtScrapBorder(<MPShortcutKeys>[
+    MPShortcutKeys(LogicalKeyboardKey.keyW),
+  ]),
   toggleClose(<MPShortcutKeys>[
     MPShortcutKeys(LogicalKeyboardKey.keyC, shift: true),
   ]),

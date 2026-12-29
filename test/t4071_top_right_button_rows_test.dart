@@ -34,6 +34,7 @@ void main() {
   const List<String> secondRowHeroTagEnds = <String>[
     '_text_mode',
     '_toggle_loupe',
+    '_toggle_clip_at_scrap_border',
     '_toggle_direction_ticks',
     '_snap',
     '_default_options',

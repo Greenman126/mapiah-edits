@@ -3332,6 +3332,12 @@ abstract class AppLocalizations {
   /// **'Area symbol unit'**
   String get mpSettingsSettingTH2EditAreaSymbolUnit;
 
+  /// Label for the setting that clips each drawing at the border of its scrap, as Therion does. Used on: lib/src/pages/mp_settings_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Clip drawings at the scrap border'**
+  String get mpSettingsSettingTH2EditClipAtScrapBorder;
+
   /// The label for the TH2 edit setting that enables scale, rotate and mirror actions for selected elements. Used on: lib/src/pages/mp_settings_page.dart
   ///
   /// In en, this message translates to:
@@ -6556,6 +6562,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show all scraps'**
   String get th2FileEditPageToggleAllScrapsVisibilityShowAllTooltip;
+
+  /// Tooltip for the toolbar FAB and menu item that clip each drawing at the border of its scrap, or stop it. Used on: lib/src/controllers/mp_menu_bar_controller.dart, lib/src/widgets/th2_file_edit_state_action_buttons_widget.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle clipping at the scrap border'**
+  String get th2FileEditPageToggleClipAtScrapBorder;
 
   /// Tooltip of the button that toggles the close option of the selected lines, and its item in the menu bar of macOS. Used on: TH2FileEditStateContextFABs, MPMenuBarController
   ///

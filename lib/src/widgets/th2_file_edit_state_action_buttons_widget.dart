@@ -53,6 +53,11 @@ class TH2FileEditStateActionButtonsWidget extends StatelessWidget {
           MPSettingID.TH2Edit_ShowDirectionTicksOnNonSelectedLines,
         );
 
+        settingsController.getTrigger(MPSettingID.TH2Edit_ClipAtScrapBorder);
+
+        final bool isClippingOn = settingsController.getBoolWithDefault(
+          MPSettingID.TH2Edit_ClipAtScrapBorder,
+        );
         final bool isLoupeOn = settingsController.showLoupe;
         final bool isDirectionTicksOn = settingsController.getBoolWithDefault(
           MPSettingID.TH2Edit_ShowDirectionTicksOnNonSelectedLines,
@@ -159,6 +164,18 @@ class TH2FileEditStateActionButtonsWidget extends StatelessWidget {
                     onPressed: th2FileEditController.toggleShowLoupeSetting,
                     tooltip: MPShortcut.toggleLoupe.tooltip(
                       appLocalizations.th2FileEditPageToggleLoupe,
+                    ),
+                  ),
+                  const SizedBox(width: mpButtonSpace),
+                  _viewToggleButton(
+                    colorScheme: colorScheme,
+                    heroTag: '${heroPrefix}_toggle_clip_at_scrap_border',
+                    icon: Icons.crop,
+                    isOn: isClippingOn,
+                    onPressed:
+                        th2FileEditController.toggleClipAtScrapBorderSetting,
+                    tooltip: MPShortcut.toggleClipAtScrapBorder.tooltip(
+                      appLocalizations.th2FileEditPageToggleClipAtScrapBorder,
                     ),
                   ),
                   const SizedBox(width: mpButtonSpace),

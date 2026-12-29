@@ -1848,6 +1848,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpSettingsSettingTH2EditAreaSymbolUnit => 'Area symbol unit';
 
   @override
+  String get mpSettingsSettingTH2EditClipAtScrapBorder =>
+      'Clip drawings at the scrap border';
+
+  @override
   String get mpSettingsSettingTH2EditEnableElementTransforms =>
       'Enable element transforms';
 
@@ -3950,6 +3954,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get th2FileEditPageToggleAllScrapsVisibilityShowAllTooltip =>
       'Show all scraps';
+
+  @override
+  String get th2FileEditPageToggleClipAtScrapBorder =>
+      'Toggle clipping at the scrap border';
 
   @override
   String get th2FileEditPageToggleCloseOption =>

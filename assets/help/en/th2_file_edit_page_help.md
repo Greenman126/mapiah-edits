@@ -577,6 +577,7 @@ The second row has the view and the editing aids:
 
 * _Text_ (F2): shows the file as text (see [Text mode](#text-mode)).
 * ![Loupe button](assets/help/images/buttonLoupe.png "Loupe") _Toggle loupe_ (Z): shows or hides the loupe (see [Loupe](#loupe)).
+* _Toggle clipping at the scrap border_ (W): cuts the drawing off at the walls of its scrap, as Therion does, or shows it in full. It is the same as the _Clip drawings at the scrap border_ setting.
 * _Toggle direction ticks on non-selected lines_ (D): shows or hides the direction ticks of the lines that aren't selected. It is the same as the _Show direction ticks on non-selected lines_ setting.
 * ![Snap button](assets/help/images/buttonSnap.png "Snap") _Snap_: opens the snap options (see [Snap](#snap)).
 * _Default options_ (O, with nothing selected): sets the options that new elements get (see [Default options](#default-options)).

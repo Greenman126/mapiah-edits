@@ -577,6 +577,7 @@ A segunda fileira tem a visualização e os auxílios de edição:
 
 * _Texto_ (F2): mostra o arquivo como texto (veja [Modo texto](#modo-texto)).
 * ![Botão lupa](assets/help/images/buttonLoupe.png "Lupa") _Alternar lupa_ (Z): mostra ou oculta a lupa (veja [Lupa](#lupa)).
+* _Alternar recorte na borda do croqui_ (W): recorta o desenho nas paredes do croqui, como o Therion faz, ou o mostra por inteiro. É o mesmo que a configuração _Recortar o desenho na borda do croqui_.
 * _Alternar marcas de direção em linhas não selecionadas_ (D): mostra ou oculta as marcas de direção das linhas que não estão selecionadas. É o mesmo que a configuração _Mostrar marcas de direção em linhas não selecionadas_.
 * ![Botão Ajustar a pontos](assets/help/images/buttonSnap.png "Ajustar a pontos") _Ajustar a pontos_: abre as opções de ajuste (veja [Ajuste](#ajuste)).
 * _Opções padrão_ (O, sem nada selecionado): define as opções que os novos elementos recebem (veja [Opções padrão](#opções-padrão)).

@@ -967,16 +967,23 @@ abstract class TH2FileEditControllerBase
 
   /// Turns on or off the setting that shows direction ticks on non-selected
   /// lines, and redraws every open drawing, as the setting is app-wide.
-  void toggleShowDirectionTicksOnNonSelectedLinesSetting() {
+  void toggleShowDirectionTicksOnNonSelectedLinesSetting() =>
+      _toggleDrawingSetting(
+        MPSettingID.TH2Edit_ShowDirectionTicksOnNonSelectedLines,
+      );
+
+  /// Turns on or off the setting that clips the drawing at the border of its
+  /// scrap, as Therion does, and redraws every open drawing.
+  void toggleClipAtScrapBorderSetting() =>
+      _toggleDrawingSetting(MPSettingID.TH2Edit_ClipAtScrapBorder);
+
+  void _toggleDrawingSetting(MPSettingID settingID) {
     final MPSettingsController settingsController =
         mpLocator.mpSettingsController;
-    final bool current = settingsController.getBoolWithDefault(
-      MPSettingID.TH2Edit_ShowDirectionTicksOnNonSelectedLines,
-    );
 
     settingsController.setBool(
-      MPSettingID.TH2Edit_ShowDirectionTicksOnNonSelectedLines,
-      !current,
+      settingID,
+      !settingsController.getBoolWithDefault(settingID),
     );
     mpLocator.mpGeneralController.triggerAllOpenTH2FilesRedraw();
   }

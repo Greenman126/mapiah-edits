@@ -74,6 +74,7 @@
   * The special borders have new colors, which stand out both from the black of Therion's symbols and from the colors of Mapiah's placeholders: pink for `visibility off`, blue for an ID and amber for a slope line without `l-size`.
   * The zoom tool of the key 5 is now called _Draw zoom rectangle_, instead of _Zoom selection window_, so it is no longer taken for _Zoom to selection_ (2). Its status bar message now says to drag. In English and Portuguese.
   * Entering the text mode of a drawing now also shows the 5 lines before and after the selected element, which was at the top edge of the text. Added `t4257`.
+  * The drawing can be cut off at the border of its scrap, as Therion does in the map, with _Toggle clipping at the scrap border_ (W) or the new _Clip drawings at the scrap border_ setting, off by default. It follows Therion's rules: which lines make the border, how gaps are closed, what is cut off by default and the _clip_ option. Added `t4278`.
 * Fixes:
   * _Simplify lines_ keeps the lines within its error limit, keeps their corners and no longer makes loops. Added `t4266` and `t4267`.
   * Undo and redo work after duplicating, splitting, joining and merging elements and then changing them, and after deleting an area with its borders, all the points of a line, or a point with a `-dist`. Added `t4270` and `t4271`.

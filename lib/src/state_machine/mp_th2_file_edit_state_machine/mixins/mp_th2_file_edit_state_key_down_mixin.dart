@@ -104,6 +104,10 @@ mixin MPTH2FileEditStateKeyDownMixin on MPTH2FileEditState {
             MPTH2FileEditStateType.addPoint,
           );
         };
+      case MPShortcut.toggleClipAtScrapBorder:
+        return () {
+          th2FileEditController.toggleClipAtScrapBorderSetting();
+        };
       case MPShortcut.toggleDirectionTicks:
         return () {
           th2FileEditController

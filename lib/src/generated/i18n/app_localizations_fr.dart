@@ -1889,6 +1889,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Unité des symboles d\'aire';
 
   @override
+  String get mpSettingsSettingTH2EditClipAtScrapBorder =>
+      'Découper le dessin au bord du scrap';
+
+  @override
   String get mpSettingsSettingTH2EditEnableElementTransforms =>
       'Permettre de transformer les éléments';
 
@@ -4035,6 +4039,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get th2FileEditPageToggleAllScrapsVisibilityShowAllTooltip =>
       'Afficher tous les scraps';
+
+  @override
+  String get th2FileEditPageToggleClipAtScrapBorder =>
+      'Découper ou non le dessin au bord du scrap';
 
   @override
   String get th2FileEditPageToggleCloseOption =>

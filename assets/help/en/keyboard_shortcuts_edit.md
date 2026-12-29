@@ -74,6 +74,7 @@ In the project tree, choose a row with the arrow keys and press Enter to open it
 | Pan horizontally                                        | Shift+mouse wheel         |
 | Pan to the other extremity of the selected line         | E                         |
 | Pan vertically                                          | Ctrl+mouse wheel          |
+| Toggle clipping at the scrap border                     | W                         |
 | Toggle direction ticks on non-selected lines            | D                         |
 | Toggle loupe                                            | Z                         |
 | Toggle snap                                             | Shift+S                   |

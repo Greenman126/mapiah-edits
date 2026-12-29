@@ -981,6 +981,8 @@ class _MPSettingsPageState extends State<MPSettingsPage> {
             .mpSettingsSettingTH2EditAreaPatternOpacityPercent;
       case MPSettingID.TH2Edit_AreaSymbolUnit:
         return appLocalizations.mpSettingsSettingTH2EditAreaSymbolUnit;
+      case MPSettingID.TH2Edit_ClipAtScrapBorder:
+        return appLocalizations.mpSettingsSettingTH2EditClipAtScrapBorder;
       case MPSettingID.TH2Edit_EnableElementTransforms:
         return appLocalizations.mpSettingsSettingTH2EditEnableElementTransforms;
       case MPSettingID.TH2Edit_EnableSnap:

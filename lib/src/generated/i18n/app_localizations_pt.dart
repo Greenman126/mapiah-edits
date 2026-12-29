@@ -1864,6 +1864,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Unidade de símbolo de área';
 
   @override
+  String get mpSettingsSettingTH2EditClipAtScrapBorder =>
+      'Recortar o desenho na borda do croqui';
+
+  @override
   String get mpSettingsSettingTH2EditEnableElementTransforms =>
       'Ativar transformações de elementos';
 
@@ -4007,6 +4011,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get th2FileEditPageToggleAllScrapsVisibilityShowAllTooltip =>
       'Mostrar todos os croquis';
+
+  @override
+  String get th2FileEditPageToggleClipAtScrapBorder =>
+      'Alternar recorte na borda do croqui';
 
   @override
   String get th2FileEditPageToggleCloseOption =>

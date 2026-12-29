@@ -31,6 +31,7 @@ _Note: on macOS, use Command (⌘) wherever "Ctrl" is shown below. A few shortcu
 - [TH2 edit section](#th2-edit-section)
   - [Area pattern opacity (%)](#area-pattern-opacity-)
   - [Area symbol unit](#area-symbol-unit)
+  - [Clip drawings at the scrap border](#clip-drawings-at-the-scrap-border)
   - [Enable element transforms](#enable-element-transforms)
   - [Enable snap](#enable-snap)
   - [Enable special border for ID set](#enable-special-border-for-id-set)
@@ -198,6 +199,12 @@ The size of the patterns that fill the areas, in pixels. The default is 20. Incr
 It is the size of Therion's unit `u`. It has no effect with the _Mapiah placeholder_ visualization method.
 
 Points and lines have units of their own: _Point symbol unit_ and _Line symbol unit_.
+
+### Clip drawings at the scrap border
+
+Cuts the drawing off at the border of its scrap, as Therion does in the map. It is off by default. The border is made of the walls and of the other lines with the _outline_ option. Where they leave a gap, it is closed with a straight line, so parts of the drawing may be hidden while the walls aren't finished.
+
+Areas, most lines and the points that fill the floor, such as debris and sand, are cut off. Labels, stations, arrows and the other points are not. The _clip_ option of an element changes this. Selected elements are always shown in full.
 
 ### Enable element transforms
 
