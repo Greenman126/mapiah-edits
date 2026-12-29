@@ -8,7 +8,7 @@ import 'package:mapiah/src/controllers/mp_workspace_window_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/interface_styles/mp_guide.dart';
-import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_th2_file_edit_state_type.dart';
+import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state.dart';
 
 /// Something new to try in the demo. Only the demo shows these texts, so they
 /// are in English alone.
