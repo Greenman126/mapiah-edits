@@ -110,6 +110,18 @@ class MPNeighboringScrapsController {
     );
   }
 
+  /// The survey of the open project, read once each time it is parsed.
+  static _ProjectSurvey get _projectSurvey {
+    final THProjectController projectController = mpLocator.thProjectController;
+
+    return _surveys[projectController.stationIndex] ??= _ProjectSurvey(
+      MPProjectScrapsAux.measuresOf(projectController.projectRootNode),
+    );
+  }
+
+  /// The stations and shots of the open project.
+  static MPStationNetwork get projectNetwork => _projectSurvey.network;
+
   /// Those to show now: none while the setting is off. Observable.
   List<MPNeighboringScrap> get neighbors => _neighbors.value;
 
@@ -198,9 +210,7 @@ class MPNeighboringScrapsController {
           sketch.key: sketch,
     };
     final _ProjectSurvey survey = isInProject
-        ? (_surveys[projectController.stationIndex] ??= _ProjectSurvey(
-            MPProjectScrapsAux.measuresOf(projectController.projectRootNode),
-          ))
+        ? _projectSurvey
         : _ProjectSurvey(MPSurveyMeasures());
     final List<MPProjectJoin> joins = MPProjectScrapsAux.joinsOf(
       root: isInProject ? projectController.projectRootNode : null,

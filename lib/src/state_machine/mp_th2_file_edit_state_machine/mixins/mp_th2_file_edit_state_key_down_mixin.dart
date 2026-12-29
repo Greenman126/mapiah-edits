@@ -106,6 +106,8 @@ mixin MPTH2FileEditStateKeyDownMixin on MPTH2FileEditState {
         };
       case MPShortcut.measure:
         return th2FileEditController.toggleMeasuring;
+      case MPShortcut.suggestWalls:
+        return th2FileEditController.suggestedWallsController.toggle;
       case MPShortcut.toggleClipAtScrapBorder:
         return () {
           th2FileEditController.toggleClipAtScrapBorderSetting();

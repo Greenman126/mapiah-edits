@@ -4592,6 +4592,48 @@ abstract class AppLocalizations {
   /// **'Point {pointType}'**
   String mpStatusBarMessageSingleSelectedPointType(Object pointType);
 
+  /// The command that suggests the walls of the active scrap from the measurements of the survey. Used on: lib/src/suggested_walls/, lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest walls'**
+  String get mpSuggestWalls;
+
+  /// Button that adds the suggested walls to the drawing. Used on: MPSuggestedWallsWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Add walls'**
+  String get mpSuggestedWallsAdd;
+
+  /// How many walls are suggested, and how many stations of the scrap have measurements. Used on: MPSuggestedWallsWidget
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 wall} other{{count} walls}} suggested, with measurements at {measured} of {stations} stations.'**
+  String mpSuggestedWallsFound(int count, int measured, int stations);
+
+  /// Shown with the suggested walls when the scrap has some. Used on: MPSuggestedWallsWidget
+  ///
+  /// In en, this message translates to:
+  /// **'This scrap already has walls.'**
+  String get mpSuggestedWallsHasWalls;
+
+  /// Why no walls can be suggested. Used on: MPSuggestedWallsWidget
+  ///
+  /// In en, this message translates to:
+  /// **'The survey doesn\'t say how far the walls are from the stations of this scrap. Mapiah reads it from left, right, up and down, and from splay shots.'**
+  String get mpSuggestedWallsNoMeasurements;
+
+  /// Why no walls can be suggested. Used on: MPSuggestedWallsWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Open the project of this drawing first: its survey has the measurements.'**
+  String get mpSuggestedWallsNoProject;
+
+  /// Why no walls can be suggested. Used on: MPSuggestedWallsWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Add the stations of the survey to this scrap first, with their names.'**
+  String get mpSuggestedWallsNoStations;
+
   /// The mouse position shown in the TH2 edit status bar. Used on: lib/src/widgets/th2_file_edit_body_widget.dart
   ///
   /// In en, this message translates to:

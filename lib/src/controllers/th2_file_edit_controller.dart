@@ -92,6 +92,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mapiah/src/auxiliary/mp_autosave_store.dart';
 import 'package:mapiah/src/auxiliary/mp_element_edit_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_encoding_aux.dart';
+import 'package:mapiah/src/suggested_walls/mp_suggested_walls_controller.dart';
 import 'package:mobx/mobx.dart';
 import 'package:path/path.dart' as p;
 
@@ -193,6 +194,11 @@ abstract class TH2FileEditControllerBase
       );
 
   late final TH2FileEditStateController stateController;
+
+  late final MPSuggestedWallsController suggestedWallsController =
+      MPSuggestedWallsController(
+        th2FileEditController: this as TH2FileEditController,
+      );
 
   late final MPMeasureController measureController = MPMeasureController(
     th2FileEditController: this as TH2FileEditController,

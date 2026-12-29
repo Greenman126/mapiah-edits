@@ -2130,7 +2130,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mpScrapTotalsSectionArea => 'Área entre as paredes';
 
   @override
-  String get mpScrapTotalsStations => 'Estações';
+  String get mpScrapTotalsStations => 'Bases';
 
   @override
   String get mpScrapTotalsWallLength => 'Comprimento das paredes';
@@ -2582,6 +2582,38 @@ class AppLocalizationsPt extends AppLocalizations {
   String mpStatusBarMessageSingleSelectedPointType(Object pointType) {
     return 'Ponto $pointType';
   }
+
+  @override
+  String get mpSuggestWalls => 'Sugerir paredes';
+
+  @override
+  String get mpSuggestedWallsAdd => 'Adicionar paredes';
+
+  @override
+  String mpSuggestedWallsFound(int count, int measured, int stations) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count paredes sugeridas',
+      one: '1 parede sugerida',
+    );
+    return '$_temp0, com medidas em $measured de $stations bases.';
+  }
+
+  @override
+  String get mpSuggestedWallsHasWalls => 'Este croqui já tem paredes.';
+
+  @override
+  String get mpSuggestedWallsNoMeasurements =>
+      'A topografia não diz a que distância as paredes estão das bases deste croqui. O Mapiah lê isso em left, right, up e down, e nas irradiações.';
+
+  @override
+  String get mpSuggestedWallsNoProject =>
+      'Abra primeiro o projeto deste desenho: a topografia dele tem as medidas.';
+
+  @override
+  String get mpSuggestedWallsNoStations =>
+      'Adicione primeiro a este croqui as bases da topografia, com os nomes delas.';
 
   @override
   String mpTH2FileEditPageMousePosition(Object x, Object y) {

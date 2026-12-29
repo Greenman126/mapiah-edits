@@ -76,6 +76,7 @@ The translations start from the English texts, so each term here is one concept 
 | run (Therion) | to start Therion on the project | compile |
 | setting | a choice of Mapiah's settings page | preference |
 | tab | an open file at the top of the window | |
+| suggested walls | walls that Mapiah draws from the measurements of the survey, to add or not | generated walls, automatic walls |
 | text mode | editing a `.th2` file as text | |
 | `.th2` file | a Therion drawing file; likewise `.th` file | TH2 file |
 | unsaved changes | changes not yet written to the file | dirty |

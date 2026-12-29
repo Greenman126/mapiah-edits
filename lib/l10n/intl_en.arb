@@ -3916,6 +3916,52 @@
       "pointType": {}
     }
   },
+  "mpSuggestWalls": "Suggest walls",
+  "@mpSuggestWalls": {
+    "description": "The command that suggests the walls of the active scrap from the measurements of the survey. Used on: lib/src/suggested_walls/, lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "mpSuggestedWallsAdd": "Add walls",
+  "@mpSuggestedWallsAdd": {
+    "description": "Button that adds the suggested walls to the drawing. Used on: MPSuggestedWallsWidget",
+    "type": "text"
+  },
+  "mpSuggestedWallsFound": "{count, plural, =1{1 wall} other{{count} walls}} suggested, with measurements at {measured} of {stations} stations.",
+  "@mpSuggestedWallsFound": {
+    "description": "How many walls are suggested, and how many stations of the scrap have measurements. Used on: MPSuggestedWallsWidget",
+    "type": "text",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "measured": {
+        "type": "int"
+      },
+      "stations": {
+        "type": "int"
+      }
+    }
+  },
+  "mpSuggestedWallsHasWalls": "This scrap already has walls.",
+  "@mpSuggestedWallsHasWalls": {
+    "description": "Shown with the suggested walls when the scrap has some. Used on: MPSuggestedWallsWidget",
+    "type": "text"
+  },
+  "mpSuggestedWallsNoMeasurements": "The survey doesn't say how far the walls are from the stations of this scrap. Mapiah reads it from left, right, up and down, and from splay shots.",
+  "@mpSuggestedWallsNoMeasurements": {
+    "description": "Why no walls can be suggested. Used on: MPSuggestedWallsWidget",
+    "type": "text"
+  },
+  "mpSuggestedWallsNoProject": "Open the project of this drawing first: its survey has the measurements.",
+  "@mpSuggestedWallsNoProject": {
+    "description": "Why no walls can be suggested. Used on: MPSuggestedWallsWidget",
+    "type": "text"
+  },
+  "mpSuggestedWallsNoStations": "Add the stations of the survey to this scrap first, with their names.",
+  "@mpSuggestedWallsNoStations": {
+    "description": "Why no walls can be suggested. Used on: MPSuggestedWallsWidget",
+    "type": "text"
+  },
   "mpTH2FileEditPageMousePosition": "x: {x}, y: {y}",
   "@mpTH2FileEditPageMousePosition": {
     "description": "The mouse position shown in the TH2 edit status bar. Used on: lib/src/widgets/th2_file_edit_body_widget.dart",

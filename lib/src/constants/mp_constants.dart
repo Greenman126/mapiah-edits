@@ -1987,3 +1987,18 @@ const int mpScrapTotalsCurveSteps = 32;
 
 /// All the tools of the styles fit side by side on an upright phone.
 const double mpStylePhoneToolWidth = 54;
+
+/// Suggested walls.
+const Color mpSuggestedWallsColor = Color(0xFF00796B);
+const Color mpSuggestedWallsHaloColor = Color(0xCCFFFFFF);
+const double mpSuggestedWallsLineWidth = 3;
+const double mpSuggestedWallsHaloWidth = 6;
+const double mpSuggestedWallsDashStep = 12;
+const double mpSuggestedWallsDashPart = 0.65;
+const double mpSuggestedWallsMaximumDashes = 400;
+const double mpSuggestedWallsCardMargin = 12;
+const double mpSuggestedWallsCardPadding = 12;
+const double mpSuggestedWallsCardRadius = 12;
+const double mpSuggestedWallsCardElevation = 4;
+const double mpSuggestedWallsCardMaxWidth = 420;
+const Size mpSuggestedWallsButtonSize = Size(48, 48);

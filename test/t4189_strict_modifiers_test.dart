@@ -51,7 +51,10 @@ get _uses => <LogicalKeyboardKey, List<Set<_Modifier>>>{
   LogicalKeyboardKey.keyD: <Set<_Modifier>>[_none, _main],
   LogicalKeyboardKey.keyE: <Set<_Modifier>>[_none],
   LogicalKeyboardKey.keyF: <Set<_Modifier>>[_none],
-  LogicalKeyboardKey.keyG: <Set<_Modifier>>[_isMacOS ? _mainAlt : _main],
+  LogicalKeyboardKey.keyG: <Set<_Modifier>>[
+    _shift,
+    _isMacOS ? _mainAlt : _main,
+  ],
   LogicalKeyboardKey.keyH: <Set<_Modifier>>[
     _none,
     _isMacOS ? _mainShift : _main,

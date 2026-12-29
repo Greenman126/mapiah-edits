@@ -50,6 +50,7 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
   - [Lupa](#lupa)
   - [Medir](#medir)
   - [Totais do croqui](#totais-do-croqui)
+  - [Paredes sugeridas](#paredes-sugeridas)
   - [Avisos sobre as paredes](#avisos-sobre-as-paredes)
   - [Croquis vizinhos](#croquis-vizinhos)
 - [Desenhando linhas](#desenhando-linhas)
@@ -691,13 +692,38 @@ Um cartão sobre o desenho mostra o tamanho do croqui ativo, e acompanha o que v
 
 * **Área do piso**: a área dentro das paredes, sem as colunas. Em um perfil ou em uma seção transversal, ela se chama _Área entre as paredes_.
 * **Comprimento das paredes**: o comprimento de todas as paredes, sem as invisíveis.
-* **Estações**, e quantos pontos, linhas e áreas o croqui tem.
+* **Bases**, e quantos pontos, linhas e áreas o croqui tem.
 
 Para mostrá-lo ou ocultá-lo, pressione Shift+T, ou clique no botão dele no canto superior direito.
 
 O Therion fecha as aberturas entre as paredes com linhas retas, e o Mapiah mede a área do mesmo jeito. Por isso, a área só está certa quando todas as paredes estão desenhadas. Se as paredes se cruzam, a área não é exata.
 
 Os totais usam a escala do croqui. Sem uma escala, eles são em pontos do desenho.
+
+### Paredes sugeridas
+
+O Mapiah pode desenhar um primeiro rascunho das paredes de um croqui a partir das medidas da topografia. Depois você o muda para o que viu na caverna.
+
+O croqui precisa de bases com os nomes delas, e o projeto do desenho deve estar aberto.
+
+1. Pressione Shift+G, ou clique em _Sugerir paredes_ no canto superior direito. Em Workbench e Sketchbook, o comando está no painel _Visualização_.
+2. Veja as paredes sugeridas, que são tracejadas. Elas ainda não estão no desenho.
+3. Clique em _Adicionar paredes_, ou em _Cancelar_ para deixar o desenho como estava.
+
+Adicionar as paredes é um único passo a desfazer.
+
+O Mapiah usa estas medidas:
+
+* **Em uma planta baixa**: as distâncias à esquerda e à direita, e as irradiações que não são íngremes.
+* **Em um perfil**: as distâncias para cima e para baixo, e as irradiações próximas do plano do desenho.
+
+Onde uma base não tem medidas, a parede fica tão longe quanto nas bases em volta. O cartão diz quantas bases têm medidas.
+
+Uma passagem fica aberta na última base dela, a menos que irradiações tenham encontrado a parede à frente. Um circuito também recebe uma parede em volta da coluna dele.
+
+Uma distância medida com uma visada é a da primeira base dela. Para as duas bases, escreva um par, como `[1.5 2]`.
+
+A sugestão só conhece o que foi medido, então confira onde a passagem muda entre as bases. Quando o croqui já tem paredes, o cartão avisa, e as novas ficam por cima delas.
 
 ### Avisos sobre as paredes
 

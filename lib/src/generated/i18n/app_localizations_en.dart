@@ -2563,6 +2563,38 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get mpSuggestWalls => 'Suggest walls';
+
+  @override
+  String get mpSuggestedWallsAdd => 'Add walls';
+
+  @override
+  String mpSuggestedWallsFound(int count, int measured, int stations) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count walls',
+      one: '1 wall',
+    );
+    return '$_temp0 suggested, with measurements at $measured of $stations stations.';
+  }
+
+  @override
+  String get mpSuggestedWallsHasWalls => 'This scrap already has walls.';
+
+  @override
+  String get mpSuggestedWallsNoMeasurements =>
+      'The survey doesn\'t say how far the walls are from the stations of this scrap. Mapiah reads it from left, right, up and down, and from splay shots.';
+
+  @override
+  String get mpSuggestedWallsNoProject =>
+      'Open the project of this drawing first: its survey has the measurements.';
+
+  @override
+  String get mpSuggestedWallsNoStations =>
+      'Add the stations of the survey to this scrap first, with their names.';
+
+  @override
   String mpTH2FileEditPageMousePosition(Object x, Object y) {
     return 'x: $x, y: $y';
   }
