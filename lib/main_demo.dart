@@ -90,8 +90,8 @@ Future<void> main() async {
     DateTime.now().millisecondsSinceEpoch,
   );
 
-  /// `#sketchbook/measure` in the address: a style, and the feature to show.
-  final List<String> asked = Uri.base.fragment.split('/');
+  /// `#sketchbook-measure` in the address: a style, and the feature to show.
+  final List<String> asked = Uri.base.fragment.split('-');
 
   MPInterfaceStyles.current = MPInterfaceStyle.values.firstWhere(
     (MPInterfaceStyle style) => style.name == asked.first,

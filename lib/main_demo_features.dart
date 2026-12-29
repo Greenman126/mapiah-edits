@@ -48,6 +48,67 @@ class MPDemoFeatures {
           'folds this card away.',
     ),
     _Feature(
+      id: 'tidy',
+      title: 'Tidy lines',
+      text:
+          'Tap Draw, then draw a shaky line with one finger. It turns smooth '
+          'when you lift the finger. The bar at the bottom changes that to '
+          'As drawn or Straight.',
+      button: 'draw',
+    ),
+    _Feature(
+      id: 'saved',
+      title: 'Saved symbols',
+      text:
+          'Tap Select, then a symbol of the red scrap. Change its Options if '
+          'you like, then tap Save symbol. It becomes the first of your '
+          'symbols, with its options.',
+      button: 'select',
+    ),
+    _Feature(
+      id: 'brush',
+      title: 'Brush for blocks and pebbles',
+      text:
+          'Tap Point, then Brush at the bottom of the drawing. Drag a finger '
+          'to scatter blocks. The buttons beside it change the width and how '
+          'dense it is.',
+      button: 'point',
+    ),
+    _Feature(
+      id: 'measure',
+      title: 'Measure',
+      text:
+          'Tap Measure, then drag across the drawing. The card shows the '
+          'distance and the direction. Tap Select to stop.',
+      button: 'measure',
+    ),
+    _Feature(
+      id: 'totals',
+      title: 'Scrap totals',
+      text:
+          'The floor area, wall length and stations of the scrap you draw '
+          'now show. Draw or move a wall and watch them change. View has the '
+          'switch.',
+      button: 'view',
+    ),
+    _Feature(
+      id: 'dark',
+      title: 'Dark theme',
+      text:
+          'Tap View, at the top right, and turn on Dark theme. The windows and '
+          'the drawing turn dark, and red walls stay red.',
+      button: 'view',
+    ),
+    _Feature(
+      id: 'export',
+      title: 'Export as a picture',
+      text:
+          'Tap View, then Export as picture at the bottom of the list. The '
+          'finished picture shows at once. If Save does nothing here, hold a '
+          'finger on the picture to save it.',
+      button: 'view',
+    ),
+    _Feature(
       id: 'tutorial',
       title: 'First-run tutorial',
       text:
@@ -131,6 +192,10 @@ class MPDemoFeatures {
     mpLocator.mpSettingsController.setBool(
       MPSettingID.TH2Edit_ShowNeighboringScraps,
       feature.id == 'neighbors',
+    );
+    mpLocator.mpSettingsController.setBool(
+      MPSettingID.TH2Edit_ShowScrapTotals,
+      feature.id == 'totals',
     );
     feature.prepare?.call(controller);
   }
