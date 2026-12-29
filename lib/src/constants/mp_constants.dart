@@ -1889,7 +1889,6 @@ const double mpMeasureContinueDistanceOnScreen = 24;
 
 /// Lengths from this one on have one decimal.
 const double mpMeasureTwoDecimalsBelow = 10;
-const int mpDegreesInACircle = 360;
 const double mpMetersPerCentimeter = 0.01;
 const double mpMetersPerFoot = 0.3048;
 const double mpMetersPerInch = 0.0254;

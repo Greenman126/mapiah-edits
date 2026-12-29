@@ -25,7 +25,7 @@ class MPMeasureTexts {
     MPScrapMeasurement measurement, {
     required MPScrapRuler ruler,
   }) => ruler.isPlan
-      ? '${measurement.bearing.round() % mpDegreesInACircle}°'
+      ? '${measurement.bearing.round() % mpDegreesInCircle.round()}°'
       : _signed(measurement.inclination);
 
   /// Everything about [measurements], the last one first.

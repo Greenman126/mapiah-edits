@@ -4,15 +4,14 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:mapiah/src/auxiliary/mp_command_option_aux.dart';
+import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
+import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/elements/command_options/th_command_option.dart';
 import 'package:mapiah/src/elements/th_element.dart';
 import 'package:mapiah/src/elements/parts/types/th_length_unit_type.dart';
 
 /// A straight measurement on a scrap, in the cave.
 class MPScrapMeasurement {
-  static const double _degreesPerRadian = 180 / math.pi;
-  static const double _fullTurn = 360;
-
   /// To the right and up on the map, in the unit of the ruler: to the east and
   /// to the north in a plan, along the section and up in an elevation.
   final Offset vector;
@@ -22,15 +21,11 @@ class MPScrapMeasurement {
   double get length => vector.distance;
 
   /// In degrees from the north, clockwise: from 0 up to, but not, 360.
-  double get bearing {
-    final double degrees = math.atan2(vector.dx, vector.dy) * _degreesPerRadian;
-
-    return (degrees < 0) ? (degrees + _fullTurn) : degrees;
-  }
+  double get bearing => MPNumericAux.azimuthFromXY(vector.dx, vector.dy);
 
   /// In degrees above the horizon, negative below it.
   double get inclination =>
-      math.atan2(vector.dy, vector.dx.abs()) * _degreesPerRadian;
+      math.atan2(vector.dy, vector.dx.abs()) * mp1RadInDegrees;
 }
 
 /// Turns distances on the drawing of a scrap into distances in the cave, as
