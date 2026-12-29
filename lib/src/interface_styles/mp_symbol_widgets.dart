@@ -256,8 +256,12 @@ class _MPSymbolBrowserState extends State<MPSymbolBrowser> {
                     MPStyleCommand(
                       id: 'chooseFavorites',
                       label: _isChoosingFavorites
-                          ? 'Done choosing favorites'
-                          : 'Choose favorites',
+                          ? mpLocator
+                                .appLocalizations
+                                .interfaceStyleFavoritesDone
+                          : mpLocator
+                                .appLocalizations
+                                .interfaceStyleFavoritesChoose,
                       icon: _isChoosingFavorites
                           ? Icons.check
                           : Icons.star_border,
@@ -274,9 +278,10 @@ class _MPSymbolBrowserState extends State<MPSymbolBrowser> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: metrics.gap),
                 child: Text(
-                  'Tap symbols to add or remove them. '
-                  '$favoritesCount of '
-                  '${MPSymbolCatalog.maxFavorites} chosen.',
+                  mpLocator.appLocalizations.interfaceStyleFavoritesCount(
+                    favoritesCount,
+                    MPSymbolCatalog.maxFavorites,
+                  ),
                   style: TextStyle(
                     color: scope.theme.onBarSoft,
                     fontSize: metrics.smallText,
@@ -319,7 +324,7 @@ class _MPSymbolBrowserState extends State<MPSymbolBrowser> {
         decoration: InputDecoration(
           isDense: true,
           contentPadding: EdgeInsets.symmetric(horizontal: metrics.gap),
-          hintText: 'Find a symbol or command',
+          hintText: mpLocator.appLocalizations.interfaceStyleFindHint,
           hintStyle: TextStyle(
             fontSize: metrics.text,
             color: scope.theme.onBarSoft,
@@ -390,7 +395,7 @@ class _MPSymbolBrowserState extends State<MPSymbolBrowser> {
 
   List<Widget> _groups(MPStyleScope scope, double width) => <Widget>[
     if (widget.showFavorites && !_isChoosingFavorites) ...<Widget>[
-      _title(scope, 'Favorites'),
+      _title(scope, mpLocator.appLocalizations.interfaceStyleFavorites),
       _grid(scope, width, MPSymbolCatalog.favorites),
     ],
     for (final MPSymbolGroup group in MPSymbolCatalog.of(_kind)) ...<Widget>[
@@ -405,16 +410,18 @@ class _MPSymbolBrowserState extends State<MPSymbolBrowser> {
     final List<MPStyleCommand> commands = _foundCommands;
 
     if (symbols.isEmpty && commands.isEmpty) {
-      return <Widget>[_title(scope, 'Nothing has that name')];
+      return <Widget>[
+        _title(scope, mpLocator.appLocalizations.interfaceStyleFindNothing),
+      ];
     }
 
     return <Widget>[
       if (symbols.isNotEmpty) ...<Widget>[
-        _title(scope, 'Symbols'),
+        _title(scope, mpLocator.appLocalizations.interfaceStyleSymbols),
         _grid(scope, width, symbols),
       ],
       if (commands.isNotEmpty && !_isChoosingFavorites) ...<Widget>[
-        _title(scope, 'Commands'),
+        _title(scope, mpLocator.appLocalizations.interfaceStyleCommands),
         SliverList.list(
           children: <Widget>[
             for (final MPStyleCommand command in commands)
@@ -544,7 +551,7 @@ Future<void> showMPSymbolBrowser(
   bool isSearchFocused = false,
 }) => showMPStylePanel(
   context,
-  title: 'Symbols',
+  title: mpLocator.appLocalizations.interfaceStyleSymbols,
   isTall: true,
   builder: (BuildContext context) => MPSymbolBrowser(
     controller: controller,

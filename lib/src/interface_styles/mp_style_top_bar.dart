@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:mapiah/main.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
@@ -84,7 +85,7 @@ class MPStyleTopBar extends StatelessWidget {
             key: const ValueKey<String>('MPStyleOptionsButton'),
             MPStyleCommand(
               id: 'view',
-              label: 'View and interface style',
+              label: mpLocator.appLocalizations.interfaceStyleViewAndStyle,
               icon: Icons.dashboard_customize_outlined,
               onTap: () => showMPStyleOptions(
                 context,
@@ -142,7 +143,7 @@ class MPStyleTopBar extends StatelessWidget {
               MPStyleButton(
                 MPStyleCommand(
                   id: 'project',
-                  label: 'Project files',
+                  label: mpLocator.appLocalizations.interfaceStyleProjectFiles,
                   icon: Icons.account_tree_outlined,
                   onTap: onShowProject,
                 ),
@@ -196,7 +197,9 @@ class MPStyleTopBar extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.only(left: 6 * metrics.scale),
                     child: Tooltip(
-                      message: 'Unsaved changes',
+                      message: mpLocator
+                          .appLocalizations
+                          .interfaceStyleUnsavedChanges,
                       child: Icon(
                         Icons.circle,
                         size: 9 * metrics.scale,
@@ -210,7 +213,8 @@ class MPStyleTopBar extends StatelessWidget {
                   MPStyleButton(
                     MPStyleCommand(
                       id: 'closeTab',
-                      label: 'Close ${tab.name}',
+                      label: mpLocator.appLocalizations
+                          .interfaceStyleCloseNamed(tab.name),
                       icon: Icons.close,
                       onTap: tab.onClose,
                     ),

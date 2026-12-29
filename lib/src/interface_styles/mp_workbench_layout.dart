@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:mapiah/main.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
@@ -135,7 +136,7 @@ class MPWorkbenchLayout extends StatelessWidget {
                   button(
                     MPStyleCommand(
                       id: 'allSymbols',
-                      label: 'Symbols',
+                      label: mpLocator.appLocalizations.interfaceStyleSymbols,
                       icon: Icons.apps,
                       onTap: () => showMPSymbolBrowser(context, controller),
                     ),
@@ -146,7 +147,9 @@ class MPWorkbenchLayout extends StatelessWidget {
                   button(
                     MPStyleCommand(
                       id: 'actions',
-                      label: 'Actions',
+                      label: mpLocator
+                          .appLocalizations
+                          .interfaceStyleActionActions,
                       icon: Icons.more_horiz,
                       onTap: () => _showActions(context),
                     ),
@@ -164,7 +167,7 @@ class MPWorkbenchLayout extends StatelessWidget {
 
   void _showActions(BuildContext context) => showMPStylePanel(
     context,
-    title: 'Selection',
+    title: mpLocator.appLocalizations.interfaceStyleSelection,
     builder: (BuildContext context) => SingleChildScrollView(
       padding: const EdgeInsets.all(8),
       child: MPSelectionActions(

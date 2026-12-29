@@ -373,7 +373,7 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
             icon: const Icon(Icons.dashboard_customize_outlined),
             color: colorScheme.onSecondaryContainer,
             onPressed: _showInterfaceStyles,
-            tooltip: 'Interface style',
+            tooltip: mpLocator.appLocalizations.interfaceStyleTitle,
           ),
           IconButton(
             key: const ValueKey('TH2FileTabsPageSettingsButton'),
@@ -682,7 +682,7 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
         ],
         save: MPStyleCommand(
           id: 'save',
-          label: 'Save',
+          label: mpLocator.appLocalizations.interfaceStyleActionSave,
           icon: Icons.save_outlined,
           shortcut: MPShortcut.save,
           onTap:
@@ -972,7 +972,7 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
     return <PopupMenuEntry<_MPWorkspaceWindowAction>>[
       _overflowMenuItem(
         action: _MPWorkspaceWindowAction.interfaceStyle,
-        label: 'Interface style',
+        label: mpLocator.appLocalizations.interfaceStyleTitle,
       ),
       _overflowMenuItem(
         action: _MPWorkspaceWindowAction.settings,

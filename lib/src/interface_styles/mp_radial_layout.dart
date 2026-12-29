@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:mapiah/main.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/elements/types/mp_pla_type_subtype.dart';
 import 'package:mapiah/src/interface_styles/mp_canvas_gestures.dart';
@@ -168,7 +169,7 @@ class _MPRadialLayoutState extends State<MPRadialLayout> {
             commands.area,
             MPStyleCommand(
               id: 'allSymbols',
-              label: 'All symbols',
+              label: mpLocator.appLocalizations.interfaceStyleSymbolsAll,
               icon: Icons.apps,
               onTap: () => showMPSymbolBrowser(context, controller),
             ),
@@ -357,7 +358,7 @@ class _MPRadialLayoutState extends State<MPRadialLayout> {
 
     return Semantics(
       button: true,
-      label: 'Tools',
+      label: mpLocator.appLocalizations.interfaceStyleTools,
       onTap: () => _openByTap(),
       child: Listener(
         behavior: HitTestBehavior.opaque,
@@ -451,7 +452,10 @@ class _MPRadialLayoutState extends State<MPRadialLayout> {
                       children: <Widget>[
                         Text(
                           (symbol == null)
-                              ? (tool?.label ?? 'Select')
+                              ? (tool?.label ??
+                                    mpLocator
+                                        .appLocalizations
+                                        .interfaceStyleToolSelect)
                               : MPSymbolCatalog.nameOf(symbol),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -464,8 +468,12 @@ class _MPRadialLayoutState extends State<MPRadialLayout> {
                         if (!metrics.isShort)
                           Text(
                             metrics.isTouch
-                                ? 'Round button: tools'
-                                : 'Right button: tools. Q: find',
+                                ? mpLocator
+                                      .appLocalizations
+                                      .interfaceStyleRadialHintTouch
+                                : mpLocator
+                                      .appLocalizations
+                                      .interfaceStyleRadialHintMouse,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -573,7 +581,9 @@ class _MPRadialLayoutState extends State<MPRadialLayout> {
 
     final MPRadialHit? pointed = _pointed;
     final String hubText = MPStyleCommands(controller).hasSelection
-        ? (_showsToolsOfSelection ? 'Tools' : 'Back')
+        ? (_showsToolsOfSelection
+              ? mpLocator.appLocalizations.interfaceStyleTools
+              : mpLocator.appLocalizations.interfaceStyleBack)
         : '';
 
     return Stack(

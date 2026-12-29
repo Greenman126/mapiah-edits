@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:mapiah/main.dart';
 import 'package:mapiah/src/auxiliary/mp_interaction_aux.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_global_key_widget_type.dart';
@@ -150,7 +151,7 @@ class MPFinishLineButton extends StatelessWidget {
                   ),
                   SizedBox(width: metrics.gap),
                   Text(
-                    'Finish',
+                    mpLocator.appLocalizations.interfaceStyleActionFinish,
                     style: TextStyle(
                       color: scope.theme.onAccent,
                       fontSize: metrics.text,
@@ -187,7 +188,7 @@ class MPScrapPicker extends StatelessWidget {
         final int active = controller.activeScrapID;
 
         return PopupMenuButton<int>(
-          tooltip: 'Scrap being drawn',
+          tooltip: mpLocator.appLocalizations.interfaceStyleScrapInUse,
           initialValue: active,
           color: scope.theme.panel,
           onSelected: (int id) => (id == _newScrap)
@@ -213,7 +214,7 @@ class MPScrapPicker extends StatelessWidget {
             PopupMenuItem<int>(
               value: _newScrap,
               child: Text(
-                'New scrap',
+                mpLocator.appLocalizations.interfaceStyleActionNewScrap,
                 style: TextStyle(
                   color: scope.theme.onBar,
                   fontSize: metrics.text,
@@ -240,7 +241,7 @@ class MPScrapPicker extends StatelessWidget {
                   Flexible(
                     child: Text(
                       controller.currentScrapName.isEmpty
-                          ? 'No scrap'
+                          ? mpLocator.appLocalizations.interfaceStyleScrapNone
                           : controller.currentScrapName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -368,7 +369,7 @@ class MPFavoritesStrip extends StatelessWidget {
               MPStyleButton(
                 MPStyleCommand(
                   id: 'allSymbols',
-                  label: 'All symbols',
+                  label: mpLocator.appLocalizations.interfaceStyleSymbolsAll,
                   icon: Icons.apps,
                   onTap: () => showMPSymbolBrowser(context, controller),
                 ),

@@ -59,7 +59,7 @@ class MPStyleCommands {
 
   MPStyleCommand get select => MPStyleCommand(
     id: 'select',
-    label: 'Select',
+    label: mpLocator.appLocalizations.interfaceStyleToolSelect,
     icon: Icons.near_me_outlined,
     shortcut: MPShortcut.selectTool,
     isOn: controller.isSelectMode && !controller.isAddElementMode,
@@ -70,7 +70,7 @@ class MPStyleCommands {
 
   MPStyleCommand get editPoints => MPStyleCommand(
     id: 'editPoints',
-    label: 'Edit points',
+    label: mpLocator.appLocalizations.interfaceStyleToolEditPoints,
     icon: Icons.polyline_outlined,
     shortcut: MPShortcut.editLine,
     isOn: controller.isEditLineMode,
@@ -81,7 +81,7 @@ class MPStyleCommands {
 
   MPStyleCommand get draw => _add(
     id: 'draw',
-    label: 'Draw',
+    label: mpLocator.appLocalizations.interfaceStyleToolDraw,
     icon: Icons.gesture,
     shortcut: MPShortcut.addFreehandLine,
     button: MPButtonType.addFreehandLine,
@@ -89,7 +89,7 @@ class MPStyleCommands {
 
   MPStyleCommand get line => _add(
     id: 'line',
-    label: 'Line',
+    label: mpLocator.appLocalizations.interfaceStyleToolLine,
     icon: Icons.timeline,
     shortcut: MPShortcut.addLine,
     button: MPButtonType.addLine,
@@ -97,7 +97,7 @@ class MPStyleCommands {
 
   MPStyleCommand get point => _add(
     id: 'point',
-    label: 'Point',
+    label: mpLocator.appLocalizations.interfaceStyleToolPoint,
     icon: Icons.place_outlined,
     shortcut: MPShortcut.addPoint,
     button: MPButtonType.addPoint,
@@ -105,7 +105,7 @@ class MPStyleCommands {
 
   MPStyleCommand get area => _add(
     id: 'area',
-    label: 'Area',
+    label: mpLocator.appLocalizations.interfaceStyleToolArea,
     icon: Icons.format_shapes_outlined,
     shortcut: MPShortcut.addArea,
     button: MPButtonType.addArea,
@@ -123,7 +123,7 @@ class MPStyleCommands {
 
   MPStyleCommand get undo => MPStyleCommand(
     id: 'undo',
-    label: 'Undo',
+    label: mpLocator.appLocalizations.interfaceStyleActionUndo,
     icon: Icons.undo,
     shortcut: MPShortcut.undo,
     onTap: controller.hasUndo ? controller.requestUndo : null,
@@ -131,7 +131,7 @@ class MPStyleCommands {
 
   MPStyleCommand get redo => MPStyleCommand(
     id: 'redo',
-    label: 'Redo',
+    label: mpLocator.appLocalizations.interfaceStyleActionRedo,
     icon: Icons.redo,
     shortcut: MPShortcut.redo,
     onTap: controller.hasRedo ? controller.requestRedo : null,
@@ -139,7 +139,7 @@ class MPStyleCommands {
 
   MPStyleCommand get addScrap => MPStyleCommand(
     id: 'addScrap',
-    label: 'New scrap',
+    label: mpLocator.appLocalizations.interfaceStyleActionNewScrap,
     icon: Icons.note_add_outlined,
     shortcut: MPShortcut.addScrap,
     onTap: () => _press(MPButtonType.addScrap),
@@ -147,7 +147,7 @@ class MPStyleCommands {
 
   MPStyleCommand get addImage => MPStyleCommand(
     id: 'addImage',
-    label: 'Add image',
+    label: mpLocator.appLocalizations.interfaceStyleActionAddImage,
     icon: Icons.add_photo_alternate_outlined,
     shortcut: MPShortcut.addImage,
     onTap: () => _press(MPButtonType.addImage),
@@ -155,14 +155,14 @@ class MPStyleCommands {
 
   MPStyleCommand get images => _command(
     id: 'images',
-    label: 'Images',
+    label: mpLocator.appLocalizations.interfaceStyleActionImages,
     icon: Icons.image_outlined,
     shortcut: MPShortcut.changeImage,
   );
 
   MPStyleCommand get zoomIn => MPStyleCommand(
     id: 'zoomIn',
-    label: 'Zoom in',
+    label: mpLocator.appLocalizations.interfaceStyleActionZoomIn,
     icon: Icons.add,
     shortcut: MPShortcut.zoomIn,
     onTap: controller.zoomIn,
@@ -170,7 +170,7 @@ class MPStyleCommands {
 
   MPStyleCommand get zoomOut => MPStyleCommand(
     id: 'zoomOut',
-    label: 'Zoom out',
+    label: mpLocator.appLocalizations.interfaceStyleActionZoomOut,
     icon: Icons.remove,
     shortcut: MPShortcut.zoomOut,
     onTap: controller.zoomOut,
@@ -179,7 +179,7 @@ class MPStyleCommands {
   /// The scrap in use, or the file when it has only one.
   MPStyleCommand get zoomToFit => MPStyleCommand(
     id: 'zoomToFit',
-    label: 'Fit scrap',
+    label: mpLocator.appLocalizations.interfaceStyleActionFitScrap,
     icon: Icons.fit_screen_outlined,
     shortcut: MPShortcut.zoomToScrap,
     onTap: () => controller.zoomToFit(
@@ -194,7 +194,7 @@ class MPStyleCommands {
 
     return MPStyleCommand(
       id: 'snap',
-      label: 'Snap',
+      label: mpLocator.appLocalizations.interfaceStyleActionSnap,
       icon: Icons.attractions_outlined,
       shortcut: MPShortcut.toggleSnap,
       isOn: mpLocator.mpSettingsController.getBoolWithDefault(
@@ -206,7 +206,7 @@ class MPStyleCommands {
 
   MPStyleCommand get finishedLook => MPStyleCommand(
     id: 'finishedLook',
-    label: 'Finished look',
+    label: mpLocator.appLocalizations.interfaceStyleActionFinishedLook,
     icon: Icons.auto_awesome_outlined,
     isOn: MPInterfaceStyles.isFinishedLook,
     onTap: () =>
@@ -215,7 +215,7 @@ class MPStyleCommands {
 
   MPStyleCommand get loupe => MPStyleCommand(
     id: 'loupe',
-    label: 'Magnifier',
+    label: mpLocator.appLocalizations.interfaceStyleActionMagnifier,
     icon: Icons.zoom_in,
     shortcut: MPShortcut.toggleLoupe,
     isOn: MPInterfaceStyles.isLoupeOn,
@@ -224,21 +224,21 @@ class MPStyleCommands {
 
   MPStyleCommand get options => _command(
     id: 'options',
-    label: 'Options',
+    label: mpLocator.appLocalizations.interfaceStyleActionOptions,
     icon: Icons.tune,
     shortcut: MPShortcut.openOptions,
   );
 
   MPStyleCommand get duplicate => _command(
     id: 'duplicate',
-    label: 'Duplicate',
+    label: mpLocator.appLocalizations.interfaceStyleActionDuplicate,
     icon: Icons.copy_all_outlined,
     shortcut: MPShortcut.duplicate,
   );
 
   MPStyleCommand get delete => MPStyleCommand(
     id: 'delete',
-    label: 'Delete',
+    label: mpLocator.appLocalizations.interfaceStyleActionDelete,
     icon: Icons.delete_outline,
     shortcut: MPShortcut.remove,
     onTap: controller.enableRemoveButton
@@ -251,28 +251,28 @@ class MPStyleCommands {
 
   MPStyleCommand get reverse => _command(
     id: 'reverse',
-    label: 'Flip side',
+    label: mpLocator.appLocalizations.interfaceStyleActionFlipSide,
     icon: Icons.compare_arrows,
     shortcut: MPShortcut.toggleReverse,
   );
 
   MPStyleCommand get smooth => _command(
     id: 'smooth',
-    label: 'Smooth',
+    label: mpLocator.appLocalizations.interfaceStyleActionSmooth,
     icon: Icons.blur_on,
     shortcut: MPShortcut.toggleSmooth,
   );
 
   MPStyleCommand get simplify => _command(
     id: 'simplify',
-    label: 'Simplify',
+    label: mpLocator.appLocalizations.interfaceStyleActionSimplify,
     icon: Icons.auto_graph,
     shortcut: MPShortcut.simplifyLines,
   );
 
   MPStyleCommand get deselect => MPStyleCommand(
     id: 'deselect',
-    label: 'Deselect',
+    label: mpLocator.appLocalizations.interfaceStyleActionDeselect,
     icon: Icons.deselect,
     shortcut: MPShortcut.close,
     onTap: hasSelection
@@ -293,7 +293,7 @@ class MPStyleCommands {
       editPoints,
     _command(
       id: 'addLinePoints',
-      label: 'Add points',
+      label: mpLocator.appLocalizations.interfaceStyleActionAddPoints,
       icon: Icons.add_circle_outline,
       shortcut: MPShortcut.addLinePoints,
     ),
@@ -302,73 +302,73 @@ class MPStyleCommands {
     simplify,
     _command(
       id: 'toggleClose',
-      label: 'Close line',
+      label: mpLocator.appLocalizations.interfaceStyleActionCloseLine,
       icon: Icons.pentagon_outlined,
       shortcut: MPShortcut.toggleClose,
     ),
     _command(
       id: 'convertToBezier',
-      label: 'To curves',
+      label: mpLocator.appLocalizations.interfaceStyleActionToCurves,
       icon: Icons.show_chart,
       shortcut: MPShortcut.convertToBezier,
     ),
     _command(
       id: 'convertToStraight',
-      label: 'To straight',
+      label: mpLocator.appLocalizations.interfaceStyleActionToStraight,
       icon: Icons.horizontal_rule,
       shortcut: MPShortcut.convertToStraight,
     ),
     _command(
       id: 'joinLines',
-      label: 'Join lines',
+      label: mpLocator.appLocalizations.interfaceStyleActionJoinLines,
       icon: Icons.merge,
       shortcut: MPShortcut.joinLines,
     ),
     _command(
       id: 'splitLinesAtCrossings',
-      label: 'Split at crossings',
+      label: mpLocator.appLocalizations.interfaceStyleActionSplitAtCrossings,
       icon: Icons.call_split,
       shortcut: MPShortcut.splitLinesAtCrossings,
     ),
     _command(
       id: 'splitLineAtPoints',
-      label: 'Split here',
+      label: mpLocator.appLocalizations.interfaceStyleActionSplitHere,
       icon: Icons.content_cut,
       shortcut: MPShortcut.splitLineAtPoints,
     ),
     _command(
       id: 'mergeAreas',
-      label: 'Merge areas',
+      label: mpLocator.appLocalizations.interfaceStyleActionMergeAreas,
       icon: Icons.join_inner,
       shortcut: MPShortcut.mergeAreas,
     ),
     _command(
       id: 'mirrorHorizontally',
-      label: 'Mirror left-right',
+      label: mpLocator.appLocalizations.interfaceStyleActionMirrorLeftRight,
       icon: Icons.flip,
       shortcut: MPShortcut.mirrorHorizontally,
     ),
     _command(
       id: 'mirrorVertically',
-      label: 'Mirror up-down',
+      label: mpLocator.appLocalizations.interfaceStyleActionMirrorUpDown,
       icon: Icons.flip_camera_android,
       shortcut: MPShortcut.mirrorVertically,
     ),
     _command(
       id: 'bringForward',
-      label: 'Forward',
+      label: mpLocator.appLocalizations.interfaceStyleActionForward,
       icon: Icons.flip_to_front,
       shortcut: MPShortcut.bringForward,
     ),
     _command(
       id: 'sendBackward',
-      label: 'Backward',
+      label: mpLocator.appLocalizations.interfaceStyleActionBackward,
       icon: Icons.flip_to_back,
       shortcut: MPShortcut.sendBackward,
     ),
     _command(
       id: 'toggleHidden',
-      label: 'Hide',
+      label: mpLocator.appLocalizations.interfaceStyleActionHide,
       icon: Icons.visibility_off_outlined,
       shortcut: MPShortcut.toggleHidden,
     ),
@@ -386,7 +386,7 @@ class MPStyleCommands {
     zoomToFit,
     MPStyleCommand(
       id: 'zoomToFile',
-      label: 'Fit whole file',
+      label: mpLocator.appLocalizations.interfaceStyleActionFitFile,
       icon: Icons.zoom_out_map,
       shortcut: MPShortcut.zoomToFile,
       onTap: () => controller.zoomToFit(zoomFitToType: MPZoomToFitType.file),
@@ -398,31 +398,31 @@ class MPStyleCommands {
     loupe,
     _command(
       id: 'selectAll',
-      label: 'Select all',
+      label: mpLocator.appLocalizations.interfaceStyleActionSelectAll,
       icon: Icons.select_all,
       shortcut: MPShortcut.selectAll,
     ),
     _command(
       id: 'copy',
-      label: 'Copy',
+      label: mpLocator.appLocalizations.interfaceStyleActionCopy,
       icon: Icons.content_copy,
       shortcut: MPShortcut.copy,
     ),
     _command(
       id: 'cut',
-      label: 'Cut',
+      label: mpLocator.appLocalizations.interfaceStyleActionCut,
       icon: Icons.content_cut,
       shortcut: MPShortcut.cut,
     ),
     _command(
       id: 'paste',
-      label: 'Paste',
+      label: mpLocator.appLocalizations.interfaceStyleActionPaste,
       icon: Icons.content_paste,
       shortcut: MPShortcut.paste,
     ),
     MPStyleCommand(
       id: 'textMode',
-      label: 'Edit as text',
+      label: mpLocator.appLocalizations.interfaceStyleActionEditAsText,
       icon: Icons.notes,
       shortcut: MPShortcut.toggleTextMode,
       onTap: controller.requestEnterTextMode,

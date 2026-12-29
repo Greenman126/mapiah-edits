@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter/gestures.dart';
+import 'package:mapiah/main.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_scope.dart';
@@ -266,7 +267,7 @@ Future<void> showMPStylePanel(
   return showGeneralDialog<void>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'Close $title',
+    barrierLabel: mpLocator.appLocalizations.interfaceStyleCloseNamed(title),
     barrierColor: Colors.black.withValues(alpha: 0.12),
     transitionDuration: const Duration(milliseconds: 140),
     pageBuilder: (BuildContext context, _, _) {
@@ -353,7 +354,7 @@ class _MPStylePanel extends StatelessWidget {
               MPStyleButton(
                 MPStyleCommand(
                   id: 'closePanel',
-                  label: 'Close',
+                  label: mpLocator.appLocalizations.interfaceStyleClose,
                   icon: Icons.close,
                   onTap: () => Navigator.of(context).pop(),
                 ),

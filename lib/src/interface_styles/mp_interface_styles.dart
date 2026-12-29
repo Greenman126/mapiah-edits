@@ -5,33 +5,50 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
+import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobx/mobx.dart';
 
 /// The arrangements of Mapiah's window. [classic] is the original one.
 enum MPInterfaceStyle {
-  classic('Classic', 'Mapiah as it was', Icons.widgets_outlined),
-  workbench(
-    'Workbench',
-    'Everything in a fixed place around the drawing',
-    Icons.view_sidebar_outlined,
-  ),
-  sketchbook(
-    'Sketchbook',
-    'Big buttons at the edge, for a finger or a pen',
-    Icons.draw_outlined,
-  ),
-  radial(
-    'Radial',
-    'An empty page, with a ring of tools under the pointer',
-    Icons.radar,
-  );
+  classic(Icons.widgets_outlined),
+  workbench(Icons.view_sidebar_outlined),
+  sketchbook(Icons.draw_outlined),
 
-  final String label;
-  final String description;
+  /// Set aside for now: it works, but it is not in the list to choose from.
+  radial(Icons.radar, isOffered: false);
+
   final IconData icon;
+  final bool isOffered;
 
-  const MPInterfaceStyle(this.label, this.description, this.icon);
+  const MPInterfaceStyle(this.icon, {this.isOffered = true});
+
+  /// The ones to choose from.
+  static final List<MPInterfaceStyle> offered = values
+      .where((MPInterfaceStyle style) => style.isOffered)
+      .toList();
+
+  String get label {
+    final AppLocalizations texts = mpLocator.appLocalizations;
+
+    return switch (this) {
+      classic => texts.interfaceStyleNameClassic,
+      workbench => texts.interfaceStyleNameWorkbench,
+      sketchbook => texts.interfaceStyleNameSketchbook,
+      radial => texts.interfaceStyleNameRadial,
+    };
+  }
+
+  String get description {
+    final AppLocalizations texts = mpLocator.appLocalizations;
+
+    return switch (this) {
+      classic => texts.interfaceStyleDescriptionClassic,
+      workbench => texts.interfaceStyleDescriptionWorkbench,
+      sketchbook => texts.interfaceStyleDescriptionSketchbook,
+      radial => texts.interfaceStyleDescriptionRadial,
+    };
+  }
 
   bool get isClassic => this == MPInterfaceStyle.classic;
 }

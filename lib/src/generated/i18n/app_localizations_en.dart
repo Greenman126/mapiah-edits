@@ -437,6 +437,326 @@ class AppLocalizationsEn extends AppLocalizations {
       'Mapiah: a user-friendly graphical interface for cave mapping with Therion.';
 
   @override
+  String get interfaceStyleActionActions => 'Actions';
+
+  @override
+  String get interfaceStyleActionAddImage => 'Add image';
+
+  @override
+  String get interfaceStyleActionAddPoints => 'Add points';
+
+  @override
+  String get interfaceStyleActionBackward => 'Backward';
+
+  @override
+  String get interfaceStyleActionCloseLine => 'Close line';
+
+  @override
+  String get interfaceStyleActionCopy => 'Copy';
+
+  @override
+  String get interfaceStyleActionCut => 'Cut';
+
+  @override
+  String get interfaceStyleActionDelete => 'Delete';
+
+  @override
+  String get interfaceStyleActionDeselect => 'Deselect';
+
+  @override
+  String get interfaceStyleActionDuplicate => 'Duplicate';
+
+  @override
+  String get interfaceStyleActionEditAsText => 'Edit as text';
+
+  @override
+  String get interfaceStyleActionFinish => 'Finish';
+
+  @override
+  String get interfaceStyleActionFinishedLook => 'Finished look';
+
+  @override
+  String get interfaceStyleActionFitFile => 'Fit whole file';
+
+  @override
+  String get interfaceStyleActionFitScrap => 'Fit scrap';
+
+  @override
+  String get interfaceStyleActionFlipSide => 'Flip side';
+
+  @override
+  String get interfaceStyleActionForward => 'Forward';
+
+  @override
+  String get interfaceStyleActionHide => 'Hide';
+
+  @override
+  String get interfaceStyleActionImages => 'Images';
+
+  @override
+  String get interfaceStyleActionJoinLines => 'Join lines';
+
+  @override
+  String get interfaceStyleActionMagnifier => 'Magnifier';
+
+  @override
+  String get interfaceStyleActionMergeAreas => 'Merge areas';
+
+  @override
+  String get interfaceStyleActionMirrorLeftRight => 'Mirror left-right';
+
+  @override
+  String get interfaceStyleActionMirrorUpDown => 'Mirror up-down';
+
+  @override
+  String get interfaceStyleActionNewScrap => 'New scrap';
+
+  @override
+  String get interfaceStyleActionOptions => 'Options';
+
+  @override
+  String get interfaceStyleActionPaste => 'Paste';
+
+  @override
+  String get interfaceStyleActionRedo => 'Redo';
+
+  @override
+  String get interfaceStyleActionSave => 'Save';
+
+  @override
+  String get interfaceStyleActionSelectAll => 'Select all';
+
+  @override
+  String get interfaceStyleActionSimplify => 'Simplify';
+
+  @override
+  String get interfaceStyleActionSmooth => 'Smooth';
+
+  @override
+  String get interfaceStyleActionSnap => 'Snap';
+
+  @override
+  String get interfaceStyleActionSplitAtCrossings => 'Split at crossings';
+
+  @override
+  String get interfaceStyleActionSplitHere => 'Split here';
+
+  @override
+  String get interfaceStyleActionToCurves => 'To curves';
+
+  @override
+  String get interfaceStyleActionToStraight => 'To straight';
+
+  @override
+  String get interfaceStyleActionUndo => 'Undo';
+
+  @override
+  String get interfaceStyleActionZoomIn => 'Zoom in';
+
+  @override
+  String get interfaceStyleActionZoomOut => 'Zoom out';
+
+  @override
+  String get interfaceStyleBack => 'Back';
+
+  @override
+  String get interfaceStyleClose => 'Close';
+
+  @override
+  String interfaceStyleCloseNamed(Object name) {
+    return 'Close $name';
+  }
+
+  @override
+  String get interfaceStyleCommands => 'Commands';
+
+  @override
+  String get interfaceStyleDescriptionClassic => 'Mapiah as it was';
+
+  @override
+  String get interfaceStyleDescriptionRadial =>
+      'An empty page, with a ring of tools under the pointer';
+
+  @override
+  String get interfaceStyleDescriptionSketchbook =>
+      'Big buttons at the edge, for a finger or a pen';
+
+  @override
+  String get interfaceStyleDescriptionWorkbench =>
+      'Everything in a fixed place around the drawing';
+
+  @override
+  String get interfaceStyleFavorites => 'Favorites';
+
+  @override
+  String get interfaceStyleFavoritesChoose => 'Choose favorites';
+
+  @override
+  String interfaceStyleFavoritesCount(Object count, Object max) {
+    return 'Tap symbols to add or remove them. $count of $max chosen.';
+  }
+
+  @override
+  String get interfaceStyleFavoritesDone => 'Done choosing favorites';
+
+  @override
+  String get interfaceStyleFindHint => 'Find a symbol or command';
+
+  @override
+  String get interfaceStyleFindNothing => 'Nothing has that name';
+
+  @override
+  String get interfaceStyleGroupBordersAndWater => 'Borders and water';
+
+  @override
+  String get interfaceStyleGroupDripstone => 'Dripstone';
+
+  @override
+  String get interfaceStyleGroupEquipment => 'Equipment';
+
+  @override
+  String get interfaceStyleGroupFloor => 'Floor';
+
+  @override
+  String get interfaceStyleGroupFloorAndCeiling => 'Floor and ceiling';
+
+  @override
+  String get interfaceStyleGroupFormations => 'Formations';
+
+  @override
+  String get interfaceStyleGroupFormationsAndRock => 'Formations and rock';
+
+  @override
+  String get interfaceStyleGroupLabelsAndSurvey => 'Labels and survey';
+
+  @override
+  String get interfaceStyleGroupLifeAndHistory => 'Life and history';
+
+  @override
+  String get interfaceStyleGroupMineralsAndIce => 'Minerals and ice';
+
+  @override
+  String get interfaceStyleGroupOther => 'Other';
+
+  @override
+  String get interfaceStyleGroupPassageWalls => 'Passage walls';
+
+  @override
+  String get interfaceStyleGroupRockAndSediment => 'Rock and sediment';
+
+  @override
+  String get interfaceStyleGroupRockShapes => 'Rock shapes';
+
+  @override
+  String get interfaceStyleGroupSurveyAndLabels => 'Survey and labels';
+
+  @override
+  String get interfaceStyleGroupWaterAndAir => 'Water and air';
+
+  @override
+  String get interfaceStyleGroupWaterAndIce => 'Water and ice';
+
+  @override
+  String get interfaceStyleKindAreas => 'Areas';
+
+  @override
+  String get interfaceStyleKindLines => 'Lines';
+
+  @override
+  String get interfaceStyleKindPoints => 'Points';
+
+  @override
+  String get interfaceStyleNameClassic => 'Classic';
+
+  @override
+  String get interfaceStyleNameRadial => 'Radial';
+
+  @override
+  String get interfaceStyleNameSketchbook => 'Sketchbook';
+
+  @override
+  String get interfaceStyleNameWorkbench => 'Workbench';
+
+  @override
+  String get interfaceStyleOptionFingersDraw =>
+      'Fingers draw (off: they move the page)';
+
+  @override
+  String get interfaceStyleOptionFinishedLook =>
+      'Finished look (hide line points)';
+
+  @override
+  String get interfaceStyleOptionLeftHanded => 'Left-handed';
+
+  @override
+  String get interfaceStyleOptionMagnifier => 'Magnifier near the pointer';
+
+  @override
+  String get interfaceStyleOptionSnap => 'Snap to points';
+
+  @override
+  String get interfaceStyleProjectFiles => 'Project files';
+
+  @override
+  String get interfaceStyleRadialHintMouse => 'Right button: tools. Q: find';
+
+  @override
+  String get interfaceStyleRadialHintTouch => 'Round button: tools';
+
+  @override
+  String get interfaceStyleScrapInUse => 'Scrap being drawn';
+
+  @override
+  String get interfaceStyleScrapNone => 'No scrap';
+
+  @override
+  String get interfaceStyleSelection => 'Selection';
+
+  @override
+  String interfaceStyleSize(Object percent) {
+    return 'Size of buttons and text: $percent%';
+  }
+
+  @override
+  String get interfaceStyleSymbols => 'Symbols';
+
+  @override
+  String get interfaceStyleSymbolsAll => 'All symbols';
+
+  @override
+  String get interfaceStyleTitle => 'Interface style';
+
+  @override
+  String get interfaceStyleToolArea => 'Area';
+
+  @override
+  String get interfaceStyleToolDraw => 'Draw';
+
+  @override
+  String get interfaceStyleToolEditPoints => 'Edit points';
+
+  @override
+  String get interfaceStyleToolLine => 'Line';
+
+  @override
+  String get interfaceStyleToolPoint => 'Point';
+
+  @override
+  String get interfaceStyleToolSelect => 'Select';
+
+  @override
+  String get interfaceStyleTools => 'Tools';
+
+  @override
+  String get interfaceStyleUnsavedChanges => 'Unsaved changes';
+
+  @override
+  String get interfaceStyleView => 'View';
+
+  @override
+  String get interfaceStyleViewAndStyle => 'View and interface style';
+
+  @override
   String get joinAddItem => 'Add item';
 
   @override

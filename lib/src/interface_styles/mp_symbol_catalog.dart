@@ -8,30 +8,75 @@ import 'package:mapiah/src/elements/types/mp_pla_type_subtype.dart';
 import 'package:mapiah/src/elements/types/th_area_type.dart';
 import 'package:mapiah/src/elements/types/th_line_type.dart';
 import 'package:mapiah/src/elements/types/th_point_type.dart';
+import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
 
+enum MPSymbolGroupName {
+  bordersAndWater,
+  dripstone,
+  equipment,
+  floor,
+  floorAndCeiling,
+  formations,
+  formationsAndRock,
+  labelsAndSurvey,
+  lifeAndHistory,
+  mineralsAndIce,
+  other,
+  passageWalls,
+  rockAndSediment,
+  rockShapes,
+  surveyAndLabels,
+  waterAndAir,
+  waterAndIce;
+
+  String get label {
+    final AppLocalizations texts = mpLocator.appLocalizations;
+
+    return switch (this) {
+      bordersAndWater => texts.interfaceStyleGroupBordersAndWater,
+      dripstone => texts.interfaceStyleGroupDripstone,
+      equipment => texts.interfaceStyleGroupEquipment,
+      floor => texts.interfaceStyleGroupFloor,
+      floorAndCeiling => texts.interfaceStyleGroupFloorAndCeiling,
+      formations => texts.interfaceStyleGroupFormations,
+      formationsAndRock => texts.interfaceStyleGroupFormationsAndRock,
+      labelsAndSurvey => texts.interfaceStyleGroupLabelsAndSurvey,
+      lifeAndHistory => texts.interfaceStyleGroupLifeAndHistory,
+      mineralsAndIce => texts.interfaceStyleGroupMineralsAndIce,
+      other => texts.interfaceStyleGroupOther,
+      passageWalls => texts.interfaceStyleGroupPassageWalls,
+      rockAndSediment => texts.interfaceStyleGroupRockAndSediment,
+      rockShapes => texts.interfaceStyleGroupRockShapes,
+      surveyAndLabels => texts.interfaceStyleGroupSurveyAndLabels,
+      waterAndAir => texts.interfaceStyleGroupWaterAndAir,
+      waterAndIce => texts.interfaceStyleGroupWaterAndIce,
+    };
+  }
+}
+
 class MPSymbolGroup {
-  final String title;
+  final MPSymbolGroupName name;
   final List<MPPLATypeSubtype> symbols;
 
-  const MPSymbolGroup(this.title, this.symbols);
+  String get title => name.label;
+
+  const MPSymbolGroup(this.name, this.symbols);
 }
 
 /// Every symbol, in groups that don't change and in an order that doesn't
 /// change, so that a hand learns where each one is (Scarr, Cockburn, Gutwin
 /// and Bunt, CHI 2012).
 class MPSymbolCatalog {
-  static const String _other = 'Other';
-
   static final List<MPSymbolGroup> lines = _groups(
     pla: MPPLAType.line,
     all: <String>[
       for (final THLineType type in THLineType.values)
         if (type != THLineType.unknown) type.name,
     ],
-    groups: <String, List<String>>{
-      'Passage walls': <String>[
+    groups: <MPSymbolGroupName, List<String>>{
+      MPSymbolGroupName.passageWalls: <String>[
         'wall',
         'wall:presumed',
         'wall:bedrock',
@@ -49,7 +94,7 @@ class MPSymbolCatalog {
         'wall:unsurveyed',
         'wall:invisible',
       ],
-      'Floor and ceiling': <String>[
+      MPSymbolGroupName.floorAndCeiling: <String>[
         'rockBorder',
         'rockEdge',
         'floorStep',
@@ -68,7 +113,7 @@ class MPSymbolCatalog {
         'dripline',
         'gradient',
       ],
-      'Borders and water': <String>[
+      MPSymbolGroupName.bordersAndWater: <String>[
         'border',
         'border:visible',
         'border:presumed',
@@ -79,7 +124,7 @@ class MPSymbolCatalog {
         'waterFlow:intermittent',
         'waterFlow:conjectural',
       ],
-      'Formations and rock': <String>[
+      MPSymbolGroupName.formationsAndRock: <String>[
         'flowstone',
         'moonmilk',
         'rimstoneDam',
@@ -87,7 +132,7 @@ class MPSymbolCatalog {
         'fault',
         'joint',
       ],
-      'Labels and survey': <String>[
+      MPSymbolGroupName.labelsAndSurvey: <String>[
         'label',
         'arrow',
         'section',
@@ -96,7 +141,7 @@ class MPSymbolCatalog {
         'survey:cave',
         'survey:surface',
       ],
-      'Equipment': <String>[
+      MPSymbolGroupName.equipment: <String>[
         'steps',
         'ropeLadder',
         'fixedLadder',
@@ -114,8 +159,8 @@ class MPSymbolCatalog {
       for (final THPointType type in THPointType.values)
         if (type != THPointType.unknown) type.name,
     ],
-    groups: <String, List<String>>{
-      'Survey and labels': <String>[
+    groups: <MPSymbolGroupName, List<String>>{
+      MPSymbolGroupName.surveyAndLabels: <String>[
         'station',
         'station:temporary',
         'station:painted',
@@ -140,7 +185,7 @@ class MPSymbolCatalog {
         'audio',
         'extra',
       ],
-      'Rock and sediment': <String>[
+      MPSymbolGroupName.rockAndSediment: <String>[
         'bedrock',
         'blocks',
         'debris',
@@ -155,7 +200,7 @@ class MPSymbolCatalog {
         'clayChoke',
         'flowstoneChoke',
       ],
-      'Dripstone': <String>[
+      MPSymbolGroupName.dripstone: <String>[
         'stalactite',
         'stalactites',
         'stalagmite',
@@ -188,7 +233,7 @@ class MPSymbolCatalog {
         'volcano',
         'clayTree',
       ],
-      'Minerals and ice': <String>[
+      MPSymbolGroupName.mineralsAndIce: <String>[
         'crystal',
         'aragonite',
         'gypsum',
@@ -200,7 +245,7 @@ class MPSymbolCatalog {
         'iceStalagmite',
         'snow',
       ],
-      'Water and air': <String>[
+      MPSymbolGroupName.waterAndAir: <String>[
         'water',
         'waterFlow',
         'waterFlow:permanent',
@@ -214,7 +259,7 @@ class MPSymbolCatalog {
         'airDraught:summer',
         'airDraught:undefined',
       ],
-      'Rock shapes': <String>[
+      MPSymbolGroupName.rockShapes: <String>[
         'scallop',
         'flute',
         'karren',
@@ -222,7 +267,7 @@ class MPSymbolCatalog {
         'pendant',
         'borehole',
       ],
-      'Life and history': <String>[
+      MPSymbolGroupName.lifeAndHistory: <String>[
         'bat',
         'bones',
         'humanBones',
@@ -238,7 +283,7 @@ class MPSymbolCatalog {
         'nameplate',
         'masonry',
       ],
-      'Equipment': <String>[
+      MPSymbolGroupName.equipment: <String>[
         'anchor',
         'rope',
         'ropeLadder',
@@ -267,9 +312,9 @@ class MPSymbolCatalog {
       for (final THAreaType type in THAreaType.values)
         if (type != THAreaType.unknown) type.name,
     ],
-    groups: <String, List<String>>{
-      'Water and ice': <String>['water', 'sump', 'ice', 'snow'],
-      'Floor': <String>[
+    groups: <MPSymbolGroupName, List<String>>{
+      MPSymbolGroupName.waterAndIce: <String>['water', 'sump', 'ice', 'snow'],
+      MPSymbolGroupName.floor: <String>[
         'sand',
         'debris',
         'blocks',
@@ -278,7 +323,7 @@ class MPSymbolCatalog {
         'mudcrack',
         'bedrock',
       ],
-      'Formations': <String>[
+      MPSymbolGroupName.formations: <String>[
         'flowstone',
         'moonmilk',
         'stalactite',
@@ -386,9 +431,9 @@ class MPSymbolCatalog {
       MPTextToUser.getPLATypeSubtype(symbol);
 
   static String kindName(MPPLAType pla) => switch (pla) {
-    MPPLAType.line => 'Lines',
-    MPPLAType.point => 'Points',
-    MPPLAType.area => 'Areas',
+    MPPLAType.line => mpLocator.appLocalizations.interfaceStyleKindLines,
+    MPPLAType.point => mpLocator.appLocalizations.interfaceStyleKindPoints,
+    MPPLAType.area => mpLocator.appLocalizations.interfaceStyleKindAreas,
   };
 
   /// Those with all the words of [query] in their name, the ones that start
@@ -454,7 +499,7 @@ class MPSymbolCatalog {
   static List<MPSymbolGroup> _groups({
     required MPPLAType pla,
     required List<String> all,
-    required Map<String, List<String>> groups,
+    required Map<MPSymbolGroupName, List<String>> groups,
   }) {
     final Set<String> listed = groups.values
         .expand((List<String> ids) => ids)
@@ -464,12 +509,13 @@ class MPSymbolCatalog {
         .toList();
 
     return <MPSymbolGroup>[
-      for (final MapEntry<String, List<String>> group in groups.entries)
+      for (final MapEntry<MPSymbolGroupName, List<String>> group
+          in groups.entries)
         MPSymbolGroup(group.key, <MPPLATypeSubtype>[
           for (final String id in group.value) _symbol(pla, id),
         ]),
       if (others.isNotEmpty)
-        MPSymbolGroup(_other, <MPPLATypeSubtype>[
+        MPSymbolGroup(MPSymbolGroupName.other, <MPPLATypeSubtype>[
           for (final String id in others) _symbol(pla, id),
         ]),
     ];

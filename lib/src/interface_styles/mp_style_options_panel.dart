@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:mapiah/main.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
@@ -56,7 +57,7 @@ class MPStyleOptionsPanel extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              for (final MPInterfaceStyle style in MPInterfaceStyle.values)
+              for (final MPInterfaceStyle style in MPInterfaceStyle.offered)
                 Semantics(
                   button: true,
                   selected: style == scope.style,
@@ -112,8 +113,9 @@ class MPStyleOptionsPanel extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: metrics.gap * 2),
                 child: Text(
-                  'Size of buttons and text: '
-                  '${(MPInterfaceStyles.userScale * 100).round()}%',
+                  mpLocator.appLocalizations.interfaceStyleSize(
+                    (MPInterfaceStyles.userScale * 100).round(),
+                  ),
                   style: text,
                 ),
               ),
@@ -126,28 +128,28 @@ class MPStyleOptionsPanel extends StatelessWidget {
                     MPInterfaceStyles.userScale = value,
               ),
               toggle(
-                'Finished look (hide line points)',
+                mpLocator.appLocalizations.interfaceStyleOptionFinishedLook,
                 MPInterfaceStyles.isFinishedLook,
                 (bool value) => MPInterfaceStyles.isFinishedLook = value,
               ),
               toggle(
-                'Magnifier near the pointer',
+                mpLocator.appLocalizations.interfaceStyleOptionMagnifier,
                 MPInterfaceStyles.isLoupeOn,
                 (bool value) => MPInterfaceStyles.isLoupeOn = value,
               ),
               if (controller != null)
                 toggle(
-                  'Snap to points',
+                  mpLocator.appLocalizations.interfaceStyleOptionSnap,
                   MPStyleCommands(controller).snap.isOn,
                   (_) => controller.toggleEnableSnapSetting(),
                 ),
               toggle(
-                'Fingers draw (off: they move the page)',
+                mpLocator.appLocalizations.interfaceStyleOptionFingersDraw,
                 MPInterfaceStyles.isFingerDrawing,
                 (bool value) => MPInterfaceStyles.isFingerDrawing = value,
               ),
               toggle(
-                'Left-handed',
+                mpLocator.appLocalizations.interfaceStyleOptionLeftHanded,
                 MPInterfaceStyles.isLeftHanded,
                 (bool value) => MPInterfaceStyles.isLeftHanded = value,
               ),
@@ -159,7 +161,9 @@ class MPStyleOptionsPanel extends StatelessWidget {
                     child: MPStyleButton(
                       MPStyleCommand(
                         id: 'project',
-                        label: 'Project files',
+                        label: mpLocator
+                            .appLocalizations
+                            .interfaceStyleProjectFiles,
                         icon: Icons.account_tree_outlined,
                         onTap: () {
                           Navigator.of(context).pop();
@@ -184,7 +188,7 @@ void showMPStyleOptions(
   VoidCallback? onShowProject,
 }) => showMPStylePanel(
   context,
-  title: 'View',
+  title: mpLocator.appLocalizations.interfaceStyleView,
   builder: (_) =>
       MPStyleOptionsPanel(controller: controller, onShowProject: onShowProject),
 );

@@ -15,6 +15,8 @@ import 'package:mapiah/src/elements/types/th_line_type.dart';
 import 'package:mapiah/src/elements/types/th_point_type.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations_en.dart';
+import 'package:mapiah/src/generated/i18n/app_localizations_fr.dart';
+import 'package:mapiah/src/generated/i18n/app_localizations_pt.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_radial_layout.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
@@ -102,6 +104,7 @@ void main() {
     double pixelRatio = 1,
     double textScale = 1,
     bool isTouch = false,
+    Locale locale = const Locale('en'),
   }) async {
     tester.view.physicalSize = size * pixelRatio;
     tester.view.devicePixelRatio = pixelRatio;
@@ -120,6 +123,7 @@ void main() {
           ...GlobalMaterialLocalizations.delegates,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
+        locale: locale,
         home: TH2FileTabsPage(th2FilePaths: <String>[path]),
       ),
     );
@@ -518,4 +522,51 @@ void main() {
     expect(buttonOf('draw'), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('the ring is set aside: it is not among the styles to choose', (
+    WidgetTester tester,
+  ) async {
+    await open(tester, style: MPInterfaceStyle.sketchbook);
+    await tester.tap(
+      find.byKey(const ValueKey<String>('MPStyleOptionsButton')),
+    );
+    await tester.pumpAndSettle();
+    for (final MPInterfaceStyle style in MPInterfaceStyle.values) {
+      expect(
+        find.byKey(ValueKey<String>('MPInterfaceStyle|${style.name}')),
+        (style == MPInterfaceStyle.radial) ? findsNothing : findsOneWidget,
+      );
+    }
+  });
+
+  for (final (AppLocalizations texts, String select)
+      in <(AppLocalizations, String)>[
+        (AppLocalizationsFr(), 'Choisir'),
+        (AppLocalizationsPt(), 'Seleção'),
+      ]) {
+    testWidgets('the styles speak ${texts.localeName}', (
+      WidgetTester tester,
+    ) async {
+      for (final MPInterfaceStyle style in <MPInterfaceStyle>[
+        MPInterfaceStyle.workbench,
+        MPInterfaceStyle.sketchbook,
+      ]) {
+        await open(
+          tester,
+          style: style,
+          size: const Size(390, 844),
+          isTouch: true,
+          locale: Locale(texts.localeName),
+        );
+        expect(find.text(select), findsOneWidget, reason: style.name);
+        await tester.tap(
+          find.byKey(const ValueKey<String>('MPStyleOptionsButton')),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: style.name);
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+      }
+    });
+  }
 }

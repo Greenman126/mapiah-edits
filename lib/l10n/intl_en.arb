@@ -653,6 +653,531 @@
     "description": "The initial page presentation of the application. Used on: TH2FileTabsPage.build",
     "type": "text"
   },
+  "interfaceStyleActionActions": "Actions",
+  "@interfaceStyleActionActions": {
+    "description": "Text of the interface styles other than the classic one: Actions. Used on: lib/src/interface_styles/mp_workbench_layout.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionAddImage": "Add image",
+  "@interfaceStyleActionAddImage": {
+    "description": "Text of the interface styles other than the classic one: Add image. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionAddPoints": "Add points",
+  "@interfaceStyleActionAddPoints": {
+    "description": "Text of the interface styles other than the classic one: Add points. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionBackward": "Backward",
+  "@interfaceStyleActionBackward": {
+    "description": "Text of the interface styles other than the classic one: Backward. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionCloseLine": "Close line",
+  "@interfaceStyleActionCloseLine": {
+    "description": "Text of the interface styles other than the classic one: Close line. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionCopy": "Copy",
+  "@interfaceStyleActionCopy": {
+    "description": "Text of the interface styles other than the classic one: Copy. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionCut": "Cut",
+  "@interfaceStyleActionCut": {
+    "description": "Text of the interface styles other than the classic one: Cut. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionDelete": "Delete",
+  "@interfaceStyleActionDelete": {
+    "description": "Text of the interface styles other than the classic one: Delete. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionDeselect": "Deselect",
+  "@interfaceStyleActionDeselect": {
+    "description": "Text of the interface styles other than the classic one: Deselect. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionDuplicate": "Duplicate",
+  "@interfaceStyleActionDuplicate": {
+    "description": "Text of the interface styles other than the classic one: Duplicate. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionEditAsText": "Edit as text",
+  "@interfaceStyleActionEditAsText": {
+    "description": "Text of the interface styles other than the classic one: Edit as text. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionFinish": "Finish",
+  "@interfaceStyleActionFinish": {
+    "description": "Text of the interface styles other than the classic one: Finish. Used on: lib/src/interface_styles/mp_styled_editor.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionFinishedLook": "Finished look",
+  "@interfaceStyleActionFinishedLook": {
+    "description": "Text of the interface styles other than the classic one: Finished look. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionFitFile": "Fit whole file",
+  "@interfaceStyleActionFitFile": {
+    "description": "Text of the interface styles other than the classic one: Fit whole file. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionFitScrap": "Fit scrap",
+  "@interfaceStyleActionFitScrap": {
+    "description": "Text of the interface styles other than the classic one: Fit scrap. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionFlipSide": "Flip side",
+  "@interfaceStyleActionFlipSide": {
+    "description": "Text of the interface styles other than the classic one: Flip side. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionForward": "Forward",
+  "@interfaceStyleActionForward": {
+    "description": "Text of the interface styles other than the classic one: Forward. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionHide": "Hide",
+  "@interfaceStyleActionHide": {
+    "description": "Text of the interface styles other than the classic one: Hide. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionImages": "Images",
+  "@interfaceStyleActionImages": {
+    "description": "Text of the interface styles other than the classic one: Images. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionJoinLines": "Join lines",
+  "@interfaceStyleActionJoinLines": {
+    "description": "Text of the interface styles other than the classic one: Join lines. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionMagnifier": "Magnifier",
+  "@interfaceStyleActionMagnifier": {
+    "description": "Text of the interface styles other than the classic one: Magnifier. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionMergeAreas": "Merge areas",
+  "@interfaceStyleActionMergeAreas": {
+    "description": "Text of the interface styles other than the classic one: Merge areas. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionMirrorLeftRight": "Mirror left-right",
+  "@interfaceStyleActionMirrorLeftRight": {
+    "description": "Text of the interface styles other than the classic one: Mirror left-right. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionMirrorUpDown": "Mirror up-down",
+  "@interfaceStyleActionMirrorUpDown": {
+    "description": "Text of the interface styles other than the classic one: Mirror up-down. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionNewScrap": "New scrap",
+  "@interfaceStyleActionNewScrap": {
+    "description": "Text of the interface styles other than the classic one: New scrap. Used on: lib/src/interface_styles/mp_style_commands.dart, lib/src/interface_styles/mp_styled_editor.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionOptions": "Options",
+  "@interfaceStyleActionOptions": {
+    "description": "Text of the interface styles other than the classic one: Options. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionPaste": "Paste",
+  "@interfaceStyleActionPaste": {
+    "description": "Text of the interface styles other than the classic one: Paste. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionRedo": "Redo",
+  "@interfaceStyleActionRedo": {
+    "description": "Text of the interface styles other than the classic one: Redo. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionSave": "Save",
+  "@interfaceStyleActionSave": {
+    "description": "Text of the interface styles other than the classic one: Save. Used on: lib/src/widgets/mp_workspace_window_widget.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionSelectAll": "Select all",
+  "@interfaceStyleActionSelectAll": {
+    "description": "Text of the interface styles other than the classic one: Select all. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionSimplify": "Simplify",
+  "@interfaceStyleActionSimplify": {
+    "description": "Text of the interface styles other than the classic one: Simplify. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionSmooth": "Smooth",
+  "@interfaceStyleActionSmooth": {
+    "description": "Text of the interface styles other than the classic one: Smooth. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionSnap": "Snap",
+  "@interfaceStyleActionSnap": {
+    "description": "Text of the interface styles other than the classic one: Snap. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionSplitAtCrossings": "Split at crossings",
+  "@interfaceStyleActionSplitAtCrossings": {
+    "description": "Text of the interface styles other than the classic one: Split at crossings. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionSplitHere": "Split here",
+  "@interfaceStyleActionSplitHere": {
+    "description": "Text of the interface styles other than the classic one: Split here. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionToCurves": "To curves",
+  "@interfaceStyleActionToCurves": {
+    "description": "Text of the interface styles other than the classic one: To curves. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionToStraight": "To straight",
+  "@interfaceStyleActionToStraight": {
+    "description": "Text of the interface styles other than the classic one: To straight. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionUndo": "Undo",
+  "@interfaceStyleActionUndo": {
+    "description": "Text of the interface styles other than the classic one: Undo. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionZoomIn": "Zoom in",
+  "@interfaceStyleActionZoomIn": {
+    "description": "Text of the interface styles other than the classic one: Zoom in. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleActionZoomOut": "Zoom out",
+  "@interfaceStyleActionZoomOut": {
+    "description": "Text of the interface styles other than the classic one: Zoom out. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleBack": "Back",
+  "@interfaceStyleBack": {
+    "description": "Text of the interface styles other than the classic one: Back. Used on: lib/src/interface_styles/mp_radial_layout.dart",
+    "type": "text"
+  },
+  "interfaceStyleClose": "Close",
+  "@interfaceStyleClose": {
+    "description": "Text of the interface styles other than the classic one: Close. Used on: lib/src/interface_styles/mp_style_widgets.dart",
+    "type": "text"
+  },
+  "interfaceStyleCloseNamed": "Close {name}",
+  "@interfaceStyleCloseNamed": {
+    "description": "Text of the interface styles other than the classic one: Close {name}. Used on: lib/src/interface_styles/mp_style_top_bar.dart, lib/src/interface_styles/mp_style_widgets.dart",
+    "type": "text",
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "interfaceStyleCommands": "Commands",
+  "@interfaceStyleCommands": {
+    "description": "Text of the interface styles other than the classic one: Commands. Used on: lib/src/interface_styles/mp_symbol_widgets.dart",
+    "type": "text"
+  },
+  "interfaceStyleDescriptionClassic": "Mapiah as it was",
+  "@interfaceStyleDescriptionClassic": {
+    "description": "Text of the interface styles other than the classic one: Mapiah as it was. Used on: lib/src/interface_styles/mp_interface_styles.dart",
+    "type": "text"
+  },
+  "interfaceStyleDescriptionRadial": "An empty page, with a ring of tools under the pointer",
+  "@interfaceStyleDescriptionRadial": {
+    "description": "Text of the interface styles other than the classic one: An empty page, with a ring of tools under the pointer. Used on: lib/src/interface_styles/mp_interface_styles.dart",
+    "type": "text"
+  },
+  "interfaceStyleDescriptionSketchbook": "Big buttons at the edge, for a finger or a pen",
+  "@interfaceStyleDescriptionSketchbook": {
+    "description": "Text of the interface styles other than the classic one: Big buttons at the edge, for a finger or a pen. Used on: lib/src/interface_styles/mp_interface_styles.dart",
+    "type": "text"
+  },
+  "interfaceStyleDescriptionWorkbench": "Everything in a fixed place around the drawing",
+  "@interfaceStyleDescriptionWorkbench": {
+    "description": "Text of the interface styles other than the classic one: Everything in a fixed place around the drawing. Used on: lib/src/interface_styles/mp_interface_styles.dart",
+    "type": "text"
+  },
+  "interfaceStyleFavorites": "Favorites",
+  "@interfaceStyleFavorites": {
+    "description": "Text of the interface styles other than the classic one: Favorites. Used on: lib/src/interface_styles/mp_symbol_widgets.dart",
+    "type": "text"
+  },
+  "interfaceStyleFavoritesChoose": "Choose favorites",
+  "@interfaceStyleFavoritesChoose": {
+    "description": "Text of the interface styles other than the classic one: Choose favorites. Used on: lib/src/interface_styles/mp_symbol_widgets.dart",
+    "type": "text"
+  },
+  "interfaceStyleFavoritesCount": "Tap symbols to add or remove them. {count} of {max} chosen.",
+  "@interfaceStyleFavoritesCount": {
+    "description": "Text of the interface styles other than the classic one: Tap symbols to add or remove them. {count} of {max} chosen.. Used on: lib/src/interface_styles/mp_symbol_widgets.dart",
+    "type": "text",
+    "placeholders": {
+      "count": {},
+      "max": {}
+    }
+  },
+  "interfaceStyleFavoritesDone": "Done choosing favorites",
+  "@interfaceStyleFavoritesDone": {
+    "description": "Text of the interface styles other than the classic one: Done choosing favorites. Used on: lib/src/interface_styles/mp_symbol_widgets.dart",
+    "type": "text"
+  },
+  "interfaceStyleFindHint": "Find a symbol or command",
+  "@interfaceStyleFindHint": {
+    "description": "Text of the interface styles other than the classic one: Find a symbol or command. Used on: lib/src/interface_styles/mp_symbol_widgets.dart",
+    "type": "text"
+  },
+  "interfaceStyleFindNothing": "Nothing has that name",
+  "@interfaceStyleFindNothing": {
+    "description": "Text of the interface styles other than the classic one: Nothing has that name. Used on: lib/src/interface_styles/mp_symbol_widgets.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupBordersAndWater": "Borders and water",
+  "@interfaceStyleGroupBordersAndWater": {
+    "description": "Text of the interface styles other than the classic one: Borders and water. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupDripstone": "Dripstone",
+  "@interfaceStyleGroupDripstone": {
+    "description": "Text of the interface styles other than the classic one: Dripstone. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupEquipment": "Equipment",
+  "@interfaceStyleGroupEquipment": {
+    "description": "Text of the interface styles other than the classic one: Equipment. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupFloor": "Floor",
+  "@interfaceStyleGroupFloor": {
+    "description": "Text of the interface styles other than the classic one: Floor. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupFloorAndCeiling": "Floor and ceiling",
+  "@interfaceStyleGroupFloorAndCeiling": {
+    "description": "Text of the interface styles other than the classic one: Floor and ceiling. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupFormations": "Formations",
+  "@interfaceStyleGroupFormations": {
+    "description": "Text of the interface styles other than the classic one: Formations. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupFormationsAndRock": "Formations and rock",
+  "@interfaceStyleGroupFormationsAndRock": {
+    "description": "Text of the interface styles other than the classic one: Formations and rock. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupLabelsAndSurvey": "Labels and survey",
+  "@interfaceStyleGroupLabelsAndSurvey": {
+    "description": "Text of the interface styles other than the classic one: Labels and survey. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupLifeAndHistory": "Life and history",
+  "@interfaceStyleGroupLifeAndHistory": {
+    "description": "Text of the interface styles other than the classic one: Life and history. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupMineralsAndIce": "Minerals and ice",
+  "@interfaceStyleGroupMineralsAndIce": {
+    "description": "Text of the interface styles other than the classic one: Minerals and ice. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupOther": "Other",
+  "@interfaceStyleGroupOther": {
+    "description": "Text of the interface styles other than the classic one: Other. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupPassageWalls": "Passage walls",
+  "@interfaceStyleGroupPassageWalls": {
+    "description": "Text of the interface styles other than the classic one: Passage walls. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupRockAndSediment": "Rock and sediment",
+  "@interfaceStyleGroupRockAndSediment": {
+    "description": "Text of the interface styles other than the classic one: Rock and sediment. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupRockShapes": "Rock shapes",
+  "@interfaceStyleGroupRockShapes": {
+    "description": "Text of the interface styles other than the classic one: Rock shapes. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupSurveyAndLabels": "Survey and labels",
+  "@interfaceStyleGroupSurveyAndLabels": {
+    "description": "Text of the interface styles other than the classic one: Survey and labels. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupWaterAndAir": "Water and air",
+  "@interfaceStyleGroupWaterAndAir": {
+    "description": "Text of the interface styles other than the classic one: Water and air. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleGroupWaterAndIce": "Water and ice",
+  "@interfaceStyleGroupWaterAndIce": {
+    "description": "Text of the interface styles other than the classic one: Water and ice. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleKindAreas": "Areas",
+  "@interfaceStyleKindAreas": {
+    "description": "Text of the interface styles other than the classic one: Areas. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleKindLines": "Lines",
+  "@interfaceStyleKindLines": {
+    "description": "Text of the interface styles other than the classic one: Lines. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleKindPoints": "Points",
+  "@interfaceStyleKindPoints": {
+    "description": "Text of the interface styles other than the classic one: Points. Used on: lib/src/interface_styles/mp_symbol_catalog.dart",
+    "type": "text"
+  },
+  "interfaceStyleNameClassic": "Classic",
+  "@interfaceStyleNameClassic": {
+    "description": "Text of the interface styles other than the classic one: Classic. Used on: lib/src/interface_styles/mp_interface_styles.dart",
+    "type": "text"
+  },
+  "interfaceStyleNameRadial": "Radial",
+  "@interfaceStyleNameRadial": {
+    "description": "Text of the interface styles other than the classic one: Radial. Used on: lib/src/interface_styles/mp_interface_styles.dart",
+    "type": "text"
+  },
+  "interfaceStyleNameSketchbook": "Sketchbook",
+  "@interfaceStyleNameSketchbook": {
+    "description": "Text of the interface styles other than the classic one: Sketchbook. Used on: lib/src/interface_styles/mp_interface_styles.dart",
+    "type": "text"
+  },
+  "interfaceStyleNameWorkbench": "Workbench",
+  "@interfaceStyleNameWorkbench": {
+    "description": "Text of the interface styles other than the classic one: Workbench. Used on: lib/src/interface_styles/mp_interface_styles.dart",
+    "type": "text"
+  },
+  "interfaceStyleOptionFingersDraw": "Fingers draw (off: they move the page)",
+  "@interfaceStyleOptionFingersDraw": {
+    "description": "Text of the interface styles other than the classic one: Fingers draw (off: they move the page). Used on: lib/src/interface_styles/mp_style_options_panel.dart",
+    "type": "text"
+  },
+  "interfaceStyleOptionFinishedLook": "Finished look (hide line points)",
+  "@interfaceStyleOptionFinishedLook": {
+    "description": "Text of the interface styles other than the classic one: Finished look (hide line points). Used on: lib/src/interface_styles/mp_style_options_panel.dart",
+    "type": "text"
+  },
+  "interfaceStyleOptionLeftHanded": "Left-handed",
+  "@interfaceStyleOptionLeftHanded": {
+    "description": "Text of the interface styles other than the classic one: Left-handed. Used on: lib/src/interface_styles/mp_style_options_panel.dart",
+    "type": "text"
+  },
+  "interfaceStyleOptionMagnifier": "Magnifier near the pointer",
+  "@interfaceStyleOptionMagnifier": {
+    "description": "Text of the interface styles other than the classic one: Magnifier near the pointer. Used on: lib/src/interface_styles/mp_style_options_panel.dart",
+    "type": "text"
+  },
+  "interfaceStyleOptionSnap": "Snap to points",
+  "@interfaceStyleOptionSnap": {
+    "description": "Text of the interface styles other than the classic one: Snap to points. Used on: lib/src/interface_styles/mp_style_options_panel.dart",
+    "type": "text"
+  },
+  "interfaceStyleProjectFiles": "Project files",
+  "@interfaceStyleProjectFiles": {
+    "description": "Text of the interface styles other than the classic one: Project files. Used on: lib/src/interface_styles/mp_style_options_panel.dart, lib/src/interface_styles/mp_style_top_bar.dart",
+    "type": "text"
+  },
+  "interfaceStyleRadialHintMouse": "Right button: tools. Q: find",
+  "@interfaceStyleRadialHintMouse": {
+    "description": "Text of the interface styles other than the classic one: Right button: tools. Q: find. Used on: lib/src/interface_styles/mp_radial_layout.dart",
+    "type": "text"
+  },
+  "interfaceStyleRadialHintTouch": "Round button: tools",
+  "@interfaceStyleRadialHintTouch": {
+    "description": "Text of the interface styles other than the classic one: Round button: tools. Used on: lib/src/interface_styles/mp_radial_layout.dart",
+    "type": "text"
+  },
+  "interfaceStyleScrapInUse": "Scrap being drawn",
+  "@interfaceStyleScrapInUse": {
+    "description": "Text of the interface styles other than the classic one: Scrap being drawn. Used on: lib/src/interface_styles/mp_styled_editor.dart",
+    "type": "text"
+  },
+  "interfaceStyleScrapNone": "No scrap",
+  "@interfaceStyleScrapNone": {
+    "description": "Text of the interface styles other than the classic one: No scrap. Used on: lib/src/interface_styles/mp_styled_editor.dart",
+    "type": "text"
+  },
+  "interfaceStyleSelection": "Selection",
+  "@interfaceStyleSelection": {
+    "description": "Text of the interface styles other than the classic one: Selection. Used on: lib/src/interface_styles/mp_workbench_layout.dart",
+    "type": "text"
+  },
+  "interfaceStyleSize": "Size of buttons and text: {percent}%",
+  "@interfaceStyleSize": {
+    "description": "Text of the interface styles other than the classic one: Size of buttons and text: {percent}%. Used on: lib/src/interface_styles/mp_style_options_panel.dart",
+    "type": "text",
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "interfaceStyleSymbols": "Symbols",
+  "@interfaceStyleSymbols": {
+    "description": "Text of the interface styles other than the classic one: Symbols. Used on: lib/src/interface_styles/mp_symbol_widgets.dart, lib/src/interface_styles/mp_workbench_layout.dart",
+    "type": "text"
+  },
+  "interfaceStyleSymbolsAll": "All symbols",
+  "@interfaceStyleSymbolsAll": {
+    "description": "Text of the interface styles other than the classic one: All symbols. Used on: lib/src/interface_styles/mp_radial_layout.dart, lib/src/interface_styles/mp_styled_editor.dart",
+    "type": "text"
+  },
+  "interfaceStyleTitle": "Interface style",
+  "@interfaceStyleTitle": {
+    "description": "Text of the interface styles other than the classic one: Interface style. Used on: lib/src/widgets/mp_workspace_window_widget.dart",
+    "type": "text"
+  },
+  "interfaceStyleToolArea": "Area",
+  "@interfaceStyleToolArea": {
+    "description": "Text of the interface styles other than the classic one: Area. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleToolDraw": "Draw",
+  "@interfaceStyleToolDraw": {
+    "description": "Text of the interface styles other than the classic one: Draw. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleToolEditPoints": "Edit points",
+  "@interfaceStyleToolEditPoints": {
+    "description": "Text of the interface styles other than the classic one: Edit points. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleToolLine": "Line",
+  "@interfaceStyleToolLine": {
+    "description": "Text of the interface styles other than the classic one: Line. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleToolPoint": "Point",
+  "@interfaceStyleToolPoint": {
+    "description": "Text of the interface styles other than the classic one: Point. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleToolSelect": "Select",
+  "@interfaceStyleToolSelect": {
+    "description": "Text of the interface styles other than the classic one: Select. Used on: lib/src/interface_styles/mp_radial_layout.dart, lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "interfaceStyleTools": "Tools",
+  "@interfaceStyleTools": {
+    "description": "Text of the interface styles other than the classic one: Tools. Used on: lib/src/interface_styles/mp_radial_layout.dart",
+    "type": "text"
+  },
+  "interfaceStyleUnsavedChanges": "Unsaved changes",
+  "@interfaceStyleUnsavedChanges": {
+    "description": "Text of the interface styles other than the classic one: Unsaved changes. Used on: lib/src/interface_styles/mp_style_top_bar.dart",
+    "type": "text"
+  },
+  "interfaceStyleView": "View",
+  "@interfaceStyleView": {
+    "description": "Text of the interface styles other than the classic one: View. Used on: lib/src/interface_styles/mp_style_options_panel.dart",
+    "type": "text"
+  },
+  "interfaceStyleViewAndStyle": "View and interface style",
+  "@interfaceStyleViewAndStyle": {
+    "description": "Text of the interface styles other than the classic one: View and interface style. Used on: lib/src/interface_styles/mp_style_top_bar.dart",
+    "type": "text"
+  },
   "joinAddItem": "Add item",
   "@joinAddItem": {
     "description": "Button that adds an item field. Used on: MPJoinDialogWidget"
