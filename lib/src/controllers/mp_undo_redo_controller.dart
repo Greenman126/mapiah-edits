@@ -138,17 +138,12 @@ abstract class MPUndoRedoControllerBase with Store {
       ///    file's only, not of the project command that made the originals.
       for (int i = redoLastIndex; i >= 0; i--) {
         final MPUndoStep redoOriginal = _redos[i];
-        final MPCommand redoCommandOriginal = redoOriginal.command.undoCommand;
-        final MPUndoRedoCommand redoFinal = redoOriginal.command.copyWith(
-          mapUndo: redoCommandOriginal
-              .copyWith(
-                descriptionType:
-                    MPCommandDescriptionType.getOppositeDescription(
-                      redoCommandOriginal.descriptionType,
-                    ),
-              )
-              .toMap(),
-        );
+        final MPUndoRedoCommand redoFinal = redoOriginal.command
+            .withUndoDescriptionType(
+              MPCommandDescriptionType.getOppositeDescription(
+                redoOriginal.command.undoDescriptionType,
+              ),
+            );
 
         redoFromRedoSteps.add(redoOriginal.withCommand(redoFinal).withoutGroup);
         undoFromRedoSteps.add(redoOriginal.reversed.withoutGroup);
@@ -217,8 +212,7 @@ abstract class MPUndoRedoControllerBase with Store {
   }
 
   static bool _isTextEdit(MPUndoStep step) =>
-      step.command.mapUndo['commandType'] ==
-      MPCommandType.replaceTH2FileContents.name;
+      step.command.undoType == MPCommandType.replaceTH2FileContents;
 
   /// The elements the last [executeTextEdit] changed.
   Set<int> _lastTextEditMPIDs = const <int>{};
@@ -504,7 +498,9 @@ abstract class MPUndoRedoControllerBase with Store {
     _savedState = _currentState;
   }
 
-  void undo() {
+  /// [undoCommand] is the command of [nextUndo], when the caller built it
+  /// already: for a change of many elements, building it takes long.
+  void undo({MPCommand? undoCommand}) {
     if (!_isStackChangeAllowed('undo')) {
       return;
     }
@@ -515,7 +511,7 @@ abstract class MPUndoRedoControllerBase with Store {
 
     final MPUndoStep lastUndo = _undos.removeLast();
 
-    _executeUndoOrRedo(lastUndo);
+    _executeUndoOrRedo(lastUndo, command: undoCommand);
 
     _redos.add(lastUndo.reversed);
     _th2FileEditController.triggerAllElementsRedraw();
@@ -523,11 +519,11 @@ abstract class MPUndoRedoControllerBase with Store {
 
   /// Executes the command of [step], an undo or a redo, and goes back to the
   /// selection state.
-  void _executeUndoOrRedo(MPUndoStep step) {
+  void _executeUndoOrRedo(MPUndoStep step, {MPCommand? command}) {
     _isUndoingOrRedoing = true;
 
     try {
-      step.command.undoCommand.execute(_th2FileEditController);
+      (command ?? step.command.undoCommand).execute(_th2FileEditController);
       _currentState = step.toState;
 
       _th2FileEditController.stateController.setState(
@@ -556,7 +552,8 @@ abstract class MPUndoRedoControllerBase with Store {
     _th2FileEditController.triggerAllElementsRedraw();
   }
 
-  void redo() {
+  /// [redoCommand]: see [undo].
+  void redo({MPCommand? redoCommand}) {
     if (!_isStackChangeAllowed('redo')) {
       return;
     }
@@ -567,7 +564,7 @@ abstract class MPUndoRedoControllerBase with Store {
 
     final MPUndoStep lastRedo = _redos.removeLast();
 
-    _executeUndoOrRedo(lastRedo);
+    _executeUndoOrRedo(lastRedo, command: redoCommand);
 
     _th2FileEditController.triggerAllElementsRedraw();
     _undos.add(lastRedo.reversed);

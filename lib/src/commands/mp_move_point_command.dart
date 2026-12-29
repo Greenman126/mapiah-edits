@@ -72,7 +72,7 @@ class MPMovePointCommand extends MPCommand {
   ) {
     /// The original description is kept for the undo/redo command so the
     /// message on undo and redo are the same.
-    final MPCommand oppositeCommand = MPMovePointCommand.forCWJM(
+    MPCommand oppositeCommand() => MPMovePointCommand.forCWJM(
       pointMPID: pointMPID,
       fromPosition: toPosition,
       toPosition: fromPosition,
@@ -81,9 +81,11 @@ class MPMovePointCommand extends MPCommand {
       descriptionType: descriptionType,
     );
 
-    return MPUndoRedoCommand(
-      mapRedo: toMap(),
-      mapUndo: oppositeCommand.toMap(),
+    return MPUndoRedoCommand.fromCommands(
+      undo: oppositeCommand,
+      redo: copyWith,
+      type: type,
+      descriptionType: descriptionType,
     );
   }
 

@@ -94,8 +94,10 @@ part 'th2_file_edit_controller.g.dart';
 
 /// What an undo or a redo changes, and the line being edited before it, if
 /// any, with copies of its line segments and the types of its selected end and
-/// control points by the MPID of their line segments.
+/// control points by the MPID of their line segments. [command] is the one to
+/// execute.
 typedef _TH2HistoryChange = ({
+  MPCommand command,
   Set<int> changedMPIDs,
   int? editedLineMPID,
   List<THLineSegment> lineSegments,
@@ -4857,9 +4859,12 @@ abstract class TH2FileEditControllerBase
         (stateType == MPTH2FileEditStateType.editSingleLine) &&
         selectionController.isSingleLineSelected();
 
+    final MPCommand command = step.command.undoCommand;
+
     return (
+      command: command,
       changedMPIDs: MPCommandChangedElementsAux.changedElementMPIDs(
-        step.command.undoCommand,
+        command,
         th2File: _th2File,
       ),
       editedLineMPID: isEditingLine
@@ -5006,7 +5011,7 @@ abstract class TH2FileEditControllerBase
       undoRedoController.nextUndo,
     );
 
-    undoRedoController.undo();
+    undoRedoController.undo(undoCommand: change?.command);
     _undoRedoDone();
     _selectChange(change);
   }
@@ -5021,7 +5026,7 @@ abstract class TH2FileEditControllerBase
       undoRedoController.nextRedo,
     );
 
-    undoRedoController.redo();
+    undoRedoController.redo(redoCommand: change?.command);
     _undoRedoDone();
     _selectChange(change);
   }

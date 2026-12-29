@@ -139,7 +139,7 @@ existing tests of late, repeated and discarded loads (`t3944`, `t3964`) already
 cover them. No new fault was found there.
 
 Coverage went from 84.3% to 86.6% (1,804 more lines, mostly the option
-windows, 48% to 82% of their lines). It isn't complete: see _What is left_.
+windows, 51% to 72% of their lines). It isn't complete: see _What is left_.
 
 ### Bugs found, all in the original code
 
@@ -230,5 +230,131 @@ that is on purpose.
 
 ### Checks
 
-`flutter analyze`: no issues. Whole suite: 6,120 tests pass, and `t3980` fails
+`flutter analyze`: no issues. Whole suite: 5,568 tests pass, and `t3980` fails
 as in phase 1, because it can't run as root.
+
+## Phase 4: speed
+
+The profiler showed four causes behind most of the slow operations:
+
+- **Searches inside loops.** Finding the position of a point in its line, the
+  next point or the selected ones went through the whole list for each point.
+  The positions are indexed now, so the time no longer grows with the square
+  of the number of points.
+- **Copies inside loops.** The map of selected points, the copy of the selected
+  line and the message of the status bar were made again after each point of a
+  change. They are made once, after it.
+- **Undo steps written out for nothing.** Every change wrote the maps of its
+  undo and redo, several times when commands are nested, and an undo wrote them
+  once more. `MPUndoRedoCommand` can now hold what builds the commands instead.
+  Moves and groups of commands do so. Peak memory with the largest
+  files fell by about 40% too.
+- **Line simplification** tries longer spans in doubling steps, reuses the
+  integrals of the original curves and measures lengths with Newton's method.
+
+Same benchmarks as in phase 1, on the same machine, original → this branch, in
+milliseconds:
+
+| Operation | 1 scrap | 16 scraps | 2,000-point line | 8,000-point line |
+|---|---:|---:|---:|---:|
+| parse | 65.7 → 40.1 | 674 → 735 | 44.7 → 62.6 | 372 → 343 |
+| write | 13.9 → 10.6 | 152 → 151 | 12.9 → 15.3 | 88.3 → 75.8 |
+| write with line map | 9.4 → 2.3 | 84.4 → 85.8 | 3.0 → 4.2 | 22.6 → 22.4 |
+| open in the editor | 48.0 → 36.9 | 481 → 458 | 37.7 → 41.2 | 169 → 174 |
+| zoom to fit (first bounding boxes) | 1.3 → 1.6 | 60.4 → 26.1 | 1.9 → 3.3 | 37.8 → 26.8 |
+| build painters | 11.5 → 11.6 | 116 → 126 | 2.4 → 1.7 | 33.9 → 27.9 |
+| record drawing, first | 6.5 → 7.2 | 153 → 160 | 2.0 → 1.1 | 32.1 → 42.6 |
+| record drawing, again | 4.3 → 5.2 | 58.9 → 50.5 | 0.91 → 0.96 | 3.3 → 4.1 |
+| build selectables | 0.01 → 0.00 | 0.07 → 0.04 | 0.01 → 0.01 | 0.05 → 0.04 |
+| hover over nothing ×100, first | 0.69 → 3.0 | 24.1 → 24.2 | 0.11 → 0.11 | 1.2 → 1.2 |
+| hover across drawing ×100 | 4.5 → 1.5 | 16.1 → 13.4 | 4.3 → 4.6 | 6.5 → 4.0 |
+| click | 0.51 → 0.37 | 4.8 → 4.0 | 0.94 → 0.41 | 8.5 → 8.8 |
+| update snap targets | 0.25 → 0.17 | 5.8 → 5.2 | 0.51 → 0.13 | 2.0 → 2.6 |
+| snap, first | 3.1 → 2.6 | 18.2 → 18.7 | 1.5 → 1.1 | 12.7 → 16.5 |
+| zoom in | 0.36 → 0.58 | 6.5 → 8.5 | 0.45 → 0.39 | 3.2 → 3.4 |
+| zoom out | 0.08 → 0.14 | 2.9 → 2.3 | 0.13 → 0.11 | 3.0 → 2.0 |
+| nudge one line | 2.5 → 1.5 | 32.0 → 23.0 | 343 → 19.8 | 3643 → 196 |
+| undo nudge one line | 1.7 → 1.1 | 6.1 → 8.1 | 195 → 12.2 | 1310 → 109 |
+| line edit: end points | 0.04 → 0.03 | 0.08 → 0.06 | 32.8 → 0.35 | 492 → 3.2 |
+| line edit: select all end points | 0.09 → 0.13 | 1.1 → 1.0 | 2.0 → 1.3 | 7.5 → 9.7 |
+| line edit: drag all end points, one move | 0.16 → 0.16 | 1.2 → 1.2 | 92.7 → 8.1 | 1327 → 33.9 |
+| line edit: drop | 1.5 → 0.73 | 7.3 → 5.1 | 305 → 17.3 | 2759 → 72.2 |
+| undo line edit | 7.1 → 1.1 | 5.7 → 4.3 | 456 → 21.0 | 4527 → 149 |
+| delete one line | 1.6 → 1.0 | 21.0 → 19.9 | 947 → 11.2 | 17998 → 174 |
+| undo delete one line | 1.3 → 1.1 | 6.7 → 10.0 | 92.1 → 21.6 | 1044 → 210 |
+| select all | 2.7 → 1.6 | 84.2 → 64.5 | 1.3 → 1.8 | 6.7 → 8.3 |
+| drag all, one move | 3.0 → 1.9 | 114 → 101 | 51.4 → 4.4 | 793 → 14.9 |
+| drop all | 76.4 → 16.3 | 1718 → 297 | 267 → 19.8 | 2626 → 67.3 |
+| undo move all | 78.0 → 15.5 | 1687 → 255 | 173 → 12.1 | 1408 → 49.1 |
+| copy all | 9.4 → 6.6 | 132 → 164 | 13.1 → 7.1 | 43.0 → 87.2 |
+| paste all | 98.5 → 44.3 | 1379 → 761 | 199 → 53.9 | 1770 → 360 |
+| undo paste all | 48.8 → 6.7 | 689 → 137 | 734 → 4.7 | 14460 → 76.6 |
+| simplify all lines | 166 → 101 | 3883 → 1273 | 1142 → 163 | 1059 → 566 |
+| undo simplify | 133 → 23.3 | 3142 → 260 | 131 → 24.8 | 1608 → 164 |
+| delete all | 53.4 → 15.8 | 1403 → 272 | 799 → 10.5 | 15662 → 89.8 |
+| undo delete all | 39.5 → 17.3 | 883 → 281 | 81.9 → 20.4 | 1098 → 145 |
+| deselect all | 0.25 → 0.25 | 0.49 → 0.33 | – | – |
+| peak memory (MB) | 439 → 405 | 1171 → 731 | 469 → 379 | 859 → 484 |
+
+| Text and projects | Time |
+|---|---:|
+| load a project of 150 files | 221 → 195 |
+| validate the text of a drawing | 40.9 → 31.3 |
+| color the text of a drawing | 3.2 → 3.8 |
+| compare two versions of a text | 2.0 → 1.1 |
+| read an XVI sketch | 2.5 → 1.8 |
+
+The 16 scraps and the 8,000-point line are measured once in each run, so
+differences under about 30% in those two columns, in both directions, are noise.
+
+Copying everything in the 16 scraps looked slower, so it was measured again: 96 to
+105 ms on the original and 198 to 210 ms here for the first copy after moving
+everything and undoing it, but 131 to 173 and 151 to 163 ms for the two copies
+right after it. Its code didn't change. The likely cause, not proven, is that
+memory freed by the undo is collected during the first copy.
+
+Tried or considered, and left out:
+
+- A set beside the list of the children of a scrap, for `contains` (8 to 11% of
+  pasting and of undoing a deletion): several places change that list directly,
+  so the set could get out of step for a small gain.
+- A specialised loop instead of `List.contains`: measured, no difference.
+- Reading files: nothing stood out in the profile, and the difference in the
+  table is noise.
+
+### Checks
+
+`flutter analyze`: no issues. Whole suite: 5,576 tests pass, and `t3980` fails as
+in phase 1, because it can't run as root. `t4160` only runs on Windows.
+
+## Phase 5: review
+
+The whole difference with `e85ca82` was read again. What it changed:
+
+- The note about undo in _Architecture_, above, describes the original code: a
+  step now holds maps or what builds the commands.
+- `t4277` was added for the two kinds of `MPUndoRedoCommand`.
+- No debugging code was left. The scripts used for profiling aren't in the branch.
+
+### What is left
+
+High risk, or to be decided by a person:
+
+1. **Simplifying lines gives other points than before** (bug 1). It respects the
+   error limit now, but look at the result on real drawings.
+2. **Merging areas and splitting lines** use a new way to find crossings. It was
+   compared with a brute-force count on random curves, not with real caves.
+3. **The interface wasn't used by hand.** Everything ran in tests, without a
+   window. `t3980` can only pass as a normal user, so run it once as one.
+4. **An id used twice** still makes the whole `.th2` file unreadable, except as
+   text. Existing tests require it.
+5. **Not every branch is tested.** Lowest: the search and select dialog (0% of its
+   lines), the telemetry consent dialog (1%), the panel frame of Windows (0%),
+   `main` (9%), the coordinate system option (28%), the project search (49%) and
+   snapping (51%).
+6. **Still complex:** `validateMove`, `updateSnapTargets`,
+   `_scanStructureProblems` and `_saveAsTH2FileBody`. They have no known bug, and
+   snapping has too few tests to change it safely.
+7. **Unused code:** 108 declarations, 69 more that only tests use, and the
+   `analyzer` package among the dependencies of the application. Not deleted,
+   since public interfaces had to stay.
