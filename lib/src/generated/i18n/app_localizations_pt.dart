@@ -1609,6 +1609,111 @@ class AppLocalizationsPt extends AppLocalizations {
       'Alternar opção de visibilidade';
 
   @override
+  String mpCompareAdded(int count) {
+    return 'Novos: $count';
+  }
+
+  @override
+  String mpCompareChanged(int count) {
+    return 'Mudados: $count';
+  }
+
+  @override
+  String get mpCompareFailed =>
+      'Não dá para comparar estas versões: uma delas não tem nada para mostrar ou não pode ser lida.';
+
+  @override
+  String mpCompareFocused(
+    int index,
+    int count,
+    String elementName,
+    String change,
+  ) {
+    return '$index de $count: $elementName, $change';
+  }
+
+  @override
+  String get mpCompareHint => 'Toque em uma seta para ver cada mudança';
+
+  @override
+  String get mpCompareLastSaved => 'Última versão salva';
+
+  @override
+  String get mpCompareLastSavedHint => 'O que você mudou desde que salvou';
+
+  @override
+  String get mpCompareMenu => 'Comparar com uma versão anterior…';
+
+  @override
+  String get mpCompareMoved => 'mudou de lugar';
+
+  @override
+  String get mpCompareNext => 'Próxima mudança';
+
+  @override
+  String get mpCompareNoOthers => 'Não há outros desenhos nesta pasta.';
+
+  @override
+  String get mpCompareNoUnsaved => 'Não há mudanças para salvar';
+
+  @override
+  String get mpCompareNow => 'Agora';
+
+  @override
+  String get mpCompareOtherFile => 'Outro arquivo…';
+
+  @override
+  String get mpCompareOtherOptions => 'outras opções';
+
+  @override
+  String mpCompareOtherType(String typeName) {
+    return 'era $typeName';
+  }
+
+  @override
+  String get mpCompareOverlay => 'Um sobre o outro';
+
+  @override
+  String mpCompareOverlayLabel(String versionName) {
+    return 'Agora, com $versionName em vermelho';
+  }
+
+  @override
+  String get mpComparePickTitle => 'Comparar o desenho com';
+
+  @override
+  String get mpComparePrevious => 'Mudança anterior';
+
+  @override
+  String mpCompareRemoved(int count) {
+    return 'Removidos: $count';
+  }
+
+  @override
+  String get mpCompareReshaped => 'outra forma';
+
+  @override
+  String get mpCompareSame => 'As duas versões são iguais.';
+
+  @override
+  String get mpCompareSameFolder => 'Desenhos na mesma pasta';
+
+  @override
+  String get mpCompareShowAll => 'Mostrar o desenho inteiro';
+
+  @override
+  String get mpCompareSideBySide => 'Lado a lado';
+
+  @override
+  String get mpCompareTitle => 'O que mudou';
+
+  @override
+  String get mpCompareWasAdded => 'novo';
+
+  @override
+  String get mpCompareWasRemoved => 'removido';
+
+  @override
   String get mpContextInvalidValueErrorMessage =>
       'Ambos os campos são obrigatórios';
 

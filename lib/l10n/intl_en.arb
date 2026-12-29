@@ -2452,6 +2452,190 @@
     "description": "The description for the toggle visibility option command. Used on: MPTextToUser._initializeCommandDescriptionTypeAsString",
     "type": "text"
   },
+  "mpCompareAdded": "{count} added",
+  "@mpCompareAdded": {
+    "description": "How many elements were added to the drawing. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mpCompareChanged": "{count} changed",
+  "@mpCompareChanged": {
+    "description": "How many elements of the drawing were changed. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mpCompareFailed": "These versions can’t be compared: one of them has nothing to show or can’t be read.",
+  "@mpCompareFailed": {
+    "description": "Shown when one of the versions of a drawing can't be read. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareFocused": "{index} of {count}: {elementName}, {change}",
+  "@mpCompareFocused": {
+    "description": "The difference shown now. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "elementName": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "mpCompareHint": "Tap an arrow to see each change",
+  "@mpCompareHint": {
+    "description": "Shown before the first difference is chosen. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareLastSaved": "Last saved version",
+  "@mpCompareLastSaved": {
+    "description": "Choice of what to compare the drawing with: the file as it was saved. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart",
+    "type": "text"
+  },
+  "mpCompareLastSavedHint": "What you changed since you saved",
+  "@mpCompareLastSavedHint": {
+    "description": "Explains the choice to compare the drawing with the saved file. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart",
+    "type": "text"
+  },
+  "mpCompareMenu": "Compare with an earlier version…",
+  "@mpCompareMenu": {
+    "description": "Menu entry and command that open the choice of the version to compare the drawing with. Used on: lib/src/widgets/mp_workspace_window_widget.dart, lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "mpCompareMoved": "moved",
+  "@mpCompareMoved": {
+    "description": "What happened to a point of the drawing, after its name. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareNext": "Next change",
+  "@mpCompareNext": {
+    "description": "Tooltip of the button that shows the next difference. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareNoOthers": "There are no other drawings in this folder.",
+  "@mpCompareNoOthers": {
+    "description": "Shown instead of the list of files to compare the drawing with. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart",
+    "type": "text"
+  },
+  "mpCompareNoUnsaved": "There are no changes to save",
+  "@mpCompareNoUnsaved": {
+    "description": "Why the last saved version can't be chosen: it is the same drawing. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart",
+    "type": "text"
+  },
+  "mpCompareNow": "Now",
+  "@mpCompareNow": {
+    "description": "Label of the drawing as it is now, beside its earlier version. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareOtherFile": "Other file…",
+  "@mpCompareOtherFile": {
+    "description": "Opens the window to choose a file to compare the drawing with. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart",
+    "type": "text"
+  },
+  "mpCompareOtherOptions": "other options",
+  "@mpCompareOtherOptions": {
+    "description": "What happened to an element of the drawing, after its name. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareOtherType": "was {typeName}",
+  "@mpCompareOtherType": {
+    "description": "What type an element of the drawing had before, after the name of the one it has now. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text",
+    "placeholders": {
+      "typeName": {
+        "type": "String"
+      }
+    }
+  },
+  "mpCompareOverlay": "One over the other",
+  "@mpCompareOverlay": {
+    "description": "Shows the two versions of the drawing one over the other. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareOverlayLabel": "Now, with {versionName} in red",
+  "@mpCompareOverlayLabel": {
+    "description": "Label of the view with one version over the other. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text",
+    "placeholders": {
+      "versionName": {
+        "type": "String"
+      }
+    }
+  },
+  "mpComparePickTitle": "Compare the drawing with",
+  "@mpComparePickTitle": {
+    "description": "Title of the choice of the version to compare the drawing with. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart",
+    "type": "text"
+  },
+  "mpComparePrevious": "Previous change",
+  "@mpComparePrevious": {
+    "description": "Tooltip of the button that shows the previous difference. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareRemoved": "{count} removed",
+  "@mpCompareRemoved": {
+    "description": "How many elements were removed from the drawing. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mpCompareReshaped": "other shape",
+  "@mpCompareReshaped": {
+    "description": "What happened to a line or area of the drawing, after its name. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareSame": "Both versions are the same.",
+  "@mpCompareSame": {
+    "description": "Shown when no difference was found between two versions of a drawing. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareSameFolder": "Drawings in the same folder",
+  "@mpCompareSameFolder": {
+    "description": "Heading over the list of files to compare the drawing with. Used on: lib/src/drawing_comparison/mp_comparison_picker.dart",
+    "type": "text"
+  },
+  "mpCompareShowAll": "Show the whole drawing",
+  "@mpCompareShowAll": {
+    "description": "Tooltip of the button that zooms out to all of the drawing. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareSideBySide": "Side by side",
+  "@mpCompareSideBySide": {
+    "description": "Shows the two versions of the drawing beside each other. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareTitle": "What changed",
+  "@mpCompareTitle": {
+    "description": "Title of the page that compares two versions of a drawing. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareWasAdded": "added",
+  "@mpCompareWasAdded": {
+    "description": "What happened to an element of the drawing, after its name. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
+  "mpCompareWasRemoved": "removed",
+  "@mpCompareWasRemoved": {
+    "description": "What happened to an element of the drawing, after its name. Used on: lib/src/drawing_comparison/mp_comparison_page.dart",
+    "type": "text"
+  },
   "mpContextInvalidValueErrorMessage": "Both fields are mandatory",
   "@mpContextInvalidValueErrorMessage": {
     "description": "The error message for invalid context value. Used on: lib/src/widgets/options/mp_context_option_widget.dart",

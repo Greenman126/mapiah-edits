@@ -1626,6 +1626,114 @@ class AppLocalizationsFr extends AppLocalizations {
       'Changer l\'option de visibilité';
 
   @override
+  String mpCompareAdded(int count) {
+    return 'Ajoutés : $count';
+  }
+
+  @override
+  String mpCompareChanged(int count) {
+    return 'Modifiés : $count';
+  }
+
+  @override
+  String get mpCompareFailed =>
+      'Impossible de comparer ces versions : l’une d’elles n’a rien à afficher ou ne peut pas être lue.';
+
+  @override
+  String mpCompareFocused(
+    int index,
+    int count,
+    String elementName,
+    String change,
+  ) {
+    return '$index sur $count : $elementName, $change';
+  }
+
+  @override
+  String get mpCompareHint =>
+      'Touchez une flèche pour voir chaque modification';
+
+  @override
+  String get mpCompareLastSaved => 'Dernière version enregistrée';
+
+  @override
+  String get mpCompareLastSavedHint =>
+      'Ce que vous avez modifié depuis l’enregistrement';
+
+  @override
+  String get mpCompareMenu => 'Comparer avec une version précédente…';
+
+  @override
+  String get mpCompareMoved => 'déplacé';
+
+  @override
+  String get mpCompareNext => 'Modification suivante';
+
+  @override
+  String get mpCompareNoOthers =>
+      'Il n’y a pas d’autre dessin dans ce dossier.';
+
+  @override
+  String get mpCompareNoUnsaved => 'Aucune modification à enregistrer';
+
+  @override
+  String get mpCompareNow => 'Maintenant';
+
+  @override
+  String get mpCompareOtherFile => 'Autre fichier…';
+
+  @override
+  String get mpCompareOtherOptions => 'autres options';
+
+  @override
+  String mpCompareOtherType(String typeName) {
+    return 'était $typeName';
+  }
+
+  @override
+  String get mpCompareOverlay => 'L’un sur l’autre';
+
+  @override
+  String mpCompareOverlayLabel(String versionName) {
+    return 'Maintenant, avec $versionName en rouge';
+  }
+
+  @override
+  String get mpComparePickTitle => 'Comparer le dessin avec';
+
+  @override
+  String get mpComparePrevious => 'Modification précédente';
+
+  @override
+  String mpCompareRemoved(int count) {
+    return 'Supprimés : $count';
+  }
+
+  @override
+  String get mpCompareReshaped => 'autre forme';
+
+  @override
+  String get mpCompareSame => 'Les deux versions sont identiques.';
+
+  @override
+  String get mpCompareSameFolder => 'Dessins du même dossier';
+
+  @override
+  String get mpCompareShowAll => 'Afficher tout le dessin';
+
+  @override
+  String get mpCompareSideBySide => 'Côte à côte';
+
+  @override
+  String get mpCompareTitle => 'Ce qui a changé';
+
+  @override
+  String get mpCompareWasAdded => 'ajouté';
+
+  @override
+  String get mpCompareWasRemoved => 'supprimé';
+
+  @override
   String get mpContextInvalidValueErrorMessage =>
       'Les deux champs sont obligatoires';
 

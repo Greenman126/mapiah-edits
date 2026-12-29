@@ -244,6 +244,7 @@ class MPStyleOptionsPanel extends StatelessWidget {
               if (controller != null)
                 for (final MPStyleCommand command in <MPStyleCommand>[
                   MPStyleCommands(controller).exportPicture,
+                  MPStyleCommands(controller).compare,
                 ])
                   Align(
                     alignment: Alignment.centerLeft,
