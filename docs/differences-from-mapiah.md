@@ -27,6 +27,11 @@ Files stay normal Therion files. A user who changes no setting still gets the or
 | [Tidy freehand lines](#tidy-freehand-lines) | A shaky line becomes a smooth curve or straight pieces when it is finished | No: chosen in a bar over the drawing | Yes |
 | [Saved symbols](#saved-symbols) | A symbol is saved with its options, to draw more like it | Yes, as new buttons | Yes: a patch |
 | [Scatter brush](#scatter-brush) | One stroke draws many blocks or pebbles | No: a button of the point tool | Yes: a patch |
+| [Measuring](#measuring) | A tool reads distances and directions on the drawing | Always there: Shift+M | Yes |
+| [Scrap totals](#scrap-totals) | A card with floor area, wall length, stations and elements follows the drawing | No: Shift+T, or a switch | Yes, on top of the wall warnings |
+| [Suggested walls](#suggested-walls) | The passage distances of the survey become a first draft of the walls | Only when asked: Shift+G | Needs the neighboring scraps |
+| [Dark theme](#dark-theme) | Windows and drawing in dark colors | No: a setting, or a switch | No: it was written on this version |
+| [Picture export](#picture-export) | The drawing, or one scrap, is saved as a picture with its scale | Only when asked | No: it was written on this version |
 | [Browser demo](#browser-demo) | Mapiah can be tried in a web page | Not part of the app | Goes with the new interfaces |
 
 Ten more features are being built, and each gets its row and section when it is added.
@@ -192,6 +197,54 @@ These pieces of it can be taken with little else:
 - **With the new interfaces:** also take the parts of `dca4319` named `brush`. In `mp_canvas_gestures.dart`, they let a second finger zoom instead of scattering.
 - **Tests:** `t4962`.
 - **Risk:** each block is a point of its own in the file, so a big stroke makes the file longer (at most 600 per stroke). Symbols keep their size on the screen, so the same stroke puts more of them in a place when zoomed in.
+
+### Measuring
+
+- **What:** drag, or mark one place after another, to read distances and bearings in a plan, and slopes in an elevation. It never changes the drawing.
+- **Where:** branch `claude/project-thread-znthyc`, commits `e93a950` and `e45dfd3`. The code is in `lib/src/measuring/`.
+- **Needs:** nothing else.
+- **Take it alone:** `git cherry-pick e93a950 e45dfd3`. Its test is called `t4960` there and `t4964` in this version.
+- **With the new interfaces:** also take the measuring parts of `13b311f`.
+- **Tests:** `t4964`.
+- **Risk:** low. Without a scrap scale, the lengths have no real unit. Bearings take north as up when the scale doesn't turn the drawing.
+
+### Scrap totals
+
+- **What:** a card over the drawing shows the floor area inside the walls, the wall length, the stations and the number of elements of the active scrap.
+- **Where:** branch `claude/project-thread-znthyc`, commit `c28fbd5`. The code is in `lib/src/scrap_totals/`.
+- **Needs:** the outline of the wall warnings, `mp_scrap_outline_aux.dart`. It doesn't need the measuring tool.
+- **Take it alone:** `git cherry-pick 3d2503a c28fbd5`. As the measuring commits come before it on its branch, small conflicts in the settings, texts and help are possible: keep both sides (not tried).
+- **With the new interfaces:** also take the totals parts of `13b311f`.
+- **Tests:** `t4965`, called `t4961` on its branch.
+- **Risk:** low while it is off. Without a scrap scale, the totals have no real unit.
+
+### Suggested walls
+
+- **What:** the left, right, up and down distances and the splay shots of the survey give a dashed draft of the walls. Accepting it adds normal `wall` lines in one undo step.
+- **Where:** branch `claude/project-thread-znthyc`, commit `f13ac71`.
+- **Needs:** the neighboring scraps, whose reading of the survey it extends.
+- **Take it alone:** take the neighboring scraps, then `git cherry-pick f13ac71`. It was written on top of this version, so conflicts are possible (not tried).
+- **With the new interfaces:** also take `eb4e934`, which adds sample files to the browser demo as well.
+- **Tests:** `t4970`.
+- **Risk:** it is only a draft, to be corrected by hand. A distance given once for a shot counts for its first station. It adds its walls over existing ones, after a warning.
+
+### Dark theme
+
+- **What:** a setting for light, dark, or as the device. The drawing turns dark too, unless another setting keeps it white.
+- **Where:** branch `claude/project-thread-wnviym`, commit `a102be2`. The code is in `lib/src/dark_theme/`.
+- **Needs:** it was written on this version, so its changes to the new interfaces have to be left out when they aren't there.
+- **Take it alone:** not tried. The core is the color filter `MPDarkTheme.drawing` and the `themeMode` of `mp_material_app_widget.dart`.
+- **Tests:** `t4920`. One expectation changed in each of `t3952` and `t4251`: the drawing is now always painted on white, and the filter turns it dark.
+- **Risk:** any new part of the drawing has to be painted in light colors and inside the filter.
+
+### Picture export
+
+- **What:** _Export as picture_ saves the whole drawing or one scrap, in three sizes, with a caption and the scale.
+- **Where:** branch `claude/project-thread-wnviym`, commit `a349cc7`. The code is in `lib/src/picture_export/`.
+- **Needs:** it was written on top of the dark theme and this version. It adds the package `web`, only for saving in a browser.
+- **Take it alone:** not tried.
+- **Tests:** `t4921`.
+- **Risk:** low. Scraps are drawn as in the file, not joined as Therion does.
 
 ### Browser demo
 
