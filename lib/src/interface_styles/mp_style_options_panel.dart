@@ -132,6 +132,14 @@ class MPStyleOptionsPanel extends StatelessWidget {
                 MPInterfaceStyles.isFinishedLook,
                 (bool value) => MPInterfaceStyles.isFinishedLook = value,
               ),
+              if (controller != null)
+                toggle(
+                  mpLocator
+                      .appLocalizations
+                      .mpSettingsSettingTH2EditClipAtScrapBorder,
+                  MPStyleCommands(controller).clip.isOn,
+                  (_) => controller.toggleClipAtScrapBorderSetting(),
+                ),
               toggle(
                 mpLocator.appLocalizations.interfaceStyleOptionMagnifier,
                 MPInterfaceStyles.isLoupeOn,

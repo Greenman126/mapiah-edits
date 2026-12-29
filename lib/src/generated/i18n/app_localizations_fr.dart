@@ -453,6 +453,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get interfaceStyleActionBackward => 'Reculer';
 
   @override
+  String get interfaceStyleActionClip => 'Découper au bord';
+
+  @override
   String get interfaceStyleActionCloseLine => 'Fermer la ligne';
 
   @override

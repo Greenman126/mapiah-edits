@@ -450,6 +450,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get interfaceStyleActionBackward => 'Recuar';
 
   @override
+  String get interfaceStyleActionClip => 'Recortar na borda';
+
+  @override
   String get interfaceStyleActionCloseLine => 'Fechar linha';
 
   @override

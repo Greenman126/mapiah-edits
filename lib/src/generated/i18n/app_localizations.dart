@@ -780,6 +780,12 @@ abstract class AppLocalizations {
   /// **'Backward'**
   String get interfaceStyleActionBackward;
 
+  /// Text of the interface styles other than the classic one: Clip at border, which cuts off what crosses the border of the scrap. Used on: lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Clip at border'**
+  String get interfaceStyleActionClip;
+
   /// Text of the interface styles other than the classic one: Close line. Used on: lib/src/interface_styles/mp_style_commands.dart
   ///
   /// In en, this message translates to:

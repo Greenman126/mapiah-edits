@@ -213,6 +213,24 @@ class MPStyleCommands {
         MPInterfaceStyles.isFinishedLook = !MPInterfaceStyles.isFinishedLook,
   );
 
+  /// Whether what crosses the walls is cut off, as in Therion's map.
+  MPStyleCommand get clip {
+    mpLocator.mpSettingsController.getTrigger(
+      MPSettingID.TH2Edit_ClipAtScrapBorder,
+    );
+
+    return MPStyleCommand(
+      id: 'clip',
+      label: mpLocator.appLocalizations.interfaceStyleActionClip,
+      icon: Icons.crop,
+      shortcut: MPShortcut.toggleClipAtScrapBorder,
+      isOn: mpLocator.mpSettingsController.getBoolWithDefault(
+        MPSettingID.TH2Edit_ClipAtScrapBorder,
+      ),
+      onTap: controller.toggleClipAtScrapBorderSetting,
+    );
+  }
+
   MPStyleCommand get loupe => MPStyleCommand(
     id: 'loupe',
     label: mpLocator.appLocalizations.interfaceStyleActionMagnifier,
@@ -395,6 +413,7 @@ class MPStyleCommands {
     zoomOut,
     snap,
     finishedLook,
+    clip,
     loupe,
     _command(
       id: 'selectAll',

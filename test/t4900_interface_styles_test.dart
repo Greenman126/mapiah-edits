@@ -523,6 +523,56 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  for (final MPInterfaceStyle style in <MPInterfaceStyle>[
+    MPInterfaceStyle.workbench,
+    MPInterfaceStyle.sketchbook,
+  ]) {
+    testWidgets('${style.name}: the drawing is clipped without a keyboard', (
+      WidgetTester tester,
+    ) async {
+      bool isClipping() => locator.mpSettingsController.getBoolWithDefault(
+        MPSettingID.TH2Edit_ClipAtScrapBorder,
+      );
+
+      addTearDown(
+        () => locator.mpSettingsController.setBool(
+          MPSettingID.TH2Edit_ClipAtScrapBorder,
+          false,
+        ),
+      );
+
+      final TH2FileEditController controller = await open(
+        tester,
+        style: style,
+        size: const Size(390, 844),
+        isTouch: true,
+      );
+      final Finder clip = find.text(
+        locator.appLocalizations.mpSettingsSettingTH2EditClipAtScrapBorder,
+      );
+
+      expect(isClipping(), isFalse);
+      await tester.tap(
+        find.byKey(const ValueKey<String>('MPStyleOptionsButton')),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(clip);
+      await tester.pumpAndSettle();
+      await tester.tap(clip);
+      await tester.pumpAndSettle();
+      expect(isClipping(), isTrue);
+      expect(MPStyleCommands(controller).clip.isOn, isTrue);
+
+      // The search has it too, by name.
+      MPStyleCommands(controller).all
+          .singleWhere((MPStyleCommand command) => command.id == 'clip')
+          .onTap!();
+      await tester.pumpAndSettle();
+      expect(isClipping(), isFalse);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('the ring is set aside: it is not among the styles to choose', (
     WidgetTester tester,
   ) async {

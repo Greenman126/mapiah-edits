@@ -449,6 +449,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get interfaceStyleActionBackward => 'Backward';
 
   @override
+  String get interfaceStyleActionClip => 'Clip at border';
+
+  @override
   String get interfaceStyleActionCloseLine => 'Close line';
 
   @override

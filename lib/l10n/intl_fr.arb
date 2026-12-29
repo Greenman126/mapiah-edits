@@ -109,6 +109,7 @@
   "interfaceStyleActionAddImage": "Ajouter image",
   "interfaceStyleActionAddPoints": "Ajouter points",
   "interfaceStyleActionBackward": "Reculer",
+  "interfaceStyleActionClip": "Découper au bord",
   "interfaceStyleActionCloseLine": "Fermer la ligne",
   "interfaceStyleActionCopy": "Copier",
   "interfaceStyleActionCut": "Couper",

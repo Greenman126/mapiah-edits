@@ -673,6 +673,11 @@
     "description": "Text of the interface styles other than the classic one: Backward. Used on: lib/src/interface_styles/mp_style_commands.dart",
     "type": "text"
   },
+  "interfaceStyleActionClip": "Clip at border",
+  "@interfaceStyleActionClip": {
+    "description": "Text of the interface styles other than the classic one: Clip at border, which cuts off what crosses the border of the scrap. Used on: lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
   "interfaceStyleActionCloseLine": "Close line",
   "@interfaceStyleActionCloseLine": {
     "description": "Text of the interface styles other than the classic one: Close line. Used on: lib/src/interface_styles/mp_style_commands.dart",
