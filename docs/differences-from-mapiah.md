@@ -119,7 +119,7 @@ Each part was tried this way on `e85ca82`: the code analysis had no issues and t
 - **Needs:** nothing else.
 - **Take it alone:** `git cherry-pick 447e0a8 7f39093`.
 - **With the other parts:** where two parts add a setting, a text or a help section at the same place, keep both and run `flutter gen-l10n`. With the new interfaces, `mp_line_painting_mixin.dart` needs both conditions for the line points.
-- **With the new interfaces:** also take `2f6b221`, which adds the switch to them. It follows the commits for the clipping and the wall warnings.
+- **With the new interfaces:** the switch was added in the merge `2f6b221` itself, so it can't be cherry-picked. Copy the parts named `neighboringScraps` from `mp_style_commands.dart` and `mp_style_options_panel.dart`.
 - **Tests:** `t4950` and `t4951`, which compare with maps exported by Therion.
 - **Risk:** low while it is off. Extra points that give the width of a passage aren't used, and neither is the magnetic declination by date. Clipping doesn't cut the neighboring scraps.
 
