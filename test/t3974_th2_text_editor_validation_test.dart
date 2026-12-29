@@ -13,6 +13,7 @@ import 'package:mapiah/src/generated/i18n/app_localizations_en.dart';
 
 import 'auxiliary/th2_text_edit_fake_owner.dart';
 import 'th2_text_apply_test_aux.dart';
+import 'th2_throwing_line_test_aux.dart';
 import 'th_test_aux.dart';
 
 const String _baseText =
@@ -26,13 +27,12 @@ const String _invalidText =
     'scrap s1\n'
     '  point 1 1 station -id p1\n';
 
-const String _duplicateIDText =
+const String _throwingText =
     'encoding utf-8\n'
     'scrap s1\n'
     '  point 1 1 station -id p1\n'
     'endscrap\n'
-    'scrap s1\n'
-    'endscrap\n';
+    '$th2ThrowingLine\n';
 
 const String _duplicateLinePointText =
     'encoding utf-8\n'
@@ -56,6 +56,7 @@ void main() {
   late List<TH2FileEditController> scratches;
 
   setUp(() async {
+    throwOnTH2ThrowingLine();
     mpLocator.appLocalizations = AppLocalizationsEn();
     await mpLocator.mpSettingsController.initialized;
     mpLocator.mpGeneralController.reset();
@@ -323,7 +324,7 @@ void main() {
       second.dispose();
     });
 
-    testWidgets('a thrown duplicate-ID parse is cached, then fixed', (
+    testWidgets('a parse that throws is cached, then fixed', (
       WidgetTester tester,
     ) async {
       final TH2FileEditController file = await TH2TextApplyTestAux.load(
@@ -331,7 +332,7 @@ void main() {
       );
       final (TH2TextEditController controller, _) = sessionOf(file);
 
-      controller.setContent(_duplicateIDText);
+      controller.setContent(_throwingText);
       await tester.pump(_idle);
       await tester.pump();
       expect(severities(controller), <THTextEditorDiagnosticSeverity>[
@@ -343,7 +344,7 @@ void main() {
       );
 
       final TH2TextApplyResult rejected = await file.applyTextContentGated(
-        _duplicateIDText,
+        _throwingText,
         session: controller,
       );
 
@@ -351,7 +352,7 @@ void main() {
       expect(scratches, hasLength(1));
 
       controller.setContent(
-        _duplicateIDText.replaceFirst('scrap s1\nendscrap\n', ''),
+        _throwingText.replaceFirst('$th2ThrowingLine\n', ''),
       );
       await tester.pump(_idle);
       await tester.pump();

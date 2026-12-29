@@ -40,6 +40,7 @@ The translations start from the English texts, so each term here is one concept 
 | line segment | the part of a line between two consecutive line points | |
 | opening | a place where the walls of a scrap are open, which Therion closes with a straight line; a _gap_ is one too small to be a passage | |
 | option | a setting of an element, such as `-clip`; a _setting_ is Mapiah's | |
+| repeated ID | an ID that more than one scrap, point, line or area of a file has | duplicate ID |
 | root file | the file a project is opened from: a configuration file or a `.th` file | root configuration |
 | scrap | a piece of the drawing; `scrap` when it means the Therion command | |
 | shot | a measured leg between two stations | |

@@ -175,7 +175,11 @@ class MPTHElementPasteAux {
 
           /// If THID needed to be changed, also record old THID → new THID
           /// so that THAreaBorderTHID references can be updated in step 6.
-          if (resolvedTHID != originalTHID) {
+          /// Areas name only lines, so when the copied elements repeat a THID
+          /// a line goes before the others.
+          if ((element is THLine) ||
+              ((resolvedTHID != originalTHID) &&
+                  !_oldTHIDToNewTHIDMap.containsKey(originalTHID))) {
             _oldTHIDToNewTHIDMap[originalTHID] = resolvedTHID;
           }
 

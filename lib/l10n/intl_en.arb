@@ -2120,6 +2120,11 @@
     "description": "The description for the edit points type command. Used on: MPTextToUser._initializeCommandDescriptionTypeAsString",
     "type": "text"
   },
+  "mpCommandDescriptionFixRepeatedTHIDs": "Fix repeated IDs",
+  "@mpCommandDescriptionFixRepeatedTHIDs": {
+    "description": "The description for the command that gives elements with a repeated ID one of their own. Used on: MPTextToUser._initializeCommandDescriptionTypeAsString",
+    "type": "text"
+  },
   "mpCommandDescriptionMoveArea": "Move area",
   "@mpCommandDescriptionMoveArea": {
     "description": "The description for the move area command. Used on: MPTextToUser._initializeCommandDescriptionTypeAsString",
@@ -5332,6 +5337,74 @@
     "description": "Error under the survey field of the rename survey dialog when its text names no survey of the project. Used on: MPRenameSurveyDialogWidget",
     "type": "text"
   },
+  "repeatedIDsBanner": "{count, plural, =1{This drawing uses an ID more than once. Therion doesn't accept that.} other{This drawing uses {count} IDs more than once. Therion doesn't accept that.}}",
+  "@repeatedIDsBanner": {
+    "description": "Banner over a drawing that repeats IDs. Used on: MPRepeatedTHIDsBannerWidget",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatedIDsDialogHelp": "Give each one an ID of its own. Whatever names a repeated ID elsewhere, such as a join or a map, will mean the one that keeps it.",
+  "@repeatedIDsDialogHelp": {
+    "description": "Text at the top of the Fix repeated IDs dialog. Used on: MPRepeatedTHIDsDialogWidget",
+    "type": "text"
+  },
+  "repeatedIDsDialogTitle": "Fix repeated IDs",
+  "@repeatedIDsDialogTitle": {
+    "description": "Title of the Fix repeated IDs dialog. Used on: MPRepeatedTHIDsDialogWidget",
+    "type": "text"
+  },
+  "repeatedIDsElementInScrap": "{element}, in the scrap {scrap}",
+  "@repeatedIDsElementInScrap": {
+    "description": "Label of the ID field of an element. Used on: MPRepeatedTHIDsDialogWidget",
+    "placeholders": {
+      "element": {
+        "type": "String"
+      },
+      "scrap": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatedIDsFixAction": "Fix",
+  "@repeatedIDsFixAction": {
+    "description": "Main button of the Fix repeated IDs dialog. Used on: MPRepeatedTHIDsDialogWidget",
+    "type": "text"
+  },
+  "repeatedIDsFixButton": "Fix repeated IDs…",
+  "@repeatedIDsFixButton": {
+    "description": "Button of the banner that opens the Fix repeated IDs dialog. Used on: MPRepeatedTHIDsBannerWidget",
+    "type": "text"
+  },
+  "repeatedIDsGroup": "{id}: used {count} times",
+  "@repeatedIDsGroup": {
+    "description": "Heading of the elements that have the same ID. Used on: MPRepeatedTHIDsDialogWidget",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatedIDsHideButton": "Hide",
+  "@repeatedIDsHideButton": {
+    "description": "Button that hides the banner about repeated IDs. Used on: MPRepeatedTHIDsBannerWidget",
+    "type": "text"
+  },
+  "repeatedIDsShow": "Show in the drawing",
+  "@repeatedIDsShow": {
+    "description": "Tooltip of the button that closes the dialog and shows an element. Used on: MPRepeatedTHIDsDialogWidget",
+    "type": "text"
+  },
+  "repeatedIDsTaken": "This ID is already in use.",
+  "@repeatedIDsTaken": {
+    "description": "Error under an ID that isn't unique. Used on: MPRepeatedTHIDsDialogWidget",
+    "type": "text"
+  },
   "telemetryConsentDialogAccept": "Yes, participate",
   "@telemetryConsentDialogAccept": {
     "description": "Accept button label in the telemetry consent dialog. Used on: lib/src/widgets/mp_telemetry_consent_dialog.dart",
@@ -6698,6 +6771,11 @@
   "th2FileWarningQuoteInName": "Therion doesn't accept a double quote in a station name or scrap reference.",
   "@th2FileWarningQuoteInName": {
     "description": "Warning on a .th2 point whose -name, -station or -scrap value holds a double quote, as in '-name \"c\"\"d\"'. Used on: TH2FileWarningTextAux.userMessage"
+  },
+  "th2FileWarningRepeatedID": "This file uses this ID more than once. Therion doesn't accept repeated IDs.",
+  "@th2FileWarningRepeatedID": {
+    "description": "Warning on a .th2 line whose element has an ID that another element of the file has. Used on: TH2FileWarningTextAux.userMessage",
+    "type": "text"
   },
   "th2FileWarningValueCase": "Therion knows the values of options like -align, -clip or smooth only in lowercase, so it rejects one on this line, which Mapiah reads in any case.",
   "@th2FileWarningValueCase": {

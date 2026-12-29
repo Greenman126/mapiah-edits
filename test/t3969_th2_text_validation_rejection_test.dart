@@ -14,6 +14,7 @@ import 'package:mapiah/src/mp_file_read_write/th2_file_parser.dart';
 
 import 'auxiliary/th2_text_test_session.dart';
 import 'th2_text_apply_test_aux.dart';
+import 'th2_throwing_line_test_aux.dart';
 import 'th_test_aux.dart';
 
 const String _baseText =
@@ -28,6 +29,7 @@ void main() {
   final MPLocator mpLocator = MPLocator();
 
   setUp(() async {
+    throwOnTH2ThrowingLine();
     mpLocator.appLocalizations = AppLocalizationsEn();
     await mpLocator.mpSettingsController.initialized;
     mpLocator.mpGeneralController.reset();
@@ -184,14 +186,13 @@ void main() {
     }
   });
 
-  test('a duplicated scrap id is unreadable text on its line', () async {
+  test('a throw from a line is unreadable text on that line', () async {
     const String text =
         'encoding utf-8\n'
         'scrap s1\n'
         '  point 1 1 station -id p1\n'
         'endscrap\n'
-        'scrap s1\n'
-        'endscrap\n';
+        '$th2ThrowingLine\n';
     final List<TH2FileEditController> scratches = <TH2FileEditController>[];
 
     TH2TextValidator.onScratchControllerCreatedForTesting = scratches.add;
@@ -215,7 +216,7 @@ void main() {
 
     expect(diagnostic.kind, TH2TextDiagnosticKind.unreadableText);
     expect(diagnostic.line, 4);
-    expect(diagnostic.detail, contains('s1'));
+    expect(diagnostic.detail, contains('forced failure in a line'));
     expect(scratches, hasLength(1));
     expect(scratches.single.isDisposed, isTrue);
 
@@ -260,21 +261,18 @@ void main() {
     expect(scratches.single.isDisposed, isTrue);
   });
 
-  test(
-    'loading a file with duplicate scrap ids still sets loadError',
-    () async {
-      final TH2FileEditController controller = mpLocator.mpGeneralController
-          .getTH2FileEditController(
-            filename: '/tmp/t3969_duplicate.th2',
-            fileBytes: Uint8List.fromList(
-              utf8.encode(
-                'encoding utf-8\nscrap s1\nendscrap\nscrap s1\nendscrap\n',
-              ),
+  test('loading a file whose parse throws sets loadError', () async {
+    final TH2FileEditController controller = mpLocator.mpGeneralController
+        .getTH2FileEditController(
+          filename: '/tmp/t3969_throwing.th2',
+          fileBytes: Uint8List.fromList(
+            utf8.encode(
+              'encoding utf-8\nscrap s1\nendscrap\n$th2ThrowingLine\n',
             ),
-          );
+          ),
+        );
 
-      await expectLater(controller.load(), throwsA(anything));
-      expect(controller.loadError, isNotNull);
-    },
-  );
+    await expectLater(controller.load(), throwsA(anything));
+    expect(controller.loadError, isNotNull);
+  });
 }

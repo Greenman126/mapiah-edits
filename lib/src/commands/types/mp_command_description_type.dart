@@ -33,6 +33,7 @@ enum MPCommandDescriptionType {
   editPointsTypeSubtype,
   editPointType,
   editPointTypeSubtype,
+  fixRepeatedTHIDs,
   joinLinesAtCoincidingExtremities,
   mergeAreas,
   moveArea,

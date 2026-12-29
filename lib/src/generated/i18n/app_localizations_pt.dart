@@ -1388,6 +1388,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mpCommandDescriptionEditPointsType => 'Editar tipo de pontos';
 
   @override
+  String get mpCommandDescriptionFixRepeatedTHIDs => 'Corrigir IDs repetidos';
+
+  @override
   String get mpCommandDescriptionMoveArea => 'Mover área';
 
   @override
@@ -3572,6 +3575,50 @@ class AppLocalizationsPt extends AppLocalizations {
       'Nenhuma topografia do projeto tem esse nome.';
 
   @override
+  String repeatedIDsBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Este desenho usa $count IDs mais de uma vez. O Therion não aceita isso.',
+      one: 'Este desenho usa um ID mais de uma vez. O Therion não aceita isso.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatedIDsDialogHelp =>
+      'Dê a cada um deles um ID próprio. O que cita um ID repetido em outro lugar, como um join ou um mapa, vai indicar o que ficar com ele.';
+
+  @override
+  String get repeatedIDsDialogTitle => 'Corrigir IDs repetidos';
+
+  @override
+  String repeatedIDsElementInScrap(String element, String scrap) {
+    return '$element, no croqui $scrap';
+  }
+
+  @override
+  String get repeatedIDsFixAction => 'Corrigir';
+
+  @override
+  String get repeatedIDsFixButton => 'Corrigir IDs repetidos…';
+
+  @override
+  String repeatedIDsGroup(String id, int count) {
+    return '$id: usado $count vezes';
+  }
+
+  @override
+  String get repeatedIDsHideButton => 'Ocultar';
+
+  @override
+  String get repeatedIDsShow => 'Mostrar no desenho';
+
+  @override
+  String get repeatedIDsTaken => 'Esse ID já está em uso.';
+
+  @override
   String get telemetryConsentDialogAccept => 'Sim, participar';
 
   @override
@@ -4530,6 +4577,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get th2FileWarningQuoteInName =>
       'O Therion não aceita aspas duplas no nome de uma base ou na referência a um croqui.';
+
+  @override
+  String get th2FileWarningRepeatedID =>
+      'Este arquivo usa este ID mais de uma vez. O Therion não aceita IDs repetidos.';
 
   @override
   String get th2FileWarningValueCase =>

@@ -635,6 +635,50 @@ void main() {
     }
   }
 
+  // Not the ring: its floating bar can cover the banner.
+  for (final MPInterfaceStyle style in _newStyles.where(
+    (MPInterfaceStyle style) => style.isOffered,
+  )) {
+    for (final MapEntry<String, (Size, double)> screen in _screens.entries) {
+      testWidgets('${style.name}: repeated IDs are fixed: ${screen.key}', (
+        WidgetTester tester,
+      ) async {
+        project.write(
+          'a.th2',
+          'encoding utf-8\n'
+              'scrap first -scale [1 0.01 m]\n'
+              'point 0 0 station -id twice\n'
+              'point 100 100 station -id twice\n'
+              'endscrap\n',
+        );
+
+        final TH2FileEditController controller = await open(
+          tester,
+          style: style,
+          size: screen.value.$1,
+          pixelRatio: screen.value.$2,
+          isTouch: true,
+        );
+
+        expect(controller.th2File.repeatedTHIDs, hasLength(1));
+        await tester.tap(
+          find.byKey(const ValueKey<String>('MPRepeatedTHIDsBannerFix')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('MPRepeatedTHIDsDialogFix')),
+        );
+        await tester.pumpAndSettle();
+        expect(controller.th2File.repeatedTHIDs, isEmpty);
+        expect(
+          find.byKey(const ValueKey<String>('MPRepeatedTHIDsBanner')),
+          findsNothing,
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
   testWidgets('the ring is set aside: it is not among the styles to choose', (
     WidgetTester tester,
   ) async {

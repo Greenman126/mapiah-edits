@@ -194,7 +194,7 @@ class THArea extends THElement
       }
 
       final String lineTHID = element.thID;
-      final int? lineMPID = th2File.mpIDByTHID(lineTHID);
+      final int? lineMPID = th2File.mpIDByAreaBorder(element);
 
       /// Checking _lineTHIDs for previous existence because _lineTHIDs is a Set
       /// so we solve eventual duplicate THIDs in the same area.

@@ -5,6 +5,7 @@ import 'dart:collection';
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/auxiliary/mp_command_option_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_create_thids_aux.dart';
+import 'package:mapiah/src/auxiliary/mp_repeated_thids_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_dialog_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_element_edit_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
@@ -1417,6 +1418,30 @@ abstract class TH2FileEditElementEditControllerBase with Store {
     _th2FileEditController.showUserMessage(
       mpLocator.appLocalizations.th2CreateTHIDsDoneMessage(planned.length),
     );
+  }
+
+  /// Gives the elements with a repeated id the ones in [thIDs], by MPID, as
+  /// one undo step. Does nothing when one of them can't be given.
+  void prepareFixRepeatedTHIDs(Map<int, String> thIDs) {
+    if (!_th2FileEditController.isFileLoaded ||
+        _th2FileEditController.isBroken ||
+        (_th2FileEditController.editMode != TH2EditMode.canvas) ||
+        !thIDs.keys.every(_th2File.hasTHIDByMPID) ||
+        MPRepeatedTHIDsAux.problems(_th2File, thIDs).isNotEmpty) {
+      return;
+    }
+
+    final MPCommand? command = MPRepeatedTHIDsAux.changeTHIDs(
+      th2File: _th2File,
+      planned: <MPPlannedTHID>[
+        for (final MapEntry<int, String> entry in thIDs.entries)
+          (element: _th2File.elementByMPID(entry.key), thID: entry.value),
+      ],
+    );
+
+    if (command != null) {
+      _th2FileEditController.execute(command);
+    }
   }
 
   void addScrap({VoidCallback? onScrapCreated}) {

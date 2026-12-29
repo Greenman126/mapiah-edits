@@ -504,6 +504,19 @@ abstract class TH2FileEditUserInteractionControllerBase with Store {
         }
       }
 
+      if ((option is THIDCommandOption) &&
+          ((actualElementsForNewOption.length > 1) ||
+              actualElementsForNewOption.any(
+                (THElement element) =>
+                    _th2File.isTHIDOfAnotherElement(option.thID, element.mpID),
+              ))) {
+        _th2FileEditController.showUserMessage(
+          mpLocator.appLocalizations.mpIDNonUniqueValueErrorMessage,
+        );
+
+        return;
+      }
+
       if (actualElementsForNewOption.isNotEmpty) {
         final MPCommand addOptionCommand =
             (option.type == THCommandOptionType.attr)
