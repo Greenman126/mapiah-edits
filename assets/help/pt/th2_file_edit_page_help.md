@@ -72,6 +72,7 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
 - [Símbolos salvos](#símbolos-salvos)
 - [Salvar](#salvar)
   - [Formato original do arquivo](#formato-original-do-arquivo)
+  - [Exportar como imagem](#exportar-como-imagem)
 - [Imagens](#imagens)
   - [A lista de imagens](#a-lista-de-imagens)
   - [Visibilidade da imagem](#visibilidade-da-imagem)
@@ -1016,6 +1017,20 @@ Mesmo assim, algumas coisas são corrigidas quando o arquivo é lido, e as corre
 * **Configurações encontradas mais abaixo** sobem para junto das que estão no início do arquivo.
 
 As configurações do início vão da linha `encoding` até o primeiro elemento que não é uma configuração, um comentário ou uma linha vazia. Comentários e linhas vazias entre configurações são mantidos. As configurações que sobem ficam antes das últimas linhas vazias dessa parte. Nada mais é movido.
+
+### Exportar como imagem
+
+_Exportar como imagem…_, no menu _Mais ações_, faz uma imagem do desenho para enviar a alguém ou colocar em um relatório. Nos estilos Workbench e Sketchbook, também está na janela _Visualização_.
+
+1. Escolha o desenho inteiro ou só um croqui.
+2. Escolha o tamanho: pequena, média ou grande.
+3. Clique em _Salvar_ para guardar a imagem, ou em _Compartilhar_ para enviá-la a outro aplicativo. _Compartilhar_ só aparece onde o navegador pode compartilhar imagens.
+
+A janela mostra a imagem pronta. É uma imagem PNG sobre branco, também com o tema escuro, e tem o que você vê no desenho, sem os pontos de linha e a seleção.
+
+_Nome e escala embaixo do desenho_ acrescenta o nome do arquivo e uma barra de escala. A barra precisa de um croqui com escala. _Imagens atrás do desenho_ acrescenta as imagens visíveis.
+
+Os croquis são desenhados como estão no arquivo. O Therion os deforma e junta ao fazer o mapa, por isso o mapa pode ficar um pouco diferente.
 
 ## Imagens
 

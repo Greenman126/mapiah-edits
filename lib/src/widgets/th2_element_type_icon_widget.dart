@@ -7,6 +7,7 @@ import 'package:mapiah/src/auxiliary/mp_painter_aux.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/elements/th_element.dart';
 import 'package:mapiah/src/painters/th2_element_type_icon_painter.dart';
 import 'package:material_ui/material_ui.dart';
@@ -52,12 +53,14 @@ class TH2ElementTypeIconWidget extends StatelessWidget {
           return const SizedBox.square(dimension: mpTH2ElementTypeIconSize);
         }
 
-        return CustomPaint(
-          size: const Size.square(mpTH2ElementTypeIconSize),
-          painter: TH2ElementTypeIconPainter(
-            previewKey: previewKey,
-            visualController: controller.visualController,
-            cache: mpLocator.th2ElementTypePreviewCache,
+        return MPDarkTheme.drawing(
+          child: CustomPaint(
+            size: const Size.square(mpTH2ElementTypeIconSize),
+            painter: TH2ElementTypeIconPainter(
+              previewKey: previewKey,
+              visualController: controller.visualController,
+              cache: mpLocator.th2ElementTypePreviewCache,
+            ),
           ),
         );
       },
@@ -95,7 +98,7 @@ class TH2ElementTypeIconWidget extends StatelessWidget {
       devicePixelRatio: devicePixelRatio,
       outlineColor: theme.colorScheme.outline,
       interiorColor: MPPainterAux.canvasInteriorColor(
-        theme.brightness,
+        Brightness.light,
         mpLocator.mpSettingsController.tH2EditVisualizationMethod,
       ),
     );

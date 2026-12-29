@@ -48,6 +48,28 @@ class MPStyleTheme {
     onAccent: Color(0xFFFFD84D),
   );
 
+  /// [workbench] at night.
+  static const MPStyleTheme workbenchDark = MPStyleTheme(
+    bar: Color(0xFF20262B),
+    onBar: Color(0xFFE6EAED),
+    onBarSoft: Color(0xFFABB5BD),
+    panel: Color(0xFF293036),
+    line: Color(0xFF47525B),
+    accent: Color(0xFF8DBBFF),
+    onAccent: Color(0xFF06244C),
+  );
+
+  /// [sketchbook] at night: the yellow is left for what is in use.
+  static const MPStyleTheme sketchbookDark = MPStyleTheme(
+    bar: Color(0xFF2A2510),
+    onBar: Color(0xFFF6EBC4),
+    onBarSoft: Color(0xFFC4B67F),
+    panel: Color(0xFF332D16),
+    line: Color(0xFF655823),
+    accent: Color(0xFFF7C52B),
+    onAccent: Color(0xFF1C1600),
+  );
+
   /// Dark tools around a white page.
   static const MPStyleTheme radial = MPStyleTheme(
     bar: Color(0xFF20262B),
@@ -59,14 +81,15 @@ class MPStyleTheme {
     onAccent: Color(0xFF05211E),
   );
 
-  static MPStyleTheme of(MPInterfaceStyle style) => switch (style) {
-    MPInterfaceStyle.sketchbook => sketchbook,
-    MPInterfaceStyle.radial => radial,
-    _ => workbench,
-  };
+  static MPStyleTheme of(MPInterfaceStyle style, {required bool isDark}) =>
+      switch (style) {
+        MPInterfaceStyle.sketchbook => isDark ? sketchbookDark : sketchbook,
+        MPInterfaceStyle.radial => radial,
+        _ => isDark ? workbenchDark : workbench,
+      };
 
   /// The theme for the windows with options, dialogs and pages that the
-  /// styles share, always light, in the colors of [style].
+  /// styles share, in the colors of [style], light or dark as [base].
   static ThemeData appTheme(ThemeData base, MPInterfaceStyle style) {
     if (style.isClassic) {
       return base;
@@ -79,6 +102,7 @@ class MPStyleTheme {
           MPInterfaceStyle.radial => const Color(0xFF006A61),
           _ => workbench.accent,
         },
+        brightness: base.brightness,
         dynamicSchemeVariant: DynamicSchemeVariant.content,
       ),
     );

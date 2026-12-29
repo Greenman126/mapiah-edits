@@ -225,6 +225,10 @@ abstract class TH2FileEditControllerBase
 
   double devicePixelRatio = 1.0;
 
+  /// Whether this shows a copy of a drawing to look at, not to edit: without
+  /// the line points and the borders that mark options. See `MPDrawingCopy`.
+  bool isDrawingCopy = false;
+
   @computed
   String get canvasScaleAsPercentageText =>
       MPNumericAux.roundScaleAsTextPercentage(_canvasScale);

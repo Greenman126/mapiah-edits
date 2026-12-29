@@ -1606,6 +1606,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpCopyrightMessageLabel => 'Copyright';
 
   @override
+  String get mpDarkTheme => 'Dark theme';
+
+  @override
   String get mpDateIntervalEndDateHint => 'YYYY[.MM[.DD[@HH[:MM[:SS[.SS]]]]]]';
 
   @override
@@ -1688,6 +1691,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mpExploredLengthLabel => 'Length';
+
+  @override
+  String get mpExportPictureAllScraps => 'Whole drawing';
+
+  @override
+  String get mpExportPictureCaption => 'Name and scale under the drawing';
+
+  @override
+  String mpExportPictureDownloaded(String fileName) {
+    return 'Look for $fileName in your downloads. If it isn\'t there, hold your finger on the picture above to save it.';
+  }
+
+  @override
+  String get mpExportPictureFailed =>
+      'There is nothing to draw, or the drawing has problems to fix first.';
+
+  @override
+  String get mpExportPictureImages => 'Images behind the drawing';
+
+  @override
+  String get mpExportPictureMenu => 'Export as picture…';
+
+  @override
+  String get mpExportPictureNotShared =>
+      'The picture was not shared. You can save it instead.';
+
+  @override
+  String mpExportPictureOneScrap(String scrapName) {
+    return 'Only $scrapName';
+  }
+
+  @override
+  String get mpExportPictureSave => 'Save';
+
+  @override
+  String get mpExportPictureSaveFailed =>
+      'The picture could not be saved there. Try another folder.';
+
+  @override
+  String get mpExportPictureSaved => 'Picture saved.';
+
+  @override
+  String get mpExportPictureShare => 'Share';
+
+  @override
+  String get mpExportPictureSizeLarge => 'Large';
+
+  @override
+  String get mpExportPictureSizeMedium => 'Medium';
+
+  @override
+  String get mpExportPictureSizeSmall => 'Small';
+
+  @override
+  String get mpExportPictureTitle => 'Export as picture';
 
   @override
   String get mpExtendStationLabel => 'Station';
@@ -2219,6 +2277,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpSettingsEnumTextEditorAutocompleteOff => 'Off';
 
   @override
+  String get mpSettingsEnumThemeDark => 'Dark';
+
+  @override
+  String get mpSettingsEnumThemeDevice => 'As the device';
+
+  @override
+  String get mpSettingsEnumThemeLight => 'Light';
+
+  @override
   String get mpSettingsEnumVisualizationMethodMapiahPlaceholder =>
       'Mapiah placeholder';
 
@@ -2297,6 +2364,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Recent projects/files';
 
   @override
+  String get mpSettingsSettingMainTheme => 'Theme';
+
+  @override
   String get mpSettingsSettingMainTherionExecutablePath =>
       'Therion executable path';
 
@@ -2317,6 +2387,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mpSettingsSettingTH2EditClipAtScrapBorder =>
       'Clip drawings at the scrap border';
+
+  @override
+  String get mpSettingsSettingTH2EditDarkDrawing =>
+      'Dark drawing in the dark theme';
 
   @override
   String get mpSettingsSettingTH2EditEnableElementTransforms =>

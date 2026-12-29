@@ -2886,6 +2886,12 @@ abstract class AppLocalizations {
   /// **'Copyright'**
   String get mpCopyrightMessageLabel;
 
+  /// Switch of the dark theme. Used on: lib/src/interface_styles/mp_style_options_panel.dart, lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Dark theme'**
+  String get mpDarkTheme;
+
   /// The hint for the end date field in the date interval dialog. Used on: _MPDateIntervalInputWidgetState.build
   ///
   /// In en, this message translates to:
@@ -3047,6 +3053,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Length'**
   String get mpExploredLengthLabel;
+
+  /// Choice of what the picture shows: all the scraps. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Whole drawing'**
+  String get mpExportPictureAllScraps;
+
+  /// Switch of the caption of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Name and scale under the drawing'**
+  String get mpExportPictureCaption;
+
+  /// Shown in a browser after a download was asked for, since it doesn't say if it was blocked. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Look for {fileName} in your downloads. If it isn\'t there, hold your finger on the picture above to save it.'**
+  String mpExportPictureDownloaded(String fileName);
+
+  /// Shown instead of the picture when it can't be made. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to draw, or the drawing has problems to fix first.'**
+  String get mpExportPictureFailed;
+
+  /// Switch of the images, such as scanned sketches, in the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Images behind the drawing'**
+  String get mpExportPictureImages;
+
+  /// Menu entry and command that open the window that makes a picture of the drawing. Used on: lib/src/widgets/mp_workspace_window_widget.dart, lib/src/interface_styles/mp_style_commands.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Export as picture…'**
+  String get mpExportPictureMenu;
+
+  /// Shown when the sharing sheet was closed or refused. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'The picture was not shared. You can save it instead.'**
+  String get mpExportPictureNotShared;
+
+  /// Choice of what the picture shows: one scrap. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Only {scrapName}'**
+  String mpExportPictureOneScrap(String scrapName);
+
+  /// Button that saves the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get mpExportPictureSave;
+
+  /// Shown when saving the picture failed. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'The picture could not be saved there. Try another folder.'**
+  String get mpExportPictureSaveFailed;
+
+  /// Shown when the picture was saved. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Picture saved.'**
+  String get mpExportPictureSaved;
+
+  /// Button that opens the sharing sheet of the phone with the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get mpExportPictureShare;
+
+  /// Size of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get mpExportPictureSizeLarge;
+
+  /// Size of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get mpExportPictureSizeMedium;
+
+  /// Size of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get mpExportPictureSizeSmall;
+
+  /// Title of the window that makes a picture of the drawing. Used on: lib/src/picture_export/mp_picture_export_dialog.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Export as picture'**
+  String get mpExportPictureTitle;
 
   /// The label for the extend station type. Used on: lib/src/widgets/options/mp_station_type_option_widget.dart
   ///
@@ -4009,6 +4111,24 @@ abstract class AppLocalizations {
   /// **'Off'**
   String get mpSettingsEnumTextEditorAutocompleteOff;
 
+  /// Choice of the theme setting. Used on: lib/src/controllers/types/mp_setting_type.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get mpSettingsEnumThemeDark;
+
+  /// Choice of the theme setting: light or dark as the operating system. Used on: lib/src/controllers/types/mp_setting_type.dart
+  ///
+  /// In en, this message translates to:
+  /// **'As the device'**
+  String get mpSettingsEnumThemeDevice;
+
+  /// Choice of the theme setting. Used on: lib/src/controllers/types/mp_setting_type.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get mpSettingsEnumThemeLight;
+
   /// No description provided for @mpSettingsEnumVisualizationMethodMapiahPlaceholder.
   ///
   /// In en, this message translates to:
@@ -4153,6 +4273,12 @@ abstract class AppLocalizations {
   /// **'Recent projects/files'**
   String get mpSettingsSettingMainRecentProjectsCount;
 
+  /// Label for the setting with the colors of the windows. Used on: lib/src/pages/mp_settings_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get mpSettingsSettingMainTheme;
+
   /// Label for Therion executable path setting. Used on: lib/src/pages/mp_settings_page.dart
   ///
   /// In en, this message translates to:
@@ -4188,6 +4314,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clip drawings at the scrap border'**
   String get mpSettingsSettingTH2EditClipAtScrapBorder;
+
+  /// Label for the setting that makes the drawing area dark too, in the dark theme. Used on: lib/src/pages/mp_settings_page.dart, lib/src/interface_styles/mp_style_options_panel.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Dark drawing in the dark theme'**
+  String get mpSettingsSettingTH2EditDarkDrawing;
 
   /// The label for the TH2 edit setting that enables scale, rotate and mirror actions for selected elements. Used on: lib/src/pages/mp_settings_page.dart
   ///

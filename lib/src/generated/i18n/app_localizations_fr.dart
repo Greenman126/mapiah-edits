@@ -1637,6 +1637,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mpCopyrightMessageLabel => 'Copyright';
 
   @override
+  String get mpDarkTheme => 'Thème sombre';
+
+  @override
   String get mpDateIntervalEndDateHint => 'AAAA[.MM[.JJ[@HH[:MM[:SS[.SS]]]]]]';
 
   @override
@@ -1722,6 +1725,61 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mpExploredLengthLabel => 'Longueur';
+
+  @override
+  String get mpExportPictureAllScraps => 'Dessin entier';
+
+  @override
+  String get mpExportPictureCaption => 'Nom et échelle sous le dessin';
+
+  @override
+  String mpExportPictureDownloaded(String fileName) {
+    return 'Cherchez $fileName dans vos téléchargements. S\'il n\'y est pas, gardez le doigt sur l\'image ci-dessus pour l\'enregistrer.';
+  }
+
+  @override
+  String get mpExportPictureFailed =>
+      'Il n\'y a rien à dessiner, ou le dessin a des problèmes à corriger d\'abord.';
+
+  @override
+  String get mpExportPictureImages => 'Images derrière le dessin';
+
+  @override
+  String get mpExportPictureMenu => 'Exporter en image…';
+
+  @override
+  String get mpExportPictureNotShared =>
+      'L\'image n\'a pas été partagée. Vous pouvez l\'enregistrer.';
+
+  @override
+  String mpExportPictureOneScrap(String scrapName) {
+    return 'Seulement $scrapName';
+  }
+
+  @override
+  String get mpExportPictureSave => 'Enregistrer';
+
+  @override
+  String get mpExportPictureSaveFailed =>
+      'L\'image n\'a pas pu être enregistrée à cet endroit. Essayez un autre dossier.';
+
+  @override
+  String get mpExportPictureSaved => 'Image enregistrée.';
+
+  @override
+  String get mpExportPictureShare => 'Partager';
+
+  @override
+  String get mpExportPictureSizeLarge => 'Grande';
+
+  @override
+  String get mpExportPictureSizeMedium => 'Moyenne';
+
+  @override
+  String get mpExportPictureSizeSmall => 'Petite';
+
+  @override
+  String get mpExportPictureTitle => 'Exporter en image';
 
   @override
   String get mpExtendStationLabel => 'Station';
@@ -2259,6 +2317,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mpSettingsEnumTextEditorAutocompleteOff => 'Désactivée';
 
   @override
+  String get mpSettingsEnumThemeDark => 'Sombre';
+
+  @override
+  String get mpSettingsEnumThemeDevice => 'Comme l\'appareil';
+
+  @override
+  String get mpSettingsEnumThemeLight => 'Clair';
+
+  @override
   String get mpSettingsEnumVisualizationMethodMapiahPlaceholder =>
       'Symboles simplifiés de Mapiah';
 
@@ -2337,6 +2404,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Projets/fichiers récents';
 
   @override
+  String get mpSettingsSettingMainTheme => 'Thème';
+
+  @override
   String get mpSettingsSettingMainTherionExecutablePath =>
       'Chemin du programme Therion';
 
@@ -2359,6 +2429,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mpSettingsSettingTH2EditClipAtScrapBorder =>
       'Découper le dessin au bord du scrap';
+
+  @override
+  String get mpSettingsSettingTH2EditDarkDrawing =>
+      'Dessin sombre dans le thème sombre';
 
   @override
   String get mpSettingsSettingTH2EditEnableElementTransforms =>

@@ -9,6 +9,7 @@ import 'package:mapiah/src/elements/types/mp_pla_type_subtype.dart';
 import 'package:mapiah/src/elements/types/th_area_type.dart';
 import 'package:mapiah/src/elements/types/th_line_type.dart';
 import 'package:mapiah/src/elements/types/th_point_type.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
 import 'package:mapiah/src/interface_styles/mp_style_scope.dart';
@@ -162,10 +163,12 @@ class MPSymbolTile extends StatelessWidget {
                               borderRadius: BorderRadius.circular(
                                 5 * metrics.scale,
                               ),
-                              child: MPSymbolPicture(
-                                symbol: symbol,
-                                controller: controller,
-                                size: pictureSize,
+                              child: MPDarkTheme.drawing(
+                                child: MPSymbolPicture(
+                                  symbol: symbol,
+                                  controller: controller,
+                                  size: pictureSize,
+                                ),
                               ),
                             ),
                             if ((isStarred == null) && (saved != null))

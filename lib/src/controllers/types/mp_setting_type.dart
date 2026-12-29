@@ -8,6 +8,7 @@ import 'package:mapiah/src/controllers/types/mp_pan_mouse_button.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_enum_definition.dart';
 import 'package:mapiah/src/controllers/types/mp_text_editor_autocomplete.dart';
 import 'package:mapiah/src/controllers/types/mp_th2_edit_visualization_method.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 
 enum MPSettingID {
   Internal_DefaultAreaOptions,
@@ -40,10 +41,12 @@ enum MPSettingID {
   Main_LocaleID,
   Main_RecentProjectsCount,
   Main_TelemetryConsent,
+  Main_Theme,
   ProjectTree_SidebarWidth,
   TH2Edit_AreaPatternOpacityPercent,
   TH2Edit_AreaSymbolUnit,
   TH2Edit_ClipAtScrapBorder,
+  TH2Edit_DarkDrawing,
   TH2Edit_EnableElementTransforms,
   TH2Edit_EnableSnap,
   TH2Edit_EnableSpecialBorderForIDSet,
@@ -111,10 +114,12 @@ enum MPSettingID {
     MPSettingID.Main_LocaleID: MPSettingType.string,
     MPSettingID.Main_RecentProjectsCount: MPSettingType.int,
     MPSettingID.Main_TelemetryConsent: MPSettingType.bool,
+    MPSettingID.Main_Theme: MPSettingType.enumeration,
     MPSettingID.ProjectTree_SidebarWidth: MPSettingType.double,
     MPSettingID.TH2Edit_AreaPatternOpacityPercent: MPSettingType.int,
     MPSettingID.TH2Edit_AreaSymbolUnit: MPSettingType.double,
     MPSettingID.TH2Edit_ClipAtScrapBorder: MPSettingType.bool,
+    MPSettingID.TH2Edit_DarkDrawing: MPSettingType.bool,
     MPSettingID.TH2Edit_EnableElementTransforms: MPSettingType.bool,
     MPSettingID.TH2Edit_EnableSnap: MPSettingType.bool,
     MPSettingID.TH2Edit_EnableSpecialBorderForIDSet: MPSettingType.bool,
@@ -177,6 +182,18 @@ enum MPSettingID {
 
   static final Map<MPSettingID, MPSettingEnumDefinition>
   enumDefinitions = <MPSettingID, MPSettingEnumDefinition>{
+    MPSettingID.Main_Theme: MPSettingEnumDefinitionImpl<MPAppTheme>(
+      enumValues: MPAppTheme.values,
+      explicitDefaultValue: MPAppTheme.light,
+      parser: (String storedValue) =>
+          MPAppTheme.values.asNameMap()[storedValue],
+      localizedLabelBuilder: (appLocalizations, MPAppTheme value) =>
+          switch (value) {
+            MPAppTheme.light => appLocalizations.mpSettingsEnumThemeLight,
+            MPAppTheme.dark => appLocalizations.mpSettingsEnumThemeDark,
+            MPAppTheme.device => appLocalizations.mpSettingsEnumThemeDevice,
+          },
+    ),
     MPSettingID.TH2Edit_NewLineCreationMethod:
         MPSettingEnumDefinitionImpl<MPNewLineCreationMethod>(
           enumValues: MPNewLineCreationMethod.values,

@@ -2467,6 +2467,11 @@
     "description": "The label for the copyright message. Used on: lib/src/widgets/options/mp_copyright_option_widget.dart",
     "type": "text"
   },
+  "mpDarkTheme": "Dark theme",
+  "@mpDarkTheme": {
+    "description": "Switch of the dark theme. Used on: lib/src/interface_styles/mp_style_options_panel.dart, lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
   "mpDateIntervalEndDateHint": "YYYY[.MM[.DD[@HH[:MM[:SS[.SS]]]]]]",
   "@mpDateIntervalEndDateHint": {
     "description": "The hint for the end date field in the date interval dialog. Used on: _MPDateIntervalInputWidgetState.build",
@@ -2600,6 +2605,96 @@
   "mpExploredLengthLabel": "Length",
   "@mpExploredLengthLabel": {
     "description": "The label for the explored length type. Used on: lib/src/widgets/options/mp_distance_type_option_widget.dart",
+    "type": "text"
+  },
+  "mpExportPictureAllScraps": "Whole drawing",
+  "@mpExportPictureAllScraps": {
+    "description": "Choice of what the picture shows: all the scraps. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureCaption": "Name and scale under the drawing",
+  "@mpExportPictureCaption": {
+    "description": "Switch of the caption of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureDownloaded": "Look for {fileName} in your downloads. If it isn't there, hold your finger on the picture above to save it.",
+  "@mpExportPictureDownloaded": {
+    "description": "Shown in a browser after a download was asked for, since it doesn't say if it was blocked. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "mpExportPictureFailed": "There is nothing to draw, or the drawing has problems to fix first.",
+  "@mpExportPictureFailed": {
+    "description": "Shown instead of the picture when it can't be made. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureImages": "Images behind the drawing",
+  "@mpExportPictureImages": {
+    "description": "Switch of the images, such as scanned sketches, in the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureMenu": "Export as picture…",
+  "@mpExportPictureMenu": {
+    "description": "Menu entry and command that open the window that makes a picture of the drawing. Used on: lib/src/widgets/mp_workspace_window_widget.dart, lib/src/interface_styles/mp_style_commands.dart",
+    "type": "text"
+  },
+  "mpExportPictureNotShared": "The picture was not shared. You can save it instead.",
+  "@mpExportPictureNotShared": {
+    "description": "Shown when the sharing sheet was closed or refused. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureOneScrap": "Only {scrapName}",
+  "@mpExportPictureOneScrap": {
+    "description": "Choice of what the picture shows: one scrap. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text",
+    "placeholders": {
+      "scrapName": {
+        "type": "String"
+      }
+    }
+  },
+  "mpExportPictureSave": "Save",
+  "@mpExportPictureSave": {
+    "description": "Button that saves the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureSaveFailed": "The picture could not be saved there. Try another folder.",
+  "@mpExportPictureSaveFailed": {
+    "description": "Shown when saving the picture failed. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureSaved": "Picture saved.",
+  "@mpExportPictureSaved": {
+    "description": "Shown when the picture was saved. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureShare": "Share",
+  "@mpExportPictureShare": {
+    "description": "Button that opens the sharing sheet of the phone with the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureSizeLarge": "Large",
+  "@mpExportPictureSizeLarge": {
+    "description": "Size of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureSizeMedium": "Medium",
+  "@mpExportPictureSizeMedium": {
+    "description": "Size of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureSizeSmall": "Small",
+  "@mpExportPictureSizeSmall": {
+    "description": "Size of the picture. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
+    "type": "text"
+  },
+  "mpExportPictureTitle": "Export as picture",
+  "@mpExportPictureTitle": {
+    "description": "Title of the window that makes a picture of the drawing. Used on: lib/src/picture_export/mp_picture_export_dialog.dart",
     "type": "text"
   },
   "mpExtendStationLabel": "Station",
@@ -3455,6 +3550,21 @@
     "description": "Value of the text editor autocomplete setting: the list never opens. Used on: enum-backed settings UI",
     "type": "text"
   },
+  "mpSettingsEnumThemeDark": "Dark",
+  "@mpSettingsEnumThemeDark": {
+    "description": "Choice of the theme setting. Used on: lib/src/controllers/types/mp_setting_type.dart",
+    "type": "text"
+  },
+  "mpSettingsEnumThemeDevice": "As the device",
+  "@mpSettingsEnumThemeDevice": {
+    "description": "Choice of the theme setting: light or dark as the operating system. Used on: lib/src/controllers/types/mp_setting_type.dart",
+    "type": "text"
+  },
+  "mpSettingsEnumThemeLight": "Light",
+  "@mpSettingsEnumThemeLight": {
+    "description": "Choice of the theme setting. Used on: lib/src/controllers/types/mp_setting_type.dart",
+    "type": "text"
+  },
   "mpSettingsEnumVisualizationMethodMapiahPlaceholder": "Mapiah placeholder",
   "mpSettingsEnumVisualizationMethodTherionASF": "Therion ASF",
   "mpSettingsEnumVisualizationMethodTherionAUT": "Therion AUT",
@@ -3539,6 +3649,11 @@
     "description": "Label for the setting of how many projects and files the recent projects/files list keeps. Used on: lib/src/pages/mp_settings_page.dart",
     "type": "text"
   },
+  "mpSettingsSettingMainTheme": "Theme",
+  "@mpSettingsSettingMainTheme": {
+    "description": "Label for the setting with the colors of the windows. Used on: lib/src/pages/mp_settings_page.dart",
+    "type": "text"
+  },
   "mpSettingsSettingMainTherionExecutablePath": "Therion executable path",
   "@mpSettingsSettingMainTherionExecutablePath": {
     "description": "Label for Therion executable path setting. Used on: lib/src/pages/mp_settings_page.dart",
@@ -3567,6 +3682,11 @@
   "mpSettingsSettingTH2EditClipAtScrapBorder": "Clip drawings at the scrap border",
   "@mpSettingsSettingTH2EditClipAtScrapBorder": {
     "description": "Label for the setting that clips each drawing at the border of its scrap, as Therion does. Used on: lib/src/pages/mp_settings_page.dart",
+    "type": "text"
+  },
+  "mpSettingsSettingTH2EditDarkDrawing": "Dark drawing in the dark theme",
+  "@mpSettingsSettingTH2EditDarkDrawing": {
+    "description": "Label for the setting that makes the drawing area dark too, in the dark theme. Used on: lib/src/pages/mp_settings_page.dart, lib/src/interface_styles/mp_style_options_panel.dart",
     "type": "text"
   },
   "mpSettingsSettingTH2EditEnableElementTransforms": "Enable element transforms",

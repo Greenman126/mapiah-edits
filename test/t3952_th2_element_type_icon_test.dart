@@ -19,6 +19,7 @@ import 'package:mapiah/src/controllers/mp_visual_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/controllers/types/mp_th2_edit_visualization_method.dart';
+import 'package:mapiah/src/dark_theme/mp_dark_theme.dart';
 import 'package:mapiah/src/elements/th_element.dart';
 import 'package:mapiah/src/elements/types/th_area_type.dart';
 import 'package:mapiah/src/elements/types/th_line_type.dart';
@@ -1134,10 +1135,22 @@ void main() {
       await tester.pumpAndSettle();
       expect(paintedKey(tester).interiorColor, Colors.white);
 
-      // The placeholder method follows the dark theme.
+      // The placeholder method too: the filter of the dark theme changes the
+      // colors of all of them after they are painted.
       setMethod(MPTH2EditVisualizationMethod.mapiahPlaceholder);
       await tester.pumpAndSettle();
-      expect(paintedKey(tester).interiorColor, Colors.black);
+      expect(paintedKey(tester).interiorColor, Colors.white);
+      expect(
+        tester
+            .widget<ColorFiltered>(
+              find.descendant(
+                of: find.byType(TH2ElementTypeIconWidget),
+                matching: find.byType(ColorFiltered),
+              ),
+            )
+            .colorFilter,
+        MPDarkTheme.drawingFilter,
+      );
     });
 
     testWidgets('a mounted icon repaints after eviction and clearing', (
