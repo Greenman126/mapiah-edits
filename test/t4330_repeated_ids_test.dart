@@ -243,7 +243,7 @@ void main() {
       /// What was fixed is what a new load reads.
       final TH2File reloaded = (await TH2TextApplyTestAux.load(
         fixedText,
-        filename: '/tmp/t4270_reloaded.th2',
+        filename: '/tmp/t4330_reloaded.th2',
       )).th2File;
 
       expect(reloaded.repeatedTHIDs, isEmpty);
@@ -409,7 +409,7 @@ void main() {
 
       final TH2FileEditController controller = mpLocator.mpGeneralController
           .getTH2FileEditController(
-            filename: '/tmp/t4270_screen.th2',
+            filename: '/tmp/t4330_screen.th2',
             fileBytes: Uint8List.fromList(utf8.encode(text)),
           );
 
