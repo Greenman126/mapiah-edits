@@ -20,21 +20,25 @@ enum _Reading {
   depth(<String>['depth']),
   depthChange(<String>['depthchange']),
   direction(<String>['direction']),
+  down(<String>['down', 'floor']),
   easting(<String>['dx', 'easting']),
   from(<String>['from']),
   fromCounter(<String>['fromcount', 'fromcounter']),
   fromDepth(<String>['fromdepth']),
   gradient(<String>['clino', 'gradient']),
   ignoreAll(<String>['ignoreall']),
+  left(<String>['left']),
   length(<String>['length', 'tape']),
   newline(<String>['newline']),
   northing(<String>['dy', 'northing']),
   other(<String>[]),
   position(<String>['position']),
+  right(<String>['right']),
   station(<String>['station']),
   to(<String>['to']),
   toCounter(<String>['tocount', 'tocounter']),
   toDepth(<String>['todepth']),
+  up(<String>['ceiling', 'up']),
   x(<String>['x']),
   y(<String>['y']),
   z(<String>['z']);
@@ -61,6 +65,12 @@ enum _Reading {
   };
 
   bool get isAngle => (quantity == bearing) || (quantity == gradient);
+
+  /// Whether it is how far a wall, the roof or the floor is.
+  bool get isDimension => switch (this) {
+    left || right || up || down => true,
+    _ => false,
+  };
 }
 
 /// How a centreline's data lines say the shots.
@@ -166,6 +176,13 @@ class _ShotReadings {
   final Map<_Reading, double> values = <_Reading, double>{};
 
   final Map<_Reading, String> stations = <_Reading, String>{};
+
+  /// The dimensions of the passage at the first station of the shot, or at
+  /// the station of interleaved data.
+  final Map<_Reading, double> dimensions = <_Reading, double>{};
+
+  /// Those at the second station, that only a pair such as `[1.5 2]` gives.
+  final Map<_Reading, double> endDimensions = <_Reading, double>{};
 
   bool isBackwards = false;
 
@@ -647,10 +664,6 @@ class _CentrelineReader {
   void _readData(List<String> words) {
     final List<_Reading> order = _settings.order;
 
-    if (_settings.style == _Style.dimensions) {
-      return;
-    }
-
     final _ShotReadings readings = (_position == 0)
         ? _ShotReadings(_settings)
         : (_current ??= _ShotReadings(_settings));
@@ -695,6 +708,8 @@ class _CentrelineReader {
         readings.isBackwards = (word.toLowerCase() == 'b');
       case _Reading.other:
         break;
+      case _Reading.left || _Reading.right || _Reading.up || _Reading.down:
+        _readDimension(readings, reading, word);
       default:
         final double? value = _valueOf(word, isAngle: reading.isAngle);
 
@@ -705,6 +720,51 @@ class _CentrelineReader {
                     value);
         }
     }
+  }
+
+  /// One left out, or below 0, isn't known.
+  void _readDimension(_ShotReadings readings, _Reading reading, String word) {
+    final List<String> words = GrammarUtils.argumentValue(word)
+        .trim()
+        .split(RegExp(r'\s+'));
+
+    for (final (int index, Map<_Reading, double> dimensions)
+        in <Map<_Reading, double>>[
+          readings.dimensions,
+          readings.endDimensions,
+        ].indexed) {
+      final double? value = (index < words.length)
+          ? double.tryParse(words[index])
+          : null;
+
+      if ((value != null) && value.isFinite && (value >= 0)) {
+        dimensions[reading] =
+            _settings.conversions[reading]?.apply(value) ?? value;
+      }
+    }
+  }
+
+  void _addDimensions(
+    Map<_Reading, double> dimensions, {
+    required String station,
+    String? ahead,
+    String? behind,
+  }) {
+    if (dimensions.isEmpty) {
+      return;
+    }
+
+    measures.dimensions.add(
+      MPSurveyDimensions(
+        station: station,
+        ahead: ahead,
+        behind: behind,
+        left: dimensions[_Reading.left],
+        right: dimensions[_Reading.right],
+        up: dimensions[_Reading.up],
+        down: dimensions[_Reading.down],
+      ),
+    );
   }
 
   /// The number [word] stands for; infinite for `up` and `down`, null for a
@@ -745,6 +805,12 @@ class _CentrelineReader {
     }
 
     if (_isInterleaved) {
+      _addStationDimensions(readings);
+
+      if (readings.settings.style == _Style.dimensions) {
+        return;
+      }
+
       _addInterleavedShotTo(readings);
       _previous = readings;
 
@@ -755,7 +821,29 @@ class _CentrelineReader {
     final String? to = readings.stations[_Reading.to];
 
     if ((from != null) && (to != null)) {
+      final bool isSplay = _isSplay(readings, from, to);
+
+      if (!isSplay) {
+        _addDimensions(readings.dimensions, station: from, ahead: to);
+        _addDimensions(readings.endDimensions, station: to, behind: from);
+      }
+
       _addShot(readings, from, to);
+    }
+  }
+
+  /// Those of a station of interleaved data, which come before its shot.
+  void _addStationDimensions(_ShotReadings readings) {
+    final String? station = readings.stations[_Reading.station];
+
+    if (station != null) {
+      _addDimensions(
+        readings.dimensions,
+        station: station,
+        behind: (readings.settings.style == _Style.dimensions)
+            ? null
+            : _previous?.stations[_Reading.station],
+      );
     }
   }
 
@@ -792,6 +880,7 @@ class _CentrelineReader {
     _position = 0;
 
     if ((_current != null) && _isInterleaved) {
+      _addStationDimensions(_current!);
       _addInterleavedShotTo(_current!);
     }
 
@@ -826,16 +915,18 @@ class _CentrelineReader {
         dz: dz,
         precision: settings.precision,
         isUnsurveyed: settings.style == _Style.nosurvey,
-        isSplay:
-            settings.isSplay ||
-            from.startsWith(MPSurveyShot.splayEndPrefix) ||
-            to.startsWith(MPSurveyShot.splayEndPrefix),
+        isSplay: _isSplay(readings, from, to),
         extendDirection: settings.extendDirection,
         extendRatio: settings.extendRatio,
         isIgnoredInExtended: settings.isIgnoredInExtended,
       ),
     );
   }
+
+  static bool _isSplay(_ShotReadings readings, String from, String to) =>
+      readings.settings.isSplay ||
+      from.startsWith(MPSurveyShot.splayEndPrefix) ||
+      to.startsWith(MPSurveyShot.splayEndPrefix);
 
   /// East, north and up, or null when a reading it needs is missing.
   (double, double, double)? _vectorOf(_ShotReadings readings) {

@@ -59,3 +59,4 @@ survey rabbit -title "Rabbit Cave"
 
 endsurvey rabbit
 
+input passage/passage.th

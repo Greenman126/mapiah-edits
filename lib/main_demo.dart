@@ -57,8 +57,9 @@ const Map<String, String> _files = <String, String>{
   /// Another version, to compare with.
   'rabbit-earlier.th2': 'assets/demo/rabbit_earlier_th2.txt',
 
-  /// Stations without walls.
-  'survey-only.th2': 'assets/demo/survey_only_th2.txt',
+  /// Stations without walls, and their measurements.
+  'passage/passage.th': 'assets/demo/passage_th.txt',
+  'passage/passage.th2': 'assets/demo/passage_th2.txt',
   'repeated-ids.th2': 'assets/demo/repeated_ids_th2.txt',
 
   /// Two walls that cross and two that almost meet.
@@ -110,6 +111,11 @@ Future<void> main() async {
     final String path = _pathOf(file.key);
     final String text = await rootBundle.loadString(file.value);
 
+    overrides.fs.directory(p.dirname(path)).createSync(recursive: true);
+    mpLocator.mpFileSystem.createDirectorySync(
+      p.dirname(path),
+      recursive: true,
+    );
     overrides.fs.file(path).writeAsStringSync(text);
     mpLocator.mpFileSystem.writeAsStringSync(path, text);
   }

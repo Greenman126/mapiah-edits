@@ -50,6 +50,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
   - [Loupe](#loupe)
   - [Measuring](#measuring)
   - [Scrap totals](#scrap-totals)
+  - [Suggested walls](#suggested-walls)
   - [Wall warnings](#wall-warnings)
   - [Neighboring scraps](#neighboring-scraps)
 - [Drawing lines](#drawing-lines)
@@ -702,6 +703,31 @@ To show or hide it, press Shift+T, or click its button in the top right corner.
 Therion closes the openings between walls with straight lines, and Mapiah measures the area the same way. So the area is only right once all the walls are drawn. If walls cross, the area isn't exact.
 
 The totals use the scale of the scrap. Without a scale they are in points of the drawing.
+
+### Suggested walls
+
+Mapiah can draw a first draft of the walls of a scrap from the measurements of the survey. You then change it to what you saw in the cave.
+
+The scrap needs stations with their names, and the project of the drawing must be open.
+
+1. Press Shift+G, or click _Suggest walls_ in the top right corner. In Workbench and Sketchbook, it is in the _View_ panel.
+2. Look at the suggested walls, which are dashed. They aren't in the drawing yet.
+3. Click _Add walls_, or _Cancel_ to leave the drawing as it was.
+
+Adding the walls is a single step to undo.
+
+Mapiah uses these measurements:
+
+* **In a plan**: the distances to the left and to the right, and the splay shots that aren't steep.
+* **In an elevation**: the distances up and down, and the splay shots near the plane of the drawing.
+
+Where a station has no measurements, the wall is as far as at the stations around it. The card says how many stations have some.
+
+A passage stays open at its last station, unless splay shots found the wall ahead. A loop also gets a wall around its pillar.
+
+A distance measured with a shot is the one at its first station. For both stations, write a pair, such as `[1.5 2]`.
+
+The suggestion knows only what was measured, so check it where the passage changes between stations. When the scrap already has walls, the card says so, and the new ones go over them.
 
 ### Wall warnings
 

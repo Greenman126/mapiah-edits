@@ -5,7 +5,6 @@ import 'dart:async';
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/auxiliary/mp_dialog_aux.dart';
 import 'package:mapiah/src/controllers/mp_workspace_window_controller.dart';
-import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/interface_styles/mp_guide.dart';
 
@@ -23,16 +22,12 @@ class _Feature {
   /// The file it is tried on.
   final String file;
 
-  /// Prepares the drawing for it.
-  final void Function(TH2FileEditController controller)? prepare;
-
   const _Feature({
     required this.id,
     required this.title,
     required this.text,
     this.button,
     this.file = 'rabbit.th2',
-    this.prepare,
   });
 }
 
@@ -73,6 +68,16 @@ class MPDemoFeatures {
           'to scatter blocks. The buttons beside it change the width and how '
           'dense it is.',
       button: 'point',
+    ),
+    _Feature(
+      id: 'walls',
+      title: 'Suggested walls',
+      text:
+          'This passage has only survey stations. Tap View, at the top right, '
+          'then Suggest walls. Dashed walls appear. Add walls keeps them. The '
+          'passage and its measurements are made up.',
+      button: 'view',
+      file: 'passage/passage.th2',
     ),
     _Feature(
       id: 'measure',
@@ -161,20 +166,12 @@ class MPDemoFeatures {
               title: feature.title,
               text: feature.text,
               highlight: (_) => feature.button,
-              onStart: (TH2FileEditController controller) => _start(
-                feature,
-                path: pathOf(feature.file),
-                controller: controller,
-              ),
+              onStart: (_) => _start(feature, path: pathOf(feature.file)),
             ),
         ],
       );
 
-  static void _start(
-    _Feature feature, {
-    required String path,
-    required TH2FileEditController controller,
-  }) {
+  static void _start(_Feature feature, {required String path}) {
     final MPWorkspaceWindowController window =
         mpLocator.mpGeneralController.mainWindow;
 
@@ -197,6 +194,5 @@ class MPDemoFeatures {
       MPSettingID.TH2Edit_ShowScrapTotals,
       feature.id == 'totals',
     );
-    feature.prepare?.call(controller);
   }
 }

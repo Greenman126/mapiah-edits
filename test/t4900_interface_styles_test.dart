@@ -681,6 +681,37 @@ void main() {
     }
   }
 
+  testWidgets('walls are suggested from the view panel', (
+    WidgetTester tester,
+  ) async {
+    final TH2FileEditController controller = await open(
+      tester,
+      style: MPInterfaceStyle.sketchbook,
+      size: const Size(390, 844),
+      isTouch: true,
+    );
+
+    await tester.tap(
+      find.byKey(const ValueKey<String>('MPStyleOptionsButton')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Suggest walls'));
+    await tester.pumpAndSettle();
+    expect(controller.suggestedWallsController.isShowing, isTrue);
+
+    /// This drawing is in no project: the card says so.
+    expect(
+      find.text(AppLocalizationsEn().mpSuggestedWallsNoProject),
+      findsOneWidget,
+    );
+    await tester.tap(
+      find.byKey(const ValueKey<String>('MPSuggestedWallsCancel')),
+    );
+    await tester.pumpAndSettle();
+    expect(controller.suggestedWallsController.isShowing, isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final MPInterfaceStyle style in <MPInterfaceStyle>[
     MPInterfaceStyle.sketchbook,
     MPInterfaceStyle.workbench,
