@@ -278,19 +278,11 @@ abstract class THCommandOption with MPTH2FileReferenceMixin {
           parentMPID: parentMPID,
           choice: value,
         );
-      case THCommandOptionType.altitude:
-      // return THAltitudeCommandOption(value);
-      case THCommandOptionType.altitudeValue:
-      // return THAltitudeValueCommandOption(value);
       case THCommandOptionType.anchors:
         return THAnchorsCommandOption.fromString(
           parentMPID: parentMPID,
           choice: value,
         );
-      case THCommandOptionType.attr:
-      // return THAttrCommandOption(value);
-      case THCommandOptionType.author:
-      // return THAuthorCommandOption(value);
       case THCommandOptionType.border:
         return THBorderCommandOption.fromString(
           parentMPID: parentMPID,
@@ -306,34 +298,16 @@ abstract class THCommandOption with MPTH2FileReferenceMixin {
           parentMPID: parentMPID,
           choice: value,
         );
-      case THCommandOptionType.context:
-      // return THContextCommandOption(value);
-      case THCommandOptionType.copyright:
-      // return THCopyrightCommandOption(value);
-      case THCommandOptionType.cs:
-      // return THCSCommandOption(value);
-      case THCommandOptionType.dateValue:
-      // return THDateValueCommandOption(value);
-      case THCommandOptionType.dimensionsValue:
-      // return THDimensionsValueCommandOption(value);
-      case THCommandOptionType.dist:
-      // return THDistCommandOption(value);
-      case THCommandOptionType.explored:
-      // return THExploredCommandOption(value);
       case THCommandOptionType.flip:
         return THFlipCommandOption.fromString(
           parentMPID: parentMPID,
           choice: value,
         );
-      case THCommandOptionType.from:
-      // return THFromCommandOption(value);
       case THCommandOptionType.head:
         return THHeadCommandOption.fromString(
           parentMPID: parentMPID,
           choice: value,
         );
-      case THCommandOptionType.id:
-      // return THIDCommandOption(value);
       case THCommandOptionType.lineDirection:
         return THLineDirectionCommandOption.fromString(
           parentMPID: parentMPID,
@@ -344,8 +318,6 @@ abstract class THCommandOption with MPTH2FileReferenceMixin {
           parentMPID: parentMPID,
           choice: value,
         );
-      case THCommandOptionType.lineHeight:
-      // return THLineHeightCommandOption(value);
       case THCommandOptionType.linePointDirection:
         return THLinePointDirectionCommandOption.fromString(
           parentMPID: parentMPID,
@@ -356,32 +328,16 @@ abstract class THCommandOption with MPTH2FileReferenceMixin {
           parentMPID: parentMPID,
           choice: value,
         );
-      case THCommandOptionType.plScale:
-      // return THLineScaleCommandOption(value);
-      case THCommandOptionType.lSize:
-      // return THLSizeCommandOption(value);
-      case THCommandOptionType.mark:
-      // return THMarkCommandOption(value);
-      case THCommandOptionType.station:
-      // return THNameCommandOption(value);
-      case THCommandOptionType.orientation:
-      // return THOrientationCommandOption(value);
       case THCommandOptionType.outline:
         return THOutlineCommandOption.fromString(
           parentMPID: parentMPID,
           choice: value,
         );
-      case THCommandOptionType.passageHeightValue:
-      // return THPassageHeightValueCommandOption(value);
       case THCommandOptionType.place:
         return THPlaceCommandOption.fromString(
           parentMPID: parentMPID,
           choice: value,
         );
-      case THCommandOptionType.pointHeightValue:
-      // return THPointHeightValueCommandOption(value);
-      case THCommandOptionType.projection:
-      // return THProjectionCommandOption(value);
       case THCommandOptionType.rebelays:
         return THRebelaysCommandOption.fromString(
           parentMPID: parentMPID,
@@ -392,41 +348,26 @@ abstract class THCommandOption with MPTH2FileReferenceMixin {
           parentMPID: parentMPID,
           choice: value,
         );
-      case THCommandOptionType.scrap:
-      // return THScrapCommandOption(value);
-      case THCommandOptionType.scrapScale:
-      // return THScrapScaleCommandOption(value);
-      case THCommandOptionType.sketch:
-      // return THSketchCommandOption(value);
       case THCommandOptionType.smooth:
         return THSmoothCommandOption.fromString(
           parentMPID: parentMPID,
           choice: value,
         );
-      case THCommandOptionType.stationNames:
-      // return THStationNamesCommandOption(value);
-      case THCommandOptionType.stations:
-      // return THStationsCommandOption(value);
-      case THCommandOptionType.subtype:
-      // return THSubtypeCommandOption(value);
-      case THCommandOptionType.text:
-      // return THTextCommandOption(value);
-      case THCommandOptionType.title:
-      // return THTitleCommandOption(value);
-      case THCommandOptionType.unrecognizedCommandOption:
-      // return THUnrecognizedCommandOption(value);
       case THCommandOptionType.visibility:
         return THVisibilityCommandOption.fromString(
           parentMPID: parentMPID,
           choice: value,
         );
       case THCommandOptionType.walls:
-      // return THWallsCommandOption(value);
+        return THWallsCommandOption.fromString(
+          parentMPID: parentMPID,
+          choice: value,
+        );
+      default:
+        throw THCustomException(
+          'THCommandOption.byType: Unsupported option type: $type',
+        );
     }
-
-    throw THCustomException(
-      'THCommandOption.byType: Unsupported option type: $type',
-    );
   }
 
   static dynamic getDefaultChoice(THCommandOptionType type) {

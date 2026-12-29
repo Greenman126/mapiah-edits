@@ -981,6 +981,8 @@ class _MPSettingsPageState extends State<MPSettingsPage> {
             .mpSettingsSettingTH2EditAreaPatternOpacityPercent;
       case MPSettingID.TH2Edit_AreaSymbolUnit:
         return appLocalizations.mpSettingsSettingTH2EditAreaSymbolUnit;
+      case MPSettingID.TH2Edit_ClipAtScrapBorder:
+        return appLocalizations.mpSettingsSettingTH2EditClipAtScrapBorder;
       case MPSettingID.TH2Edit_EnableElementTransforms:
         return appLocalizations.mpSettingsSettingTH2EditEnableElementTransforms;
       case MPSettingID.TH2Edit_EnableSnap:
@@ -1026,6 +1028,10 @@ class _MPSettingsPageState extends State<MPSettingsPage> {
         return appLocalizations.mpSettingsSettingTH2EditShowLinePoints;
       case MPSettingID.TH2Edit_ShowLoupe:
         return appLocalizations.mpSettingsSettingTH2EditShowLoupe;
+      case MPSettingID.TH2Edit_ShowWallWarnings:
+        return appLocalizations.mpSettingsSettingTH2EditShowWallWarnings;
+      case MPSettingID.TH2Edit_ShowNeighboringScraps:
+        return appLocalizations.mpSettingsSettingTH2EditShowNeighboringScraps;
       case MPSettingID.TH2Edit_SnapAngle:
         return appLocalizations.mpSettingsSettingTH2EditSnapAngle;
       case MPSettingID.TH2Edit_TwoFingerDragSpeed:

@@ -43,6 +43,10 @@ enum TH2FileWarningKind {
   /// accepts on the `scrap` line but not there, as in `endscrap x.s`:
   /// Therion stops at it. The ID isn't needed.
   endscrapID,
+
+  /// Another element of the file has the ID of this one: Therion stops at the
+  /// second one.
+  repeatedID,
 }
 
 /// A line of a `.th2` file that Mapiah accepts but Therion reads
@@ -112,8 +116,17 @@ class TH2FileWarningAux {
   static List<TH2FileWarning> warningsOf(TH2File th2File) {
     final List<TH2FileWarning> warnings = <TH2FileWarning>[];
 
+    final Set<int> repeatedIDMPIDs = <int>{
+      for (final String thID in th2File.repeatedTHIDs)
+        ...th2File.mpIDsByTHID(thID),
+    };
+
     for (final THElement element in th2File.elements.values) {
       warnings.addAll(warningsOfElement(element));
+
+      if (repeatedIDMPIDs.contains(element.mpID)) {
+        warnings.add(_repeatedIDWarning(element, th2File));
+      }
 
       if (element is THEndscrap) {
         final TH2FileWarning? warning = _endscrapIDWarning(element, th2File);
@@ -125,6 +138,18 @@ class TH2FileWarningAux {
     }
 
     return warnings;
+  }
+
+  static TH2FileWarning _repeatedIDWarning(THElement element, TH2File th2File) {
+    final String id = th2File.thidByElement(element);
+
+    return TH2FileWarning(
+      kind: TH2FileWarningKind.repeatedID,
+      mpID: element.mpID,
+      sourceLine: element.originalLineInTH2File.isNotEmpty
+          ? therionLine(element.originalLineInTH2File)
+          : ((element is THScrap) ? 'scrap $id' : '-id $id'),
+    );
   }
 
   static TH2FileWarning? _endscrapIDWarning(

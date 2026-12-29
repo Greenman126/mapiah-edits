@@ -387,6 +387,9 @@ enum MPShortcut {
     MPShortcutKeys(LogicalKeyboardKey.keyK, alt: true, shift: true),
   ]),
   toggleBorder(<MPShortcutKeys>[MPShortcutKeys(LogicalKeyboardKey.keyB)]),
+  toggleClipAtScrapBorder(<MPShortcutKeys>[
+    MPShortcutKeys(LogicalKeyboardKey.keyW),
+  ]),
   toggleClose(<MPShortcutKeys>[
     MPShortcutKeys(LogicalKeyboardKey.keyC, shift: true),
   ]),
@@ -409,12 +412,18 @@ enum MPShortcut {
     MPShortcutKeys(LogicalKeyboardKey.keyI, main: true),
   ]),
   toggleLoupe(<MPShortcutKeys>[MPShortcutKeys(LogicalKeyboardKey.keyZ)]),
+  toggleNeighboringScraps(<MPShortcutKeys>[
+    MPShortcutKeys(LogicalKeyboardKey.keyN, shift: true),
+  ]),
   toggleReverse(<MPShortcutKeys>[MPShortcutKeys(LogicalKeyboardKey.keyR)]),
   toggleSmooth(<MPShortcutKeys>[MPShortcutKeys(LogicalKeyboardKey.keyS)]),
   toggleSnap(<MPShortcutKeys>[
     MPShortcutKeys(LogicalKeyboardKey.keyS, shift: true),
   ]),
   toggleVisibility(<MPShortcutKeys>[MPShortcutKeys(LogicalKeyboardKey.keyV)]),
+  toggleWallWarnings(<MPShortcutKeys>[
+    MPShortcutKeys(LogicalKeyboardKey.keyW, shift: true),
+  ]),
   zoomIn(<MPShortcutKeys>[
     MPShortcutKeys.typed('='),
     MPShortcutKeys.typed('+'),

@@ -20,6 +20,11 @@ class THLine extends THElement
 
   List<int>? _lineSegmentMPIDs;
   List<THLineSegment>? _lineSegments;
+
+  /// The position of each line segment in [_lineSegmentMPIDs], and how many
+  /// children the line had when it was made: see [_lineSegmentIndex].
+  Map<int, int>? _lineSegmentIndexByMPID;
+  int _indexedChildrenCount = 0;
   Map<int, MPLineSegmentSizeOrientationInfo>? _lineSegmentsWithSizeOrientation;
   Map<int, MPLineSegmentMarkInfo>? _lineSegmentsWithMark;
 
@@ -188,10 +193,10 @@ class THLine extends THElement
 
     final TH2File th2File = th2FileEditController.th2File;
 
-    double minX = double.infinity;
-    double minY = double.infinity;
-    double maxX = double.negativeInfinity;
-    double maxY = double.negativeInfinity;
+    double minX = 0;
+    double minY = 0;
+    double maxX = 0;
+    double maxY = 0;
 
     bool isFirst = true;
     Offset startPoint = Offset.zero;
@@ -205,6 +210,10 @@ class THLine extends THElement
 
       if (isFirst) {
         startPoint = child.endPoint.coordinates;
+        minX = startPoint.dx;
+        minY = startPoint.dy;
+        maxX = startPoint.dx;
+        maxY = startPoint.dy;
         isFirst = false;
 
         continue;
@@ -226,6 +235,10 @@ class THLine extends THElement
       if (childBoundingBox.bottom > maxY) {
         maxY = childBoundingBox.bottom;
       }
+    }
+
+    if (isFirst) {
+      return Rect.zero;
     }
 
     return MPNumericAux.orderedRectFromLTRB(
@@ -310,28 +323,15 @@ class THLine extends THElement
   }
 
   int? getPreviousLineSegmentMPID(int lineSegmentMPID, TH2File th2File) {
-    int? previousLineSegmentMPID;
+    final int index = getLineSegmentIndexByMPID(lineSegmentMPID, th2File);
 
-    for (final int childMPID in childrenMPIDs) {
-      final THElementType childElementType = th2File.getElementTypeByMPID(
-        childMPID,
+    if (index == -1) {
+      throw Exception(
+        'THLine.getPreviousLineSegmentMPID: lineSegmentMPID not found',
       );
-
-      if ((childElementType != THElementType.bezierCurveLineSegment) &&
-          (childElementType != THElementType.straightLineSegment)) {
-        continue;
-      }
-
-      if (childMPID == lineSegmentMPID) {
-        return previousLineSegmentMPID;
-      }
-
-      previousLineSegmentMPID = childMPID;
     }
 
-    throw Exception(
-      'THLine.getPreviousLineSegmentMPID: lineSegmentMPID not found',
-    );
+    return (index == 0) ? null : getLineSegmentMPIDs(th2File)[index - 1];
   }
 
   THLineSegment? getPreviousLineSegment(
@@ -389,13 +389,40 @@ class THLine extends THElement
 
   void resetLineSegmentsLists() {
     _lineSegmentMPIDs = null;
+    _lineSegmentIndexByMPID = null;
     _lineSegments = null;
 
     clearBoundingBox();
   }
 
+  /// As [resetLineSegmentsLists], when line segments were replaced by others
+  /// with the same MPIDs: their order is still the same.
+  void resetLineSegmentsKeepingOrder() {
+    _lineSegments = null;
+
+    clearBoundingBox();
+  }
+
+  /// The position of the line segment among those of the line, or -1.
+  ///
+  /// The positions are kept, as commands ask for the one of each line segment
+  /// in turn: looking for each one took most of the time of a change of a
+  /// line with thousands of them.
   int getLineSegmentIndexByMPID(int lineSegmentMPID, TH2File th2File) {
-    return getLineSegmentMPIDs(th2File).indexOf(lineSegmentMPID);
+    if ((_lineSegmentIndexByMPID == null) ||
+        (_indexedChildrenCount != childrenMPIDs.length)) {
+      _lineSegmentMPIDs = null;
+
+      final List<int> lineSegmentMPIDs = getLineSegmentMPIDs(th2File);
+
+      _lineSegmentIndexByMPID = <int, int>{
+        for (int i = 0; i < lineSegmentMPIDs.length; i++)
+          lineSegmentMPIDs[i]: i,
+      };
+      _indexedChildrenCount = childrenMPIDs.length;
+    }
+
+    return _lineSegmentIndexByMPID![lineSegmentMPID] ?? -1;
   }
 
   @override
@@ -475,20 +502,13 @@ class THLine extends THElement
   getLineSegmentsChildPositionList(TH2File th2File) {
     final List<({int lineSegmentPosition, THLineSegment lineSegment})>
     originalLineSegments = [];
-    final List<int> lineSegmentMPIDs = getLineSegmentMPIDs(th2File);
 
-    for (final int originalLineSegmentMPID in lineSegmentMPIDs) {
-      final THLineSegment originalLineSegment = th2File.lineSegmentByMPID(
-        originalLineSegmentMPID,
-      );
-      final int originalLineSegmentPosition = getChildPosition(
-        originalLineSegment,
-      );
+    for (int i = 0; i < childrenMPIDs.length; i++) {
+      final THElement child = th2File.elementByMPID(childrenMPIDs[i]);
 
-      originalLineSegments.add((
-        lineSegmentPosition: originalLineSegmentPosition,
-        lineSegment: originalLineSegment,
-      ));
+      if (child is THLineSegment) {
+        originalLineSegments.add((lineSegmentPosition: i, lineSegment: child));
+      }
     }
 
     return originalLineSegments;

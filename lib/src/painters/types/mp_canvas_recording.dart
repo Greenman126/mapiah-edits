@@ -3,6 +3,7 @@
 import 'dart:ui' as ui;
 
 import 'package:mapiah/src/constants/mp_constants.dart';
+import 'package:mapiah/src/painters/mp_clipped_painter.dart';
 import 'package:mapiah/src/painters/types/mp_cullable_painter.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -121,17 +122,21 @@ class MPCanvasRecording {
     final ui.PictureRecorder recorder = ui.PictureRecorder();
     final Canvas recordingCanvas = Canvas(recorder);
 
-    for (final CustomPainter painter in painters) {
-      if (painter is MPCullablePainter) {
-        (painter as MPCullablePainter).paintWithin(
-          recordingCanvas,
-          size,
-          cullArea,
-        );
-      } else {
-        painter.paint(recordingCanvas, size);
-      }
-    }
+    MPClippedPainter.paintAll(
+      canvas: recordingCanvas,
+      painters: painters,
+      paintOne: (CustomPainter painter) {
+        if (painter is MPCullablePainter) {
+          (painter as MPCullablePainter).paintWithin(
+            recordingCanvas,
+            size,
+            cullArea,
+          );
+        } else {
+          painter.paint(recordingCanvas, size);
+        }
+      },
+    );
 
     return recorder.endRecording();
   }

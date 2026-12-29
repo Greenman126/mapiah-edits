@@ -2,11 +2,13 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter/services.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_text_to_user.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart';
 import 'package:mapiah/src/elements/command_options/th_command_option.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/interface_styles/mp_styled_option_window.dart';
 import 'package:mapiah/src/widgets/inputs/mp_decimal_separator_formatter.dart';
 import 'package:mapiah/src/widgets/inputs/mp_text_field_input_widget.dart';
 import 'package:mapiah/src/widgets/mp_dialog_buttons_widget.dart';
@@ -108,7 +110,7 @@ class MPProjectionOptionWidgetState extends State<MPProjectionOptionWidget> {
       _isValid = false;
       _angleWarningMessage = null;
     } else if (_selectedChoice == 'elevation') {
-      final double? angle = double.tryParse(_angleController.text);
+      final double? angle = MPNumericAux.tryParseNumber(_angleController.text);
 
       _isValid =
           _angleController.text.isEmpty ||
@@ -181,7 +183,7 @@ class MPProjectionOptionWidgetState extends State<MPProjectionOptionWidget> {
       );
     }
 
-    return Row(
+    return MPOptionFieldsRow(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,

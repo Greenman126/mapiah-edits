@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
+import 'package:mapiah/src/interface_styles/mp_styled_option_window.dart';
 import 'package:mapiah/src/widgets/mp_dialog_buttons_widget.dart';
 
 import 'dart:async';
@@ -77,8 +78,8 @@ class _MPSketchEntry {
 
   bool get isValid =>
       filenameController.text.trim().isNotEmpty &&
-      (double.tryParse(xController.text) != null) &&
-      (double.tryParse(yController.text) != null);
+      (MPNumericAux.tryParseNumber(xController.text) != null) &&
+      (MPNumericAux.tryParseNumber(yController.text) != null);
 
   void dispose() {
     filenameController.dispose();
@@ -369,7 +370,7 @@ class _MPSketchOptionWidgetState extends State<MPSketchOptionWidget>
         FilteringTextInputFormatter.allow(RegExp(r'^[0-9.\-+]*$')),
       ],
       focusNode: focusNode,
-      errorText: (double.tryParse(controller.text) == null)
+      errorText: (MPNumericAux.tryParseNumber(controller.text) == null)
           ? appLocalizations.mpSketchCoordinateInvalid
           : null,
       onChanged: (value) => _updateIsValid(),
@@ -383,7 +384,7 @@ class _MPSketchOptionWidgetState extends State<MPSketchOptionWidget>
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
+        MPOptionFieldsRow(
           mainAxisSize: MainAxisSize.min,
           children: [
             SizedBox(
@@ -412,7 +413,7 @@ class _MPSketchOptionWidgetState extends State<MPSketchOptionWidget>
           ],
         ),
         const SizedBox(height: mpButtonSpace),
-        Row(
+        MPOptionFieldsRow(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -446,7 +447,7 @@ class _MPSketchOptionWidgetState extends State<MPSketchOptionWidget>
   }
 
   Widget _buildAddButtons() {
-    return Row(
+    return MPOptionFieldsRow(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (_rasterImages.isNotEmpty) ...[

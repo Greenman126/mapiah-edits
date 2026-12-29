@@ -23,7 +23,7 @@ const String _invalid =
     'encoding utf-8\n'
     'scrap s1\n'
     '  point 1 1 station -id p1\n'
-    '  point 2 2 station -id p1\n'
+    '  poin 2 2 station -id p2\n'
     'endscrap\n';
 
 void main() {

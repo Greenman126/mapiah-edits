@@ -88,7 +88,7 @@ class _MPAzimuthPickerWidgetState extends State<MPAzimuthPickerWidget> {
       return;
     }
 
-    final double? value = double.tryParse(text);
+    final double? value = MPNumericAux.tryParseNumber(text);
 
     if (value != null) {
       _updateAzimuth(value);
@@ -154,7 +154,7 @@ class _MPAzimuthPickerWidgetState extends State<MPAzimuthPickerWidget> {
             ),
             onChanged: (value) {
               // Update the arrow position as the user types
-              final double? newAzimuth = double.tryParse(value);
+              final double? newAzimuth = MPNumericAux.tryParseNumber(value);
 
               if (newAzimuth != null) {
                 _updateAzimuth(newAzimuth);

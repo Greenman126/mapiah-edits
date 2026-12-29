@@ -33,6 +33,7 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
   - [Corrigir o arquivo em outro programa](#corrigir-o-arquivo-em-outro-programa)
   - [Arquivos com problemas e o Therion](#arquivos-com-problemas-e-o-therion)
   - [Arquivos com avisos](#arquivos-com-avisos)
+  - [IDs repetidos](#ids-repetidos)
 - [Modo texto](#modo-texto)
   - [Se o texto tem problemas](#se-o-texto-tem-problemas)
   - [Marcadores](#marcadores)
@@ -47,6 +48,8 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
   - [Canto inferior direito](#canto-inferior-direito)
   - [Edição de linha](#edição-de-linha)
   - [Lupa](#lupa)
+  - [Avisos sobre as paredes](#avisos-sobre-as-paredes)
+  - [Croquis vizinhos](#croquis-vizinhos)
 - [Desenhando linhas](#desenhando-linhas)
   - [Como arrastar faz uma curva](#como-arrastar-faz-uma-curva)
   - [Conexão de mapa](#conexão-de-mapa)
@@ -453,6 +456,23 @@ Estas linhas recebem um aviso:
 * **Aspas duplas no nome de uma base ou de um croqui**, como em `-name "c""d"`. O Therion as recusa.
 * **Um ID no `endscrap` que não é o do seu croqui**, ou que tem outros caracteres além de letras sem acentos, dígitos, `_`, `/` e `-`, como em `endscrap x.s`. O Therion o recusa, mesmo quando `scrap x.s` está certo. O ID pode ser omitido: `endscrap`.
 * **Um comando ou uma opção que não está em minúsculas**, como em `POINT 1 2 station`, `-Text` ou `Smooth off`. O mesmo vale para os valores de opções como `-align`, `-clip` ou `smooth`, como em `-align TOP`.
+* **Um ID usado mais de uma vez** no arquivo, por croquis, pontos, linhas ou áreas. O Therion o recusa. Veja [IDs repetidos](#ids-repetidos).
+
+### IDs repetidos
+
+Cada croqui, ponto, linha e área precisa de um ID próprio, ou de nenhum. O Mapiah abre um desenho que repete IDs, e mostra um aviso acima dele até que sejam corrigidos.
+
+1. Clique em _Corrigir IDs repetidos…_ no aviso. O diálogo lista o que tem cada ID repetido.
+2. Mude os IDs sugeridos, se quiser.
+3. Clique em _Corrigir_.
+
+O primeiro no arquivo fica com o ID, e os outros o recebem com um número, como em `wall-1`. Para que outro fique com ele, troque os IDs no diálogo.
+
+_Mostrar no desenho_, ao lado de cada ID, fecha o diálogo e mostra o que o tem. Os IDs que você mudou no diálogo são perdidos.
+
+As áreas acompanham suas linhas de borda quando elas recebem um novo ID. Nada mais que cita um ID repetido muda, como um `join` ou um `map`: ele indica o que ficar com o ID.
+
+A correção é um só passo ao desfazer. _Ocultar_ remove o aviso até você abrir o arquivo de novo.
 
 ## Modo texto
 
@@ -580,7 +600,9 @@ A segunda fileira tem a visualização e os auxílios de edição:
 
 * _Texto_ (F2): mostra o arquivo como texto (veja [Modo texto](#modo-texto)).
 * ![Botão lupa](assets/help/images/buttonLoupe.png "Lupa") _Alternar lupa_ (Z): mostra ou oculta a lupa (veja [Lupa](#lupa)).
+* _Alternar recorte na borda do croqui_ (W): recorta o desenho nas paredes do croqui, como o Therion faz, ou o mostra por inteiro. É o mesmo que a configuração _Recortar o desenho na borda do croqui_.
 * _Alternar marcas de direção em linhas não selecionadas_ (D): mostra ou oculta as marcas de direção das linhas que não estão selecionadas. É o mesmo que a configuração _Mostrar marcas de direção em linhas não selecionadas_.
+* _Alternar croquis vizinhos_ (Shift+N): mostra ou oculta os croquis em volta do ativo (veja [Croquis vizinhos](#croquis-vizinhos)).
 * ![Botão Ajustar a pontos](assets/help/images/buttonSnap.png "Ajustar a pontos") _Ajustar a pontos_: abre as opções de ajuste (veja [Ajuste](#ajuste)).
 * _Opções padrão_ (O, sem nada selecionado): define as opções que os novos elementos recebem (veja [Opções padrão](#opções-padrão)).
 
@@ -645,6 +667,59 @@ A lupa mostra o desenho ampliado em volta do ponteiro, enquanto ele está sobre 
 Cliques e arrastos sobre a lupa agem no desenho embaixo dela.
 
 Duas configurações também a controlam: _Mostrar lupa_ e _Ampliação da lupa_.
+
+### Avisos sobre as paredes
+
+O Therion faz o contorno de um croqui com as paredes dele. O Mapiah marca o que pode estragar esse contorno, no croqui ativo, enquanto você desenha.
+
+Um anel laranja marca um problema:
+
+* **Um cruzamento**: uma parede cruza a si mesma ou outra parede.
+* **Um pequeno vão**: duas paredes quase se encontram. O vão tem 25 cm ou menos, estreito demais para um espeleólogo. Em um croqui sem escala, ele tem 1% do tamanho do croqui ou menos.
+* **Um fechamento ruim**: o Therion fecha as aberturas entre as paredes com linhas retas, e uma delas atravessa uma parede.
+
+Uma linha tracejada fina marca uma abertura, onde o Therion fecha as paredes com uma linha reta. Não é um problema: uma passagem que continua em outro croqui é aberta ali.
+
+A barra de status mostra quantos problemas existem. Clique no número para ir ao próximo e ler o que ele é.
+
+Enquanto você desenha uma linha, só os cruzamentos são marcados, pois as paredes ainda não estão prontas.
+
+As outras linhas com a opção _outline_ também são verificadas, pois o Therion as usa. As paredes com essa opção em _none_, não.
+
+Para ligar ou desligar os avisos, pressione Shift+W, ou use a configuração _Mostrar avisos sobre as paredes_.
+
+### Croquis vizinhos
+
+Mostra os croquis em volta do ativo, juntados a ele como ficarão no mapa pronto. Assim você vê se as paredes se encontram enquanto desenha.
+
+**Para mostrá-los ou ocultá-los**, pressione Shift+N, ou clique no botão com uma peça de quebra-cabeça no canto superior direito. No início eles ficam ocultos.
+
+Os croquis vizinhos são:
+
+* os juntados ao croqui ativo por um `join`;
+* os que têm uma linha que termina no mesmo ponto que uma do croqui ativo, no mesmo arquivo;
+* os que têm uma estação do croqui ativo, ou uma a uma só visada dela.
+
+Eles podem estar em outros arquivos do projeto, também em arquivos que não estão abertos. São desenhados esmaecidos, com os seus próprios símbolos, e não podem ser editados ali.
+
+**O croqui ativo fica como você o desenha.** O Therion move e curva cada croqui para se ajustar à topografia e aos outros. Aqui, são os croquis vizinhos que recebem toda essa mudança. Por isso, uma junção que o Therion dividiria entre dois croquis aparece só no vizinho.
+
+Quando você altera o croqui ativo, os vizinhos o acompanham.
+
+**Sem a topografia**, como quando não há projeto aberto, só aparecem os croquis do mesmo arquivo com estações ou pontas de linhas em comum. Eles são posicionados só por elas.
+
+Alguns detalhes podem ser um pouco diferentes do mapa do Therion:
+
+* As curvas não são suavizadas de novo depois de juntadas.
+* O `-dist` dos pontos extras não é usado.
+* A declinação magnética vem só dos valores escritos nos arquivos, sem ser calculada pela data.
+* Coordenadas em graus não são usadas.
+
+Um croqui vizinho do mesmo arquivo não aparece no lugar dele no arquivo enquanto aparece ao lado do ativo. Para torná-lo o croqui ativo, use a linha dele na árvore do projeto.
+
+O ajuste a croquis inativos usa o lugar deles no arquivo, não o lugar mostrado.
+
+É o mesmo que a configuração _Mostrar croquis vizinhos_.
 
 ## Desenhando linhas
 

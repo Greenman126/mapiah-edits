@@ -102,8 +102,8 @@ class THConfigFileParser {
             commentText: '',
             isEmptyLine: true,
             lineNumber: startLineNumber,
-            originalLine: lines[startLineNumber - 1],
-          )..endLineNumber = startLineNumber,
+            originalLine: originalFullLine,
+          )..endLineNumber = lineIndex + 1,
         );
         lineIndex++;
         continue;

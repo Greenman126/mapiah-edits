@@ -6,6 +6,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
+import 'package:mapiah/src/painters/mp_clipped_painter.dart';
 import 'package:mapiah/src/painters/types/mp_canvas_recording.dart';
 import 'package:mapiah/src/painters/types/mp_magnified_area.dart';
 import 'package:material_ui/material_ui.dart';
@@ -133,9 +134,11 @@ class THElementsPainter extends CustomPainter {
     th2FileEditController.transformCanvas(canvas);
 
     if (!reuseRecording) {
-      for (final CustomPainter painter in painters) {
-        painter.paint(canvas, size);
-      }
+      MPClippedPainter.paintAll(
+        canvas: canvas,
+        painters: painters,
+        paintOne: (CustomPainter painter) => painter.paint(canvas, size),
+      );
 
       return;
     }

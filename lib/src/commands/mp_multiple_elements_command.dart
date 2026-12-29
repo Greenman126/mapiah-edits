@@ -24,10 +24,9 @@ class MPMultipleElementsCommand extends MPCommand {
 
   @override
   void _prepareUndoRedoInfo(TH2FileEditController th2FileEditController) {
-    for (final MPCommand command in commandsList) {
-      command._prepareUndoRedoInfo(th2FileEditController);
-    }
-
+    /// Each subcommand prepares its own when it is executed. It can't be done
+    /// here for all of them: one may need an element that another one before it
+    /// adds.
     _undoRedoInfo = {};
   }
 
@@ -40,25 +39,46 @@ class MPMultipleElementsCommand extends MPCommand {
   MPUndoRedoCommand _createUndoRedoCommand(
     TH2FileEditController th2FileEditController,
   ) {
-    final List<MPCommand> undoCommandList = [];
+    final List<MPUndoRedoCommand> undoRedoCommands = commandsList
+        .map(
+          (MPCommand command) =>
+              command.getUndoRedoCommand(th2FileEditController),
+        )
+        .toList();
 
-    for (final MPCommand command in commandsList) {
-      final MPUndoRedoCommand undoRedoCommand = command.getUndoRedoCommand(
-        th2FileEditController,
-      );
-
-      undoCommandList.add(undoRedoCommand.undoCommand);
-    }
-
-    final MPCommand multipleUndoCommand = MPMultipleElementsCommand.forCWJM(
-      commandsList: undoCommandList.reversed.toList(),
+    return _undoRedoCommandOf(
+      undoRedoCommands,
       completionType: completionType,
       descriptionType: descriptionType,
     );
+  }
 
-    return MPUndoRedoCommand(
-      mapRedo: toMap(),
-      mapUndo: multipleUndoCommand.toMap(),
+  /// Static, so that the undo history doesn't keep the executed commands.
+  static MPUndoRedoCommand _undoRedoCommandOf(
+    List<MPUndoRedoCommand> undoRedoCommands, {
+    required MPMultipleElementsCommandCompletionType completionType,
+    required MPCommandDescriptionType descriptionType,
+  }) {
+    MPCommand commandOf(Iterable<MPCommand> commands) =>
+        MPMultipleElementsCommand.forCWJM(
+          commandsList: commands.toList(),
+          completionType: completionType,
+          descriptionType: descriptionType,
+        );
+
+    return MPUndoRedoCommand.fromCommands(
+      undo: () => commandOf(
+        undoRedoCommands.reversed.map(
+          (MPUndoRedoCommand command) => command.undoCommand,
+        ),
+      ),
+      redo: () => commandOf(
+        undoRedoCommands.map(
+          (MPUndoRedoCommand command) => command.redoCommand,
+        ),
+      ),
+      type: MPCommandType.multipleElements,
+      descriptionType: descriptionType,
     );
   }
 
@@ -102,16 +122,13 @@ class MPMultipleElementsCommand extends MPCommand {
   }
 
   @override
-  Map<String, dynamic> toMap() {
-    Map<String, dynamic> map = super.toMap();
-
-    map.addAll({
-      'commandsList': commandsList.map((option) => option.toMap()).toList(),
+  Map<String, dynamic> toMap() => super.toMap()
+    ..addAll(<String, dynamic>{
+      'commandsList': commandsList
+          .map((MPCommand command) => command.toMap())
+          .toList(),
       'completionType': completionType.name,
     });
-
-    return map;
-  }
 
   @override
   bool operator ==(Object other) {

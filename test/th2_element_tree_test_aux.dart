@@ -15,6 +15,7 @@ import 'package:mapiah/src/pages/th2_file_tabs_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
+import 'th2_throwing_line_test_aux.dart';
 import 'th_test_aux.dart';
 
 const String th2TreeValidContents =
@@ -44,13 +45,13 @@ const String th2TreeOtherBrokenContents =
     'endscrap\n'
     'endscrap\n';
 
-/// A duplicated scrap id makes the parser throw an unexpected exception.
+/// Its last line makes the parser throw an unexpected exception, in a test
+/// that calls [throwOnTH2ThrowingLine].
 const String th2TreeThrowingContents =
     'encoding utf-8\n'
     'scrap repeated\n'
     'endscrap\n'
-    'scrap repeated\n'
-    'endscrap\n';
+    '$th2ThrowingLine\n';
 
 /// A temporary project: `thconfig` sources `cave.th`, which inputs
 /// `a.th2` and `b.th2`.

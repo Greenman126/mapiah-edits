@@ -76,7 +76,6 @@ class MPCommandOptionAux {
     THLineType.survey: [THCommandOptionType.subtype],
     THLineType.u: [THCommandOptionType.subtype],
     THLineType.wall: [
-      THCommandOptionType.altitude,
       THCommandOptionType.lineHeight,
       THCommandOptionType.subtype,
     ],

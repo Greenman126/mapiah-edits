@@ -1,0 +1,33 @@
+encoding utf-8
+scrap xa -projection extended -scale [0 0 100 0 0 0 10 0 m]
+  point 0 200 station -name a
+  point 98 182 station -name b
+  point 172 156 station -name c
+  line wall -id sw1
+    -5 215
+    60 207 80 205 102 200
+    178 175
+  endline
+  line wall
+    -3 185
+    99 170
+    adjust horizontal
+    175 140
+  endline
+endscrap
+scrap xb -projection extended -flip horizontal -scale [0 0 100 0 0 0 10 0 m]
+  point 400 156 station -name c
+  point 370 140 station -name d
+  point 262 148 station -name f
+  line wall -id sw2
+    405 170
+    360 155
+    260 160
+  endline
+  line rock-border
+    365 135
+    366 150
+    adjust vertical
+    340 143
+  endline
+endscrap

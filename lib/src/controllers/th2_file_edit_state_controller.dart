@@ -31,8 +31,9 @@ abstract class TH2FileEditStateControllerBase
   /// Whether what [_heldShortcut] last did isn't on the screen yet.
   bool _isHeldShortcutWaitingForFrame = false;
 
-  @readonly
-  TH2FileEditController _th2FileEditController;
+  final TH2FileEditController _th2FileEditController;
+
+  TH2FileEditController get th2FileEditController => _th2FileEditController;
 
   @readonly
   MPTH2FileEditState _state;

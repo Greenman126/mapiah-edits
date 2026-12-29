@@ -309,12 +309,27 @@ const double mpCubicBezierDegree = 3.0;
 /// command is still open at the end of a parsed TH2 file.
 const int mpMaxParseNestingDepth = 64;
 
-/// Maximum recursion depth for the Bézier-Bézier AABB subdivision algorithm.
-const int mpBezierBezierMaxDepth = 50;
+/// From here on, 2^52, doubles are whole numbers.
+const double mpSmallestDoubleWithoutDecimals = 4503599627370496;
 
-/// AABB size threshold below which the Bézier-Bézier subdivision is considered
-/// converged and an intersection point is reported.
-const double mpBezierBezierConvergenceThreshold = 1e-6;
+/// How far from straight, relative to the size of the curves, a piece of a
+/// Bézier curve may be when its crossings are looked for as those of a straight
+/// line.
+const double mpBezierBezierRelativeFlatness = 1e-6;
+
+/// Two cubic curves have at most this number of crossings. More of them means
+/// that the curves lie on top of each other.
+const int mpBezierBezierMaxCrossings = 9;
+
+/// Steps of Newton's method that refine a crossing of two Bézier curves.
+const int mpBezierBezierNewtonIterations = 4;
+
+/// How far past the ends of the chord of a piece of a Bézier curve, relative to
+/// its length, a crossing is still taken. The curve is not exactly on it.
+const double mpBezierBezierChordTolerance = 1e-2;
+
+/// Two directions are parallel when the sine of their angle is below this.
+const double mpBezierBezierParallelSine = 1e-9;
 
 /// t-parameter tolerance used to deduplicate intersection results that converged
 /// to the same point via different subdivision paths.
@@ -354,6 +369,28 @@ const double mp1OverPi = 1 / math.pi;
 const double mpDegreesInCircle = 360.0;
 
 const double mpLineSimplifyEpsilonOnScreen = 1.0;
+
+/// How many longer spans of a line are tried after the first one that a single
+/// Bézier curve doesn't fit, before taking the longest span that it fits.
+const int mpLineSimplifyLookAheadSegments = 16;
+
+/// How the parameter at a given arc length of a Bézier curve is found: more
+/// iterations are never needed in practice, and the error is relative to the
+/// length of the curve.
+const int mpBezierFitInvArclenMaxIterations = 40;
+const double mpBezierFitInvArclenRelativeError = 1e-9;
+
+/// How many points of each original segment a merged Bézier curve is compared
+/// with.
+const int mpBezierFitSamplesPerMergedSegment = 6;
+
+/// The shortest distance from a control point to its end point in a fitted
+/// Bézier curve, as a fraction of the distance between the end points.
+const double mpBezierFitMinimumHandleLength = 0.02;
+
+/// Rounding margin to tell that a parameter of a chain of Bézier curves is at
+/// the join between two of them.
+const double mpBezierFitJoinTolerance = 1e-9;
 const int mpInteractiveLineSimplificationInitialIntensity = 1;
 const int mpInteractiveLineSimplificationMaxIntensity = 40;
 const double mpInteractiveLineSimplificationDialogWidth = 720;
@@ -908,6 +945,10 @@ const int mpCanvasTilesMaxCount = 512;
 /// As [mpCanvasTilesMaxCount], for the zoom loupe's magnified tiles, of
 /// which it shows from 1 to 4 at a device pixel ratio up to 2.5.
 const int mpLoupeTilesMaxCount = 24;
+
+/// How opaque the neighboring scraps are, so that they can't be taken for the
+/// scrap being drawn.
+const double mpNeighboringScrapsOpacity = 0.4;
 
 /// The size, in bytes (`Picture.approximateBytesUsed`), from which a reused
 /// recording of the canvas is drawn into tiles (see `THElementsPainter`'s
@@ -1867,3 +1908,44 @@ const String mpUnsavedTitleMark = '\u2022 ';
 const Duration mpMenuBarRefreshDelay = Duration(milliseconds: 100);
 
 const double mpProjectUndoDialogWidth = 480;
+
+const double mpMetersPerCentimeter = 0.01;
+const double mpMetersPerFoot = 0.3048;
+const double mpMetersPerInch = 0.0254;
+const double mpMetersPerYard = 0.9144;
+
+/// The longest gap between two walls that is taken for a mistake: a caver
+/// doesn't fit through it.
+const double mpWallCheckMaximumGapMeters = 0.25;
+
+/// The same in a scrap without a scale, as a part of the diagonal of its walls.
+const double mpWallCheckMaximumGapFactorWithoutScale = 0.01;
+
+/// The parts of the longest gap up to which a gap can't be seen in the map, up
+/// to which a straight piece can stand for a curve, and up to which two points
+/// are the same one.
+const double mpWallCheckHarmlessGapFactor = 0.1;
+const double mpWallCheckFlatnessFactor = 0.02;
+const double mpWallCheckSamePlaceFactor = 0.001;
+
+/// In radians.
+const double mpWallCheckSameDirectionAngle = 0.01;
+const int mpWallCheckMaximumPiecesPerCurve = 64;
+
+/// How many straight pieces of the walls are first compared as a whole.
+const int mpWallCheckRunLength = 8;
+
+/// The marks of the wall warnings, in pixels of the screen.
+const Color mpWallWarningColor = Color(0xFFD84315);
+const Color mpWallWarningHaloColor = Color(0xCCFFFFFF);
+const Color mpWallOpeningColor = Color(0xB3D84315);
+const double mpWallWarningRingRadius = 11;
+const double mpWallWarningRingWidth = 2.5;
+const double mpWallWarningHaloWidth = 6;
+const double mpWallOpeningLineWidth = 1.2;
+
+/// A dash and the space after it, and which part of them is the dash.
+const double mpWallOpeningDashStep = 10;
+const double mpWallOpeningDashPart = 0.55;
+const int mpWallOpeningMaximumDashes = 500;
+const double mpWallWarningsIconSize = 18;

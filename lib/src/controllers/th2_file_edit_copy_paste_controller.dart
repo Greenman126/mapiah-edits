@@ -25,11 +25,13 @@ class TH2FileEditCopyPasteController = TH2FileEditCopyPasteControllerBase
     with _$TH2FileEditCopyPasteController;
 
 abstract class TH2FileEditCopyPasteControllerBase with Store {
-  @readonly
-  TH2File _th2File;
+  final TH2File _th2File;
 
-  @readonly
-  TH2FileEditController _th2FileEditController;
+  TH2File get th2File => _th2File;
+
+  final TH2FileEditController _th2FileEditController;
+
+  TH2FileEditController get th2FileEditController => _th2FileEditController;
 
   TH2FileEditCopyPasteControllerBase(this._th2FileEditController)
     : _th2File = _th2FileEditController.th2File;
@@ -94,10 +96,10 @@ abstract class TH2FileEditCopyPasteControllerBase with Store {
       final THElement child = _th2File.elementByMPID(childMPID);
 
       if (child is THAreaBorderTHID) {
-        final String borderTHID = child.thID;
+        final int? borderLineMPID = _th2File.mpIDByAreaBorder(child);
 
-        if (_th2File.hasElementByTHID(borderTHID)) {
-          borderLineMPIDs.add(_th2File.elementByTHID(borderTHID).mpID);
+        if (borderLineMPID != null) {
+          borderLineMPIDs.add(borderLineMPID);
         }
       }
     }

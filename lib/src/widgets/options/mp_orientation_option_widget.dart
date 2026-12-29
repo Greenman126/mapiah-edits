@@ -2,6 +2,7 @@
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_numeric_aux.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart';
@@ -82,7 +83,7 @@ class _MPOrientationOptionWidgetState extends State<MPOrientationOptionWidget>
         _selectedChoice = mpUnsetOptionID;
     }
     _initialAzimuth = _azimuthController.text;
-    _currentAzimuth = double.tryParse(_initialAzimuth);
+    _currentAzimuth = MPNumericAux.tryParseNumber(_initialAzimuth);
     _initialSelectedChoice = _selectedChoice;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -229,7 +230,8 @@ class _MPOrientationOptionWidgetState extends State<MPOrientationOptionWidget>
                       return MPAzimuthPickerWidget(
                         initialAzimuth:
                             linePointOrientation ??
-                            (double.tryParse(_initialAzimuth) ?? 0.0),
+                            (MPNumericAux.tryParseNumber(_initialAzimuth) ??
+                                0.0),
                         azimuthLabel: azimuthLabel,
                         focusNode: _azimuthTextFieldFocusNode,
                         azimuthTextController: _azimuthController,

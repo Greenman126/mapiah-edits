@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mapiah/src/auxiliary/mp_command_option_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_locator.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
+import 'package:mapiah/src/elements/command_options/th_command_option.dart';
 import 'package:mapiah/src/elements/th_element.dart';
 import 'package:mapiah/src/elements/th2_file.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations_en.dart';
@@ -87,7 +88,14 @@ void main() {
       final THLine joinedLine = th2File.getLines().single;
 
       expect(joinedLine.lineType, firstSelected.lineType);
-      expect(joinedLine.optionsMap, firstSelected.optionsMap);
+      expect(joinedLine.optionsAsString(), firstSelected.optionsAsString());
+      expect(
+        joinedLine.optionsMap.values.map(
+          (THCommandOption option) => option.parentMPID,
+        ),
+        everyElement(joinedLine.mpID),
+        reason: 'undo changes the element that the option names',
+      );
       expect(joinedLine.originalLineInTH2File, '');
       expect(joinedLine.getLineSegmentMPIDs(th2File).length, 3);
 

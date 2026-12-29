@@ -42,10 +42,7 @@ class MPUndoStep {
 
   /// The step that takes the drawing back, for the other stack.
   MPUndoStep get reversed => MPUndoStep(
-    command: command.copyWith(
-      mapUndo: command.mapRedo,
-      mapRedo: command.mapUndo,
-    ),
+    command: command.reversed,
     fromState: toState,
     toState: fromState,
     textSteps: MPTextUndoStepsAux.inverseOfAll(textSteps),

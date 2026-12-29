@@ -30,11 +30,13 @@ class TH2FileEditSelectionController = TH2FileEditSelectionControllerBase
     with _$TH2FileEditSelectionController;
 
 abstract class TH2FileEditSelectionControllerBase with Store {
-  @readonly
-  TH2File _th2File;
+  final TH2File _th2File;
 
-  @readonly
-  TH2FileEditController _th2FileEditController;
+  TH2File get th2File => _th2File;
+
+  final TH2FileEditController _th2FileEditController;
+
+  TH2FileEditController get th2FileEditController => _th2FileEditController;
 
   TH2FileEditSelectionControllerBase(
     TH2FileEditController th2FileEditController,
@@ -129,6 +131,10 @@ abstract class TH2FileEditSelectionControllerBase with Store {
   THElement? clickedElementAtSingleLineEditPointerDown;
 
   List<int>? _selectedLineLineSegmentsMPIDs;
+
+  /// The positions of the MPIDs of the list [getNextLineSegmentMPID] was last
+  /// called with: a drag asks for each of the selected line points.
+  ({List<int> mpIDs, Map<int, int> indexes})? _lineSegmentIndexes;
 
   Map<MPSelectionHandleType, Offset>? _selectionHandleCenters;
 
@@ -321,9 +327,21 @@ abstract class TH2FileEditSelectionControllerBase with Store {
   }
 
   void updateSelectedLineSegment(THLineSegment lineSegment) {
-    if (_selectedEndControlPoints.containsKey(lineSegment.mpID)) {
-      final MPSelectedEndControlPoint previousSelection =
-          _selectedEndControlPoints[lineSegment.mpID]!;
+    updateSelectedLineSegments(<THLineSegment>[lineSegment]);
+  }
+
+  void updateSelectedLineSegments(Iterable<THLineSegment> lineSegments) {
+    final Map<int, MPSelectedEndControlPoint> updated =
+        <int, MPSelectedEndControlPoint>{};
+
+    for (final THLineSegment lineSegment in lineSegments) {
+      final MPSelectedEndControlPoint? previousSelection =
+          _selectedEndControlPoints[lineSegment.mpID];
+
+      if (previousSelection == null) {
+        continue;
+      }
+
       final MPEndControlPointType preservedType =
           MPElementEditAux.isEndPoint(previousSelection.type)
           ? (lineSegment is THStraightLineSegment)
@@ -331,12 +349,16 @@ abstract class TH2FileEditSelectionControllerBase with Store {
                 : MPEndControlPointType.endPointBezierCurve
           : previousSelection.type;
 
-      _selectedEndControlPoints = {
+      updated[lineSegment.mpID] = MPSelectedEndControlPoint(
+        originalLineSegment: lineSegment,
+        type: preservedType,
+      );
+    }
+
+    if (updated.isNotEmpty) {
+      _selectedEndControlPoints = <int, MPSelectedEndControlPoint>{
         ..._selectedEndControlPoints,
-        lineSegment.mpID: MPSelectedEndControlPoint(
-          originalLineSegment: lineSegment,
-          type: preservedType,
-        ),
+        ...updated,
       };
     }
   }
@@ -401,9 +423,9 @@ abstract class TH2FileEditSelectionControllerBase with Store {
   void refreshSelectionFromModel() {
     updateAllSelectedElementsClones();
 
-    for (final int lineSegmentMPID in _selectedEndControlPoints.keys.toList()) {
-      updateSelectedLineSegment(_th2File.lineSegmentByMPID(lineSegmentMPID));
-    }
+    updateSelectedLineSegments(
+      _selectedEndControlPoints.keys.map(_th2File.lineSegmentByMPID),
+    );
 
     resetSelectedLineLineSegmentsMPIDs();
     clearSelectedElementsBoundingBoxAndSelectionHandleCenters();
@@ -626,6 +648,14 @@ abstract class TH2FileEditSelectionControllerBase with Store {
   }
 
   void clearSelectedEndControlPoints() {
+    /// The status bar message of a selection of many elements counts them all
+    /// and doesn't depend on the end points: without this check, a change of
+    /// each line of a big selection counted the whole selection each time.
+    if (_selectedEndControlPoints.isEmpty &&
+        (_mpSelectedElementsLogical.length > 1)) {
+      return;
+    }
+
     _selectedEndControlPoints = {};
     _th2FileEditController.stateController.updateStatusBarMessage();
   }
@@ -1345,7 +1375,9 @@ abstract class TH2FileEditSelectionControllerBase with Store {
     bool isFirst = true;
     bool previousLineSegmentSelected = false;
 
-    for (final THLineSegment lineSegment in lineSegments) {
+    for (int i = 0; i < lineSegments.length; i++) {
+      final THLineSegment lineSegment = lineSegments[i];
+
       if (isFirst) {
         _selectableEndControlPoints.add(
           MPSelectableEndControlPoint(
@@ -1374,9 +1406,8 @@ abstract class TH2FileEditSelectionControllerBase with Store {
 
       bool nextLineSegmentSelected = false;
 
-      if (lineSegments.length > lineSegments.indexOf(lineSegment) + 1) {
-        final int nextLineSegmentMPID =
-            lineSegments[lineSegments.indexOf(lineSegment) + 1].mpID;
+      if (i + 1 < lineSegments.length) {
+        final int nextLineSegmentMPID = lineSegments[i + 1].mpID;
 
         if (_selectedEndControlPoints.containsKey(nextLineSegmentMPID) &&
             _selectedEndControlPoints[nextLineSegmentMPID]!.type ==
@@ -1506,15 +1537,14 @@ abstract class TH2FileEditSelectionControllerBase with Store {
   }
 
   void removeSelectedLineSegment(int lineSegmentMPID) {
-    final newMap = Map<int, MPSelectedEndControlPoint>.of(
-      _selectedEndControlPoints,
-    );
-
-    newMap.remove(lineSegmentMPID);
-    _selectedEndControlPoints = newMap;
+    removeSelectedEndControlPointsByMPID(<int>[lineSegmentMPID]);
   }
 
   void removeSelectedEndControlPointsByMPID(List<int> lineSegmentMPIDs) {
+    if (!lineSegmentMPIDs.any(_selectedEndControlPoints.containsKey)) {
+      return;
+    }
+
     final newMap = Map<int, MPSelectedEndControlPoint>.of(
       _selectedEndControlPoints,
     );
@@ -1643,15 +1673,31 @@ abstract class TH2FileEditSelectionControllerBase with Store {
 
   void resetSelectedLineLineSegmentsMPIDs() {
     _selectedLineLineSegmentsMPIDs = null;
+    _lineSegmentIndexes = null;
   }
 
   int? getNextLineSegmentMPID(
     int lineSegmentMPID,
     List<int> lineLineSegmentsMPIDs,
   ) {
-    final int lineSegmentIndex = lineLineSegmentsMPIDs.indexOf(lineSegmentMPID);
+    ({List<int> mpIDs, Map<int, int> indexes})? known = _lineSegmentIndexes;
 
-    if ((lineSegmentIndex == -1) ||
+    if ((known == null) ||
+        !identical(known.mpIDs, lineLineSegmentsMPIDs) ||
+        (known.indexes.length != lineLineSegmentsMPIDs.length)) {
+      known = (
+        mpIDs: lineLineSegmentsMPIDs,
+        indexes: <int, int>{
+          for (int i = 0; i < lineLineSegmentsMPIDs.length; i++)
+            lineLineSegmentsMPIDs[i]: i,
+        },
+      );
+      _lineSegmentIndexes = known;
+    }
+
+    final int? lineSegmentIndex = known.indexes[lineSegmentMPID];
+
+    if ((lineSegmentIndex == null) ||
         (lineSegmentIndex == lineLineSegmentsMPIDs.length - 1)) {
       return null;
     }

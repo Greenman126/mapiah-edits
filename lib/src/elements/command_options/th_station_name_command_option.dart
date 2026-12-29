@@ -80,6 +80,7 @@ class THStationNameCommandOption extends THCommandOption {
 
   @override
   String specToFile() {
-    return name;
+    /// Without quotes, it would be read as an option.
+    return name.startsWith('-') ? '"$name"' : name;
   }
 }

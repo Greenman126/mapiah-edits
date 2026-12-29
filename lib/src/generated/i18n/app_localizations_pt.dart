@@ -438,6 +438,330 @@ class AppLocalizationsPt extends AppLocalizations {
       'Mapiah: uma interface gráfica amigável para mapeamento de cavernas com o Therion.';
 
   @override
+  String get interfaceStyleActionActions => 'Ações';
+
+  @override
+  String get interfaceStyleActionAddImage => 'Adicionar imagem';
+
+  @override
+  String get interfaceStyleActionAddPoints => 'Adicionar pontos';
+
+  @override
+  String get interfaceStyleActionBackward => 'Recuar';
+
+  @override
+  String get interfaceStyleActionClip => 'Recortar na borda';
+
+  @override
+  String get interfaceStyleActionCloseLine => 'Fechar linha';
+
+  @override
+  String get interfaceStyleActionCopy => 'Copiar';
+
+  @override
+  String get interfaceStyleActionCut => 'Recortar';
+
+  @override
+  String get interfaceStyleActionDelete => 'Apagar';
+
+  @override
+  String get interfaceStyleActionDeselect => 'Desselecionar';
+
+  @override
+  String get interfaceStyleActionDuplicate => 'Duplicar';
+
+  @override
+  String get interfaceStyleActionEditAsText => 'Editar como texto';
+
+  @override
+  String get interfaceStyleActionFinish => 'Concluir';
+
+  @override
+  String get interfaceStyleActionFinishedLook => 'Aspecto final';
+
+  @override
+  String get interfaceStyleActionFitFile => 'Ver arquivo inteiro';
+
+  @override
+  String get interfaceStyleActionFitScrap => 'Ver croqui';
+
+  @override
+  String get interfaceStyleActionFlipSide => 'Inverter lado';
+
+  @override
+  String get interfaceStyleActionForward => 'Avançar';
+
+  @override
+  String get interfaceStyleActionHide => 'Ocultar';
+
+  @override
+  String get interfaceStyleActionImages => 'Imagens';
+
+  @override
+  String get interfaceStyleActionJoinLines => 'Juntar linhas';
+
+  @override
+  String get interfaceStyleActionMagnifier => 'Lupa';
+
+  @override
+  String get interfaceStyleActionMergeAreas => 'Mesclar áreas';
+
+  @override
+  String get interfaceStyleActionMirrorLeftRight => 'Espelhar na horizontal';
+
+  @override
+  String get interfaceStyleActionMirrorUpDown => 'Espelhar na vertical';
+
+  @override
+  String get interfaceStyleActionNewScrap => 'Novo croqui';
+
+  @override
+  String get interfaceStyleActionOptions => 'Opções';
+
+  @override
+  String get interfaceStyleActionPaste => 'Colar';
+
+  @override
+  String get interfaceStyleActionRedo => 'Refazer';
+
+  @override
+  String get interfaceStyleActionSave => 'Salvar';
+
+  @override
+  String get interfaceStyleActionSelectAll => 'Selecionar tudo';
+
+  @override
+  String get interfaceStyleActionSimplify => 'Simplificar';
+
+  @override
+  String get interfaceStyleActionSmooth => 'Suavizar';
+
+  @override
+  String get interfaceStyleActionSnap => 'Ajuste';
+
+  @override
+  String get interfaceStyleActionSplitAtCrossings => 'Dividir nos cruzamentos';
+
+  @override
+  String get interfaceStyleActionSplitHere => 'Dividir aqui';
+
+  @override
+  String get interfaceStyleActionToCurves => 'Em curvas';
+
+  @override
+  String get interfaceStyleActionToStraight => 'Em retas';
+
+  @override
+  String get interfaceStyleActionUndo => 'Desfazer';
+
+  @override
+  String get interfaceStyleActionZoomIn => 'Ampliar';
+
+  @override
+  String get interfaceStyleActionZoomOut => 'Reduzir';
+
+  @override
+  String get interfaceStyleBack => 'Voltar';
+
+  @override
+  String get interfaceStyleClose => 'Fechar';
+
+  @override
+  String interfaceStyleCloseNamed(Object name) {
+    return 'Fechar $name';
+  }
+
+  @override
+  String get interfaceStyleCommands => 'Comandos';
+
+  @override
+  String get interfaceStyleDescriptionClassic => 'O Mapiah como era';
+
+  @override
+  String get interfaceStyleDescriptionRadial =>
+      'Uma página vazia, com um anel de ferramentas sob o ponteiro';
+
+  @override
+  String get interfaceStyleDescriptionSketchbook =>
+      'Botões grandes na borda, para o dedo ou a caneta';
+
+  @override
+  String get interfaceStyleDescriptionWorkbench =>
+      'Tudo em um lugar fixo ao redor do desenho';
+
+  @override
+  String get interfaceStyleFavorites => 'Favoritos';
+
+  @override
+  String get interfaceStyleFavoritesChoose => 'Escolher favoritos';
+
+  @override
+  String interfaceStyleFavoritesCount(Object count, Object max) {
+    return 'Toque nos símbolos para adicionar ou remover. $count de $max escolhidos.';
+  }
+
+  @override
+  String get interfaceStyleFavoritesDone => 'Concluir escolha de favoritos';
+
+  @override
+  String get interfaceStyleFindHint => 'Buscar símbolo ou comando';
+
+  @override
+  String get interfaceStyleFindNothing => 'Nada tem esse nome';
+
+  @override
+  String get interfaceStyleGroupBordersAndWater => 'Bordas e água';
+
+  @override
+  String get interfaceStyleGroupDripstone => 'Espeleotemas';
+
+  @override
+  String get interfaceStyleGroupEquipment => 'Equipamento';
+
+  @override
+  String get interfaceStyleGroupFloor => 'Piso';
+
+  @override
+  String get interfaceStyleGroupFloorAndCeiling => 'Piso e teto';
+
+  @override
+  String get interfaceStyleGroupFormations => 'Espeleotemas';
+
+  @override
+  String get interfaceStyleGroupFormationsAndRock => 'Espeleotemas e rocha';
+
+  @override
+  String get interfaceStyleGroupLabelsAndSurvey => 'Textos e topografia';
+
+  @override
+  String get interfaceStyleGroupLifeAndHistory => 'Vida e história';
+
+  @override
+  String get interfaceStyleGroupMineralsAndIce => 'Minerais e gelo';
+
+  @override
+  String get interfaceStyleGroupOther => 'Outros';
+
+  @override
+  String get interfaceStyleGroupPassageWalls => 'Paredes da galeria';
+
+  @override
+  String get interfaceStyleGroupRockAndSediment => 'Rocha e sedimentos';
+
+  @override
+  String get interfaceStyleGroupRockShapes => 'Formas da rocha';
+
+  @override
+  String get interfaceStyleGroupSurveyAndLabels => 'Topografia e textos';
+
+  @override
+  String get interfaceStyleGroupWaterAndAir => 'Água e ar';
+
+  @override
+  String get interfaceStyleGroupWaterAndIce => 'Água e gelo';
+
+  @override
+  String get interfaceStyleKindAreas => 'Áreas';
+
+  @override
+  String get interfaceStyleKindLines => 'Linhas';
+
+  @override
+  String get interfaceStyleKindPoints => 'Pontos';
+
+  @override
+  String get interfaceStyleNameClassic => 'Clássico';
+
+  @override
+  String get interfaceStyleNameRadial => 'Radial';
+
+  @override
+  String get interfaceStyleNameSketchbook => 'Caderno';
+
+  @override
+  String get interfaceStyleNameWorkbench => 'Bancada';
+
+  @override
+  String get interfaceStyleOptionFingersDraw =>
+      'Desenhar com o dedo (desligado: move a página)';
+
+  @override
+  String get interfaceStyleOptionFinishedLook =>
+      'Aspecto final (oculta os pontos das linhas)';
+
+  @override
+  String get interfaceStyleOptionLeftHanded => 'Canhoto';
+
+  @override
+  String get interfaceStyleOptionMagnifier => 'Lupa perto do ponteiro';
+
+  @override
+  String get interfaceStyleOptionSnap => 'Ajustar a pontos';
+
+  @override
+  String get interfaceStyleProjectFiles => 'Arquivos do projeto';
+
+  @override
+  String get interfaceStyleRadialHintMouse =>
+      'Botão direito: ferramentas. Q: buscar';
+
+  @override
+  String get interfaceStyleRadialHintTouch => 'Botão redondo: ferramentas';
+
+  @override
+  String get interfaceStyleScrapInUse => 'Croqui em desenho';
+
+  @override
+  String get interfaceStyleScrapNone => 'Nenhum croqui';
+
+  @override
+  String get interfaceStyleSelection => 'Seleção';
+
+  @override
+  String interfaceStyleSize(Object percent) {
+    return 'Tamanho dos botões e do texto: $percent%';
+  }
+
+  @override
+  String get interfaceStyleSymbols => 'Símbolos';
+
+  @override
+  String get interfaceStyleSymbolsAll => 'Todos os símbolos';
+
+  @override
+  String get interfaceStyleTitle => 'Estilo da interface';
+
+  @override
+  String get interfaceStyleToolArea => 'Área';
+
+  @override
+  String get interfaceStyleToolDraw => 'Desenhar';
+
+  @override
+  String get interfaceStyleToolEditPoints => 'Editar pontos';
+
+  @override
+  String get interfaceStyleToolLine => 'Linha';
+
+  @override
+  String get interfaceStyleToolPoint => 'Ponto';
+
+  @override
+  String get interfaceStyleToolSelect => 'Seleção';
+
+  @override
+  String get interfaceStyleTools => 'Ferramentas';
+
+  @override
+  String get interfaceStyleUnsavedChanges => 'Alterações não salvas';
+
+  @override
+  String get interfaceStyleView => 'Visualização';
+
+  @override
+  String get interfaceStyleViewAndStyle => 'Visualização e estilo da interface';
+
+  @override
   String get joinAddItem => 'Adicionar item';
 
   @override
@@ -1064,6 +1388,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mpCommandDescriptionEditPointsType => 'Editar tipo de pontos';
 
   @override
+  String get mpCommandDescriptionFixRepeatedTHIDs => 'Corrigir IDs repetidos';
+
+  @override
   String get mpCommandDescriptionMoveArea => 'Mover área';
 
   @override
@@ -1324,6 +1651,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mpIDMissingErrorMessage => 'ID é obrigatório.';
 
   @override
+  String get mpIDNeededByAreaErrorMessage =>
+      'Uma área tem esta linha como borda, então ela precisa de um ID.';
+
+  @override
   String get mpIDNonUniqueValueErrorMessage => 'IDs devem ser únicos.';
 
   @override
@@ -1331,6 +1662,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mpIntSpinBoxIncrease => 'Aumentar';
+
+  @override
+  String get mpInvalidKeywordWarning =>
+      'Use só letras sem acentos, algarismos, _ e -, e não comece com -.';
 
   @override
   String get mpKeyAlt => 'Alt';
@@ -1856,6 +2191,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Unidade de símbolo de área';
 
   @override
+  String get mpSettingsSettingTH2EditClipAtScrapBorder =>
+      'Recortar o desenho na borda do croqui';
+
+  @override
   String get mpSettingsSettingTH2EditEnableElementTransforms =>
       'Ativar transformações de elementos';
 
@@ -1929,6 +2268,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mpSettingsSettingTH2EditShowLoupe => 'Mostrar lupa';
+
+  @override
+  String get mpSettingsSettingTH2EditShowNeighboringScraps =>
+      'Mostrar croquis vizinhos';
+
+  @override
+  String get mpSettingsSettingTH2EditShowWallWarnings =>
+      'Mostrar avisos sobre as paredes';
 
   @override
   String get mpSettingsSettingTH2EditSnapAngle => 'Ângulo preferencial';
@@ -3299,6 +3646,50 @@ class AppLocalizationsPt extends AppLocalizations {
       'Nenhuma topografia do projeto tem esse nome.';
 
   @override
+  String repeatedIDsBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Este desenho usa $count IDs mais de uma vez. O Therion não aceita isso.',
+      one: 'Este desenho usa um ID mais de uma vez. O Therion não aceita isso.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatedIDsDialogHelp =>
+      'Dê a cada um deles um ID próprio. O que cita um ID repetido em outro lugar, como um join ou um mapa, vai indicar o que ficar com ele.';
+
+  @override
+  String get repeatedIDsDialogTitle => 'Corrigir IDs repetidos';
+
+  @override
+  String repeatedIDsElementInScrap(String element, String scrap) {
+    return '$element, no croqui $scrap';
+  }
+
+  @override
+  String get repeatedIDsFixAction => 'Corrigir';
+
+  @override
+  String get repeatedIDsFixButton => 'Corrigir IDs repetidos…';
+
+  @override
+  String repeatedIDsGroup(String id, int count) {
+    return '$id: usado $count vezes';
+  }
+
+  @override
+  String get repeatedIDsHideButton => 'Ocultar';
+
+  @override
+  String get repeatedIDsShow => 'Mostrar no desenho';
+
+  @override
+  String get repeatedIDsTaken => 'Esse ID já está em uso.';
+
+  @override
   String get telemetryConsentDialogAccept => 'Sim, participar';
 
   @override
@@ -4068,6 +4459,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Mostrar todos os croquis';
 
   @override
+  String get th2FileEditPageToggleClipAtScrapBorder =>
+      'Alternar recorte na borda do croqui';
+
+  @override
   String get th2FileEditPageToggleCloseOption =>
       'Alternar opção de fechamento nas linhas selecionadas';
 
@@ -4077,6 +4472,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get th2FileEditPageToggleLoupe => 'Alternar lupa';
+
+  @override
+  String get th2FileEditPageToggleNeighboringScraps =>
+      'Alternar croquis vizinhos';
 
   @override
   String get th2FileEditPageToggleScrapVisibilityTooltip =>
@@ -4094,8 +4493,43 @@ class AppLocalizationsPt extends AppLocalizations {
       'Alternar opção de visibilidade nos elementos selecionados';
 
   @override
+  String get th2FileEditPageToggleWallWarnings =>
+      'Alternar avisos sobre as paredes';
+
+  @override
   String th2FileEditPageUndo(Object undoDescription) {
     return 'Desfazer \'$undoDescription\'';
+  }
+
+  @override
+  String get th2FileEditPageWallWarningClosingLineCrossing =>
+      'O Therion fecha esta abertura com uma linha reta, que atravessa uma parede.';
+
+  @override
+  String get th2FileEditPageWallWarningCrossing => 'As paredes se cruzam aqui.';
+
+  @override
+  String get th2FileEditPageWallWarningGap =>
+      'As paredes quase se encontram aqui, mas deixam um pequeno vão.';
+
+  @override
+  String th2FileEditPageWallWarningPosition(
+    int position,
+    int count,
+    String message,
+  ) {
+    return 'Aviso $position de $count sobre as paredes: $message';
+  }
+
+  @override
+  String th2FileEditPageWallWarnings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count avisos sobre as paredes. Clique para ir ao próximo.',
+      one: '1 aviso sobre as paredes. Clique para ir até ele.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -4218,6 +4652,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get th2FileWarningQuoteInName =>
       'O Therion não aceita aspas duplas no nome de uma base ou na referência a um croqui.';
+
+  @override
+  String get th2FileWarningRepeatedID =>
+      'Este arquivo usa este ID mais de uma vez. O Therion não aceita IDs repetidos.';
 
   @override
   String get th2FileWarningValueCase =>

@@ -20,7 +20,8 @@ import 'package:mapiah/src/controllers/mp_ide_bridge_controller.dart';
 import 'package:mapiah/src/controllers/mp_window_placement_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_setting_type.dart';
 import 'package:mapiah/src/multi_window/mp_multi_window_aux.dart';
-import 'package:mapiah/src/multi_window/mp_multi_window_main.dart';
+import 'package:mapiah/src/multi_window/mp_multi_window_main.dart'
+    if (dart.library.js_interop) 'package:mapiah/src/multi_window/mp_multi_window_main_web.dart';
 import 'package:mapiah/src/pages/th2_file_tabs_page.dart';
 import 'package:mapiah/src/widgets/mp_ide_bridge_reload_dialog.dart';
 import 'package:mapiah/src/widgets/mp_material_app_widget.dart';

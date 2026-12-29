@@ -60,12 +60,18 @@ class TH2File
 
   /// Here are registered all items with a Therion ID (thID), the one mentioned
   /// in Therion Book. These thIDs should be unique inside a survey. As Mapiah
-  /// doesn´t deals with surveys yet, it will guarantee that thIDs are unique
-  /// inside a TH2File for now.
+  /// doesn´t deals with surveys yet, it never gives an element a thID that
+  /// another one in the TH2File has.
+  ///
+  /// A file may already repeat a thID, though, so each one has the list of the
+  /// elements that have it, by MPID: the order they have in the file when it is
+  /// read, which stays the same whatever is undone and redone. The first one is
+  /// the one the thID stands for.
   ///
   /// Not to be confused with Mapiah IDs, which are internal and unique only
   /// during a run.
-  final LinkedHashMap<String, int> _mpIDByTHID = LinkedHashMap<String, int>();
+  final LinkedHashMap<String, List<int>> _mpIDsByTHID =
+      LinkedHashMap<String, List<int>>();
   final LinkedHashMap<int, String> _thIDByMPID = LinkedHashMap<int, String>();
 
   final Set<int> _areasMPIDs = {};
@@ -107,8 +113,17 @@ class TH2File
     }
   }
 
+  /// The JSON of [toMap], with the ids of the elements as text, since JSON has
+  /// no other keys.
   String toJson() {
-    return jsonEncode(toMap());
+    final Map<String, dynamic> map = toMap();
+
+    map['elementByMPID'] = (map['elementByMPID'] as Map<int, dynamic>).map(
+      (int mpID, dynamic element) =>
+          MapEntry<String, dynamic>(mpID.toString(), element),
+    );
+
+    return jsonEncode(map);
   }
 
   Map<String, dynamic> toMap() {
@@ -140,7 +155,15 @@ class TH2File
   }
 
   factory TH2File.fromJson(String jsonString) {
-    return TH2File.fromMap(jsonDecode(jsonString));
+    final Map<String, dynamic> map =
+        jsonDecode(jsonString) as Map<String, dynamic>;
+
+    map['elementByMPID'] = (map['elementByMPID'] as Map<String, dynamic>).map(
+      (String mpID, dynamic element) =>
+          MapEntry<int, dynamic>(int.parse(mpID), element),
+    );
+
+    return TH2File.fromMap(map);
   }
 
   TH2File copyWith({
@@ -244,22 +267,69 @@ class TH2File
 
     final String thID = _thIDByMPID[mpID]!;
 
-    if (!_mpIDByTHID.containsKey(thID)) {
+    if (!_mpIDsByTHID.containsKey(thID)) {
       throw THCustomException(
         "thID '$thID' gotten from element with Mapiah ID '$mpID' is not registered.",
       );
     }
 
-    _thIDByMPID.remove(mpID);
-    _mpIDByTHID.remove(thID);
+    _removeTHIDOf(mpID);
+  }
+
+  /// Makes [thID] the thID of the element [mpID], whether or not other
+  /// elements have it.
+  void _setTHIDOf(int mpID, String thID) {
+    if (_thIDByMPID[mpID] != thID) {
+      _removeTHIDOf(mpID);
+      _thIDByMPID[mpID] = thID;
+      _mpIDsByTHID.putIfAbsent(thID, () => <int>[])
+        ..add(mpID)
+        ..sort();
+    }
+
+    if (_mpIDsByTHID[thID]!.length > 1) {
+      _clearAllAreasXLineInfo();
+    }
+  }
+
+  void _removeTHIDOf(int mpID) {
+    final String? thID = _thIDByMPID.remove(mpID);
+    final List<int>? mpIDs = _mpIDsByTHID[thID];
+
+    if ((thID == null) || (mpIDs == null)) {
+      return;
+    }
+
+    mpIDs.remove(mpID);
+
+    if (mpIDs.isEmpty) {
+      _mpIDsByTHID.remove(thID);
+    } else {
+      _clearAllAreasXLineInfo();
+    }
+  }
+
+  /// Which line a border stands for can change with every element that has a
+  /// repeated thID.
+  void _clearAllAreasXLineInfo() {
+    for (final int areaMPID in _areasMPIDs) {
+      final THElement? area = _elementByMPID[areaMPID];
+
+      if (area is THArea) {
+        area.clearAreaXLineInfo();
+      }
+    }
+
+    _areaMPIDByLineMPID = null;
+    _areaMPIDByLineTHID = null;
   }
 
   void unregisterElementTHIDByTHID(String thID) {
-    if (!_mpIDByTHID.containsKey(thID)) {
+    if (!_mpIDsByTHID.containsKey(thID)) {
       throw THCustomException("thID '$thID' is not registered.");
     }
 
-    unregisterElementTHIDByMPID(_mpIDByTHID[thID]!);
+    unregisterElementTHIDByMPID(_mpIDsByTHID[thID]!.first);
   }
 
   @override
@@ -278,56 +348,93 @@ class TH2File
       throw THCustomException("Element '$element' had no registered thID.");
     }
 
-    final String oldTHID = _thIDByMPID[mpID]!;
-
-    if (_mpIDByTHID.containsKey(newTHID)) {
+    if (_mpIDsByTHID.containsKey(newTHID)) {
       throw THCustomException("Duplicate element with thID '$newTHID'.");
     }
 
-    _mpIDByTHID.remove(oldTHID);
-    _mpIDByTHID[newTHID] = mpID;
-
-    _thIDByMPID[mpID] = newTHID;
+    _setTHIDOf(mpID, newTHID);
   }
 
   void registerMPIDWithTHID(int mpID, String thID) {
-    if (_mpIDByTHID.containsKey(thID) && (_mpIDByTHID[thID] != mpID)) {
+    if (isTHIDOfAnotherElement(thID, mpID)) {
       throw THCustomException(
         "At TH2File.registerMPIDWithTHID: duplicate thID: '$thID'.",
       );
     }
 
-    _mpIDByTHID[thID] = mpID;
-    _thIDByMPID[mpID] = thID;
+    _setTHIDOf(mpID, thID);
   }
 
+  /// Registers the thID of an element that has none yet. Another element may
+  /// have the same one, as in the file being read: see [repeatedTHIDs].
   void registerElementWithTHID(THElement element, String thID) {
     final int mpID = element.mpID;
+    final String? currentTHID = _thIDByMPID[mpID];
 
-    if (_mpIDByTHID.containsKey(thID)) {
-      if (_mpIDByTHID[thID] == mpID) {
-        return;
-      } else {
-        throw THCustomException(
-          "At TH2File.registerElementWithTHID: duplicate thID: '$thID'.",
-        );
-      }
+    if (currentTHID == thID) {
+      return;
     }
 
-    _mpIDByTHID[thID] = mpID;
-
-    if (_thIDByMPID.containsKey(mpID)) {
+    if (currentTHID != null) {
       throw THCustomException("'${element.elementType}' already included.");
     }
-    _thIDByMPID[mpID] = thID;
+
+    _setTHIDOf(mpID, thID);
   }
 
   bool hasElementByTHID(String thID) {
-    return _mpIDByTHID.containsKey(thID);
+    return _mpIDsByTHID.containsKey(thID);
+  }
+
+  /// The MPIDs of every element that has [thID].
+  List<int> mpIDsByTHID(String thID) {
+    return List<int>.unmodifiable(_mpIDsByTHID[thID] ?? const <int>[]);
+  }
+
+  /// Whether an element other than [mpID] has [thID].
+  bool isTHIDOfAnotherElement(String thID, int? mpID) {
+    return _mpIDsByTHID[thID]?.any((int other) => other != mpID) ?? false;
+  }
+
+  /// The thIDs that more than one element has, which Therion refuses.
+  List<String> get repeatedTHIDs {
+    return <String>[
+      for (final MapEntry<String, List<int>> entry in _mpIDsByTHID.entries)
+        if (entry.value.length > 1) entry.key,
+    ];
+  }
+
+  /// The element that [border] names. When several have its thID, a line goes
+  /// before anything else, and one in the scrap of the area before the others.
+  int? mpIDByAreaBorder(THAreaBorderTHID border) {
+    final List<int>? mpIDs = _mpIDsByTHID[border.thID];
+
+    if (mpIDs == null) {
+      return null;
+    }
+
+    if (mpIDs.length == 1) {
+      return mpIDs.single;
+    }
+
+    final int? scrapMPID = _elementByMPID[border.parentMPID]?.parentMPID;
+    final Iterable<int> lineMPIDs = mpIDs.where(
+      (int mpID) => _elementByMPID[mpID] is THLine,
+    );
+
+    return lineMPIDs.firstWhereOrNull(
+          (int mpID) => _elementByMPID[mpID]!.parentMPID == scrapMPID,
+        ) ??
+        lineMPIDs.firstOrNull ??
+        mpIDs.first;
   }
 
   bool hasTHIDByElement(THElement element) {
-    return _thIDByMPID.containsKey(element.mpID);
+    return hasTHIDByMPID(element.mpID);
+  }
+
+  bool hasTHIDByMPID(int mpID) {
+    return _thIDByMPID.containsKey(mpID);
   }
 
   THElement elementByTHID(String thID) {
@@ -335,16 +442,19 @@ class TH2File
       throw THCustomException("No element with thID '$thID' found.");
     }
 
-    return elementByMPID(_mpIDByTHID[thID]!);
+    return elementByMPID(_mpIDsByTHID[thID]!.first);
   }
 
   int? mpIDByTHID(String thID) {
-    return hasElementByTHID(thID) ? _mpIDByTHID[thID]! : null;
+    return _mpIDsByTHID[thID]?.first;
   }
 
   void substituteElement(THElement newElement) {
     final int mpID = newElement.mpID;
-    final THElement oldElement = elementByMPID(mpID);
+
+    if (!hasElementByMPID(mpID)) {
+      throw THNoElementByMPIDException(filename, mpID);
+    }
 
     _elementByMPID[mpID] = newElement;
 
@@ -352,19 +462,6 @@ class TH2File
         ((newElement is THHasOptionsMixin) &&
             (newElement.hasOption(THCommandOptionType.id)))) {
       final bool newElementIsHasTHID = (newElement is THHasTHID);
-      final String? oldTHID;
-
-      if (oldElement is THHasTHID) {
-        oldTHID = (oldElement as THHasTHID).thID;
-      } else {
-        final THCommandOption? idOption = (oldElement as THHasOptionsMixin)
-            .getOption(THCommandOptionType.id);
-
-        oldTHID = (idOption == null)
-            ? null
-            : (idOption as THIDCommandOption).thID;
-      }
-
       final String newTHID = newElementIsHasTHID
           ? (newElement as THHasTHID).thID
           : ((newElement as THHasOptionsMixin).getOption(
@@ -373,17 +470,9 @@ class TH2File
                     as THIDCommandOption)
                 .thID;
 
-      if ((oldTHID != null) && _mpIDByTHID.containsKey(oldTHID)) {
-        _mpIDByTHID.remove(oldTHID);
-      }
-      if (_mpIDByTHID.containsKey(newTHID)) {
-        throw THCustomException(
-          "Duplicate thID in _elementByTHID: '$newTHID'.",
-        );
-      }
-
-      _mpIDByTHID[newTHID] = mpID;
-      _thIDByMPID[mpID] = newTHID;
+      // Another element may have it: undoing the change of a repeated thID
+      // repeats it again.
+      _setTHIDOf(mpID, newTHID);
     }
 
     newElement.setTH2File(this);
@@ -795,7 +884,7 @@ class TH2File
   void clear() {
     _elementByMPID.clear();
     childrenMPIDs.clear();
-    _mpIDByTHID.clear();
+    _mpIDsByTHID.clear();
     _thIDByMPID.clear();
     _areasMPIDs.clear();
     _linesMPIDs.clear();
@@ -827,7 +916,7 @@ class TH2File
 
     _elementByMPID.clear();
     childrenMPIDs.clear();
-    _mpIDByTHID.clear();
+    _mpIDsByTHID.clear();
     _thIDByMPID.clear();
     _areasMPIDs.clear();
     _linesMPIDs.clear();
@@ -1169,7 +1258,14 @@ class TH2File
     if (oldParent is TH2File || newParent is TH2File) _scrapMPIDs = null;
   }
 
-  String getNewTHID({THElement? element, String prefix = ''}) {
+  /// An ID that no element has, made of [prefix] and a number. It isn't one of
+  /// [reservedTHIDs] either: those already chosen for elements that will be
+  /// added with the one that is getting this ID.
+  String getNewTHID({
+    THElement? element,
+    String prefix = '',
+    Set<String> reservedTHIDs = const <String>{},
+  }) {
     if ((prefix == '') && (element != null)) {
       prefix = element.elementType.name;
     }
@@ -1177,7 +1273,8 @@ class TH2File
     int counter = 1;
     String newTHID = '$prefix$counter';
 
-    while (_mpIDByTHID.containsKey(newTHID)) {
+    while (_mpIDsByTHID.containsKey(newTHID) ||
+        reservedTHIDs.contains(newTHID)) {
       counter++;
       newTHID = '$prefix$counter';
     }

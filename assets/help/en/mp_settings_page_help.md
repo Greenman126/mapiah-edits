@@ -31,6 +31,7 @@ _Note: on macOS, use Command (⌘) wherever "Ctrl" is shown below. A few shortcu
 - [TH2 edit section](#th2-edit-section)
   - [Area pattern opacity (%)](#area-pattern-opacity-)
   - [Area symbol unit](#area-symbol-unit)
+  - [Clip drawings at the scrap border](#clip-drawings-at-the-scrap-border)
   - [Enable element transforms](#enable-element-transforms)
   - [Enable snap](#enable-snap)
   - [Enable special border for ID set](#enable-special-border-for-id-set)
@@ -51,6 +52,8 @@ _Note: on macOS, use Command (⌘) wherever "Ctrl" is shown below. A few shortcu
   - [Show last used PLA type buttons](#show-last-used-pla-type-buttons)
   - [Show line points](#show-line-points)
   - [Show loupe](#show-loupe)
+  - [Show wall warnings](#show-wall-warnings)
+  - [Show neighboring scraps](#show-neighboring-scraps)
   - [Snap angle](#snap-angle)
   - [Two-finger drag speed](#two-finger-drag-speed)
   - [Visualization method](#visualization-method)
@@ -199,6 +202,12 @@ It is the size of Therion's unit `u`. It has no effect with the _Mapiah placehol
 
 Points and lines have units of their own: _Point symbol unit_ and _Line symbol unit_.
 
+### Clip drawings at the scrap border
+
+Cuts the drawing off at the border of its scrap, as Therion does in the map. It is off by default. The border is made of the walls and of the other lines with the _outline_ option. Where they leave a gap, it is closed with a straight line, so parts of the drawing may be hidden while the walls aren't finished.
+
+Areas, most lines and the points that fill the floor, such as debris and sand, are cut off. Labels, stations, arrows and the other points are not. The _clip_ option of an element changes this. Selected elements are always shown in full.
+
 ### Enable element transforms
 
 Lets you scale, rotate and mirror the selected elements with the mouse and the keyboard. It is off by default.
@@ -318,6 +327,20 @@ You can also press Z in the drawing area.
 * The loupe doesn't appear in text mode, or when the canvas is too small for it.
 
 To move it, see _Loupe_ in the help of the drawing editor.
+
+### Show wall warnings
+
+Marks the places of the active scrap where the walls cross or almost meet, and where they are open. It is on by default.
+
+You can also press Shift+W in the drawing area.
+
+See _Wall warnings_ in the help of the drawing editor.
+
+### Show neighboring scraps
+
+Shows the scraps around the active one, faded and joined to it as they will be on the finished map. It is off by default.
+
+You can also press Shift+N in the drawing area. See _Neighboring scraps_ in the help of the drawing editor.
 
 ### Snap angle
 

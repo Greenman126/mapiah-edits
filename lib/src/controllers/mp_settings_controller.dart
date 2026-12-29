@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:flutter/foundation.dart' show listEquals, visibleForTesting;
+import 'package:mapiah/src/auxiliary/mp_log.dart';
 import 'package:mapiah/src/auxiliary/mp_loupe_aux.dart';
 import 'package:mapiah/src/auxiliary/mp_therion_cache.dart';
 import 'package:mapiah/src/auxiliary/mp_therion_runner.dart';
@@ -83,6 +84,7 @@ abstract class MPSettingsControllerBase with Store {
     MPSettingID.TH2Edit_ShowLastUsedPLATypeButtons: true,
     MPSettingID.TH2Edit_ShowLinePoints: true,
     MPSettingID.TH2Edit_ShowLoupe: true,
+    MPSettingID.TH2Edit_ShowWallWarnings: true,
     MPSettingID.TextEditor_AutocompleteBlockEnds: true,
   };
 
@@ -294,8 +296,12 @@ abstract class MPSettingsControllerBase with Store {
     // Update Therion availability after settings load.
     try {
       _updateTherionAvailability();
-    } on Object {
-      // ignore
+    } on Object catch (error, stackTrace) {
+      MPLog.instance.w(
+        '[MPSettingsController] checking for Therion failed',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 

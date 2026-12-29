@@ -20,6 +20,7 @@ import 'package:mapiah/src/mp_file_read_write/th_project_path_resolver.dart';
 import 'package:mapiah/src/widgets/mp_therion_run_dialog_widget.dart';
 import 'package:path/path.dart' as p;
 
+import 'th2_throwing_line_test_aux.dart';
 import 'th_test_aux.dart';
 
 class _FakeTherionRunner extends MPTherionRunner {
@@ -68,13 +69,12 @@ const String _brokenTH2Contents =
     'encoding utf-8\n'
     'point 1 1 station\n';
 
-/// Duplicate scrap ids make the load throw, recording a load error.
+/// The last line makes the load throw, recording a load error.
 const String _loadErrorTH2Contents =
     'encoding utf-8\n'
     'scrap a\n'
     'endscrap\n'
-    'scrap a\n'
-    'endscrap\n';
+    '$th2ThrowingLine\n';
 
 const String _validTH2Contents =
     'encoding utf-8\n'
@@ -262,6 +262,7 @@ void main() {
     late Directory tempDir;
 
     setUp(() {
+      throwOnTH2ThrowingLine();
       mpLocator.appLocalizations = AppLocalizationsEn();
       mpLocator.mpGeneralController.reset();
       mpLocator.thProjectController.closeProject();

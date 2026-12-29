@@ -26,6 +26,12 @@ import 'package:mapiah/src/controllers/th_text_editor_controller.dart';
 import 'package:mapiah/src/controllers/types/th2_edit_mode.dart';
 import 'package:mapiah/src/elements/th_station_index/th_written_join.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
+import 'package:mapiah/src/interface_styles/mp_style_commands.dart';
+import 'package:mapiah/src/interface_styles/mp_style_options_panel.dart';
+import 'package:mapiah/src/interface_styles/mp_style_scope.dart';
+import 'package:mapiah/src/interface_styles/mp_style_theme.dart';
+import 'package:mapiah/src/interface_styles/mp_style_top_bar.dart';
 import 'package:mapiah/src/pages/mp_settings_page.dart';
 import 'package:mapiah/src/pages/th2_file_properties_page.dart';
 import 'package:mapiah/src/widgets/help_button_widget.dart';
@@ -60,6 +66,7 @@ enum _MPWorkspaceWindowAction {
   saveAll,
   runTherion,
   closeProject,
+  interfaceStyle,
   settings,
   keyboardShortcuts,
   help,
@@ -151,6 +158,11 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
 
   /// What had the focus in each pane when it last left it.
   final Map<FocusNode, FocusNode> _lastFocusInPane = <FocusNode, FocusNode>{};
+
+  /// To open the drawer with the project, in the styles other than the
+  /// classic one.
+  final GlobalKey<ScaffoldState> _styledScaffoldKey =
+      GlobalKey<ScaffoldState>();
 
   bool _isProjectCommandRunning = false;
   int _dragOverTabIndex = -1;
@@ -356,6 +368,13 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
             },
           ),
           actionsSeparator,
+          IconButton(
+            key: const ValueKey('TH2FileTabsPageInterfaceStyleButton'),
+            icon: const Icon(Icons.dashboard_customize_outlined),
+            color: colorScheme.onSecondaryContainer,
+            onPressed: _showInterfaceStyles,
+            tooltip: mpLocator.appLocalizations.interfaceStyleTitle,
+          ),
           IconButton(
             key: const ValueKey('TH2FileTabsPageSettingsButton'),
             icon: const Icon(Icons.settings_outlined),
@@ -568,10 +587,199 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
       Listener(
         behavior: HitTestBehavior.translucent,
         onPointerDown: _closeOverlayWindowsOnClickOutsideDrawingArea,
-        child: scaffold,
+        child: Observer(
+          builder: (BuildContext context) => MPInterfaceStyles.isClassic
+              ? scaffold
+              : _buildStyled(context, appLocalizations),
+        ),
       ),
     );
   }
+
+  /// The window in one of the styles other than the classic one.
+  Widget _buildStyled(BuildContext context, AppLocalizations appLocalizations) {
+    final List<String> openFileOrder = widget.window.openFileOrder;
+    final int activeTabIndex = widget.window.activeTabIndex;
+    final MPStyleMetrics metrics = MPStyleMetrics.forSize(
+      MediaQuery.sizeOf(context),
+    );
+    final MPStyleTheme theme = MPStyleTheme.of(MPInterfaceStyles.current);
+    final TH2FileEditController? controller = _getActiveController();
+    final TH2FileEditController? drawing =
+        ((controller != null) &&
+            !controller.isBroken &&
+            (controller.editMode == TH2EditMode.canvas))
+        ? controller
+        : null;
+
+    /// Text needs the room that the bar takes over a drawing.
+    final bool isFloating =
+        (MPInterfaceStyles.current == MPInterfaceStyle.radial) &&
+        (drawing != null);
+    final bool hasProject =
+        mpLocator.thProjectController.rootConfigPath.isNotEmpty;
+    final bool isSidebarDocked =
+        (MPInterfaceStyles.current == MPInterfaceStyle.workbench) &&
+        hasProject &&
+        metrics.isExpanded &&
+        !widget.window.isSidebarCollapsed;
+    final Widget sidebar = Focus(
+      focusNode: _sidebarFocusNode,
+      onKeyEvent: _onProjectUndoKey,
+      child: widget.window.sidebarMode == THProjectSidebarMode.projectSearch
+          ? const THProjectSearchWidget()
+          : THProjectTreeWidget(
+              pickProjectAndRunTherion: widget.pickProjectAndRunTherion,
+            ),
+    );
+
+    _followRenamedTabs(openFileOrder);
+
+    final Widget workspace = Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        if (openFileOrder.isEmpty)
+          Center(child: Text(appLocalizations.initialPagePresentation))
+        else
+          PopScope(
+            canPop: false,
+            child: IndexedStack(
+              index: activeTabIndex,
+              sizing: StackFit.expand,
+              children: <Widget>[
+                for (final String filename in openFileOrder)
+                  KeyedSubtree(
+                    key: _tabContentKeys[filename]!.key,
+                    child: _buildTabContentWidget(filename),
+                  ),
+              ],
+            ),
+          ),
+        const THMissingFileViewWidget(),
+      ],
+    );
+    final Widget topBar = MPStyleScope.around(
+      MPStyleTopBar(
+        isFloating: isFloating,
+        controller: drawing,
+        menu: _buildOverflowMenu(
+          appLocalizations: appLocalizations,
+          mpSettingsController: mpLocator.mpSettingsController,
+          icon: Icon(Icons.menu, size: metrics.icon, color: theme.onBar),
+        ),
+        tabs: <MPStyleTab>[
+          for (int i = 0; i < openFileOrder.length; i++)
+            MPStyleTab(
+              name: p.basenameWithoutExtension(openFileOrder[i]),
+              isActive: i == activeTabIndex,
+              hasUnsavedChanges: _hasUnsavedChanges(openFileOrder[i]),
+              onTap: () => mpLocator.mpGeneralController.setActiveTab(
+                i,
+                window: widget.window,
+              ),
+              onClose: () => unawaited(_closeTab(openFileOrder[i])),
+            ),
+        ],
+        save: MPStyleCommand(
+          id: 'save',
+          label: mpLocator.appLocalizations.interfaceStyleActionSave,
+          icon: Icons.save_outlined,
+          shortcut: MPShortcut.save,
+          onTap:
+              ((activeTabIndex >= 0) &&
+                  (activeTabIndex < openFileOrder.length) &&
+                  _hasUnsavedChanges(openFileOrder[activeTabIndex]))
+              ? () => unawaited(_saveActiveTab(mpLocator.mpGeneralController))
+              : null,
+        ),
+        onShowProject: () {
+          if (isSidebarDocked) {
+            widget.window.setSidebarCollapsed(true);
+          } else if (hasProject &&
+              (MPInterfaceStyles.current == MPInterfaceStyle.workbench) &&
+              metrics.isExpanded) {
+            widget.window.setSidebarCollapsed(false);
+          } else {
+            _styledScaffoldKey.currentState?.openDrawer();
+          }
+        },
+      ),
+    );
+
+    return Scaffold(
+      key: _styledScaffoldKey,
+      backgroundColor: isFloating ? null : theme.bar,
+
+      /// Drawing from the edge must not pull the project out.
+      drawerEnableOpenDragGesture: false,
+      drawer: isSidebarDocked
+          ? null
+          : Drawer(
+              width: math.min(320 * metrics.scale, metrics.size.width * 0.86),
+              child: SafeArea(child: sidebar),
+            ),
+      body: SafeArea(
+        child: isFloating
+            ? Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  workspace,
+                  Positioned(top: 0, left: 0, right: 0, child: topBar),
+                ],
+              )
+            : Column(
+                children: <Widget>[
+                  topBar,
+                  Expanded(
+                    child: ColoredBox(
+                      color: Theme.of(context).colorScheme.surface,
+                      child: Row(
+                        children: <Widget>[
+                          if (isSidebarDocked) ...<Widget>[
+                            SizedBox(
+                              width: widget.window.sidebarWidth,
+                              child: sidebar,
+                            ),
+                            THProjectTreeResizeDividerWidget(
+                              shownSidebarWidth: widget.window.sidebarWidth,
+                            ),
+                          ],
+                          Expanded(child: workspace),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+
+  void _showInterfaceStyles() => showDialog<void>(
+    context: context,
+    builder: (_) => Center(
+      child: SizedBox(
+        width: 340,
+        child: MPStyleScope.around(
+          const Material(
+            borderRadius: BorderRadius.all(Radius.circular(14)),
+            clipBehavior: Clip.antiAlias,
+            child: MPStyleOptionsPanel(),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  bool _hasUnsavedChanges(String filename) => isTH2Tab(filename)
+      ? (mpLocator.mpGeneralController
+                .getTH2FileEditControllerIfExists(filename)
+                ?.hasUnsavedChanges ??
+            false)
+      : (mpLocator.mpGeneralController
+                .getTextEditorControllerIfExists(filename)
+                ?.canSave ??
+            false);
 
   /// Closes the overlay windows opened over the active drawing area when the
   /// pointer goes down anywhere else in the page (app bar, tabs, project tree,
@@ -605,6 +813,7 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
   Widget _buildOverflowMenu({
     required AppLocalizations appLocalizations,
     required MPSettingsController mpSettingsController,
+    Icon? icon,
   }) {
     return Observer(
       builder: (BuildContext context) {
@@ -612,12 +821,14 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
 
         return PopupMenuButton<_MPWorkspaceWindowAction>(
           key: const ValueKey('TH2FileTabsPageMoreActionsButton'),
-          icon: Icon(
-            Icons.more_vert_outlined,
-            color: therionAvailable
-                ? Theme.of(context).colorScheme.onSecondaryContainer
-                : mpTherionRunStatusBackgroundErrorColor,
-          ),
+          icon:
+              icon ??
+              Icon(
+                Icons.more_vert_outlined,
+                color: therionAvailable
+                    ? Theme.of(context).colorScheme.onSecondaryContainer
+                    : mpTherionRunStatusBackgroundErrorColor,
+              ),
           tooltip: MPShortcut.openMainMenu.tooltip(
             appLocalizations.mpMoreActionsTooltip,
           ),
@@ -760,6 +971,10 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
   ) {
     return <PopupMenuEntry<_MPWorkspaceWindowAction>>[
       _overflowMenuItem(
+        action: _MPWorkspaceWindowAction.interfaceStyle,
+        label: mpLocator.appLocalizations.interfaceStyleTitle,
+      ),
+      _overflowMenuItem(
         action: _MPWorkspaceWindowAction.settings,
         label: MPShortcut.settings.tooltip(
           appLocalizations.mpSettingsPageTitle,
@@ -850,6 +1065,8 @@ class _MPWorkspaceWindowBodyState extends State<_MPWorkspaceWindowBody> {
         _rerunTherionForOpenProject();
       case _MPWorkspaceWindowAction.closeProject:
         unawaited(MPDialogAux.closeOpenProject(context));
+      case _MPWorkspaceWindowAction.interfaceStyle:
+        _showInterfaceStyles();
       case _MPWorkspaceWindowAction.settings:
         _openSettings();
       case _MPWorkspaceWindowAction.keyboardShortcuts:

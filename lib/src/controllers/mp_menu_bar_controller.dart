@@ -341,11 +341,23 @@ class MPMenuBarController {
               : _texts.th2FileEditPageToggleAllGridsVisibilityShowAllTooltip,
         ),
         _windowItem(
+          MPShortcut.toggleClipAtScrapBorder,
+          _texts.th2FileEditPageToggleClipAtScrapBorder,
+        ),
+        _windowItem(
           MPShortcut.toggleDirectionTicks,
           _texts.th2FileEditPageToggleDirectionTicks,
         ),
         _windowItem(MPShortcut.toggleLoupe, _texts.th2FileEditPageToggleLoupe),
+        _windowItem(
+          MPShortcut.toggleNeighboringScraps,
+          _texts.th2FileEditPageToggleNeighboringScraps,
+        ),
         _windowItem(MPShortcut.toggleSnap, _texts.th2FileEditPageToggleSnap),
+        _windowItem(
+          MPShortcut.toggleWallWarnings,
+          _texts.th2FileEditPageToggleWallWarnings,
+        ),
       ],
     ]);
   }

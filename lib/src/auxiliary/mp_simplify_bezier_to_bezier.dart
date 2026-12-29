@@ -14,10 +14,17 @@ import 'package:mapiah/src/elements/th_element.dart';
 /// Build a list of connected cubics and call:
 /// final result = simplifyCubicChain(myCubics, accuracy: 0.5);
 /// Or, if you prefer the near-optimal approach, swap the call inside the function to fitToBezPathOpt.
-class MPCubicChainSource implements MPParamCurveFit {
+class MPCubicChainSource extends MPParamCurveFit {
   final List<MPCubicBez> curves;
+  final List<(double, double, double)?> _segmentMoments;
+  final List<double?> _segmentLengths;
 
-  MPCubicChainSource(this.curves) {
+  MPCubicChainSource(this.curves)
+    : _segmentMoments = List<(double, double, double)?>.filled(
+        curves.length,
+        null,
+      ),
+      _segmentLengths = List<double?>.filled(curves.length, null) {
     if (curves.isEmpty) {
       throw ArgumentError('curves must not be empty');
     }
@@ -52,9 +59,25 @@ class MPCubicChainSource implements MPParamCurveFit {
 
   @override
   MPCurveFitSample samplePtTangent(double t, double sign) {
-    final (MPFitPoint p, MPVec2 d0) = samplePtDeriv(t);
+    var (int segment, double u) = _segForT(t);
 
-    MPVec2 d = d0;
+    /// At a join, the direction of the curve is that of the side asked for: a
+    /// span ends with the direction of its own last segment, not with that of
+    /// the segment after it.
+    if ((sign < 0) && (segment > 0) && (u <= mpBezierFitJoinTolerance)) {
+      segment--;
+      u = 1;
+    } else if ((sign >= 0) &&
+        (segment < _n - 1) &&
+        (u >= 1 - mpBezierFitJoinTolerance)) {
+      segment++;
+      u = 0;
+    }
+
+    final MPFitPoint p = curves[segment].eval(u);
+
+    MPVec2 d = curves[segment].deriv(u) * _n.toDouble();
+
     // If near a cusp or join, peek slightly to the chosen side
     if (d.x * d.x + d.y * d.y < 1e-18) {
       final double eps = (sign >= 0 ? 1 : -1) * (1e-5 / _n);
@@ -119,26 +142,96 @@ class MPCubicChainSource implements MPParamCurveFit {
     return angle > cuspAngleThreshold;
   }
 
-  // Provide moment integrals (area and first moments) using quadrature,
-  // matching the default in ParamCurveFit.
   @override
-  (double, double, double) momentIntegrals(MPFitRange range) {
-    final double t0 = 0.5 * (range.start + range.end);
-    final dt = 0.5 * (range.end - range.start);
+  int extraSampleCount(MPFitRange range) {
+    final int segmentCount = ((range.end - range.start) * _n).round();
 
-    double a = 0, x = 0, y = 0;
+    return ((segmentCount * mpBezierFitSamplesPerMergedSegment) > nSample)
+        ? (segmentCount * mpBezierFitSamplesPerMergedSegment)
+        : 0;
+  }
 
-    for (final (double w, double xi) in mpGaussLegendre16) {
-      final double t = t0 + xi * dt;
-      final (MPFitPoint p, MPVec2 d) = samplePtDeriv(t);
-      final double ai = w * d.x * p.y;
+  /// Only the whole segments of [range] count: merges start and end at joins.
+  @override
+  double? arcLength(MPFitRange range) {
+    final int from = (range.start * _n).round();
+    final int to = (range.end * _n).round();
 
-      a += ai;
-      x += p.x * ai;
-      y += p.y * ai;
+    double length = 0;
+
+    for (int i = from; i < to; i++) {
+      length += _segmentLengths[i] ??= curves[i].arclen(0);
     }
 
-    return (a * dt, x * dt, y * dt);
+    return length;
+  }
+
+  /// The area and first moments below the span: the sum of those of its
+  /// segments. Each one is a polynomial that the quadrature integrates
+  /// exactly, while a single quadrature over many segments would miss what
+  /// happens between its 16 points.
+  @override
+  (double, double, double) momentIntegrals(MPFitRange range) {
+    double area = 0;
+    double momentX = 0;
+    double momentY = 0;
+    double from = range.start * _n;
+    final double to = range.end * _n;
+
+    while (from < to) {
+      final int segment = math.min(
+        (from + mpBezierFitJoinTolerance).floor(),
+        _n - 1,
+      );
+      final double next = math.min(to, segment + 1.0);
+
+      if (((next - from) > (1 - mpBezierFitJoinTolerance))) {
+        final (double a, double x, double y) = _segmentMoments[segment] ??=
+            _momentsOf(curves[segment], 0, 1);
+
+        area += a;
+        momentX += x;
+        momentY += y;
+      } else {
+        final (double a, double x, double y) = _momentsOf(
+          curves[segment],
+          from - segment,
+          next - segment,
+        );
+
+        area += a;
+        momentX += x;
+        momentY += y;
+      }
+      from = (segment + 1.0) >= to ? to : (segment + 1.0);
+    }
+
+    return (area, momentX, momentY);
+  }
+
+  static (double, double, double) _momentsOf(
+    MPCubicBez curve,
+    double from,
+    double to,
+  ) {
+    final double middle = 0.5 * (from + to);
+    final double halfLength = 0.5 * (to - from);
+
+    double area = 0;
+    double momentX = 0;
+    double momentY = 0;
+
+    for (final (double weight, double node) in mpGaussLegendre16) {
+      final double u = middle + (node * halfLength);
+      final MPFitPoint p = curve.eval(u);
+      final double areaPart = weight * curve.deriv(u).x * p.y;
+
+      area += areaPart;
+      momentX += p.x * areaPart;
+      momentY += p.y * areaPart;
+    }
+
+    return (area * halfLength, momentX * halfLength, momentY * halfLength);
   }
 }
 
@@ -154,64 +247,114 @@ List<MPCubicBez> mpSimplifyCubicChain(
   }
 
   final MPCubicChainSource source = MPCubicChainSource(chain);
-  final int n = chain.length;
-
-  // Precompute cusp boundaries (indices between segments where merging is forbidden).
-  final Set<int> cuspBoundaries = <int>{};
-
-  for (int i = 1; i < n; i++) {
-    if (source._isCuspAtJoin(i)) {
-      cuspBoundaries.add(i);
-    }
-  }
-
+  final List<int> hardEnds = _hardEnds(source);
   final List<MPCubicBez> out = <MPCubicBez>[];
 
-  int i = 0;
+  int from = 0;
 
-  while (i < n) {
-    // We can try to merge from segment i up to just before the next cusp boundary.
-    int hardEnd = n;
+  while (from < chain.length) {
+    final (MPCubicBez merged, int to) = _longestMerge(
+      source: source,
+      from: from,
+      hardEnd: hardEnds[from],
+      accuracy: accuracy,
+    );
 
-    for (int k = i + 1; k < n; k++) {
-      if (cuspBoundaries.contains(k)) {
-        hardEnd = k; // can't cross this boundary
-        break;
-      }
-    }
-
-    // Prefer longest-possible merge first: try [i, j) from hardEnd down to i+2.
-    // This remains merge-only (never splits) and improves reduction odds vs. early break.
-    MPCubicBez? merged;
-    int nextI = i + 1; // default advance if no merge found
-
-    for (int j = hardEnd; j >= i + 2; j--) {
-      final double t0 = i / n;
-      final double t1 = j / n;
-      final (MPCubicBez, double)? fit = mpFitToCubic(
-        source,
-        MPFitRange(t0, t1),
-        accuracy,
-      );
-
-      if (fit != null) {
-        merged = fit.$1.copyWith(lineSegment: chain[j - 1].lineSegment);
-        nextI = j; // consume [i, j)
-        break; // take the longest successful span
-      }
-    }
-
-    if (merged != null) {
-      out.add(merged);
-      i = nextI;
-    } else {
-      // No merge possible; keep the original segment exactly.
-      out.add(chain[i]);
-      i += 1;
-    }
+    out.add(merged);
+    from = to;
   }
 
   return out;
+}
+
+/// For each segment, the end of the longest span that can start with it: the
+/// next cusp, which no merge may cross, or the end of the chain.
+List<int> _hardEnds(MPCubicChainSource source) {
+  final int count = source.curves.length;
+  final List<int> hardEnds = List<int>.filled(count, count);
+
+  int hardEnd = count;
+
+  for (int i = count - 1; i >= 0; i--) {
+    hardEnds[i] = hardEnd;
+
+    if ((i > 0) && source._isCuspAtJoin(i)) {
+      hardEnd = i;
+    }
+  }
+
+  return hardEnds;
+}
+
+/// The longest span of segments from [from] that a single cubic fits within
+/// [accuracy], as the cubic and the index of the first segment after it: the
+/// segment [from] itself, unchanged, when it can't be merged with the next.
+///
+/// The span doubles until it doesn't fit, and a binary search between the
+/// last two lengths finds where it stops fitting. A span longer than one that
+/// doesn't fit may still do, so the search goes on until
+/// [mpLineSimplifyLookAheadSegments] lengths in a row don't fit. It finds the
+/// same merges as trying every length from the longest one, with a number of
+/// fits that doesn't grow with the length of the line.
+(MPCubicBez, int) _longestMerge({
+  required MPCubicChainSource source,
+  required int from,
+  required int hardEnd,
+  required double accuracy,
+}) {
+  final List<MPCubicBez> chain = source.curves;
+
+  MPCubicBez merged = chain[from];
+  int fitting = from + 1;
+
+  bool fits(int to) {
+    final (MPCubicBez, double)? fit = mpFitToCubic(
+      source,
+      MPFitRange(from / chain.length, to / chain.length),
+      accuracy,
+    );
+
+    if (fit == null) {
+      return false;
+    }
+
+    merged = fit.$1.copyWith(lineSegment: chain[to - 1].lineSegment);
+    fitting = to;
+
+    return true;
+  }
+
+  int notFitting = hardEnd + 1;
+
+  for (int length = 2; fitting < hardEnd; length *= 2) {
+    final int to = math.min(from + length, hardEnd);
+
+    if (!fits(to)) {
+      notFitting = to;
+
+      break;
+    }
+  }
+
+  while (notFitting - fitting > 1) {
+    final int middle = (fitting + notFitting) ~/ 2;
+
+    if (!fits(middle)) {
+      notFitting = middle;
+    }
+  }
+
+  int misses = 0;
+
+  for (
+    int to = fitting + 1;
+    (to <= hardEnd) && (misses < mpLineSimplifyLookAheadSegments);
+    to++
+  ) {
+    misses = fits(to) ? 0 : (misses + 1);
+  }
+
+  return (merged, fitting);
 }
 
 // Note: cusp detection is implemented once in CubicChainSource._isCuspAtJoin.

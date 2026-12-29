@@ -78,26 +78,21 @@ class THFileWriter {
           (!element.isModified && element.originalLine.isNotEmpty)
           ? element.originalLine
           : '${indent}survey ${element.surveyId}';
+      final String nextIndent = '$indent  ';
+
+      /// A survey that was read without its `endsurvey` is written without it.
+      final bool hasEnd =
+          element.originalLine.isEmpty || element.endLine.isNotEmpty;
       final String endLine = (!element.isModified && element.endLine.isNotEmpty)
           ? element.endLine
           : '${indent}endsurvey';
 
-      final StringBuffer sb = StringBuffer('$startLine$lineEnding');
-      final String nextIndent = '$indent  ';
-
-      for (int i = 0; i < element.children.length; i++) {
-        sb.write(
-          _serializeElement(
-            element.children[i],
-            lineEnding,
-            indent: nextIndent,
-          ),
-        );
-        sb.write(lineEnding);
-      }
-
-      sb.write(endLine);
-      return sb.toString();
+      return <String>[
+        startLine,
+        for (final THDataElement child in element.children)
+          _serializeElement(child, lineEnding, indent: nextIndent),
+        if (hasEnd) endLine,
+      ].join(lineEnding);
     }
 
     if (!element.isModified && element.originalLine.isNotEmpty) {

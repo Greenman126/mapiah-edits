@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart' as svg;
 import 'package:mapiah/main.dart';
 import 'package:mapiah/src/auxiliary/mp_ide_bridge_overlay.dart';
 import 'package:mapiah/src/auxiliary/mp_interaction_aux.dart';
+import 'package:mapiah/src/auxiliary/mp_scrap_outline_aux.dart';
 import 'package:mapiah/src/controllers/auxiliary/th_line_paint.dart';
 import 'package:mapiah/src/controllers/auxiliary/th_point_paint.dart';
 import 'package:mapiah/src/controllers/auxiliary/th_scrap_paint.dart';
@@ -19,6 +20,7 @@ import 'package:mapiah/src/elements/th2_file.dart';
 import 'package:mapiah/src/elements/th_element.dart';
 import 'package:mapiah/src/elements/xvi/xvi_canvas_geometry.dart';
 import 'package:mapiah/src/elements/xvi/xvi_file.dart';
+import 'package:mapiah/src/painters/mp_clipped_painter.dart';
 import 'package:mapiah/src/painters/mp_raster_image_painter.dart';
 import 'package:mapiah/src/painters/mp_svg_image_painter.dart';
 import 'package:mapiah/src/painters/th_point_painter.dart';
@@ -51,9 +53,14 @@ class MPKeptBaseLayersPainters {
   /// element of the active scrap may change it.
   final double? scrapBackgroundPadding;
 
+  /// The outline that clips the elements of the active scrap, or null when
+  /// nothing does.
+  final MPScrapOutline? activeScrapOutline;
+
   MPKeptBaseLayersPainters({
     required this.imagesAndInactiveScraps,
     required this.scrapBackgroundPadding,
+    required this.activeScrapOutline,
   });
 }
 
@@ -139,6 +146,48 @@ class MPBaseLayersPaintersAux with MPLinePaintingMixin {
   double? scrapBackgroundPadding() => (th2File.getScraps().length > 1)
       ? th2FileEditController.getScrapBackgroundPaddingOnCanvas()
       : null;
+
+  static bool get isClippingAtScrapBorder => mpLocator.mpSettingsController
+      .getBoolWithDefault(MPSettingID.TH2Edit_ClipAtScrapBorder);
+
+  /// The outline that clips the elements of the scrap [scrapMPID], or null when
+  /// nothing does.
+  MPScrapOutline? clippingOutlineOf(int scrapMPID) =>
+      (isClippingAtScrapBorder && (scrapMPID > 0))
+      ? MPScrapOutlineAux.outlineOf(
+          th2File.scrapByMPID(scrapMPID),
+          th2File: th2File,
+        )
+      : null;
+
+  /// [painters], those of [element], clipped by [outline] when Therion does it.
+  List<CustomPainter> _clipped(
+    List<CustomPainter> painters, {
+    required THElement element,
+    required MPScrapOutline? outline,
+  }) {
+    if (outline == null) {
+      return painters;
+    }
+
+    /// The border of an area is drawn as the area.
+    final int? areaMPID = (element is THLine)
+        ? th2File.getAreaMPIDByLineMPID(element.mpID)
+        : null;
+
+    return MPScrapOutlineAux.isClipped(
+          (areaMPID == null) ? element : th2File.areaByMPID(areaMPID),
+        )
+        ? <CustomPainter>[
+            for (final CustomPainter painter in painters)
+              MPClippedPainter<CustomPainter>(
+                painter: painter,
+                outline: outline,
+                th2FileEditController: th2FileEditController,
+              ),
+          ]
+        : painters;
+  }
 
   /// The images as a running image operation shows them, by MPID.
   Map<int, MPRuntimeImageInsertConfigMixin> operationImages() {
@@ -361,12 +410,13 @@ class MPBaseLayersPaintersAux with MPLinePaintingMixin {
     );
   }
 
-  /// The visible scraps of [parent] other than the active one, with their
-  /// backgrounds and elements.
+  /// The visible scraps of [parent] other than the active one and those shown
+  /// next to it as in the map, with their backgrounds and elements.
   void addInactiveScrapsPainters({
     required THIsParentMixin parent,
     required List<CustomPainter> painters,
     THScrapPaint? parentScrapPaint,
+    MPScrapOutline? outline,
   }) {
     /// Therion draws the first element of a scrap last, on top of the
     /// following ones (and, with scrap-sort off, the first scrap on top of
@@ -388,26 +438,38 @@ class MPBaseLayersPaintersAux with MPLinePaintingMixin {
                 parentScrapPaint: parentScrapPaint,
               );
 
-          painters.add(
-            THPointPainter(
-              position: childElement.position.coordinates,
-              pointPaint: pointPaint,
-              th2FileEditController: th2FileEditController,
+          painters.addAll(
+            _clipped(
+              <CustomPainter>[
+                THPointPainter(
+                  position: childElement.position.coordinates,
+                  pointPaint: pointPaint,
+                  th2FileEditController: th2FileEditController,
+                ),
+              ],
+              element: point,
+              outline: outline,
             ),
           );
         case THLine line:
           painters.addAll(
-            getLinePainters(
-              line: line,
-              isLineSelected: false,
-              showLineDirectionTicks: false,
-              isFromActiveScrap: false,
-              parentScrapPaint: parentScrapPaint,
-              th2FileEditController: th2FileEditController,
+            _clipped(
+              getLinePainters(
+                line: line,
+                isLineSelected: false,
+                showLineDirectionTicks: false,
+                isFromActiveScrap: false,
+                parentScrapPaint: parentScrapPaint,
+                th2FileEditController: th2FileEditController,
+              ),
+              element: line,
+              outline: outline,
             ),
           );
         case THScrap scrap:
-          if (scrap.mpID == th2FileEditController.activeScrapID) {
+          if ((scrap.mpID == th2FileEditController.activeScrapID) ||
+              th2FileEditController.neighboringScrapsController.placedScrapMPIDs
+                  .contains(scrap.mpID)) {
             continue;
           }
 
@@ -434,6 +496,7 @@ class MPBaseLayersPaintersAux with MPLinePaintingMixin {
             parent: scrap,
             painters: painters,
             parentScrapPaint: scrapPaint,
+            outline: clippingOutlineOf(scrap.mpID),
           );
       }
     }
@@ -476,6 +539,9 @@ class MPBaseLayersPaintersAux with MPLinePaintingMixin {
     Set<int>? notDrawnMPIDs,
   }) {
     final Set<int> notDrawn = notDrawnMPIDs ?? this.notDrawnMPIDs();
+    final MPScrapOutline? outline = (kept == null)
+        ? clippingOutlineOf(parent.mpID)
+        : kept.activeScrapOutline;
     final Map<int, List<CustomPainter>>? keptElements =
         kept?.activeScrapElements;
 
@@ -510,6 +576,7 @@ class MPBaseLayersPaintersAux with MPLinePaintingMixin {
           _activeScrapElementPainters(
             mpID: drawableChildMPID,
             showDirectionTicks: showDirectionTicks,
+            outline: outline,
           ),
         );
 
@@ -521,6 +588,7 @@ class MPBaseLayersPaintersAux with MPLinePaintingMixin {
           _activeScrapElementPainters(
             mpID: drawableChildMPID,
             showDirectionTicks: showDirectionTicks,
+            outline: outline,
           );
 
       keptElements?[drawableChildMPID] = elementPainters;
@@ -532,10 +600,14 @@ class MPBaseLayersPaintersAux with MPLinePaintingMixin {
   List<CustomPainter> _activeScrapElementPainters({
     required int mpID,
     required bool showDirectionTicks,
+    required MPScrapOutline? outline,
   }) {
-    switch (th2File.elementByMPID(mpID)) {
+    final THElement element = th2File.elementByMPID(mpID);
+    final List<CustomPainter> painters;
+
+    switch (element) {
       case final THPoint point:
-        return <CustomPainter>[
+        painters = <CustomPainter>[
           THPointPainter(
             position: point.position.coordinates,
             pointPaint: visualController.getUnselectedPointPaint(
@@ -546,7 +618,7 @@ class MPBaseLayersPaintersAux with MPLinePaintingMixin {
           ),
         ];
       case final THLine line:
-        return getLinePainters(
+        painters = getLinePainters(
           line: line,
           isLineSelected: false,
           showLineDirectionTicks: showDirectionTicks,
@@ -556,5 +628,7 @@ class MPBaseLayersPaintersAux with MPLinePaintingMixin {
       default:
         return const <CustomPainter>[];
     }
+
+    return _clipped(painters, element: element, outline: outline);
   }
 }

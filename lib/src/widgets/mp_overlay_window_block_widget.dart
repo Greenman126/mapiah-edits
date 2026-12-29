@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:mapiah/src/constants/mp_constants.dart';
+import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/widgets/types/mp_overlay_window_block_type.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -106,15 +107,46 @@ class MPOverlayWindowBlockWidget extends StatelessWidget {
             data: IconThemeData(color: iconColor),
             child: Padding(
               padding: padding ?? const EdgeInsets.all(0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: content,
+              child: _withVisibleControls(
+                context,
+                color: textColor,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: content,
+                ),
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+
+  /// The circles and the boxes that are chosen have by default the color for a
+  /// light background, which can't be seen on the dark block.
+  Widget _withVisibleControls(
+    BuildContext context, {
+    required Color? color,
+    required Widget child,
+  }) {
+    if (MPInterfaceStyles.isClassic ||
+        (overlayWindowBlockType != MPOverlayWindowBlockType.main)) {
+      return child;
+    }
+
+    final ThemeData theme = Theme.of(context);
+
+    return Theme(
+      data: theme.copyWith(
+        radioTheme: theme.radioTheme.copyWith(
+          fillColor: WidgetStatePropertyAll<Color?>(color),
+        ),
+        checkboxTheme: theme.checkboxTheme.copyWith(
+          side: BorderSide(color: color ?? Colors.white, width: 2),
+        ),
+      ),
+      child: child,
     );
   }
 }

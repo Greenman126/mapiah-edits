@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2023- Mapiah Ltda
 import 'package:mapiah/main.dart';
+import 'package:mapiah/src/auxiliary/mp_element_edit_aux.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart';
@@ -138,17 +139,19 @@ class _MPStationsOptionWidgetState extends State<MPStationsOptionWidget>
         _stationNameWarningMessages = List.generate(
           _stationNameControllers.length,
           (index) {
-            final isValid = _stationNameControllers[index].text
-                .trim()
-                .isNotEmpty;
+            final String name = _stationNameControllers[index].text.trim();
 
-            return isValid ? null : appLocalizations.mpStationsNameEmpty;
+            return name.isEmpty
+                ? appLocalizations.mpStationsNameEmpty
+                : MPElementEditAux.isReference(name)
+                ? null
+                : appLocalizations.mpStationTypeUniqueInvalidWarning;
           },
         );
 
-        _isValid = _stationNameWarningMessages.every(
-          (message) => message == null,
-        );
+        _isValid =
+            _stationNameControllers.isNotEmpty &&
+            _stationNameWarningMessages.every((message) => message == null);
       default:
         _isValid = false;
     }
@@ -211,8 +214,12 @@ class _MPStationsOptionWidgetState extends State<MPStationsOptionWidget>
                   _selectedChoice = value!;
                   _updateIsValid();
                 });
-                if (_selectedChoice == mpNonMultipleChoiceSetID &&
-                    _stationNameFocusNodes.isNotEmpty) {
+                if (_selectedChoice != mpNonMultipleChoiceSetID) {
+                  return;
+                }
+                if (_stationNameFocusNodes.isEmpty) {
+                  _addStationNameField();
+                } else {
                   _stationNameFocusNodes.first.requestFocus();
                 }
               },

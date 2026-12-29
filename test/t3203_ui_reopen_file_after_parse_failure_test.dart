@@ -15,6 +15,7 @@ import 'package:mapiah/src/pages/th2_file_tabs_page.dart';
 import 'package:mapiah/src/widgets/th2_file_widget.dart';
 import 'package:mapiah/src/widgets/th2_broken_file_body_widget.dart';
 
+import 'th2_throwing_line_test_aux.dart';
 import 'th_test_aux.dart';
 
 void main() {
@@ -27,6 +28,7 @@ void main() {
   final MPLocator mpLocator = MPLocator();
 
   setUp(() async {
+    throwOnTH2ThrowingLine();
     mpLocator.appLocalizations = AppLocalizationsEn();
     mpLocator.mpGeneralController.reset();
     await mpLocator.mpSettingsController.initialized;
@@ -145,13 +147,12 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
 
     const String filename = '/tmp/mapiah-reopen-after-thrown-parse-failure.th2';
-    final Uint8List duplicateScrapFileBytes = Uint8List.fromList(
+    final Uint8List throwingFileBytes = Uint8List.fromList(
       utf8.encode(
         'encoding utf-8\n'
         'scrap repeated\n'
         'endscrap\n'
-        'scrap repeated\n'
-        'endscrap\n',
+        '$th2ThrowingLine\n',
       ),
     );
     final Uint8List correctedFileBytes = Uint8List.fromList(
@@ -177,7 +178,7 @@ void main() {
     try {
       mpLocator.mpGeneralController.getTH2FileEditController(
         filename: filename,
-        fileBytes: duplicateScrapFileBytes,
+        fileBytes: throwingFileBytes,
       );
     } catch (e) {
       // Expected exception.

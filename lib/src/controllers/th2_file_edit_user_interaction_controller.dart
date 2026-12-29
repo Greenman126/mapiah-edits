@@ -58,11 +58,13 @@ abstract class TH2FileEditUserInteractionControllerBase with Store {
         : selection.mpSelectedElementsLogical.values;
   }
 
-  @readonly
-  TH2File _th2File;
+  final TH2File _th2File;
 
-  @readonly
-  TH2FileEditController _th2FileEditController;
+  TH2File get th2File => _th2File;
+
+  final TH2FileEditController _th2FileEditController;
+
+  TH2FileEditController get th2FileEditController => _th2FileEditController;
 
   TH2FileEditUserInteractionControllerBase(this._th2FileEditController)
     : _th2File = _th2FileEditController.th2File;
@@ -500,6 +502,19 @@ abstract class TH2FileEditUserInteractionControllerBase with Store {
             );
           }
         }
+      }
+
+      if ((option is THIDCommandOption) &&
+          ((actualElementsForNewOption.length > 1) ||
+              actualElementsForNewOption.any(
+                (THElement element) =>
+                    _th2File.isTHIDOfAnotherElement(option.thID, element.mpID),
+              ))) {
+        _th2FileEditController.showUserMessage(
+          mpLocator.appLocalizations.mpIDNonUniqueValueErrorMessage,
+        );
+
+        return;
       }
 
       if (actualElementsForNewOption.isNotEmpty) {

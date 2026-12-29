@@ -11,6 +11,7 @@ import 'package:mapiah/src/controllers/types/mp_global_key_widget_type.dart';
 import 'package:mapiah/src/controllers/types/mp_window_type.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
+import 'package:mapiah/src/neighboring_scraps/mp_neighboring_scraps_controller.dart';
 import 'package:mapiah/src/widgets/mp_modal_overlay_widget.dart';
 import 'package:mapiah/src/widgets/mp_search_select_dialog_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -53,6 +54,11 @@ class TH2FileEditStateActionButtonsWidget extends StatelessWidget {
           MPSettingID.TH2Edit_ShowDirectionTicksOnNonSelectedLines,
         );
 
+        settingsController.getTrigger(MPSettingID.TH2Edit_ClipAtScrapBorder);
+
+        final bool isClippingOn = settingsController.getBoolWithDefault(
+          MPSettingID.TH2Edit_ClipAtScrapBorder,
+        );
         final bool isLoupeOn = settingsController.showLoupe;
         final bool isDirectionTicksOn = settingsController.getBoolWithDefault(
           MPSettingID.TH2Edit_ShowDirectionTicksOnNonSelectedLines,
@@ -164,6 +170,18 @@ class TH2FileEditStateActionButtonsWidget extends StatelessWidget {
                   const SizedBox(width: mpButtonSpace),
                   _viewToggleButton(
                     colorScheme: colorScheme,
+                    heroTag: '${heroPrefix}_toggle_clip_at_scrap_border',
+                    icon: Icons.crop,
+                    isOn: isClippingOn,
+                    onPressed:
+                        th2FileEditController.toggleClipAtScrapBorderSetting,
+                    tooltip: MPShortcut.toggleClipAtScrapBorder.tooltip(
+                      appLocalizations.th2FileEditPageToggleClipAtScrapBorder,
+                    ),
+                  ),
+                  const SizedBox(width: mpButtonSpace),
+                  _viewToggleButton(
+                    colorScheme: colorScheme,
                     heroTag: '${heroPrefix}_toggle_direction_ticks',
                     icon: Icons.arrow_right_alt,
                     isOn: isDirectionTicksOn,
@@ -171,6 +189,17 @@ class TH2FileEditStateActionButtonsWidget extends StatelessWidget {
                         .toggleShowDirectionTicksOnNonSelectedLinesSetting,
                     tooltip: MPShortcut.toggleDirectionTicks.tooltip(
                       appLocalizations.th2FileEditPageToggleDirectionTicks,
+                    ),
+                  ),
+                  const SizedBox(width: mpButtonSpace),
+                  _viewToggleButton(
+                    colorScheme: colorScheme,
+                    heroTag: '${heroPrefix}_toggle_neighboring_scraps',
+                    icon: Icons.extension_outlined,
+                    isOn: MPNeighboringScrapsController.isEnabled,
+                    onPressed: MPNeighboringScrapsController.toggleSetting,
+                    tooltip: MPShortcut.toggleNeighboringScraps.tooltip(
+                      appLocalizations.th2FileEditPageToggleNeighboringScraps,
                     ),
                   ),
                   if (showSnapButton) ...<Widget>[

@@ -256,13 +256,26 @@ class GrammarUtils {
   /// [unsignedNumberRegExpSource] with an optional sign.
   static const String numberRegExpSource = '[+-]?$unsignedNumberRegExpSource';
 
+  /// Shorter numbers without an exponent can't be over the largest double.
+  static const int _maximumLengthOfSurelyFiniteNumber = 300;
+
+  /// Whether [number] fits in a double. One that doesn't, as `1e999`, would be
+  /// written back as `Infinity`, which isn't a number for Therion.
+  static bool _isFiniteNumber(String number) =>
+      ((number.length < _maximumLengthOfSurelyFiniteNumber) &&
+          !number.contains(_exponentRegExp)) ||
+      double.parse(number).isFinite;
+
+  static final RegExp _exponentRegExp = RegExp('[eE]');
+
   /// A number without its sign, as [unsignedNumberRegExpSource] describes.
   static Parser unsignedNumber() {
     return (((digit().plus() & (char('.') & digit().star()).optional()) |
                 (char('.') & digit().plus())) &
             (pattern('eE') & pattern('-+').optional() & digit().plus())
                 .optional())
-        .flatten();
+        .flatten()
+        .where(_isFiniteNumber);
   }
 
   /// A number with an optional sign, in the forms Therion's strtod reads.
