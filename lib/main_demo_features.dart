@@ -126,6 +126,12 @@ class MPDemoFeatures {
 
       return;
     }
+
+    /// Only there, as they would be in the way of the other features.
+    mpLocator.mpSettingsController.setBool(
+      MPSettingID.TH2Edit_ShowNeighboringScraps,
+      feature.id == 'neighbors',
+    );
     feature.prepare?.call(controller);
   }
 }
