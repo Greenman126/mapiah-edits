@@ -32,6 +32,7 @@ void saveSelectedMPSymbol(
         content: Text(
           mpLocator.appLocalizations.quickDrawingSavedSymbolDone(saved.name),
         ),
+        duration: const Duration(seconds: 2),
       ),
     );
 }
