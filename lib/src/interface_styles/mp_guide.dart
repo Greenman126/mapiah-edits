@@ -418,6 +418,11 @@ class _MPGuideCardState extends State<MPGuideCard> {
           widget.controller.isMeasuring ||
           widget.controller.suggestedWallsController.isShowing;
 
+      /// On a phone held sideways the drawing is in the middle. Large text
+      /// needs the width.
+      final bool isAtSide =
+          metrics.isShort && (MediaQuery.textScalerOf(context).scale(1) <= 1.2);
+
       if (!MPGuides.isOpen) {
         return Align(
           alignment: isLow ? Alignment.bottomLeft : Alignment.topLeft,
@@ -438,12 +443,12 @@ class _MPGuideCardState extends State<MPGuideCard> {
 
       return Align(
         alignment: Alignment(
-          (metrics.isCompact || metrics.isShort) ? 0 : -1,
+          isAtSide ? 1 : ((metrics.isCompact || metrics.isShort) ? 0 : -1),
           isLow ? 1 : -1,
         ),
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            maxWidth: 380 * metrics.scale,
+            maxWidth: (isAtSide ? 250 : 380) * metrics.scale,
 
             /// Its text scrolls before it takes the page.
             maxHeight: metrics.isShort
