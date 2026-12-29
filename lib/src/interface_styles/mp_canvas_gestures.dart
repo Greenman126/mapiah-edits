@@ -133,7 +133,8 @@ class MPCanvasGestures {
 
         /// The start of a stroke turns into a pinch; later, another finger
         /// is the side of the hand.
-        if (controller.freehandLineCreationController.isCapturing &&
+        if ((controller.freehandLineCreationController.isCapturing ||
+                controller.scatterBrush.isPainting) &&
             ((event.timeStamp - _downTime) < _strokeCanBecomePinchTime)) {
           target.cancel(PointerCancelEvent(pointer: _pointer!));
           _mode = _MPGestureMode.pinch;

@@ -3467,6 +3467,76 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quickDrawingBrush => 'Brush';
+
+  @override
+  String get quickDrawingBrushDense => 'Close together';
+
+  @override
+  String get quickDrawingBrushMedium => 'Medium brush';
+
+  @override
+  String get quickDrawingBrushNarrow => 'Narrow brush';
+
+  @override
+  String get quickDrawingBrushNormal => 'Normal distance';
+
+  @override
+  String get quickDrawingBrushSparse => 'Far apart';
+
+  @override
+  String get quickDrawingBrushTooltip => 'Drag to scatter many symbols';
+
+  @override
+  String get quickDrawingBrushVaried => 'Vary sizes and directions';
+
+  @override
+  String get quickDrawingBrushWide => 'Wide brush';
+
+  @override
+  String get quickDrawingFinishAsDrawn => 'As drawn';
+
+  @override
+  String get quickDrawingFinishAsDrawnTooltip => 'Keep the line as drawn';
+
+  @override
+  String quickDrawingFinishLabel(String finish) {
+    return 'Finished lines: $finish';
+  }
+
+  @override
+  String get quickDrawingFinishSmooth => 'Smooth';
+
+  @override
+  String get quickDrawingFinishSmoothTooltip =>
+      'Smooth the line when it is finished';
+
+  @override
+  String get quickDrawingFinishStraight => 'Straight';
+
+  @override
+  String get quickDrawingFinishStraightTooltip =>
+      'Straighten the line when it is finished';
+
+  @override
+  String quickDrawingSavedSymbolDone(String symbol) {
+    return 'Symbol saved: $symbol';
+  }
+
+  @override
+  String get quickDrawingSavedSymbolRemove => 'Remove from saved symbols';
+
+  @override
+  String get quickDrawingSavedSymbolSave => 'Save symbol';
+
+  @override
+  String get quickDrawingSavedSymbols => 'Saved symbols';
+
+  @override
+  String get quickDrawingSavedSymbolsEmpty =>
+      'Draw a symbol, set its options, select it and choose Save symbol. Then you can draw more like it from here.';
+
+  @override
   String get renameFileBusy =>
       'The file wasn\'t renamed, because Therion is running or a file is being read or saved. Try again afterwards.';
 
@@ -4082,7 +4152,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String th2FileEditPageAddFreehandLineStatusBarMessage(Object type) {
-    return 'Draw a freehand $type line as a series of straight segments';
+    return 'Draw a freehand $type line';
   }
 
   @override

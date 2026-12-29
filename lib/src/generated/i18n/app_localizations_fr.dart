@@ -3531,6 +3531,78 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quickDrawingBrush => 'Pinceau';
+
+  @override
+  String get quickDrawingBrushDense => 'Serrés';
+
+  @override
+  String get quickDrawingBrushMedium => 'Pinceau moyen';
+
+  @override
+  String get quickDrawingBrushNarrow => 'Pinceau étroit';
+
+  @override
+  String get quickDrawingBrushNormal => 'Distance normale';
+
+  @override
+  String get quickDrawingBrushSparse => 'Espacés';
+
+  @override
+  String get quickDrawingBrushTooltip =>
+      'Faites glisser pour disperser des symboles';
+
+  @override
+  String get quickDrawingBrushVaried => 'Varier tailles et directions';
+
+  @override
+  String get quickDrawingBrushWide => 'Pinceau large';
+
+  @override
+  String get quickDrawingFinishAsDrawn => 'Tel quel';
+
+  @override
+  String get quickDrawingFinishAsDrawnTooltip => 'Garder la ligne telle quelle';
+
+  @override
+  String quickDrawingFinishLabel(String finish) {
+    return 'Lignes terminées : $finish';
+  }
+
+  @override
+  String get quickDrawingFinishSmooth => 'Lisser';
+
+  @override
+  String get quickDrawingFinishSmoothTooltip =>
+      'Lisser la ligne une fois terminée';
+
+  @override
+  String get quickDrawingFinishStraight => 'Droite';
+
+  @override
+  String get quickDrawingFinishStraightTooltip =>
+      'Redresser la ligne une fois terminée';
+
+  @override
+  String quickDrawingSavedSymbolDone(String symbol) {
+    return 'Symbole enregistré : $symbol';
+  }
+
+  @override
+  String get quickDrawingSavedSymbolRemove =>
+      'Retirer des symboles enregistrés';
+
+  @override
+  String get quickDrawingSavedSymbolSave => 'Enregistrer le symbole';
+
+  @override
+  String get quickDrawingSavedSymbols => 'Symboles enregistrés';
+
+  @override
+  String get quickDrawingSavedSymbolsEmpty =>
+      'Dessinez un symbole, réglez ses options, sélectionnez-le et choisissez Enregistrer le symbole. Vous pourrez ensuite en dessiner d\'autres d\'ici.';
+
+  @override
   String get renameFileBusy =>
       'The file wasn\'t renamed, because Therion is running or a file is being read or saved. Try again afterwards.';
 
@@ -4152,7 +4224,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String th2FileEditPageAddFreehandLineStatusBarMessage(Object type) {
-    return 'Tracez à main levée une ligne $type, faite de segments droits';
+    return 'Tracez à main levée une ligne $type';
   }
 
   @override

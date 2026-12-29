@@ -3507,6 +3507,78 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get quickDrawingBrush => 'Pincel';
+
+  @override
+  String get quickDrawingBrushDense => 'Próximos';
+
+  @override
+  String get quickDrawingBrushMedium => 'Pincel médio';
+
+  @override
+  String get quickDrawingBrushNarrow => 'Pincel estreito';
+
+  @override
+  String get quickDrawingBrushNormal => 'Distância normal';
+
+  @override
+  String get quickDrawingBrushSparse => 'Afastados';
+
+  @override
+  String get quickDrawingBrushTooltip =>
+      'Arraste para espalhar muitos símbolos';
+
+  @override
+  String get quickDrawingBrushVaried => 'Variar tamanhos e direções';
+
+  @override
+  String get quickDrawingBrushWide => 'Pincel largo';
+
+  @override
+  String get quickDrawingFinishAsDrawn => 'Como desenhada';
+
+  @override
+  String get quickDrawingFinishAsDrawnTooltip =>
+      'Manter a linha como desenhada';
+
+  @override
+  String quickDrawingFinishLabel(String finish) {
+    return 'Linhas terminadas: $finish';
+  }
+
+  @override
+  String get quickDrawingFinishSmooth => 'Suavizar';
+
+  @override
+  String get quickDrawingFinishSmoothTooltip =>
+      'Suavizar a linha ao terminá-la';
+
+  @override
+  String get quickDrawingFinishStraight => 'Reta';
+
+  @override
+  String get quickDrawingFinishStraightTooltip =>
+      'Endireitar a linha ao terminá-la';
+
+  @override
+  String quickDrawingSavedSymbolDone(String symbol) {
+    return 'Símbolo salvo: $symbol';
+  }
+
+  @override
+  String get quickDrawingSavedSymbolRemove => 'Remover dos símbolos salvos';
+
+  @override
+  String get quickDrawingSavedSymbolSave => 'Salvar símbolo';
+
+  @override
+  String get quickDrawingSavedSymbols => 'Símbolos salvos';
+
+  @override
+  String get quickDrawingSavedSymbolsEmpty =>
+      'Desenhe um símbolo, defina as opções dele, selecione-o e escolha Salvar símbolo. Depois você pode desenhar outros iguais daqui.';
+
+  @override
   String get renameFileBusy =>
       'O arquivo não foi renomeado, porque o Therion está em execução ou um arquivo está sendo lido ou salvo. Tente novamente depois.';
 
@@ -4126,7 +4198,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String th2FileEditPageAddFreehandLineStatusBarMessage(Object type) {
-    return 'Desenhe uma linha $type à mão livre como uma série de segmentos retos';
+    return 'Desenhe uma linha $type à mão livre';
   }
 
   @override

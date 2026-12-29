@@ -5268,6 +5268,123 @@
       }
     }
   },
+  "quickDrawingBrush": "Brush",
+  "@quickDrawingBrush": {
+    "description": "The switch of the brush that scatters many copies of a symbol along a stroke. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushDense": "Close together",
+  "@quickDrawingBrushDense": {
+    "description": "How close the symbols scattered by the brush are: close to each other. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushMedium": "Medium brush",
+  "@quickDrawingBrushMedium": {
+    "description": "The middle width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushNarrow": "Narrow brush",
+  "@quickDrawingBrushNarrow": {
+    "description": "The narrowest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushNormal": "Normal distance",
+  "@quickDrawingBrushNormal": {
+    "description": "How close the symbols scattered by the brush are: neither far nor close. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushSparse": "Far apart",
+  "@quickDrawingBrushSparse": {
+    "description": "How close the symbols scattered by the brush are: far from each other. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushTooltip": "Drag to scatter many symbols",
+  "@quickDrawingBrushTooltip": {
+    "description": "The tooltip of quickDrawingBrush. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushVaried": "Vary sizes and directions",
+  "@quickDrawingBrushVaried": {
+    "description": "The switch that gives the symbols scattered by the brush different sizes and directions. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushWide": "Wide brush",
+  "@quickDrawingBrushWide": {
+    "description": "The largest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingFinishAsDrawn": "As drawn",
+  "@quickDrawingFinishAsDrawn": {
+    "description": "A choice of what is done to a freehand line when it is finished: nothing but simplifying it. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishAsDrawnTooltip": "Keep the line as drawn",
+  "@quickDrawingFinishAsDrawnTooltip": {
+    "description": "The tooltip of quickDrawingFinishAsDrawn. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishLabel": "Finished lines: {finish}",
+  "@quickDrawingFinishLabel": {
+    "description": "The command, found by the search, that chooses what is done to a freehand line when it is finished. finish is quickDrawingFinishAsDrawn, quickDrawingFinishSmooth or quickDrawingFinishStraight. Used on: MPStyleCommands",
+    "type": "text",
+    "placeholders": {
+      "finish": {
+        "type": "String",
+        "example": "Smooth"
+      }
+    }
+  },
+  "quickDrawingFinishSmooth": "Smooth",
+  "@quickDrawingFinishSmooth": {
+    "description": "A choice of what is done to a freehand line when it is finished: curves without the tremor of the hand. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishSmoothTooltip": "Smooth the line when it is finished",
+  "@quickDrawingFinishSmoothTooltip": {
+    "description": "The tooltip of quickDrawingFinishSmooth. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishStraight": "Straight",
+  "@quickDrawingFinishStraight": {
+    "description": "A choice of what is done to a freehand line when it is finished: straight lines from corner to corner. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingFinishStraightTooltip": "Straighten the line when it is finished",
+  "@quickDrawingFinishStraightTooltip": {
+    "description": "The tooltip of quickDrawingFinishStraight. Used on: MPLineFinishBar",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbolDone": "Symbol saved: {symbol}",
+  "@quickDrawingSavedSymbolDone": {
+    "description": "Shown for a moment after a symbol was saved. Used on: saveSelectedMPSymbol",
+    "type": "text",
+    "placeholders": {
+      "symbol": {
+        "type": "String",
+        "example": "Blocks"
+      }
+    }
+  },
+  "quickDrawingSavedSymbolRemove": "Remove from saved symbols",
+  "@quickDrawingSavedSymbolRemove": {
+    "description": "The tooltip of the button that forgets a saved symbol. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbolSave": "Save symbol",
+  "@quickDrawingSavedSymbolSave": {
+    "description": "The button that saves the symbol of the selected element with its options, to draw more like it. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbols": "Saved symbols",
+  "@quickDrawingSavedSymbols": {
+    "description": "The title of the list of symbols saved with their options set, and the tooltip of the button that opens it. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
+  "quickDrawingSavedSymbolsEmpty": "Draw a symbol, set its options, select it and choose Save symbol. Then you can draw more like it from here.",
+  "@quickDrawingSavedSymbolsEmpty": {
+    "description": "Shown while there are no saved symbols. Used on: MPSavedSymbolsDialog",
+    "type": "text"
+  },
   "renameFileBusy": "The file wasn't renamed, because Therion is running or a file is being read or saved. Try again afterwards.",
   "@renameFileBusy": {
     "description": "Error of the rename file dialog. Used on: MPRenameFileDialogWidget",
@@ -6163,7 +6280,7 @@
     "description": "The label for the add freehand line button. Used on: lib/src/pages/th2_file_edit_page.dart",
     "type": "text"
   },
-  "th2FileEditPageAddFreehandLineStatusBarMessage": "Draw a freehand {type} line as a series of straight segments",
+  "th2FileEditPageAddFreehandLineStatusBarMessage": "Draw a freehand {type} line",
   "@th2FileEditPageAddFreehandLineStatusBarMessage": {
     "description": "The status bar message for the freehand line tool. Used on: lib/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state_add_freehand_line.dart",
     "type": "text",

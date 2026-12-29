@@ -5854,6 +5854,132 @@ abstract class AppLocalizations {
   /// **'Undo \"{command}\"?'**
   String projectUndoRenameFileDialogTitle(String command);
 
+  /// The switch of the brush that scatters many copies of a symbol along a stroke. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Brush'**
+  String get quickDrawingBrush;
+
+  /// How close the symbols scattered by the brush are: close to each other. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Close together'**
+  String get quickDrawingBrushDense;
+
+  /// The middle width of the brush that scatters symbols. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Medium brush'**
+  String get quickDrawingBrushMedium;
+
+  /// The narrowest width of the brush that scatters symbols. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Narrow brush'**
+  String get quickDrawingBrushNarrow;
+
+  /// How close the symbols scattered by the brush are: neither far nor close. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Normal distance'**
+  String get quickDrawingBrushNormal;
+
+  /// How close the symbols scattered by the brush are: far from each other. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Far apart'**
+  String get quickDrawingBrushSparse;
+
+  /// The tooltip of quickDrawingBrush. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to scatter many symbols'**
+  String get quickDrawingBrushTooltip;
+
+  /// The switch that gives the symbols scattered by the brush different sizes and directions. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Vary sizes and directions'**
+  String get quickDrawingBrushVaried;
+
+  /// The largest width of the brush that scatters symbols. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Wide brush'**
+  String get quickDrawingBrushWide;
+
+  /// A choice of what is done to a freehand line when it is finished: nothing but simplifying it. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'As drawn'**
+  String get quickDrawingFinishAsDrawn;
+
+  /// The tooltip of quickDrawingFinishAsDrawn. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the line as drawn'**
+  String get quickDrawingFinishAsDrawnTooltip;
+
+  /// The command, found by the search, that chooses what is done to a freehand line when it is finished. finish is quickDrawingFinishAsDrawn, quickDrawingFinishSmooth or quickDrawingFinishStraight. Used on: MPStyleCommands
+  ///
+  /// In en, this message translates to:
+  /// **'Finished lines: {finish}'**
+  String quickDrawingFinishLabel(String finish);
+
+  /// A choice of what is done to a freehand line when it is finished: curves without the tremor of the hand. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Smooth'**
+  String get quickDrawingFinishSmooth;
+
+  /// The tooltip of quickDrawingFinishSmooth. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Smooth the line when it is finished'**
+  String get quickDrawingFinishSmoothTooltip;
+
+  /// A choice of what is done to a freehand line when it is finished: straight lines from corner to corner. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Straight'**
+  String get quickDrawingFinishStraight;
+
+  /// The tooltip of quickDrawingFinishStraight. Used on: MPLineFinishBar
+  ///
+  /// In en, this message translates to:
+  /// **'Straighten the line when it is finished'**
+  String get quickDrawingFinishStraightTooltip;
+
+  /// Shown for a moment after a symbol was saved. Used on: saveSelectedMPSymbol
+  ///
+  /// In en, this message translates to:
+  /// **'Symbol saved: {symbol}'**
+  String quickDrawingSavedSymbolDone(String symbol);
+
+  /// The tooltip of the button that forgets a saved symbol. Used on: MPSavedSymbolsDialog
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved symbols'**
+  String get quickDrawingSavedSymbolRemove;
+
+  /// The button that saves the symbol of the selected element with its options, to draw more like it. Used on: MPSavedSymbolsDialog
+  ///
+  /// In en, this message translates to:
+  /// **'Save symbol'**
+  String get quickDrawingSavedSymbolSave;
+
+  /// The title of the list of symbols saved with their options set, and the tooltip of the button that opens it. Used on: MPSavedSymbolsDialog
+  ///
+  /// In en, this message translates to:
+  /// **'Saved symbols'**
+  String get quickDrawingSavedSymbols;
+
+  /// Shown while there are no saved symbols. Used on: MPSavedSymbolsDialog
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a symbol, set its options, select it and choose Save symbol. Then you can draw more like it from here.'**
+  String get quickDrawingSavedSymbolsEmpty;
+
   /// Error of the rename file dialog. Used on: MPRenameFileDialogWidget
   ///
   /// In en, this message translates to:
@@ -6805,7 +6931,7 @@ abstract class AppLocalizations {
   /// The status bar message for the freehand line tool. Used on: lib/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state_add_freehand_line.dart
   ///
   /// In en, this message translates to:
-  /// **'Draw a freehand {type} line as a series of straight segments'**
+  /// **'Draw a freehand {type} line'**
   String th2FileEditPageAddFreehandLineStatusBarMessage(Object type);
 
   /// The label for the add image button. Used on: _MPAvailableImagesWidgetState.build, _TH2FileEditPageState._addElementButtons
