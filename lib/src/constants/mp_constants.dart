@@ -354,6 +354,28 @@ const double mp1OverPi = 1 / math.pi;
 const double mpDegreesInCircle = 360.0;
 
 const double mpLineSimplifyEpsilonOnScreen = 1.0;
+
+/// How many longer spans of a line are tried after the first one that a single
+/// Bézier curve doesn't fit, before taking the longest span that it fits.
+const int mpLineSimplifyLookAheadSegments = 16;
+
+/// How the parameter at a given arc length of a Bézier curve is found: more
+/// iterations are never needed in practice, and the error is relative to the
+/// length of the curve.
+const int mpBezierFitInvArclenMaxIterations = 40;
+const double mpBezierFitInvArclenRelativeError = 1e-9;
+
+/// How many points of each original segment a merged Bézier curve is compared
+/// with.
+const int mpBezierFitSamplesPerMergedSegment = 6;
+
+/// The shortest distance from a control point to its end point in a fitted
+/// Bézier curve, as a fraction of the distance between the end points.
+const double mpBezierFitMinimumHandleLength = 0.02;
+
+/// Rounding margin to tell that a parameter of a chain of Bézier curves is at
+/// the join between two of them.
+const double mpBezierFitJoinTolerance = 1e-9;
 const int mpInteractiveLineSimplificationInitialIntensity = 1;
 const int mpInteractiveLineSimplificationMaxIntensity = 40;
 const double mpInteractiveLineSimplificationDialogWidth = 720;
