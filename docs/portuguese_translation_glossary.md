@@ -42,6 +42,7 @@ Mapiah's Portuguese is Brazilian Portuguese: _arquivo_, _salvar_, _tela_, not _f
 | projection | projeção | |
 | scrap | croqui | `scrap` when it means the Therion command |
 | shot | visada | |
+| splay shot | irradiação | |
 | sketch | esboço | the image under the drawing, not the scrap |
 | station | base | the everyday term of Brazilian cavers, not _estação_ |
 | survey | topografia | `survey` when it means the Therion command, as in the project tree |

@@ -85,6 +85,7 @@ Na árvore do projeto, escolha uma linha com as setas e pressione Enter para abr
 | Mover a vista na vertical                                      | Ctrl+roda do mouse        |
 | Mover a vista para a outra extremidade da linha selecionada    | E                         |
 | Ocultar os elementos selecionados, ou mostrar todos os ocultos | Ctrl+H<!-- macos: ⇧⌘H --> |
+| Sugerir paredes                                                | Shift+G                   |
 | Zoom 1:1                                                       | 1 ou Ctrl+0               |
 | Zoom na seleção                                                | 2                         |
 | Zoom no arquivo                                                | 4                         |

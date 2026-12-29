@@ -2753,6 +2753,38 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get mpSuggestWalls => 'Suggérer des parois';
+
+  @override
+  String get mpSuggestedWallsAdd => 'Ajouter les parois';
+
+  @override
+  String mpSuggestedWallsFound(int count, int measured, int stations) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parois suggérées',
+      one: '1 paroi suggérée',
+    );
+    return '$_temp0, avec des mesures à $measured des $stations stations.';
+  }
+
+  @override
+  String get mpSuggestedWallsHasWalls => 'Ce scrap a déjà des parois.';
+
+  @override
+  String get mpSuggestedWallsNoMeasurements =>
+      'La topographie ne dit pas à quelle distance des stations de ce scrap sont les parois. Mapiah le lit dans left, right, up et down, et dans les visées rayonnantes.';
+
+  @override
+  String get mpSuggestedWallsNoProject =>
+      'Ouvrez d\'abord le projet de ce dessin : sa topographie contient les mesures.';
+
+  @override
+  String get mpSuggestedWallsNoStations =>
+      'Ajoutez d\'abord à ce scrap les stations de la topographie, avec leurs noms.';
+
+  @override
   String mpTH2FileEditPageMousePosition(Object x, Object y) {
     return 'x : $x, y : $y';
   }
@@ -3640,7 +3672,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String quickDrawingFinishLabel(String finish) {
-    return 'Lignes terminées : $finish';
+    return 'Lignes terminées : $finish';
   }
 
   @override
@@ -3659,7 +3691,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String quickDrawingSavedSymbolDone(String symbol) {
-    return 'Symbole enregistré : $symbol';
+    return 'Symbole enregistré : $symbol';
   }
 
   @override

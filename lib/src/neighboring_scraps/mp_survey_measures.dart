@@ -88,6 +88,38 @@ class MPSurveyShot {
   });
 }
 
+/// How far the walls, the roof and the floor are from a station, in metres.
+/// The ones not measured are null.
+class MPSurveyDimensions {
+  /// Full names, as in [MPSurveyShot].
+  final String station;
+
+  /// Left and right are those of who goes to this station, when it isn't
+  /// null, or else of who comes from [behind]. Without any of them, the shots
+  /// of the station say the way.
+  final String? ahead;
+
+  final String? behind;
+
+  final double? left;
+
+  final double? right;
+
+  final double? up;
+
+  final double? down;
+
+  const MPSurveyDimensions({
+    required this.station,
+    this.ahead,
+    this.behind,
+    this.left,
+    this.right,
+    this.up,
+    this.down,
+  });
+}
+
 /// A `fix` line.
 class MPSurveyFix {
   final String station;
@@ -148,6 +180,8 @@ class MPSurveyExtend {
 /// All that the centrelines of a project measure.
 class MPSurveyMeasures {
   final List<MPSurveyShot> shots = <MPSurveyShot>[];
+
+  final List<MPSurveyDimensions> dimensions = <MPSurveyDimensions>[];
 
   final List<MPSurveyFix> fixes = <MPSurveyFix>[];
 

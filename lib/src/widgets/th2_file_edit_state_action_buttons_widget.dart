@@ -206,6 +206,20 @@ class TH2FileEditStateActionButtonsWidget extends StatelessWidget {
                   const SizedBox(width: mpButtonSpace),
                   _viewToggleButton(
                     colorScheme: colorScheme,
+                    heroTag: '${heroPrefix}_suggest_walls',
+                    icon: Icons.auto_fix_high,
+                    isOn: th2FileEditController
+                        .suggestedWallsController
+                        .isShowing,
+                    onPressed:
+                        th2FileEditController.suggestedWallsController.toggle,
+                    tooltip: MPShortcut.suggestWalls.tooltip(
+                      appLocalizations.mpSuggestWalls,
+                    ),
+                  ),
+                  const SizedBox(width: mpButtonSpace),
+                  _viewToggleButton(
+                    colorScheme: colorScheme,
                     heroTag: '${heroPrefix}_toggle_scrap_totals',
                     icon: Icons.functions,
                     isOn: MPScrapTotalsController.isEnabled,

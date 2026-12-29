@@ -419,6 +419,9 @@ enum MPShortcut {
     MPShortcutKeys(LogicalKeyboardKey.keyN, shift: true),
   ]),
   toggleReverse(<MPShortcutKeys>[MPShortcutKeys(LogicalKeyboardKey.keyR)]),
+  suggestWalls(<MPShortcutKeys>[
+    MPShortcutKeys(LogicalKeyboardKey.keyG, shift: true),
+  ]),
   toggleScrapTotals(<MPShortcutKeys>[
     MPShortcutKeys(LogicalKeyboardKey.keyT, shift: true),
   ]),

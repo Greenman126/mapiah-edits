@@ -22,6 +22,7 @@ import 'package:mapiah/src/interface_styles/mp_symbol_widgets.dart';
 import 'package:mapiah/src/interface_styles/mp_workbench_layout.dart';
 import 'package:mapiah/src/measuring/mp_measure_widget.dart';
 import 'package:mapiah/src/scrap_totals/mp_scrap_totals_widget.dart';
+import 'package:mapiah/src/suggested_walls/mp_suggested_walls_widget.dart';
 import 'package:mapiah/src/quick_drawing/mp_line_finish.dart';
 import 'package:mapiah/src/quick_drawing/mp_saved_symbols.dart';
 import 'package:mapiah/src/quick_drawing/mp_scatter_brush_widgets.dart';
@@ -192,6 +193,12 @@ class MPStyledEditor extends StatelessWidget {
           top:
               metrics.gap +
               ((scope.style == MPInterfaceStyle.sketchbook) ? row * 2 : row),
+        ),
+        MPSuggestedWallsWidget(
+          th2FileEditController: controller,
+          top:
+              metrics.gap +
+              ((scope.style == MPInterfaceStyle.sketchbook) ? row : 0),
         ),
         Observer(
           builder: (_) => MPScrapTotalsWidget(
