@@ -82,15 +82,6 @@ class MPStyledEditor extends StatelessWidget {
                     ),
                   ),
 
-                  Theme(
-                    data: pageTheme,
-                    child: MPLineFinishBar(controller: controller),
-                  ),
-                  Theme(
-                    data: pageTheme,
-                    child: MPScatterBrushBar(controller: controller),
-                  ),
-
                   /// Where the windows of the snap targets and of the images
                   /// open beside.
                   for (final MPGlobalKeyWidgetType type
@@ -200,13 +191,28 @@ class MPStyledEditor extends StatelessWidget {
               metrics.gap +
               ((scope.style == MPInterfaceStyle.sketchbook) ? row : 0),
         ),
-        Observer(
-          builder: (_) => MPScrapTotalsWidget(
-            th2FileEditController: controller,
-            alignment: MPInterfaceStyles.isLeftHanded
-                ? Alignment.bottomRight
-                : Alignment.bottomLeft,
-            bottom: metrics.gap,
+
+        /// One above the other, so none covers another on a phone.
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Observer(
+                builder: (_) => MPScrapTotalsWidget(
+                  th2FileEditController: controller,
+                  alignment: MPInterfaceStyles.isLeftHanded
+                      ? Alignment.bottomRight
+                      : Alignment.bottomLeft,
+                  bottom: metrics.gap,
+                  isInColumn: true,
+                ),
+              ),
+              MPLineFinishBar(controller: controller, isInColumn: true),
+              MPScatterBrushBar(controller: controller, isInColumn: true),
+            ],
           ),
         ),
       ],

@@ -19,7 +19,14 @@ class MPScatterBrushBar extends StatelessWidget {
 
   final TH2FileEditController controller;
 
-  const MPScatterBrushBar({required this.controller, super.key});
+  /// See [MPQuickDrawingBar.isInColumn].
+  final bool isInColumn;
+
+  const MPScatterBrushBar({
+    required this.controller,
+    this.isInColumn = false,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) => Observer(
@@ -33,6 +40,7 @@ class MPScatterBrushBar extends StatelessWidget {
       final AppLocalizations texts = mpLocator.appLocalizations;
 
       return MPQuickDrawingBar(
+        isInColumn: isInColumn,
         children: <Widget>[
           MPQuickDrawingChoice(
             key: const ValueKey<String>('MPScatterBrush|on'),

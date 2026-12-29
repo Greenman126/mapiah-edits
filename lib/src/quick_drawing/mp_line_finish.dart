@@ -66,7 +66,14 @@ enum MPLineFinish {
 class MPLineFinishBar extends StatelessWidget {
   final TH2FileEditController controller;
 
-  const MPLineFinishBar({required this.controller, super.key});
+  /// See [MPQuickDrawingBar.isInColumn].
+  final bool isInColumn;
+
+  const MPLineFinishBar({
+    required this.controller,
+    this.isInColumn = false,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) => Observer(
@@ -79,6 +86,7 @@ class MPLineFinishBar extends StatelessWidget {
       final MPLineFinish current = MPLineFinish.current;
 
       return MPQuickDrawingBar(
+        isInColumn: isInColumn,
         children: <Widget>[
           for (final MPLineFinish finish in MPLineFinish.values)
             MPQuickDrawingChoice(
