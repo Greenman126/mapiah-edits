@@ -95,7 +95,14 @@ abstract class TH2FileEditElementEditControllerBase with Store {
   @readonly
   String _lastUsedStationName = '';
 
-  MPPLATypeSubtype? _plaTypeSubtypeForNewElement;
+  /// Observable, because the bar of the brush depends on the type.
+  final Observable<MPPLATypeSubtype?> _newElementType =
+      Observable<MPPLATypeSubtype?>(null);
+
+  MPPLATypeSubtype? get _plaTypeSubtypeForNewElement => _newElementType.value;
+
+  set _plaTypeSubtypeForNewElement(MPPLATypeSubtype? type) =>
+      runInAction(() => _newElementType.value = type);
 
   THCommandOptionType? _currentOptionTypeBeingEdited;
 
