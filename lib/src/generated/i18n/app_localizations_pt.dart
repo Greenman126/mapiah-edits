@@ -3015,6 +3015,34 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get quickDrawingBrush => 'Pincel';
+
+  @override
+  String get quickDrawingBrushDense => 'Próximos';
+
+  @override
+  String get quickDrawingBrushMedium => 'Pincel médio';
+
+  @override
+  String get quickDrawingBrushNarrow => 'Pincel estreito';
+
+  @override
+  String get quickDrawingBrushNormal => 'Distância normal';
+
+  @override
+  String get quickDrawingBrushSparse => 'Afastados';
+
+  @override
+  String get quickDrawingBrushTooltip =>
+      'Arraste para espalhar muitos símbolos';
+
+  @override
+  String get quickDrawingBrushVaried => 'Variar tamanhos e direções';
+
+  @override
+  String get quickDrawingBrushWide => 'Pincel largo';
+
+  @override
   String get quickDrawingFinishAsDrawn => 'Como desenhada';
 
   @override

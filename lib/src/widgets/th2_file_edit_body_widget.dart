@@ -8,6 +8,7 @@ import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/types/th2_edit_mode.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
 import 'package:mapiah/src/quick_drawing/mp_line_finish.dart';
+import 'package:mapiah/src/quick_drawing/mp_scatter_brush_widgets.dart';
 import 'package:mapiah/src/widgets/th2_file_edit_action_buttons_widget.dart';
 import 'package:mapiah/src/widgets/th2_file_edit_bottom_status_bar_widget.dart';
 import 'package:mapiah/src/widgets/th2_file_edit_last_used_pla_buttons_widget.dart';
@@ -173,6 +174,7 @@ class _TH2FileEditBodyWidgetState extends State<TH2FileEditBodyWidget> {
           th2FileEditController: th2FileEditController,
         ),
         MPLineFinishBar(controller: th2FileEditController),
+        MPScatterBrushBar(controller: th2FileEditController),
       ],
     );
 

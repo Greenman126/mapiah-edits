@@ -866,6 +866,51 @@
   "projectUndoNotNowMessage": "Nenhum arquivo foi alterado, porque um arquivo estava ocupado. Tente de novo.",
   "projectUndoOnlyHereMessage": "\"{command}\" foi desfeito só neste arquivo. Estes arquivos mudaram depois ou perderam o histórico de desfazer: {files}.",
   "projectUndoRenameFileDialogTitle": "Desfazer \"{command}\"?",
+  "quickDrawingBrush": "Pincel",
+  "@quickDrawingBrush": {
+    "description": "The switch of the brush that scatters many copies of a symbol along a stroke. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushDense": "Próximos",
+  "@quickDrawingBrushDense": {
+    "description": "How close the symbols scattered by the brush are: close to each other. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushMedium": "Pincel médio",
+  "@quickDrawingBrushMedium": {
+    "description": "The middle width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushNarrow": "Pincel estreito",
+  "@quickDrawingBrushNarrow": {
+    "description": "The narrowest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushNormal": "Distância normal",
+  "@quickDrawingBrushNormal": {
+    "description": "How close the symbols scattered by the brush are: neither far nor close. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushSparse": "Afastados",
+  "@quickDrawingBrushSparse": {
+    "description": "How close the symbols scattered by the brush are: far from each other. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushTooltip": "Arraste para espalhar muitos símbolos",
+  "@quickDrawingBrushTooltip": {
+    "description": "The tooltip of quickDrawingBrush. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushVaried": "Variar tamanhos e direções",
+  "@quickDrawingBrushVaried": {
+    "description": "The switch that gives the symbols scattered by the brush different sizes and directions. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushWide": "Pincel largo",
+  "@quickDrawingBrushWide": {
+    "description": "The largest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
   "quickDrawingFinishAsDrawn": "Como desenhada",
   "@quickDrawingFinishAsDrawn": {
     "description": "A choice of what is done to a freehand line when it is finished: nothing but simplifying it. Used on: MPLineFinishBar",

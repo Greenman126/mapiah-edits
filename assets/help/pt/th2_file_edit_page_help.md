@@ -51,6 +51,7 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
   - [Como arrastar faz uma curva](#como-arrastar-faz-uma-curva)
   - [Conexão de mapa](#conexão-de-mapa)
   - [Linhas à mão livre](#linhas-à-mão-livre)
+- [Espalhar símbolos com o pincel](#espalhar-símbolos-com-o-pincel)
 - [Selecionando elementos](#selecionando-elementos)
   - [Áreas e as suas linhas de borda](#áreas-e-as-suas-linhas-de-borda)
 - [Operações com elementos](#operações-com-elementos)
@@ -697,6 +698,23 @@ Com _Criar linha à mão livre_ (F), uma barra na parte de baixo do desenho diz 
 * _Reta_: a linha vira linhas retas de canto a canto.
 
 A linha sempre começa e termina onde você a começou e terminou. Aproxime o zoom para manter detalhes menores. O Mapiah lembra a escolha.
+
+## Espalhar símbolos com o pincel
+
+O pincel desenha muitos blocos, seixos ou outros símbolos de uma vez.
+
+1. Escolha um tipo de ponto, como _Blocos_, com _Criar ponto_ (P).
+2. Clique em _Pincel_ na barra na parte de baixo do desenho.
+3. Arraste sobre o desenho. Um clique preenche só o lugar sob o pincel.
+
+Os outros botões da barra definem a largura do pincel, a distância entre os símbolos e se os tamanhos e direções deles variam. O que fica no chão, como blocos, recebe qualquer direção. Os símbolos que pendem ou ficam em pé, como estalactites, mantêm a deles. O Mapiah lembra essas escolhas.
+
+* Cada passada do pincel é um só passo de desfazer.
+* Pressione Esc antes de soltar o botão do mouse para desistir da passada.
+* Uma nova passada sobre outra só preenche os espaços entre símbolos do mesmo tipo.
+* Os símbolos mantêm o tamanho na tela, então aproxime o zoom para pôr mais deles no mesmo lugar.
+
+Os tipos que são de um só lugar ou precisam de um valor, como bases e rótulos, não têm pincel.
 
 ## Selecionando elementos
 

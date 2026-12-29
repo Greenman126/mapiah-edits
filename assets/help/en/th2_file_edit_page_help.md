@@ -51,6 +51,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
   - [How dragging makes a curve](#how-dragging-makes-a-curve)
   - [Map connection](#map-connection)
   - [Freehand lines](#freehand-lines)
+- [Scatter symbols with the brush](#scatter-symbols-with-the-brush)
 - [Selecting elements](#selecting-elements)
   - [Areas and their border lines](#areas-and-their-border-lines)
 - [Element operations](#element-operations)
@@ -697,6 +698,23 @@ With _Add freehand line_ (F), a bar at the bottom of the drawing says what is do
 * _Straight_: the line becomes straight lines from corner to corner.
 
 The line always starts and ends where you started and ended it. Zoom in to keep smaller details. Mapiah remembers the choice.
+
+## Scatter symbols with the brush
+
+The brush draws many blocks, pebbles or other symbols in one stroke.
+
+1. Choose a type of point, such as _Blocks_, with _Add point_ (P).
+2. Click _Brush_ in the bar at the bottom of the drawing.
+3. Drag over the drawing. A click fills only the place under the brush.
+
+The other buttons of the bar set the width of the brush, how close the symbols are, and whether their sizes and directions vary. What lies on the floor, such as blocks, gets any direction. Symbols that hang or stand, such as stalactites, keep theirs. Mapiah remembers these choices.
+
+* A stroke is one undo step.
+* Press Esc before you release the mouse button to give up the stroke.
+* A new stroke over an old one only fills the gaps between symbols of the same type.
+* Symbols keep their size on the screen, so zoom in to put more of them in the same place.
+
+Types that belong to one place or need a value, such as stations and labels, have no brush.
 
 ## Selecting elements
 

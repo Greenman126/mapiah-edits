@@ -2978,6 +2978,33 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quickDrawingBrush => 'Brush';
+
+  @override
+  String get quickDrawingBrushDense => 'Close together';
+
+  @override
+  String get quickDrawingBrushMedium => 'Medium brush';
+
+  @override
+  String get quickDrawingBrushNarrow => 'Narrow brush';
+
+  @override
+  String get quickDrawingBrushNormal => 'Normal distance';
+
+  @override
+  String get quickDrawingBrushSparse => 'Far apart';
+
+  @override
+  String get quickDrawingBrushTooltip => 'Drag to scatter many symbols';
+
+  @override
+  String get quickDrawingBrushVaried => 'Vary sizes and directions';
+
+  @override
+  String get quickDrawingBrushWide => 'Wide brush';
+
+  @override
   String get quickDrawingFinishAsDrawn => 'As drawn';
 
   @override

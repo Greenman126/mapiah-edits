@@ -4469,6 +4469,51 @@
       }
     }
   },
+  "quickDrawingBrush": "Brush",
+  "@quickDrawingBrush": {
+    "description": "The switch of the brush that scatters many copies of a symbol along a stroke. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushDense": "Close together",
+  "@quickDrawingBrushDense": {
+    "description": "How close the symbols scattered by the brush are: close to each other. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushMedium": "Medium brush",
+  "@quickDrawingBrushMedium": {
+    "description": "The middle width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushNarrow": "Narrow brush",
+  "@quickDrawingBrushNarrow": {
+    "description": "The narrowest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushNormal": "Normal distance",
+  "@quickDrawingBrushNormal": {
+    "description": "How close the symbols scattered by the brush are: neither far nor close. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushSparse": "Far apart",
+  "@quickDrawingBrushSparse": {
+    "description": "How close the symbols scattered by the brush are: far from each other. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushTooltip": "Drag to scatter many symbols",
+  "@quickDrawingBrushTooltip": {
+    "description": "The tooltip of quickDrawingBrush. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushVaried": "Vary sizes and directions",
+  "@quickDrawingBrushVaried": {
+    "description": "The switch that gives the symbols scattered by the brush different sizes and directions. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
+  "quickDrawingBrushWide": "Wide brush",
+  "@quickDrawingBrushWide": {
+    "description": "The largest width of the brush that scatters symbols. Used on: MPScatterBrushBar",
+    "type": "text"
+  },
   "quickDrawingFinishAsDrawn": "As drawn",
   "@quickDrawingFinishAsDrawn": {
     "description": "A choice of what is done to a freehand line when it is finished: nothing but simplifying it. Used on: MPLineFinishBar",

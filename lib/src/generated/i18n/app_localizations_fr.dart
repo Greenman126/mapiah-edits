@@ -3039,6 +3039,34 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quickDrawingBrush => 'Pinceau';
+
+  @override
+  String get quickDrawingBrushDense => 'Serrés';
+
+  @override
+  String get quickDrawingBrushMedium => 'Pinceau moyen';
+
+  @override
+  String get quickDrawingBrushNarrow => 'Pinceau étroit';
+
+  @override
+  String get quickDrawingBrushNormal => 'Distance normale';
+
+  @override
+  String get quickDrawingBrushSparse => 'Espacés';
+
+  @override
+  String get quickDrawingBrushTooltip =>
+      'Faites glisser pour disperser des symboles';
+
+  @override
+  String get quickDrawingBrushVaried => 'Varier tailles et directions';
+
+  @override
+  String get quickDrawingBrushWide => 'Pinceau large';
+
+  @override
   String get quickDrawingFinishAsDrawn => 'Tel quel';
 
   @override

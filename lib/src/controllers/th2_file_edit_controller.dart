@@ -79,6 +79,7 @@ import 'package:mapiah/src/mp_file_read_write/th2_file_writer.dart';
 import 'package:mapiah/src/mp_file_read_write/th_project_path_resolver.dart';
 import 'package:mapiah/src/selectable/mp_selectable.dart';
 import 'package:mapiah/src/selected/mp_selected_element.dart';
+import 'package:mapiah/src/quick_drawing/mp_scatter_brush.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/mp_th2_file_edit_state.dart';
 import 'package:mapiah/src/state_machine/mp_th2_file_edit_state_machine/types/mp_button_type.dart';
 import 'package:mapiah/src/widgets/mp_detached_line_simplification_widget.dart';
@@ -164,6 +165,10 @@ abstract class TH2FileEditControllerBase
   late final MPDefaultOptionsController defaultOptionsController;
   late final TH2FilePropertiesController propertiesController;
   late final TH2FileEditAreaLineCreationController areaLineCreationController;
+  late final MPScatterBrush scatterBrush = MPScatterBrush(
+    this as TH2FileEditController,
+  );
+
   late final TH2FileEditFreehandLineCreationController
   freehandLineCreationController;
   late final TH2FileHideElementController hideElementController;

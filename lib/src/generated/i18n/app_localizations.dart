@@ -4967,6 +4967,60 @@ abstract class AppLocalizations {
   /// **'Undo \"{command}\"?'**
   String projectUndoRenameFileDialogTitle(String command);
 
+  /// The switch of the brush that scatters many copies of a symbol along a stroke. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Brush'**
+  String get quickDrawingBrush;
+
+  /// How close the symbols scattered by the brush are: close to each other. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Close together'**
+  String get quickDrawingBrushDense;
+
+  /// The middle width of the brush that scatters symbols. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Medium brush'**
+  String get quickDrawingBrushMedium;
+
+  /// The narrowest width of the brush that scatters symbols. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Narrow brush'**
+  String get quickDrawingBrushNarrow;
+
+  /// How close the symbols scattered by the brush are: neither far nor close. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Normal distance'**
+  String get quickDrawingBrushNormal;
+
+  /// How close the symbols scattered by the brush are: far from each other. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Far apart'**
+  String get quickDrawingBrushSparse;
+
+  /// The tooltip of quickDrawingBrush. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to scatter many symbols'**
+  String get quickDrawingBrushTooltip;
+
+  /// The switch that gives the symbols scattered by the brush different sizes and directions. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Vary sizes and directions'**
+  String get quickDrawingBrushVaried;
+
+  /// The largest width of the brush that scatters symbols. Used on: MPScatterBrushBar
+  ///
+  /// In en, this message translates to:
+  /// **'Wide brush'**
+  String get quickDrawingBrushWide;
+
   /// A choice of what is done to a freehand line when it is finished: nothing but simplifying it. Used on: MPLineFinishBar
   ///
   /// In en, this message translates to:
