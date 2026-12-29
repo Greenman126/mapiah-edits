@@ -16,6 +16,8 @@ import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_overlay_window_controller.dart';
 import 'package:mapiah/src/controllers/types/mp_window_type.dart';
+import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
+import 'package:mapiah/src/interface_styles/mp_styled_option_window.dart';
 import 'package:mapiah/src/widgets/mp_workspace_window_scope.dart';
 import 'package:mapiah/src/widgets/types/mp_overlay_window_type.dart';
 import 'package:mapiah/src/widgets/mp_panel_title_mover_widget.dart';
@@ -53,6 +55,10 @@ class _MPOverlayWindowWidgetState extends State<MPOverlayWindowWidget> {
   late final TH2FileEditController th2FileEditController;
   late final TH2FileEditOverlayWindowController overlayWindowController;
   late Offset position;
+
+  /// Where the drawing is on the screen, for the styles other than the classic
+  /// one, whose windows find their place by themselves.
+  Offset _drawingCorner = Offset.zero;
   final GlobalKey _windowKey = GlobalKey();
 
   final ScrollController _scrollController = ScrollController();
@@ -172,6 +178,7 @@ class _MPOverlayWindowWidgetState extends State<MPOverlayWindowWidget> {
           }
 
           position = newPosition;
+          _drawingCorner = thFileBoundingBox.topLeft;
           _initialPositionSet = true;
         });
 
@@ -329,9 +336,17 @@ class _MPOverlayWindowWidgetState extends State<MPOverlayWindowWidget> {
         color: Theme.of(context).colorScheme.primaryFixed,
         child: Padding(
           padding: const EdgeInsets.all(mpOverlayWindowPadding),
-          child: _buildPanelContent(context),
+          child: MPInterfaceStyles.isClassic
+              ? _buildPanelContent(context)
+              : MPOptionWindowTheme(
+                  child: Builder(builder: _buildPanelContent),
+                ),
         ),
       );
+    }
+
+    if (!MPInterfaceStyles.isClassic && !_opensInPanel(context)) {
+      return _buildStyled(context);
     }
 
     return Positioned(
@@ -392,6 +407,36 @@ class _MPOverlayWindowWidgetState extends State<MPOverlayWindowWidget> {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  /// The window in the styles other than the classic one.
+  Widget _buildStyled(BuildContext context) {
+    final MPWindowType? type = MPOverlayWindowTypeScope.typeOf(context);
+
+    return Positioned.fill(
+      child: Visibility.maintain(
+        visible: _initialPositionSet,
+        child: MPStyledOptionWindow(
+          windowKey: _windowKey,
+          title: widget.title,
+          anchor: _drawingCorner + widget.outerAnchorPosition,
+          anchorType: widget.innerAnchorType,
+          onClose: (type == null)
+              ? null
+              : () => overlayWindowController.setShowOverlayWindow(type, false),
+          wrap: (Widget child) => Focus(
+            focusNode: _paneFocusNode,
+            onKeyEvent: _onPaneKeyEvent,
+            child: MPPanelKeyForwardingWidget(
+              actuator: th2FileEditController.stateController,
+              autofocus: false,
+              child: MPDialogKeysWidget(child: child),
+            ),
+          ),
+          children: widget.children,
         ),
       ),
     );

@@ -9,6 +9,7 @@ import 'package:mapiah/src/controllers/th2_file_edit_option_edit_controller.dart
 import 'package:mapiah/src/controllers/types/mp_window_type.dart';
 import 'package:mapiah/src/elements/command_options/th_command_option.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/interface_styles/mp_interface_styles.dart';
 import 'package:mapiah/src/widgets/inputs/mp_decimal_separator_formatter.dart';
 import 'package:mapiah/src/widgets/inputs/mp_text_field_input_widget.dart';
 import 'package:mapiah/src/widgets/mp_dialog_buttons_widget.dart';
@@ -266,7 +267,11 @@ class _MPAltitudeOptionWidgetState extends State<MPAltitudeOptionWidget>
                 children: [
                   Text(appLocalizations.thCommandOptionAltitudeFix),
                   Transform.scale(
-                    scale: mpSwitchScaleFactor,
+                    scale:
+                        !MPInterfaceStyles.isClassic &&
+                            MPInterfaceStyles.isTouch
+                        ? 1
+                        : mpSwitchScaleFactor,
                     child: Switch(
                       value: _isFixed,
                       onChanged: (bool value) {

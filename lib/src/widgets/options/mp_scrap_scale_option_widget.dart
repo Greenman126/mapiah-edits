@@ -9,6 +9,7 @@ import 'package:mapiah/src/elements/command_options/th_command_option.dart';
 import 'package:mapiah/src/elements/parts/th_double_part.dart';
 import 'package:mapiah/src/elements/parts/th_length_unit_part.dart';
 import 'package:mapiah/src/generated/i18n/app_localizations.dart';
+import 'package:mapiah/src/interface_styles/mp_styled_option_window.dart';
 import 'package:mapiah/src/widgets/inputs/mp_decimal_separator_formatter.dart';
 import 'package:mapiah/src/widgets/inputs/mp_text_field_input_widget.dart';
 import 'package:mapiah/src/widgets/mp_dialog_buttons_widget.dart';
@@ -230,7 +231,7 @@ class MPScrapScaleOptionWidgetState extends State<MPScrapScaleOptionWidget> {
           children: [
             Text(appLocalizations.mpScrapScale1ValueObservation),
             const SizedBox(height: mpButtonSpace),
-            Row(
+            MPOptionFieldsRow(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -256,7 +257,7 @@ class MPScrapScaleOptionWidgetState extends State<MPScrapScaleOptionWidget> {
           children: [
             Text(appLocalizations.mpScrapScale2ValueObservation),
             const SizedBox(height: mpButtonSpace),
-            Row(
+            MPOptionFieldsRow(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -289,7 +290,7 @@ class MPScrapScaleOptionWidgetState extends State<MPScrapScaleOptionWidget> {
           children: [
             Text(appLocalizations.mpScrapScale8ValueObservation),
             const SizedBox(height: mpButtonSpace),
-            Row(
+            MPOptionFieldsRow(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -322,7 +323,7 @@ class MPScrapScaleOptionWidgetState extends State<MPScrapScaleOptionWidget> {
               ],
             ),
             const SizedBox(height: mpButtonSpace),
-            Row(
+            MPOptionFieldsRow(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
