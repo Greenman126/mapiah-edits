@@ -51,6 +51,7 @@ _Note: on macOS, use Command (⌘) wherever "Ctrl" is shown below. A few shortcu
   - [Show last used PLA type buttons](#show-last-used-pla-type-buttons)
   - [Show line points](#show-line-points)
   - [Show loupe](#show-loupe)
+  - [Show wall warnings](#show-wall-warnings)
   - [Snap angle](#snap-angle)
   - [Two-finger drag speed](#two-finger-drag-speed)
   - [Visualization method](#visualization-method)
@@ -318,6 +319,14 @@ You can also press Z in the drawing area.
 * The loupe doesn't appear in text mode, or when the canvas is too small for it.
 
 To move it, see _Loupe_ in the help of the drawing editor.
+
+### Show wall warnings
+
+Marks the places of the active scrap where the walls cross or almost meet, and where they are open. It is on by default.
+
+You can also press Shift+W in the drawing area.
+
+See _Wall warnings_ in the help of the drawing editor.
 
 ### Snap angle
 

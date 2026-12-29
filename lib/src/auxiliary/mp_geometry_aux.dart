@@ -408,6 +408,23 @@ class MPGeometryAux {
     return max(maxX - minX, maxY - minY);
   }
 
+  /// Twice the area between a cubic Bézier curve and the origin, positive when
+  /// the curve goes from the x axis to the y axis. The sum over the curves of a
+  /// closed line is twice its area.
+  static double bezierDoubleAreaToOrigin(
+    Offset p0,
+    Offset p1,
+    Offset p2,
+    Offset p3,
+  ) {
+    double cross(Offset a, Offset b) => (a.dx * b.dy) - (a.dy * b.dx);
+
+    return ((6.0 * (cross(p0, p1) + cross(p2, p3))) +
+            (3.0 * (cross(p0, p2) + cross(p1, p2) + cross(p1, p3))) +
+            cross(p0, p3)) /
+        10.0;
+  }
+
   static Offset _evalBezier(
     Offset p0,
     Offset p1,

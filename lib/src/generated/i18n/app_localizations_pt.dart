@@ -1978,6 +1978,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mpSettingsSettingTH2EditShowLoupe => 'Mostrar lupa';
 
   @override
+  String get mpSettingsSettingTH2EditShowWallWarnings =>
+      'Mostrar avisos sobre as paredes';
+
+  @override
   String get mpSettingsSettingTH2EditSnapAngle => 'Ângulo preferencial';
 
   @override
@@ -4074,8 +4078,43 @@ class AppLocalizationsPt extends AppLocalizations {
       'Alternar opção de visibilidade nos elementos selecionados';
 
   @override
+  String get th2FileEditPageToggleWallWarnings =>
+      'Alternar avisos sobre as paredes';
+
+  @override
   String th2FileEditPageUndo(Object undoDescription) {
     return 'Desfazer \'$undoDescription\'';
+  }
+
+  @override
+  String get th2FileEditPageWallWarningClosingLineCrossing =>
+      'O Therion fecha esta abertura com uma linha reta, que atravessa uma parede.';
+
+  @override
+  String get th2FileEditPageWallWarningCrossing => 'As paredes se cruzam aqui.';
+
+  @override
+  String get th2FileEditPageWallWarningGap =>
+      'As paredes quase se encontram aqui, mas deixam um pequeno vão.';
+
+  @override
+  String th2FileEditPageWallWarningPosition(
+    int position,
+    int count,
+    String message,
+  ) {
+    return 'Aviso $position de $count sobre as paredes: $message';
+  }
+
+  @override
+  String th2FileEditPageWallWarnings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count avisos sobre as paredes. Clique para ir ao próximo.',
+      one: '1 aviso sobre as paredes. Clique para ir até ele.',
+    );
+    return '$_temp0';
   }
 
   @override

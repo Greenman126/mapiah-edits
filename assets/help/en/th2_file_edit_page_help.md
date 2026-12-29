@@ -48,6 +48,7 @@ On macOS, Control+click does what a right click does, everywhere in Mapiah. To s
   - [Line edit](#line-edit)
   - [Loupe](#loupe)
   - [Measuring](#measuring)
+  - [Wall warnings](#wall-warnings)
 - [Drawing lines](#drawing-lines)
   - [How dragging makes a curve](#how-dragging-makes-a-curve)
   - [Map connection](#map-connection)
@@ -661,6 +662,26 @@ To clear the measurement, click the _×_ of the card or press Esc. Press Esc aga
 The lengths come from the scale of the scrap. Without a scale they are in points of the drawing.
 
 A scale given by two places also tells how the drawing is turned. With any other scale, Mapiah takes north to be up, and the card says so.
+
+### Wall warnings
+
+Therion makes the outline of a scrap from its walls. Mapiah marks what can spoil that outline, in the active scrap, while you draw.
+
+An orange ring marks a problem:
+
+* **A crossing**: a wall crosses itself or another wall.
+* **A small gap**: two walls almost meet. The gap is 25 cm or less, too narrow for a caver. In a scrap without a scale, it is 1% of the size of the scrap or less.
+* **A bad closing**: Therion closes the openings between walls with straight lines, and one of them goes through a wall.
+
+A thin dashed line marks an opening, where Therion closes the walls with a straight line. It isn't a problem: a passage that goes on in another scrap is open there.
+
+The status bar shows how many problems there are. Click the number to go to the next one and read what it is.
+
+While you draw a line, only crossings are marked, since the walls aren't finished yet.
+
+The other lines with the _outline_ option are checked too, as Therion uses them. Walls with this option set to _none_ aren't.
+
+To turn the warnings on or off, press Shift+W, or use the _Show wall warnings_ setting.
 
 ## Drawing lines
 

@@ -5,6 +5,7 @@ import 'package:mapiah/main.dart';
 import 'package:mapiah/src/constants/mp_constants.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_controller.dart';
 import 'package:mapiah/src/widgets/mp_ide_bridge_status_widget.dart';
+import 'package:mapiah/src/widgets/mp_wall_warnings_button_widget.dart';
 import 'package:mapiah/src/widgets/mp_zoom_percentage_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -85,6 +86,10 @@ class TH2FileEditBottomStatusBarWidget extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],
+                  MPWallWarningsButtonWidget(
+                    th2FileEditController: th2FileEditController,
+                    textStyle: statusBarInfoStyle,
+                  ),
                   MPIDEBridgeStatusWidget(textStyle: statusBarInfoStyle),
                   const SizedBox(width: mpButtonMargin),
                   Align(

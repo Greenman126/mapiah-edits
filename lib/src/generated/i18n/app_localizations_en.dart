@@ -1960,6 +1960,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpSettingsSettingTH2EditShowLoupe => 'Show loupe';
 
   @override
+  String get mpSettingsSettingTH2EditShowWallWarnings => 'Show wall warnings';
+
+  @override
   String get mpSettingsSettingTH2EditSnapAngle => 'Snap angle';
 
   @override
@@ -4017,8 +4020,42 @@ class AppLocalizationsEn extends AppLocalizations {
       'Toggle visibility option on selected elements';
 
   @override
+  String get th2FileEditPageToggleWallWarnings => 'Toggle wall warnings';
+
+  @override
   String th2FileEditPageUndo(Object undoDescription) {
     return 'Undo \'$undoDescription\'';
+  }
+
+  @override
+  String get th2FileEditPageWallWarningClosingLineCrossing =>
+      'Therion closes this opening with a straight line, which goes through a wall.';
+
+  @override
+  String get th2FileEditPageWallWarningCrossing => 'The walls cross here.';
+
+  @override
+  String get th2FileEditPageWallWarningGap =>
+      'The walls almost meet here, but leave a small gap.';
+
+  @override
+  String th2FileEditPageWallWarningPosition(
+    int position,
+    int count,
+    String message,
+  ) {
+    return 'Wall warning $position of $count: $message';
+  }
+
+  @override
+  String th2FileEditPageWallWarnings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count wall warnings. Click to go to the next one.',
+      one: '1 wall warning. Click to go to it.',
+    );
+    return '$_temp0';
   }
 
   @override

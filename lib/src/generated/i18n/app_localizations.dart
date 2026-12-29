@@ -3500,6 +3500,12 @@ abstract class AppLocalizations {
   /// **'Show loupe'**
   String get mpSettingsSettingTH2EditShowLoupe;
 
+  /// Label for the setting that marks crossing and unclosed walls on the canvas. Used on: lib/src/pages/mp_settings_page.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Show wall warnings'**
+  String get mpSettingsSettingTH2EditShowWallWarnings;
+
   /// Label for TH2 snap angle setting. Used on: lib/src/pages/mp_settings_page.dart
   ///
   /// In en, this message translates to:
@@ -6646,11 +6652,51 @@ abstract class AppLocalizations {
   /// **'Toggle visibility option on selected elements'**
   String get th2FileEditPageToggleVisibilityOption;
 
+  /// Menu item that shows or hides the warnings about crossing and unclosed walls. Used on: MPMenuBarController
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle wall warnings'**
+  String get th2FileEditPageToggleWallWarnings;
+
   /// The label for the undo shortcut. Used on: TH2FileEditControllerBase.updateUndoRedoStatus
   ///
   /// In en, this message translates to:
   /// **'Undo \'{undoDescription}\''**
   String th2FileEditPageUndo(Object undoDescription);
+
+  /// What a wall warning is about, in the status bar. Used on: TH2FileEditWallCheckController
+  ///
+  /// In en, this message translates to:
+  /// **'Therion closes this opening with a straight line, which goes through a wall.'**
+  String get th2FileEditPageWallWarningClosingLineCrossing;
+
+  /// What a wall warning is about, in the status bar. Used on: TH2FileEditWallCheckController
+  ///
+  /// In en, this message translates to:
+  /// **'The walls cross here.'**
+  String get th2FileEditPageWallWarningCrossing;
+
+  /// What a wall warning is about, in the status bar. Used on: TH2FileEditWallCheckController
+  ///
+  /// In en, this message translates to:
+  /// **'The walls almost meet here, but leave a small gap.'**
+  String get th2FileEditPageWallWarningGap;
+
+  /// Status bar message when a click goes to a wall warning. The message is one of th2FileEditPageWallWarningClosingLineCrossing, th2FileEditPageWallWarningCrossing and th2FileEditPageWallWarningGap. Used on: TH2FileEditWallCheckController
+  ///
+  /// In en, this message translates to:
+  /// **'Wall warning {position} of {count}: {message}'**
+  String th2FileEditPageWallWarningPosition(
+    int position,
+    int count,
+    String message,
+  );
+
+  /// Tooltip of the count of wall warnings in the status bar. Used on: MPWallWarningsButtonWidget
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one {1 wall warning. Click to go to it.} other {{count} wall warnings. Click to go to the next one.}}'**
+  String th2FileEditPageWallWarnings(int count);
 
   /// The label for the zoom in button. Used on: _TH2FileEditPageState._zoomButtonWithOptions
   ///

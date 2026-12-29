@@ -83,6 +83,7 @@ abstract class MPSettingsControllerBase with Store {
     MPSettingID.TH2Edit_ShowLastUsedPLATypeButtons: true,
     MPSettingID.TH2Edit_ShowLinePoints: true,
     MPSettingID.TH2Edit_ShowLoupe: true,
+    MPSettingID.TH2Edit_ShowWallWarnings: true,
     MPSettingID.TextEditor_AutocompleteBlockEnds: true,
   };
 

@@ -79,7 +79,7 @@ get _uses => <LogicalKeyboardKey, List<Set<_Modifier>>>{
   LogicalKeyboardKey.keyT: <Set<_Modifier>>[_none],
   LogicalKeyboardKey.keyU: <Set<_Modifier>>[_shift],
   LogicalKeyboardKey.keyV: <Set<_Modifier>>[_none, _main],
-  LogicalKeyboardKey.keyW: <Set<_Modifier>>[],
+  LogicalKeyboardKey.keyW: <Set<_Modifier>>[_shift],
   LogicalKeyboardKey.keyX: <Set<_Modifier>>[_main, _mainShift],
   LogicalKeyboardKey.keyY: <Set<_Modifier>>[_main],
   LogicalKeyboardKey.keyZ: <Set<_Modifier>>[_none, _main, _mainShift],
