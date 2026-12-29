@@ -38,6 +38,7 @@ The translations start from the English texts, so each term here is one concept 
 | line | a line of a scrap; _line of the file_ or _line of text_ where it could be taken for one | |
 | line point | a point a line goes through | node, vertex |
 | line segment | the part of a line between two consecutive line points | |
+| opening | a place where the walls of a scrap are open, which Therion closes with a straight line; a _gap_ is one too small to be a passage | |
 | option | a setting of an element, such as `-clip`; a _setting_ is Mapiah's | |
 | root file | the file a project is opened from: a configuration file or a `.th` file | root configuration |
 | scrap | a piece of the drawing; `scrap` when it means the Therion command | |
@@ -74,4 +75,5 @@ The translations start from the English texts, so each term here is one concept 
 | text mode | editing a `.th2` file as text | |
 | `.th2` file | a Therion drawing file; likewise `.th` file | TH2 file |
 | unsaved changes | changes not yet written to the file | dirty |
+| wall warning | a mark where the walls of a scrap cross, almost meet or are closed badly | |
 | zoom rectangle | the rectangle drawn on the canvas to zoom to what is inside it; the _selection window_ is the one that selects | selection window, zoom area |

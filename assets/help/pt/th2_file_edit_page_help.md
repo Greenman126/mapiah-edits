@@ -47,6 +47,7 @@ No macOS, Control+clique faz o que faz um clique com o botão direito, em todo o
   - [Canto inferior direito](#canto-inferior-direito)
   - [Edição de linha](#edição-de-linha)
   - [Lupa](#lupa)
+  - [Avisos sobre as paredes](#avisos-sobre-as-paredes)
 - [Desenhando linhas](#desenhando-linhas)
   - [Como arrastar faz uma curva](#como-arrastar-faz-uma-curva)
   - [Conexão de mapa](#conexão-de-mapa)
@@ -642,6 +643,26 @@ A lupa mostra o desenho ampliado em volta do ponteiro, enquanto ele está sobre 
 Cliques e arrastos sobre a lupa agem no desenho embaixo dela.
 
 Duas configurações também a controlam: _Mostrar lupa_ e _Ampliação da lupa_.
+
+### Avisos sobre as paredes
+
+O Therion faz o contorno de um croqui com as paredes dele. O Mapiah marca o que pode estragar esse contorno, no croqui ativo, enquanto você desenha.
+
+Um anel laranja marca um problema:
+
+* **Um cruzamento**: uma parede cruza a si mesma ou outra parede.
+* **Um pequeno vão**: duas paredes quase se encontram. O vão tem 25 cm ou menos, estreito demais para um espeleólogo. Em um croqui sem escala, ele tem 1% do tamanho do croqui ou menos.
+* **Um fechamento ruim**: o Therion fecha as aberturas entre as paredes com linhas retas, e uma delas atravessa uma parede.
+
+Uma linha tracejada fina marca uma abertura, onde o Therion fecha as paredes com uma linha reta. Não é um problema: uma passagem que continua em outro croqui é aberta ali.
+
+A barra de status mostra quantos problemas existem. Clique no número para ir ao próximo e ler o que ele é.
+
+Enquanto você desenha uma linha, só os cruzamentos são marcados, pois as paredes ainda não estão prontas.
+
+As outras linhas com a opção _outline_ também são verificadas, pois o Therion as usa. As paredes com essa opção em _none_, não.
+
+Para ligar ou desligar os avisos, pressione Shift+W, ou use a configuração _Mostrar avisos sobre as paredes_.
 
 ## Desenhando linhas
 

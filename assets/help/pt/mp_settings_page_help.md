@@ -41,6 +41,7 @@ _Observação: no macOS, use Command (⌘) onde aparece "Ctrl" abaixo. Alguns at
   - [Fator de ajuste](#fator-de-ajuste)
   - [Método de criação de nova linha](#método-de-criação-de-nova-linha)
   - [Método de visualização](#método-de-visualização)
+  - [Mostrar avisos sobre as paredes](#mostrar-avisos-sobre-as-paredes)
   - [Mostrar botões dos últimos tipos PLA usados](#mostrar-botões-dos-últimos-tipos-pla-usados)
   - [Mostrar lupa](#mostrar-lupa)
   - [Mostrar marcas de direção em linhas não selecionadas](#mostrar-marcas-de-direção-em-linhas-não-selecionadas)
@@ -261,6 +262,14 @@ Como os símbolos de pontos, linhas e áreas são desenhados:
 Os conjuntos são o austríaco (AUT), o britânico (BCRA), o americano (NSS), o neozelandês (NZSS), o eslovaco (SKBB) e o internacional (UIS).
 
 Os conjuntos SBE e ASF do Therion não estão na lista, já que ficariam iguais a _Therion (padrão)_.
+
+### Mostrar avisos sobre as paredes
+
+Marca os lugares do croqui ativo onde as paredes se cruzam ou quase se encontram, e onde elas estão abertas. Fica ligada por padrão.
+
+Você também pode pressionar Shift+W na área de desenho.
+
+Veja _Avisos sobre as paredes_ na ajuda do editor de desenho.
 
 ### Mostrar botões dos últimos tipos PLA usados
 

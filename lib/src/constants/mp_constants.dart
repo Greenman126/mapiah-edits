@@ -1867,3 +1867,44 @@ const String mpUnsavedTitleMark = '\u2022 ';
 const Duration mpMenuBarRefreshDelay = Duration(milliseconds: 100);
 
 const double mpProjectUndoDialogWidth = 480;
+
+const double mpMetersPerCentimeter = 0.01;
+const double mpMetersPerFoot = 0.3048;
+const double mpMetersPerInch = 0.0254;
+const double mpMetersPerYard = 0.9144;
+
+/// The longest gap between two walls that is taken for a mistake: a caver
+/// doesn't fit through it.
+const double mpWallCheckMaximumGapMeters = 0.25;
+
+/// The same in a scrap without a scale, as a part of the diagonal of its walls.
+const double mpWallCheckMaximumGapFactorWithoutScale = 0.01;
+
+/// The parts of the longest gap up to which a gap can't be seen in the map, up
+/// to which a straight piece can stand for a curve, and up to which two points
+/// are the same one.
+const double mpWallCheckHarmlessGapFactor = 0.1;
+const double mpWallCheckFlatnessFactor = 0.02;
+const double mpWallCheckSamePlaceFactor = 0.001;
+
+/// In radians.
+const double mpWallCheckSameDirectionAngle = 0.01;
+const int mpWallCheckMaximumPiecesPerCurve = 64;
+
+/// How many straight pieces of the walls are first compared as a whole.
+const int mpWallCheckRunLength = 8;
+
+/// The marks of the wall warnings, in pixels of the screen.
+const Color mpWallWarningColor = Color(0xFFD84315);
+const Color mpWallWarningHaloColor = Color(0xCCFFFFFF);
+const Color mpWallOpeningColor = Color(0xB3D84315);
+const double mpWallWarningRingRadius = 11;
+const double mpWallWarningRingWidth = 2.5;
+const double mpWallWarningHaloWidth = 6;
+const double mpWallOpeningLineWidth = 1.2;
+
+/// A dash and the space after it, and which part of them is the dash.
+const double mpWallOpeningDashStep = 10;
+const double mpWallOpeningDashPart = 0.55;
+const int mpWallOpeningMaximumDashes = 500;
+const double mpWallWarningsIconSize = 18;

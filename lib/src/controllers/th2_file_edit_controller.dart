@@ -50,6 +50,7 @@ import 'package:mapiah/src/controllers/th2_file_edit_snap_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_split_merge_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_state_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_edit_user_interaction_controller.dart';
+import 'package:mapiah/src/controllers/th2_file_edit_wall_check_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_hide_element_controller.dart';
 import 'package:mapiah/src/controllers/th2_file_operation_gate.dart';
 import 'package:mapiah/src/controllers/th2_file_properties_controller.dart';
@@ -181,6 +182,7 @@ abstract class TH2FileEditControllerBase
   late final TH2FileEditSnapController snapController;
   late final TH2FileEditStateController stateController;
   late final TH2FileEditUserInteractionController userInteractionController;
+  late final TH2FileEditWallCheckController wallCheckController;
 
   final List<ReactionDisposer> _disposers = [];
 
@@ -1135,6 +1137,9 @@ abstract class TH2FileEditControllerBase
     undoRedoController = MPUndoRedoController(this as TH2FileEditController);
     visualController = MPVisualController(this as TH2FileEditController);
     userInteractionController = TH2FileEditUserInteractionController(
+      this as TH2FileEditController,
+    );
+    wallCheckController = TH2FileEditWallCheckController(
       this as TH2FileEditController,
     );
     stateController = TH2FileEditStateController(this as TH2FileEditController);

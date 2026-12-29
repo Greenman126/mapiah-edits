@@ -135,6 +135,10 @@ mixin MPTH2FileEditStateKeyDownMixin on MPTH2FileEditState {
         return () {
           th2FileEditController.toggleEnableSnapSetting();
         };
+      case MPShortcut.toggleWallWarnings:
+        return () {
+          th2FileEditController.wallCheckController.toggleSetting();
+        };
       case MPShortcut.remove:
         return () {
           selectionController.removeSelected();
